@@ -27,6 +27,8 @@ class Options {
 	public static function getOptions() {
 		$defaults = [
 			'delete_data_on_uninstall' => false,
+			// Whether an administrator connected the Template Library to the template server. Off until they do.
+			'template_library' => false,
 		];
 
 		$options = get_option( APB_OPTIONS_KEY, [] );

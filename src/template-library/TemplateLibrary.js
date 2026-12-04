@@ -11,7 +11,8 @@ import { prefix, pricingUrl } from '../utils/data';
  */
 const TemplateLibrary = () => {
 	const nonce = apbtemplatenonce;
-	const isPremium = false; // Free version - Pro templates show the "Get Pro" link
+	// Printed by PHP: whether an administrator has connected the library, and whether this user may
+	const { granted = false, canGrant = false } = 'undefined' !== typeof apbtemplateconsent ? apbtemplateconsent : {};
 
 	return <BPLTemplateLibrary
 		prefix={prefix}
@@ -29,7 +30,16 @@ const TemplateLibrary = () => {
 		ajaxActionCounts='apb_template_counts'
 
 		nonce={nonce}
-		isPremium={isPremium}
+
+		// Nothing is requested from the template server until the library is connected
+		consent={{
+			granted,
+			canGrant,
+			ajaxAction: 'apb_template_consent',
+			host: 'templates.bplugins.com',
+			termsUrl: 'https://bplugins.com/terms-of-service/',
+			privacyUrl: 'https://bplugins.com/privacy-policy/'
+		}}
 	/>;
 };
 export default TemplateLibrary;

@@ -3,13 +3,18 @@ import { __, sprintf } from '@wordpress/i18n';
 import { gridIcon, masonryIcon, sliderIcon, tickerIcon } from '../../utils/icons';
 import { gutenbergTabIcon, templateTabIcon, shortcodeTabIcon, pageBuilderTabIcon, postSectionDemoIcon, allPostsDemoIcon } from './icons';
 
+// Bundled with the plugin, so the dashboard loads no image from another server
+import logo from '../../assets/image/icon.png';
+import thumbnail from '../../assets/image/thumbnail.png';
+import proThumbnail from '../../assets/image/thumbnail-pro.png';
+
 const slug = 'advanced-post-block';
 
 export const bfcmBannerInfo = {
 	pluginName: 'Advanced Post Block',
 	slug,
 	brandName: 'ADVANCED POST BLOCK',
-	logo: `https://ps.w.org/${slug}/assets/icon-256x256.png`,
+	logo,
 	badgeText: __('Save 45%', 'advanced-post-block'),
 	heading: __('Black Friday Sale: Upgrade to Advanced Post Block Pro', 'advanced-post-block'),
 	description: __('Get 45% off on Advanced Post Block Pro this Black Friday!<br />Adds precision filtering, layout enhancements, and deeper content control.', 'advanced-post-block'),
@@ -40,7 +45,6 @@ export const dashboardInfo = (info) => {
 		isBFCMDismissed = false,
 		dismissNonce = '',
 		adminUrl = '',
-		licenseActiveNonce,
 		deleteDataOnUninstall = false,
 		uninstallNonce = '',
 		currentUser = null,
@@ -83,10 +87,9 @@ export const dashboardInfo = (info) => {
 			} : {})
 		},
 		media: {
-			logo: `https://ps.w.org/${slug}/assets/icon-256x256.png`,
-			banner: `https://ps.w.org/${slug}/assets/banner-772x250.png`,
-			thumbnail: `https://bplugins.com/wp-content/themes/b-technologies/assets/images/products/${slug}.png`,
-			proThumbnail: `https://bplugins.com/wp-content/themes/b-technologies/assets/images/products/${slug}-pro.png`,
+			logo,
+			thumbnail,
+			proThumbnail,
 			video: 'https://www.youtube.com/watch?v=milYZrqLJsE',
 			isYoutube: true
 		},
@@ -102,7 +105,6 @@ export const dashboardInfo = (info) => {
 			plan_id: 23856,
 			public_key: 'pk_87f141adce326dfb96ba4e12d8a36'
 		},
-		licenseActiveNonce,
 		deleteDataOnUninstall,
 		uninstallNonce,
 		startButton: {
@@ -169,7 +171,7 @@ export const welcomeInfo = (adminUrl) => ({
 					{
 						num: 4,
 						title: __('Import & Customize', 'advanced-post-block'),
-						body: __('Hit <strong>+ Import</strong> and the template is inserted right into your content as editable blocks - then tweak the query, elements, and styles as usual. Pro templates show <strong>Get Pro</strong> until your license is active.', 'advanced-post-block')
+						body: __('Hit <strong>+ Import</strong> and the template is inserted right into your content as editable blocks - then tweak the query, elements, and styles as usual. Pro templates show <strong>Get Pro</strong>: they are part of the Pro plugin.', 'advanced-post-block')
 					}
 				]
 			},
@@ -227,6 +229,19 @@ export const welcomeInfo = (adminUrl) => ({
 		]
 	},
 	changelogs: [
+		{
+			version: '2.6.1 - 4 Dec 2026',
+			type: 'new',
+			list: [
+				'<strong>Privacy:</strong> Template Library: It no longer contacts the template server until an administrator clicks <strong>Connect</strong>, and an administrator can disconnect it again. Its requests no longer include your site URL, and nothing is requested when the editor loads.',
+				'<strong>Privacy:</strong> Title Typography: No Google font is loaded by default. The title uses your theme\'s font until you choose one.',
+				'<strong>Privacy:</strong> Admin Dashboard: The plugin\'s logo and preview images are bundled with the plugin, and the dashboard no longer loads a web font, so opening it contacts no other server.',
+				'<strong>Improvement:</strong> Plugin Colors: The color panel only holds what the free plugin does - the eight colors. Ready-made palettes, saved palettes, and custom colors are part of the separate Pro plugin.',
+				'<strong>Improvement:</strong> Template Library: Pro templates are listed with a link to the Pro plugin, and their content is no longer sent to the editor.',
+				'<strong>Improvement:</strong> Admin Dashboard: Removed the license screen, which belongs to the Pro plugin.',
+				'<strong>Security:</strong> Template Library: Favorites are always saved to the plugin\'s own option.'
+			]
+		},
 		{
 			version: '2.6.0 - 2 Dec 2026',
 			type: 'new',
@@ -757,7 +772,7 @@ export const demoInfo = {
 }
 
 export const pricingInfo = {
-	logo: `https://ps.w.org/${slug}/assets/icon-256x256.png`, // Optional
+	logo, // Optional
 	pluginId: 14262,
 	planId: 23856,
 	licenses: [
@@ -845,7 +860,7 @@ export const settingsInfo = {
 	cleanupItems: [
 		__('All shortcode posts (apb post type)', 'advanced-post-block'),
 		__('Post view tracking data', 'advanced-post-block'),
-		__('Advanced Post Block Colors: the color palette and your saved palettes', 'advanced-post-block'),
+		__('Advanced Post Block Colors: the color palette', 'advanced-post-block'),
 		__('Plugin settings and Template Library favorites', 'advanced-post-block')
 	]
 }

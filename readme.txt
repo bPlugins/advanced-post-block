@@ -5,7 +5,7 @@ Tags: block, post grid, post slider, post filter, post list
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.6.0
+Stable tag: 2.6.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -379,6 +379,16 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 
 == Changelog ==
+
+= 2.6.1 - 4 Dec 2026 =
+* **Privacy:** Template Library: It no longer contacts the template server until an administrator clicks **Connect**, and an administrator can disconnect it again. Its requests no longer include your site URL, and nothing is requested when the editor loads.
+* **Privacy:** Title Typography: No Google font is loaded by default. The title uses your theme's font until you choose one.
+* **Privacy:** Admin Dashboard: The plugin's logo and preview images are bundled with the plugin, and the dashboard no longer loads a web font, so opening it contacts no other server.
+* **Improvement:** Plugin Colors: The color panel only holds what the free plugin does - the eight colors. Ready-made palettes, saved palettes, and custom colors are part of the separate Pro plugin.
+* **Improvement:** Template Library: Pro templates are listed with a link to the Pro plugin, and their content is no longer sent to the editor.
+* **Improvement:** Admin Dashboard: Removed the license screen, which belongs to the Pro plugin.
+* **Security:** Template Library: Favorites are always saved to the plugin's own option.
+* **Improvement:** Readme: Every external service the plugin can connect to is now documented, and a broken license link is fixed.
 
 = 2.6.0 - 2 Dec 2026 =
 * **New:** Plugin Colors: Set eight colors in the new **Advanced Post Block Colors** panel (Primary, Secondary, On Primary, Heading, Text, Muted, Surface, and Border), and every block color you have not changed follows them. Color pickers get a **Palette** tab. Existing blocks keep their colors until you click **Save colors**.
@@ -797,15 +807,71 @@ You can find the source code, report bugs, and contribute to the development of 
 
 == External services ==
 
-= bPlugins Template Library =
-The Template Library in the block editor loads ready-made layouts from the bPlugins template server at https://templates.bplugins.com.
+This plugin can connect to the services below. Each one is contacted only after the action described for it, and none of them is contacted when the plugin is simply installed and active.
 
-* **When:** Only when you open the Template Library, browse or search it, import a template, or add or remove a favorite.
-* **Data sent while browsing:** The plugin slug, template type (patterns or pages), category, search keywords, and page number. Template thumbnails load from the same server in your browser.
-* **Usage reporting (opt-in only):** If you allowed usage tracking, importing a template or adding or removing a favorite also sends the event name, the template ID, and the plugin slug. Nothing is reported if you did not opt in.
-* **Request headers:** Like every WordPress HTTP request, these requests include your site URL in the User-Agent header.
+= bPlugins Template Library (templates.bplugins.com) =
+Loads ready-made layouts into the Template Library in the block editor. It is off by default: nothing is requested from the server until an administrator opens the Template Library and clicks **Connect**. An administrator can disconnect it again from the bottom of the library's sidebar.
+
+* **When:** Only after an administrator connected it, and only when someone opens the Template Library, browses or searches it.
+* **Data sent:** The plugin slug and version, the template type (patterns or pages), category, search keywords, and page number. Your site URL is not sent. Template thumbnails load from the same server in your browser.
+* **Usage reporting (separate opt-in):** If you also allowed usage tracking, importing a template or adding or removing a favorite sends the event name, the template ID, and the plugin slug. Nothing is reported if you did not opt in.
 * **Terms of service:** https://bplugins.com/terms-of-service/
 * **Privacy policy:** https://bplugins.com/privacy-policy/
+
+= Usage tracking (api.bplugins.com and wp.freemius.com) =
+Optional and off by default. After activation the plugin shows an opt-in screen; nothing is sent if you skip it. You can opt out later from the plugin's row on the Plugins screen.
+
+* **When:** Only after you click **Allow & Continue** on the opt-in screen, then when the plugin is activated or deactivated.
+* **Data sent:** Your name and email address, the site URL, site name and language, the WordPress and PHP versions, and the plugin version.
+* **Terms of service:** https://bplugins.com/terms-of-service/ and https://freemius.com/terms/
+* **Privacy policy:** https://bplugins.com/privacy-policy/ and https://freemius.com/privacy/
+
+= Google Fonts (fonts.googleapis.com and fonts.gstatic.com) =
+Used only for a block that has a Google font chosen in its Typography settings, by you or by a template you imported from the Template Library. No font is loaded by default.
+
+* **When:** When a page that shows such a block is opened, in the editor and on your site.
+* **Data sent:** The browser of the person viewing the page requests the font from Google, which receives the font name, their IP address, and their browser details.
+* **Terms of service:** https://developers.google.com/fonts/terms
+* **Privacy policy:** https://policies.google.com/privacy
+
+= bPlugins product API (api.bplugins.com) =
+Loads the current plans and prices of Advanced Post Block Pro for the plugin's own **Pricing**, **Feature Comparison**, and sale pages.
+
+* **When:** Only when an administrator opens one of those pages.
+* **Data sent:** The product ID. The request is made by your browser, so the server also receives your IP address and the address of your site as the origin of the request.
+* **Terms of service:** https://bplugins.com/terms-of-service/
+* **Privacy policy:** https://bplugins.com/privacy-policy/
+
+= Freemius checkout (checkout.freemius.com) =
+Processes the purchase when you buy the Pro plugin from the Pricing or sale page.
+
+* **When:** Only when you click a buy button.
+* **Data sent:** The plan you chose, and what you type into the checkout (such as your name, email address, and payment details), which goes directly to Freemius.
+* **Terms of service:** https://freemius.com/terms/
+* **Privacy policy:** https://freemius.com/privacy/
+
+= Demo previews (apb.bplugins.com) =
+The **Demos** page of the plugin's dashboard lists demo layouts. A demo is loaded from the demo site only when you open it.
+
+* **When:** Only when you click a demo.
+* **Data sent:** Your browser loads the demo page in a frame, so the demo site receives your IP address and browser details. Nothing from your site is sent.
+* **Terms of service:** https://bplugins.com/terms-of-service/
+* **Privacy policy:** https://bplugins.com/privacy-policy/
+
+= YouTube (youtube.com) =
+The tutorial video on the plugin's dashboard is embedded from YouTube.
+
+* **When:** Only when you press play.
+* **Data sent:** Your browser loads the video player from YouTube, which receives your IP address and browser details.
+* **Terms of service:** https://www.youtube.com/t/terms
+* **Privacy policy:** https://policies.google.com/privacy
+
+= WordPress.org (api.wordpress.org and ps.w.org) =
+The **Our Plugins** page of the plugin's dashboard lists the other bPlugins plugins from the WordPress.org Plugin Directory, with their icons.
+
+* **When:** Only when you open that page.
+* **Data sent:** A request for the plugins by the author "bplugins". Your browser makes it, so WordPress.org receives your IP address and browser details.
+* **Privacy policy:** https://wordpress.org/about/privacy/
 
 == Third-Party Libraries ==
 
@@ -824,9 +890,9 @@ This plugin bundles the following third-party JavaScript/PHP libraries.
 * **Purpose:** Modern touch slider used for Slider and News Ticker components.
 
 = react-responsive-masonry =
-* **Source:** https://www.npmjs.com/package/react-responsive-masonry
+* **Source:** https://github.com/cedricdelpoux/react-responsive-masonry
 * **GitHub:** https://github.com/cedricdelpoux/react-responsive-masonry
-* **License:** MIT – [https://github.com/cedricdelpoux/react-responsive-masonry/blob/master/LICENSE](https://github.com/cedricdelpoux/react-responsive-masonry/blob/master/LICENSE)
+* **License:** MIT – [https://github.com/cedricdelpoux/react-responsive-masonry/blob/master/LICENCE.md](https://github.com/cedricdelpoux/react-responsive-masonry/blob/master/LICENCE.md)
 * **Purpose:** Handles responsive masonry layouts for post displays.
 
 = Freemius Lite SDK =
@@ -834,10 +900,10 @@ This plugin bundles the following third-party JavaScript/PHP libraries.
 * **GitHub:** [https://github.com/bPlugins/freemius-lite-sdk](https://github.com/bPlugins/freemius-lite-sdk)
 * **License:** GPL-2.0-or-later – [https://www.gnu.org/licenses/gpl-2.0.html](https://www.gnu.org/licenses/gpl-2.0.html)
 * **Purpose:** Provides an opt-in consent form for usage tracking and analytics to help improve the plugin. No data is sent before explicit user consent.
-* **External Services:** Communicates with `api.bplugins.com` (activation events) and `wp.freemius.com` (opt-in processing) only after user opt-in. See [bPlugins Privacy Policy](https://bplugins.com/privacy-policy/) and [Freemius Privacy Policy](https://freemius.com/privacy/).
+* **External Services:** Communicates with `api.bplugins.com` (activation events) and `wp.freemius.com` (opt-in processing) only after user opt-in. See "Usage tracking" under External services above.
 
 = bpl-tools =
 * Source / GitHub: https://github.com/bPlugins/bpl-tools
 * License: GPL-2.0-or-later – https://www.gnu.org/licenses/gpl-2.0.html
 * Purpose: Shared utility library providing admin dashboard components and common Gutenberg editor controls.
-* External Services: The library may connect to bPlugins, WordPress.org, and Freemius services for product data and checkout functionality. See full details: https://github.com/bPlugins/bpl-tools#external-requests--why-they-are-made
+* External Services: Its dashboard pages connect to bPlugins, Freemius, YouTube, and WordPress.org. Each one is described under External services above.

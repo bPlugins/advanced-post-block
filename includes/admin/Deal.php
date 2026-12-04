@@ -55,16 +55,13 @@ class Deal {
 	}
 
 	/**
-	 * Whether the sale should be shown: it has not ended and the site is not on Pro.
+	 * Whether the sale should be shown: it has not ended. Pro is a separate plugin and this
+	 * one is not loaded next to it, so there is nothing else to check.
 	 *
 	 * @return bool
 	 */
 	public static function isActive() {
-		if ( time() > self::endTime() ) {
-			return false;
-		}
-
-		return ! ( function_exists( 'apb_fs' ) && apb_fs()->can_use_premium_code() );
+		return time() <= self::endTime();
 	}
 
 	/**

@@ -1,0 +1,200 @@
+<?php
+/**
+ * Template Library: consent before any request, what is sent, and what reaches the editor.
+ *
+ * @package APB
+ */
+
+/**
+ * The library talks to an external server, so it must stay silent until an administrator
+ * connects it, and must not send the site URL when it does.
+ */
+class TemplatesTest extends WP_Ajax_UnitTestCase {
+
+	/**
+	 * Every request the plugin tried to send: [ url, args ].
+	 *
+	 * @var array
+	 */
+	private $requests = [];
+
+	/**
+	 * Starts disconnected, as an editor, with the HTTP API answered locally.
+	 */
+	public function set_up() {
+		parent::set_up();
+
+		delete_option( APB\GlobalColors::OPTION );
+		delete_option( APB\Templates\Templates::FAVORITES_OPTION );
+		$this->requests = [];
+
+		// WordPress checks for updates on admin_init, which every AJAX call fires.
+		remove_action( 'admin_init', '_maybe_update_core' );
+		remove_action( 'admin_init', '_maybe_update_plugins' );
+		remove_action( 'admin_init', '_maybe_update_themes' );
+
+		add_filter( 'pre_http_request', [ $this, 'answer' ], 10, 3 );
+		$this->_setRole( 'editor' );
+	}
+
+	/**
+	 * Records a request to the template server and answers it with one free and one Pro template.
+	 *
+	 * @param mixed  $response Short-circuit value.
+	 * @param array  $args     Request arguments.
+	 * @param string $url      Request URL.
+	 * @return array|WP_Error
+	 */
+	public function answer( $response, $args, $url ) {
+		// Anything else stays offline and out of the record.
+		if ( false === strpos( $url, 'templates.bplugins.com' ) ) {
+			return new WP_Error( 'offline', 'No outside requests in tests.' );
+		}
+
+		$this->requests[] = [ $url, $args ];
+
+		return [
+			'headers'  => [],
+			'response' => [
+				'code'    => 200,
+				'message' => 'OK',
+			],
+			'cookies'  => [],
+			'filename' => null,
+			'body'     => wp_json_encode(
+				[
+					'count'    => 2,
+					'patterns' => [
+						[
+							'ID'               => 1,
+							'title'            => 'Free one',
+							'category'         => [ 'free', 'grid' ],
+							'original_content' => '<!-- wp:ap-block/posts /-->',
+						],
+						[
+							'ID'               => 2,
+							'title'            => 'Pro one',
+							'category'         => [ 'pro', 'grid' ],
+							'original_content' => '<!-- wp:ap-block/posts {"layout":"timeline"} /-->',
+						],
+					],
+				]
+			),
+		];
+	}
+
+	/**
+	 * Calls one of the library's AJAX actions and returns the decoded answer.
+	 *
+	 * @param string $action Action name.
+	 * @param array  $post   Posted fields.
+	 * @return array
+	 */
+	private function call( $action, $post = [] ) {
+		$_POST                = $post;
+		$_POST['_wpnonce']    = wp_create_nonce( 'apb_template' );
+		$this->_last_response = '';
+
+		try {
+			$this->_handleAjax( $action );
+		} catch ( WPAjaxDieContinueException $e ) {
+			unset( $e );
+		}
+
+		return json_decode( $this->_last_response, true );
+	}
+
+	/**
+	 * Until an administrator connects the library, no handler contacts the server.
+	 */
+	public function test_nothing_is_requested_without_consent() {
+		$this->assertFalse( APB\Templates\Templates::has_consent() );
+
+		foreach ( [ 'apb_templates_main', 'apb_templates', 'apb_template_counts' ] as $action ) {
+			$this->assertFalse( $this->call( $action, [ 'type' => 'patterns' ] )['success'], $action );
+		}
+
+		// Favourites and imports are local, and report nothing while disconnected.
+		$this->assertTrue( $this->call( 'apb_template_favorites', [ 'favorites' => wp_json_encode( [ 'patterns' => [ 1 ] ] ) ] )['success'] );
+		$this->assertTrue(
+			$this->call(
+				'apb_template_import',
+				[
+					'id'               => 1,
+					'original_content' => '<!-- wp:paragraph --><p>x</p><!-- /wp:paragraph -->',
+				]
+			)['success']
+		);
+
+		$this->assertSame( [], $this->requests );
+	}
+
+	/**
+	 * Only an administrator can connect or disconnect the library.
+	 */
+	public function test_only_an_administrator_decides() {
+		$this->assertFalse( $this->call( 'apb_template_consent', [ 'allow' => '1' ] )['success'] );
+		$this->assertFalse( APB\Templates\Templates::has_consent() );
+
+		$this->_setRole( 'administrator' );
+		$this->assertTrue( $this->call( 'apb_template_consent', [ 'allow' => '1' ] )['data']['granted'] );
+		$this->assertTrue( APB\Templates\Templates::has_consent() );
+
+		$this->assertFalse( $this->call( 'apb_template_consent', [ 'allow' => '0' ] )['data']['granted'] );
+		$this->assertFalse( APB\Templates\Templates::has_consent() );
+		$this->assertSame( [], $this->requests, 'Connecting sends nothing by itself' );
+	}
+
+	/**
+	 * Once connected, the request names the plugin, not the site, and a Pro template's
+	 * markup is not passed on to the editor.
+	 */
+	public function test_connected_requests() {
+		APB\Options::updateOptions( [ APB\Templates\Templates::CONSENT_KEY => true ] );
+
+		$answer = $this->call(
+			'apb_templates',
+			[
+				'type'     => 'patterns',
+				'category' => 'all',
+				'search'   => 'news & blog,grid',
+			]
+		);
+
+		$this->assertTrue( $answer['success'] );
+		$this->assertCount( 1, $this->requests );
+
+		list( $url, $args ) = $this->requests[0];
+		$this->assertStringStartsWith( 'https://templates.bplugins.com/wp-json/gutenberg-templates/v1/blocks?', $url );
+		$this->assertStringContainsString( 'keywords=news%20%26%20blog%2Cgrid', $url, 'The search is encoded, not pasted into the URL' );
+		$this->assertStringStartsWith( 'AdvancedPostBlock/', $args['user-agent'] );
+		$this->assertStringNotContainsString( 'example.org', $args['user-agent'] . $url, 'The site URL is not sent' );
+
+		$templates = $answer['data']['patterns'];
+		$this->assertArrayHasKey( 'original_content', $templates[0], 'A free template can be imported' );
+		$this->assertArrayNotHasKey( 'original_content', $templates[1], 'A Pro template is only listed' );
+		$this->assertSame( 'Pro one', $templates[1]['title'] );
+	}
+
+	/**
+	 * Favourites always go to the plugin's own option, whatever prefix is posted.
+	 */
+	public function test_favorites_use_the_plugins_own_option() {
+		$answer = $this->call(
+			'apb_template_favorites',
+			[
+				'prefix'    => 'other_plugin',
+				'favorites' => wp_json_encode(
+					[
+						'patterns' => [ 5, '7', 5, 'x' ],
+						'pages'    => [],
+					]
+				),
+			]
+		);
+
+		$this->assertSame( [ 5, 7, 0 ], $answer['data']['patterns'] );
+		$this->assertSame( [ 5, 7, 0 ], get_option( APB\Templates\Templates::FAVORITES_OPTION )['patterns'] );
+		$this->assertFalse( get_option( 'other_pluginFavoritesTemplates' ) );
+	}
+}

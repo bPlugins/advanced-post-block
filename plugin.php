@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Advanced Post Block
  * Description: Enhance your WordPress posts with customizable layouts, responsive design, and feature-rich elements.
- * Version: 2.6.0
+ * Version: 2.6.1
  * Author: bPlugins
  * Author URI: https://bplugins.com
  * Plugin URI: https://bplugins.com/products/advanced-post-block/
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 if ( function_exists( 'apb_fs' ) ) {
 	apb_fs()->set_basename( true, __FILE__ );
 } else {
-	define( 'APB_VERSION', ( defined( 'WP_DEBUG' ) && WP_DEBUG ) ? time() : '2.6.0' );
+	define( 'APB_VERSION', ( defined( 'WP_DEBUG' ) && WP_DEBUG ) ? time() : '2.6.1' );
 	define( 'APB_DIR_URL', plugin_dir_url( __FILE__ ) );
 	define( 'APB_DIR_PATH', plugin_dir_path( __FILE__ ) );
 	define( 'APB_OPTIONS_KEY', 'apb_options' );
@@ -237,7 +237,21 @@ if ( function_exists( 'apb_fs' ) ) {
 
 				wp_enqueue_style( 'apb-template-library-style', APB_DIR_URL . 'build/template-library.css', [], APB_VERSION );
 
-				wp_add_inline_script( 'apb-template-library-script', 'const apbtemplatenonce = "' . wp_create_nonce( 'apb_template' ) . '";', 'before' );
+				wp_add_inline_script(
+					'apb-template-library-script',
+					sprintf(
+						'const apbtemplatenonce = %s; const apbtemplateconsent = %s;',
+						wp_json_encode( wp_create_nonce( 'apb_template' ) ),
+						wp_json_encode(
+							[
+								// The library contacts the template server only after an administrator connects it.
+								'granted'	=> \APB\Templates\Templates::has_consent(),
+								'canGrant'	=> current_user_can( 'manage_options' ),
+							]
+						)
+					),
+					'before'
+				);
 			}
 
 			/**
@@ -265,7 +279,7 @@ if ( function_exists( 'apb_fs' ) ) {
 						wp_json_encode(
 							[
 								'version' => APB_VERSION,
-								'isPremium' => function_exists( 'apb_fs' ) && apb_fs()->can_use_premium_code(),
+								'isPremium' => false, // This is the free plugin; Pro is a separate plugin.
 								'isBFCMDismissed' => self::isBFCMPromotionDismissed(),
 								'dismissNonce' => wp_create_nonce( 'apb_dismiss_bfcm' ),
 								'dealEndTime' => \APB\Admin\Deal::endTime() * 1000,

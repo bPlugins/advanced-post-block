@@ -468,13 +468,11 @@
 		"titleTypo": {
 			"type": "object",
 			"default": {
-				"fontFamily": "Roboto",
 				"fontSize": {
 					"desktop": "25px",
 					"tablet": "22px",
 					"mobile": "20px"
-				},
-				"googleFontLink": "https://fonts.googleapis.com/css2?family=Roboto&display=swap"
+				}
 			}
 		},
 		"titleColor": {

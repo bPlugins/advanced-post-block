@@ -29,22 +29,15 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class GlobalColors {
 
-	const VERSION    = '1.0.0';
-	const OPTION     = 'apb_options'; // The plugin's options (APB_OPTIONS_KEY); the palette is one key of it.
-	const KEY        = 'color_palette';
-	const HANDLE     = 'apb-global-colors';
-	const PREFIX     = '--apb-color-';
-	const MAX_CUSTOM = 30;
+	const VERSION = '1.1.0';
+	const OPTION  = 'apb_options'; // The plugin's options (APB_OPTIONS_KEY); the palette is one key of it.
+	const KEY     = 'color_palette';
+	const HANDLE  = 'apb-global-colors';
+	const PREFIX  = '--apb-color-';
 
 	/**
-	 * The most palettes an administrator can save (Pro). Keep in sync with MAX_PALETTES in
-	 * bpl-tools/GlobalColors/config.js.
-	 */
-	const MAX_PALETTES = 20;
-
-	/**
-	 * The fixed roles and their default colours (the Indigo palette). Every palette fills the
-	 * same slots. Keep in sync with ROLES in bpl-tools/GlobalColors/config.js.
+	 * The fixed roles and their default colours. Every palette fills the same slots.
+	 * Keep in sync with ROLES in bpl-tools/GlobalColors/config.js.
 	 */
 	const ROLES = [
 		'primary'    => '#3b4bdb',
@@ -88,12 +81,6 @@ class GlobalColors {
 	 * key is simply missing until an administrator saves one; get() fills in the defaults.
 	 */
 	public static function register() {
-		$color  = [ 'type' => 'string' ];
-		$colors = [
-			'type'                 => 'object',
-			'additionalProperties' => $color,
-		];
-
 		register_setting(
 			'options',
 			self::OPTION,
@@ -111,33 +98,9 @@ class GlobalColors {
 								'type'                 => [ 'object', 'null' ],
 								'additionalProperties' => false,
 								'properties'           => [
-									'colors'   => $colors,
-									'custom'   => [
-										'type'     => 'array',
-										'maxItems' => self::MAX_CUSTOM,
-										'items'    => [
-											'type'                 => 'object',
-											'additionalProperties' => false,
-											'properties'           => [
-												'slug'  => $color,
-												'name'  => $color,
-												'color' => $color,
-											],
-										],
-									],
-									// Palettes an administrator saved to switch back to later. Not printed.
-									'palettes' => [
-										'type'     => 'array',
-										'maxItems' => self::MAX_PALETTES,
-										'items'    => [
-											'type'                 => 'object',
-											'additionalProperties' => false,
-											'properties'           => [
-												'slug'   => $color,
-												'name'   => $color,
-												'colors' => $colors,
-											],
-										],
+									'colors' => [
+										'type'                 => 'object',
+										'additionalProperties' => [ 'type' => 'string' ],
 									],
 								],
 							],
@@ -174,8 +137,9 @@ class GlobalColors {
 	}
 
 	/**
-	 * Validates the palette whenever the plugin's options are stored. The other options pass
-	 * through untouched.
+	 * Validates the palette's colours whenever the plugin's options are stored. The other options
+	 * pass through untouched, and so does anything else already stored next to the colours: this
+	 * class neither reads nor changes it.
 	 *
 	 * @param mixed $options The plugin's options.
 	 * @return mixed
@@ -186,7 +150,7 @@ class GlobalColors {
 		}
 
 		if ( is_array( $options[ self::KEY ] ) ) {
-			$options[ self::KEY ] = self::sanitize( $options[ self::KEY ] );
+			$options[ self::KEY ]['colors'] = self::sanitize( $options[ self::KEY ] )['colors'];
 		} else {
 			unset( $options[ self::KEY ] );
 		}
@@ -217,14 +181,17 @@ class GlobalColors {
 	}
 
 	/**
-	 * Saves a palette next to the plugin's other options.
+	 * Saves a palette's colours next to the plugin's other options.
 	 *
 	 * @param mixed $palette Palette.
 	 * @return bool
 	 */
 	public static function save( $palette ) {
-		$options              = self::options();
-		$options[ self::KEY ] = self::sanitize( $palette );
+		$options = self::options();
+		$stored  = self::stored();
+
+		$options[ self::KEY ]           = null === $stored ? [] : $stored;
+		$options[ self::KEY ]['colors'] = self::sanitize( $palette )['colors'];
 
 		return update_option( self::OPTION, $options );
 	}
@@ -250,21 +217,7 @@ class GlobalColors {
 	 * @return array
 	 */
 	public static function defaults() {
-		return [
-			'colors'   => self::ROLES,
-			'custom'   => [],
-			'palettes' => [],
-		];
-	}
-
-	/**
-	 * Whether a Pro plugin unlocks ready-made palettes, saved palettes and custom colours. A Pro
-	 * plugin answers through the filter.
-	 *
-	 * @return bool
-	 */
-	public static function isPremium() {
-		return (bool) apply_filters( 'apb_global_colors_premium', false );
+		return [ 'colors' => self::ROLES ];
 	}
 
 	/**
@@ -282,123 +235,27 @@ class GlobalColors {
 	 * @return array
 	 */
 	public static function get() {
-		return self::clean( self::stored(), true );
+		return self::sanitize( self::stored() );
 	}
 
 	/**
-	 * Validates a palette before it is stored.
+	 * Validates a palette: a valid colour for every role, and nothing else.
 	 *
-	 * @param mixed $value Submitted option value.
+	 * @param mixed $value Raw palette.
 	 * @return array
 	 */
 	public static function sanitize( $value ) {
-		$clean = self::clean( $value, true );
-
-		// Custom colours and saved palettes are Pro: without it, the saved lists stay as they are.
-		if ( ! self::isPremium() ) {
-			$stored            = self::clean( self::stored(), true );
-			$clean['custom']   = $stored['custom'];
-			$clean['palettes'] = $stored['palettes'];
-		}
-
-		return $clean;
-	}
-
-	/**
-	 * Keeps valid colours and fills every missing or invalid role with its default.
-	 *
-	 * @param mixed $value      Raw palette.
-	 * @param bool  $withCustom Whether to keep custom colours and saved palettes.
-	 * @return array
-	 */
-	private static function clean( $value, $withCustom ) {
 		$value  = is_array( $value ) ? $value : [];
 		$colors = isset( $value['colors'] ) && is_array( $value['colors'] ) ? $value['colors'] : [];
-		$clean  = [
-			'colors'   => self::roleColors( $colors ),
-			'custom'   => [],
-			'palettes' => [],
-		];
+		$clean  = [];
 
-		if ( ! $withCustom ) {
-			return $clean;
-		}
-
-		$clean['palettes'] = self::cleanPalettes( $value['palettes'] ?? [] );
-
-		if ( empty( $value['custom'] ) || ! is_array( $value['custom'] ) ) {
-			return $clean;
-		}
-
-		$seen = [];
-		foreach ( $value['custom'] as $item ) {
-			if ( count( $clean['custom'] ) >= self::MAX_CUSTOM || ! is_array( $item ) ) {
-				continue;
-			}
-			$slug  = self::slug( $item['slug'] ?? '' );
-			$color = self::color( $item['color'] ?? '' );
-			// A custom colour never replaces a role and never repeats.
-			if ( '' === $slug || '' === $color || isset( self::ROLES[ $slug ] ) || isset( $seen[ $slug ] ) ) {
-				continue;
-			}
-			$seen[ $slug ] = true;
-			$name          = is_string( $item['name'] ?? null ) ? sanitize_text_field( $item['name'] ) : '';
-
-			$clean['custom'][] = [
-				'slug'  => $slug,
-				'name'  => '' === $name ? $slug : mb_substr( $name, 0, 60 ),
-				'color' => $color,
-			];
-		}
-
-		return $clean;
-	}
-
-	/**
-	 * Every role with a valid colour: a missing or invalid one gets its default.
-	 *
-	 * @param array $colors Raw role colours.
-	 * @return array
-	 */
-	private static function roleColors( $colors ) {
-		$clean = [];
-		foreach ( self::ROLES as $slug => $default ) {
+		// A missing or invalid role gets its default.
+		foreach ( self::ROLES as $slug => $fallback ) {
 			$color          = self::color( $colors[ $slug ] ?? '' );
-			$clean[ $slug ] = '' === $color ? $default : $color;
+			$clean[ $slug ] = '' === $color ? $fallback : $color;
 		}
 
-		return $clean;
-	}
-
-	/**
-	 * Saved palettes: a unique slug, a plain-text name and a colour for every role.
-	 *
-	 * @param mixed $palettes Raw palettes.
-	 * @return array
-	 */
-	private static function cleanPalettes( $palettes ) {
-		$clean = [];
-		$seen  = [];
-
-		foreach ( is_array( $palettes ) ? $palettes : [] as $item ) {
-			if ( count( $clean ) >= self::MAX_PALETTES || ! is_array( $item ) || empty( $item['colors'] ) || ! is_array( $item['colors'] ) ) {
-				continue;
-			}
-			$slug = self::slug( $item['slug'] ?? '' );
-			if ( '' === $slug || isset( $seen[ $slug ] ) ) {
-				continue;
-			}
-			$seen[ $slug ] = true;
-			$name          = is_string( $item['name'] ?? null ) ? sanitize_text_field( $item['name'] ) : '';
-
-			$clean[] = [
-				'slug'   => $slug,
-				'name'   => '' === $name ? $slug : mb_substr( $name, 0, 60 ),
-				'colors' => self::roleColors( $item['colors'] ),
-			];
-		}
-
-		return $clean;
+		return [ 'colors' => $clean ];
 	}
 
 	/**
@@ -426,34 +283,15 @@ class GlobalColors {
 	}
 
 	/**
-	 * A slug that is safe inside a CSS variable name.
-	 *
-	 * @param mixed $value Slug.
-	 * @return string
-	 */
-	public static function slug( $value ) {
-		if ( ! is_string( $value ) ) {
-			return '';
-		}
-		$slug = trim( preg_replace( '/[^a-z0-9]+/', '-', strtolower( $value ) ), '-' );
-
-		return substr( $slug, 0, 40 );
-	}
-
-	/**
 	 * The palette as CSS variables.
 	 *
 	 * @return string
 	 */
 	public static function css() {
-		$palette = self::get();
-		$css     = '';
+		$css = '';
 
-		foreach ( $palette['colors'] as $slug => $color ) {
+		foreach ( self::get()['colors'] as $slug => $color ) {
 			$css .= self::PREFIX . $slug . ':' . $color . ';';
-		}
-		foreach ( $palette['custom'] as $item ) {
-			$css .= self::PREFIX . $item['slug'] . ':' . $item['color'] . ';';
 		}
 
 		return ':root{' . $css . '}';
@@ -490,7 +328,6 @@ class GlobalColors {
 			'defaults'  => self::defaults(),
 			'isSaved'   => self::isSaved(),
 			'canEdit'   => current_user_can( 'manage_options' ),
-			'isPremium' => self::isPremium(),
 			'option'    => self::OPTION,
 			'optionKey' => self::KEY,
 			'styleId'   => self::HANDLE . '-inline-css',

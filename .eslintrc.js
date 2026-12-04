@@ -21,6 +21,7 @@ module.exports = {
 		wpApiSettings: 'readonly',
 		apbpricingurl: 'readonly',
 		apbtemplatenonce: 'readonly',
+		apbtemplateconsent: 'readonly',
 		apbPostViewTracker: 'readonly'
 	},
 	parserOptions: {

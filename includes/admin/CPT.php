@@ -243,10 +243,12 @@ class CPT {
 						?>
 					</span>
 				</div>
-				<p class="bPlBFCMDescription"><?php
-				/* translators: %s: The discount, e.g. "45%" or "up to 60%". */
-				echo wp_kses( sprintf( __( 'Get %s off on Advanced Post Block Pro this Black Friday!<br />Adds precision filtering, layout enhancements, and deeper content control.', 'advanced-post-block' ), esc_html( Deal::offText() ) ), [ 'br' => [] ] );
-				?></p>
+				<p class="bPlBFCMDescription">
+					<?php
+					/* translators: %s: The discount, e.g. "45%" or "up to 60%". */
+					echo wp_kses( sprintf( __( 'Get %s off on Advanced Post Block Pro this Black Friday!<br />Adds precision filtering, layout enhancements, and deeper content control.', 'advanced-post-block' ), esc_html( Deal::offText() ) ), [ 'br' => [] ] );
+					?>
+				</p>
 				<ul class="bPlBFCMFeatures">
 					<li class="bPlBFCMFeatureItem">
 						<span class="bPlBFCMCheck">

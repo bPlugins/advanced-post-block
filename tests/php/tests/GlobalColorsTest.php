@@ -40,7 +40,7 @@ class GlobalColorsTest extends WP_UnitTestCase {
 		$palette = APB\GlobalColors::get();
 
 		$this->assertSame( APB\GlobalColors::ROLES, $palette['colors'] );
-		$this->assertSame( [], $palette['custom'] );
+		$this->assertSame( [ 'colors' ], array_keys( $palette ), 'Role colours and nothing else' );
 		$this->assertCount( 8, $palette['colors'] );
 		$this->assertStringStartsWith( ':root{--apb-color-primary:#3b4bdb;', APB\GlobalColors::css() );
 		$this->assertStringContainsString( '--apb-color-on-primary:#ffffff;', APB\GlobalColors::css() );
@@ -77,7 +77,7 @@ class GlobalColorsTest extends WP_UnitTestCase {
 			]
 		);
 
-		$this->assertSame( [ 'colors', 'custom', 'palettes' ], array_keys( $clean ) );
+		$this->assertSame( [ 'colors' ], array_keys( $clean ) );
 		$this->assertSame( array_keys( APB\GlobalColors::ROLES ), array_keys( $clean['colors'] ) );
 		$this->assertSame( '#ff0000', $clean['colors']['primary'] );
 		$this->assertSame( APB\GlobalColors::ROLES['secondary'], $clean['colors']['secondary'] );
@@ -86,173 +86,83 @@ class GlobalColorsTest extends WP_UnitTestCase {
 	}
 
 	/**
-	 * Custom colours are stored only when a Pro plugin unlocks them.
+	 * The palette is the eight role colours. Anything else sent with it is not validated, stored or
+	 * printed: the settings route refuses it and sanitize() drops it.
 	 */
-	public function test_custom_colors_need_premium() {
-		$custom = [
-			[
-				'slug'  => 'brand-pink',
-				'name'  => 'Brand Pink',
-				'color' => '#e0457b',
-			],
-		];
-
-		add_filter( 'apb_global_colors_premium', '__return_false', 99 );
-		$this->assertSame( [], APB\GlobalColors::sanitize( [ 'custom' => $custom ] )['custom'], 'Dropped without Pro' );
-
-		add_filter( 'apb_global_colors_premium', '__return_true', 100 );
-		APB\GlobalColors::save( [ 'custom' => $custom ] );
-		$this->assertSame( $custom, APB\GlobalColors::get()['custom'] );
-		$this->assertStringContainsString( '--apb-color-brand-pink:#e0457b;', APB\GlobalColors::css() );
-
-		// Without Pro the saved list stays as it is, so a lapsed licence does not delete colours in use.
-		remove_filter( 'apb_global_colors_premium', '__return_true', 100 );
-		APB\GlobalColors::save( [ 'colors' => [ 'primary' => '#000000' ] ] );
-		$this->assertSame( $custom, APB\GlobalColors::get()['custom'] );
-		$this->assertSame( '#000000', APB\GlobalColors::get()['colors']['primary'] );
-	}
-
-	/**
-	 * Saved palettes are stored only with Pro, and a lapsed licence keeps the ones already saved.
-	 */
-	public function test_saved_palettes_need_premium() {
-		$palettes = [
-			[
-				'slug'   => 'brand',
-				'name'   => 'Brand',
-				'colors' => array_merge( APB\GlobalColors::ROLES, [ 'primary' => '#e0457b' ] ),
-			],
-		];
-
-		add_filter( 'apb_global_colors_premium', '__return_false', 99 );
-		$this->assertSame( [], APB\GlobalColors::sanitize( [ 'palettes' => $palettes ] )['palettes'], 'Dropped without Pro' );
-
-		add_filter( 'apb_global_colors_premium', '__return_true', 100 );
-		// An administrator saves them through the settings route, as the panel does.
-		wp_set_current_user( self::factory()->user->create( [ 'role' => 'administrator' ] ) );
-		$this->assertSame( 200, $this->save( [ 'palettes' => $palettes ] )->get_status() );
-		$this->assertSame( $palettes, APB\GlobalColors::get()['palettes'] );
-		$this->assertStringNotContainsString( '#e0457b', APB\GlobalColors::css(), 'A saved palette is not printed until it is applied' );
-
-		remove_filter( 'apb_global_colors_premium', '__return_true', 100 );
-		APB\GlobalColors::save( [ 'colors' => [ 'primary' => '#000000' ] ] );
-		$this->assertSame( $palettes, APB\GlobalColors::get()['palettes'], 'Kept without Pro' );
-	}
-
-	/**
-	 * A saved palette gets a unique safe slug, a plain-text name and a valid colour for every role.
-	 */
-	public function test_saved_palette_rules() {
-		add_filter( 'apb_global_colors_premium', '__return_true', 100 );
-
-		$clean = APB\GlobalColors::sanitize(
-			[
-				'palettes' => [
-					[
-						'slug'   => 'My Brand!',
-						'name'   => '<b>My</b> Brand',
-						'colors' => [
-							'primary' => '#E0457B',
-							'text'    => 'red;}body{display:none',
-							'evil'    => '#000000',
-						],
-					],
-					[
-						'slug'   => 'my-brand',
-						'name'   => 'Same slug again',
-						'colors' => [ 'primary' => '#111111' ],
-					],
-					[
-						'slug' => 'no-colors',
-						'name' => 'No colours',
-					],
-					'not an array',
-				],
-			]
-		)['palettes'];
-
-		$this->assertCount( 1, $clean );
-		$this->assertSame( 'my-brand', $clean[0]['slug'] );
-		$this->assertSame( 'My Brand', $clean[0]['name'] );
-		$this->assertSame( array_keys( APB\GlobalColors::ROLES ), array_keys( $clean[0]['colors'] ) );
-		$this->assertSame( '#e0457b', $clean[0]['colors']['primary'] );
-		$this->assertSame( APB\GlobalColors::ROLES['text'], $clean[0]['colors']['text'], 'Invalid colour replaced by the default' );
-
-		$many = array_map(
-			function ( $i ) {
-				return [
-					'slug'   => "p$i",
-					'name'   => "P$i",
-					'colors' => APB\GlobalColors::ROLES,
-				];
-			},
-			range( 1, APB\GlobalColors::MAX_PALETTES + 5 )
-		);
-		$this->assertCount( APB\GlobalColors::MAX_PALETTES, APB\GlobalColors::sanitize( [ 'palettes' => $many ] )['palettes'] );
-	}
-
-	/**
-	 * A custom colour cannot replace a role, repeat a slug, or carry anything but a colour.
-	 */
-	public function test_custom_color_rules() {
-		add_filter( 'apb_global_colors_premium', '__return_true', 100 );
-
-		$clean = APB\GlobalColors::sanitize(
-			[
-				'custom' => [
-					[
-						'slug'  => 'primary',
-						'name'  => 'Tries to replace a role',
-						'color' => '#000000',
-					],
-					[
-						'slug'  => 'Brand Pink!',
-						'name'  => '<b>Brand</b> Pink',
-						'color' => '#E0457B',
-					],
-					[
-						'slug'  => 'brand-pink',
-						'name'  => 'Same slug again',
-						'color' => '#111111',
-					],
-					[
-						'slug'  => 'broken',
-						'name'  => 'Broken',
-						'color' => 'red;}body{display:none',
-					],
-					'not an array',
-				],
-			]
-		)['custom'];
-
-		$this->assertSame(
-			[
+	public function test_only_role_colors_are_handled() {
+		$extra = [
+			'custom'   => [
 				[
 					'slug'  => 'brand-pink',
 					'name'  => 'Brand Pink',
 					'color' => '#e0457b',
 				],
 			],
-			$clean
-		);
+			'palettes' => [
+				[
+					'slug'   => 'brand',
+					'name'   => 'Brand',
+					'colors' => APB\GlobalColors::ROLES,
+				],
+			],
+		];
 
-		$many = [];
-		for ( $i = 0; $i < APB\GlobalColors::MAX_CUSTOM + 10; $i++ ) {
-			$many[] = [
-				'slug'  => "c-$i",
-				'name'  => "C $i",
-				'color' => '#123456',
-			];
-		}
-		$this->assertCount( APB\GlobalColors::MAX_CUSTOM, APB\GlobalColors::sanitize( [ 'custom' => $many ] )['custom'] );
+		$this->assertSame( [ 'colors' ], array_keys( APB\GlobalColors::sanitize( $extra ) ) );
+
+		wp_set_current_user( self::factory()->user->create( [ 'role' => 'administrator' ] ) );
+		$this->assertSame( 400, $this->save( [ 'custom' => $extra['custom'] ] )->get_status() );
+		$this->assertSame( 400, $this->save( [ 'palettes' => $extra['palettes'] ] )->get_status() );
+		$this->assertFalse( APB\GlobalColors::isSaved() );
+
+		APB\GlobalColors::save( array_merge( [ 'colors' => [ 'primary' => '#000000' ] ], $extra ) );
+		$this->assertSame( [ 'colors' ], array_keys( get_option( APB\GlobalColors::OPTION )[ APB\GlobalColors::KEY ] ) );
+		$this->assertStringNotContainsString( 'brand-pink', APB\GlobalColors::css() );
+		$this->assertSame( 8, substr_count( APB\GlobalColors::css(), '--apb-color-' ) );
+	}
+
+	/**
+	 * Data another edition of the plugin stored next to the colours is left exactly as it is:
+	 * not read, not printed, and not removed when the colours or another option are saved.
+	 */
+	public function test_other_stored_palette_data_is_left_alone() {
+		$other = [
+			'custom' => [
+				[
+					'slug'  => 'brand-pink',
+					'name'  => 'Brand Pink',
+					'color' => '#e0457b',
+				],
+			],
+		];
+
+		// Written straight to the database, as the other edition left it.
+		global $wpdb;
+		$wpdb->insert(
+			$wpdb->options,
+			[
+				'option_name'  => APB\GlobalColors::OPTION,
+				'option_value' => maybe_serialize( [ APB\GlobalColors::KEY => array_merge( [ 'colors' => APB\GlobalColors::ROLES ], $other ) ] ),
+			]
+		);
+		wp_cache_delete( APB\GlobalColors::OPTION, 'options' );
+		wp_cache_delete( 'notoptions', 'options' );
+		wp_cache_delete( 'alloptions', 'options' );
+
+		$this->assertSame( [ 'colors' ], array_keys( APB\GlobalColors::get() ) );
+		$this->assertStringNotContainsString( 'brand-pink', APB\GlobalColors::css() );
+
+		APB\GlobalColors::save( [ 'colors' => [ 'primary' => '#000000' ] ] );
+		APB\Options::updateOptions( [ 'delete_data_on_uninstall' => true ] );
+
+		$stored = get_option( APB\GlobalColors::OPTION )[ APB\GlobalColors::KEY ];
+		$this->assertSame( '#000000', $stored['colors']['primary'] );
+		$this->assertSame( $other['custom'], $stored['custom'] );
 	}
 
 	/**
 	 * Whatever is in the database, the printed CSS holds declarations only.
 	 */
 	public function test_css_is_built_from_validated_values() {
-		add_filter( 'apb_global_colors_premium', '__return_true', 100 );
-
 		// Written straight to the database, past the sanitize callback.
 		global $wpdb;
 		$wpdb->insert(
@@ -262,13 +172,10 @@ class GlobalColorsTest extends WP_UnitTestCase {
 				'option_value' => maybe_serialize(
 					[
 						APB\GlobalColors::KEY => [
-							'colors' => [ 'primary' => '#fff}</style><script>alert(1)</script>' ],
-							'custom' => [
-								[
-									'slug'  => 'x}body{color:red',
-									'name'  => 'x',
-									'color' => '#000000',
-								],
+							'colors' => [
+								'primary'          => '#fff}</style><script>alert(1)</script>',
+								'secondary'        => '#ABCDEF',
+								'x}body{color:red' => '#000000',
 							],
 						],
 					]
@@ -281,9 +188,10 @@ class GlobalColorsTest extends WP_UnitTestCase {
 
 		$css = APB\GlobalColors::css();
 
-		$this->assertMatchesRegularExpression( '/^:root\{(?:--apb-color-[a-z0-9-]+:[#a-z0-9(),.%]+;)+\}$/', $css );
+		$this->assertMatchesRegularExpression( '/^:root\{(?:--apb-color-[a-z0-9-]+:[#a-z0-9(),.%]+;){8}\}$/', $css );
 		$this->assertStringContainsString( '--apb-color-primary:' . APB\GlobalColors::ROLES['primary'] . ';', $css );
-		$this->assertStringContainsString( '--apb-color-x-body-color-red:#000000;', $css );
+		$this->assertStringContainsString( '--apb-color-secondary:#abcdef;', $css );
+		$this->assertStringNotContainsString( 'body', $css );
 	}
 
 	/**
@@ -366,7 +274,8 @@ class GlobalColorsTest extends WP_UnitTestCase {
 		APB\Options::updateOptions( [ 'delete_data_on_uninstall' => true ] );
 		$this->assertSame( 200, $this->save( null )->get_status() );
 		$this->assertFalse( APB\GlobalColors::isSaved() );
-		$this->assertSame( [ 'delete_data_on_uninstall' => true ], get_option( APB\GlobalColors::OPTION ) );
+		$this->assertArrayNotHasKey( APB\GlobalColors::KEY, get_option( APB\GlobalColors::OPTION ) );
+		$this->assertTrue( get_option( APB\GlobalColors::OPTION )['delete_data_on_uninstall'] );
 	}
 
 	/**
