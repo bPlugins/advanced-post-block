@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: Advanced Post Block 2.6.0\n"
+"Project-Id-Version: Advanced Post Block 2.6.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/advanced-post-block\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-02T07:04:26+00:00\n"
+"POT-Creation-Date: 2026-12-04T14:10:37+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: advanced-post-block\n"
@@ -1474,11 +1474,6 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:2
-msgid "Save 45%"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
 msgid "Choose a Layout"
 msgstr ""
 
@@ -1498,12 +1493,6 @@ msgid "In the <strong>Posts Query</strong> panel, filter by categories, tags, or
 msgstr ""
 
 #: build/index.js:1
-#: includes/admin/CPT.php:238
-#: build/admin/dashboard.js:2
-msgid "Black Friday Sale: Upgrade to Advanced Post Block Pro"
-msgstr ""
-
-#: build/index.js:1
 #: build/admin/dashboard.js:2
 msgid "Style Elements & Publish"
 msgstr ""
@@ -1511,11 +1500,6 @@ msgstr ""
 #: build/index.js:1
 #: build/admin/dashboard.js:2
 msgid "Use the <strong>Elements</strong> tab to toggle and reorder post content (image, title, meta, excerpt, read more), then the <strong>Style</strong> tab to set colors, typography, borders, and hover effects. Publish when ready."
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Get 45% off on Advanced Post Block Pro this Black Friday!<br />Adds precision filtering, layout enhancements, and deeper content control."
 msgstr ""
 
 #: build/index.js:1
@@ -1560,19 +1544,18 @@ msgid "Click the <strong>eye</strong> icon on a template to open its live demo i
 msgstr ""
 
 #: build/index.js:1
-#: includes/admin/CPT.php:255
-#: build/admin/dashboard.js:2
-msgid "Premium Templates"
-msgstr ""
-
-#: build/index.js:1
 #: build/admin/dashboard.js:2
 msgid "Import & Customize"
 msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:2
-msgid "Hit <strong>+ Import</strong> and the template is inserted right into your content as editable blocks - then tweak the query, elements, and styles as usual. Pro templates show <strong>Get Pro</strong> until your license is active."
+msgid "Hit <strong>+ Import</strong> and the template is inserted right into your content as editable blocks - then tweak the query, elements, and styles as usual. Pro templates show <strong>Get Pro</strong>: they are part of the Pro plugin."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "Save 45%"
 msgstr ""
 
 #: build/index.js:1
@@ -1580,12 +1563,6 @@ msgstr ""
 #: includes/admin/CPT.php:175
 #: build/admin/dashboard.js:2
 msgid "ShortCode"
-msgstr ""
-
-#: build/index.js:1
-#: includes/admin/CPT.php:261
-#: build/admin/dashboard.js:2
-msgid "Timeline & Grid 1 Layouts"
 msgstr ""
 
 #: build/index.js:1
@@ -1599,14 +1576,14 @@ msgid "Go to <strong>Advanced Posts &rsaquo; ShortCode Generator</strong> in you
 msgstr ""
 
 #: build/index.js:1
+#: includes/admin/CPT.php:238
 #: build/admin/dashboard.js:2
-msgid "Configure the Block"
+msgid "Black Friday Sale: Upgrade to Advanced Post Block Pro"
 msgstr ""
 
 #: build/index.js:1
-#: includes/admin/CPT.php:267
 #: build/admin/dashboard.js:2
-msgid "Query Presets & Deeper Filtering"
+msgid "Configure the Block"
 msgstr ""
 
 #: build/index.js:1
@@ -1622,6 +1599,11 @@ msgstr ""
 #: build/index.js:1
 #: build/admin/dashboard.js:2
 msgid "Publish the post. Return to the ShortCode Generator list - the shortcode <code>[apb id=POST_ID]</code> is shown in the list table. Click it to copy to clipboard."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "Get 45% off on Advanced Post Block Pro this Black Friday!<br />Adds precision filtering, layout enhancements, and deeper content control."
 msgstr ""
 
 #: build/index.js:1
@@ -1661,14 +1643,14 @@ msgid "Add a Shortcode Widget"
 msgstr ""
 
 #: build/index.js:1
+#: includes/admin/CPT.php:257
 #: build/admin/dashboard.js:2
-msgid "Add the Page Builder <strong>Shortcode</strong> widget to your page and insert to the page."
+msgid "Premium Templates"
 msgstr ""
 
 #: build/index.js:1
-#: includes/admin/CPT.php:279
 #: build/admin/dashboard.js:2
-msgid "Unlock PRO Features →"
+msgid "Add the Page Builder <strong>Shortcode</strong> widget to your page and insert to the page."
 msgstr ""
 
 #: build/index.js:1
@@ -1679,6 +1661,24 @@ msgstr ""
 #: build/index.js:1
 #: build/admin/dashboard.js:2
 msgid "Type <code>[apb id=YOUR_ID]</code> into the widget's Shortcode field (replace <em>YOUR_ID</em> with your actual post ID) and click <strong>Preview</strong> to see the posts rendered live."
+msgstr ""
+
+#: build/index.js:1
+#: includes/admin/CPT.php:263
+#: build/admin/dashboard.js:2
+msgid "Timeline & Grid 1 Layouts"
+msgstr ""
+
+#: build/index.js:1
+#: includes/admin/CPT.php:269
+#: build/admin/dashboard.js:2
+msgid "Query Presets & Deeper Filtering"
+msgstr ""
+
+#: build/index.js:1
+#: includes/admin/CPT.php:281
+#: build/admin/dashboard.js:2
+msgid "Unlock PRO Features →"
 msgstr ""
 
 #: build/index.js:1
@@ -1843,22 +1843,12 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:2
-msgid "Showcase Posts with Grid, List, Card Layouts and Filters"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
 msgid "Meridian Daily"
 msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:2
 msgid "Aurora Daily"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Advanced Post Block is a powerful and flexible block plugin that allows you to display posts, display blog posts, and embed custom posts in a fully customizable and responsive layout."
 msgstr ""
 
 #: build/index.js:1
@@ -1878,12 +1868,22 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:2
+msgid "Showcase Posts with Grid, List, Card Layouts and Filters"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
 msgid "Compact Elite Clean"
 msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:2
 msgid "Minimal Cyber Neon"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "Advanced Post Block is a powerful and flexible block plugin that allows you to display posts, display blog posts, and embed custom posts in a fully customizable and responsive layout."
 msgstr ""
 
 #: build/index.js:1
@@ -1996,6 +1996,16 @@ msgstr ""
 msgid "Post Section (Design 5)"
 msgstr ""
 
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "All Posts"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "Buy Now ➜"
+msgstr ""
+
 #. %s: The discount, e.g. "45%" or "up to 60%".
 #. translators: %s: The discount, e.g. "45%" or "up to 60%".
 #: build/index.js:1
@@ -2007,31 +2017,12 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:2
-msgid "All Posts"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Buy Now ➜"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
 msgid "Black Friday · Cyber Monday"
 msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:2
 msgid "You are on the free version. Upgrade at our lowest price of the year and unlock premium layouts, the full template catalog, query presets and infinite scroll."
-msgstr ""
-
-#. %s: The discount, e.g. "45%" or "up to 60%".
-#. translators: %s: The discount, e.g. "45%" or "up to 60%".
-#: build/index.js:1
-#: includes/admin/CPT.php:248
-#: build/admin/dashboard.js:2
-#, php-format,js-format
-msgid "Get %s off on Advanced Post Block Pro this Black Friday!<br />Adds precision filtering, layout enhancements, and deeper content control."
 msgstr ""
 
 #: build/index.js:1
@@ -2080,7 +2071,7 @@ msgid "Plus extra order-by options for any query"
 msgstr ""
 
 #: build/index.js:1
-#: includes/admin/CPT.php:273
+#: includes/admin/CPT.php:275
 #: build/admin/dashboard.js:2
 msgid "Infinite Scroll"
 msgstr ""
@@ -2088,6 +2079,15 @@ msgstr ""
 #: build/index.js:1
 #: build/admin/dashboard.js:2
 msgid "With a trigger offset, spinner and loading label"
+msgstr ""
+
+#. %s: The discount, e.g. "45%" or "up to 60%".
+#. translators: %s: The discount, e.g. "45%" or "up to 60%".
+#: build/index.js:1
+#: includes/admin/CPT.php:249
+#: build/admin/dashboard.js:2
+#, php-format,js-format
+msgid "Get %s off on Advanced Post Block Pro this Black Friday!<br />Adds precision filtering, layout enhancements, and deeper content control."
 msgstr ""
 
 #: build/index.js:1
@@ -2119,7 +2119,7 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:2
-msgid "Advanced Post Block Colors: the color palette and your saved palettes"
+msgid "Advanced Post Block Colors: the color palette"
 msgstr ""
 
 #: build/index.js:1
@@ -2395,224 +2395,13 @@ msgstr ""
 msgid "Right Long"
 msgstr ""
 
-#. %s: Plugin name.
 #: build/index.js:1
-#: build/admin/dashboard.js:2
-#, js-format
-msgid "You're receiving security updates, new features and priority support for <strong>%s</strong>."
-msgstr ""
-
-#. %s: Plugin name.
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-#, js-format
-msgid "Enter the license key you received with your purchase to unlock premium features and updates for <strong>%s</strong>."
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Plugin"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Activated"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Not activated"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Talking to the license server…"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "License verified"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Your purchase code is bound to this site and is in good standing."
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Hide license"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Show license"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Copy license to clipboard"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Copied"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Change license"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Deactivate license"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "License key"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Activating…"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Update License"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Activate License"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Can't find your key? <recover>Recover license</recover> or <help>activation help</help>"
-msgstr ""
-
-#. %s: Plugin name.
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-#, js-format
-msgid "%s needs the following to deliver updates & security patches"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "License essentials"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Homepage URL · Plugin version · SDK version"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Plugin state"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Whether the plugin is active, deactivated or uninstalled"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Powered by Freemius"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Privacy Policy"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "License Agreement"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Cancel and keep current license"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Deactivate this license?"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "You can re-activate it later on this site or move it to a different one."
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Premium features and automatic updates will stop on this site until you re-activate."
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Keep license active"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Yes, deactivate"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "License"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Your license is active"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Change your license key"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Activate your license"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Please enter a license key"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Activation failed"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "Deactivation failed"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:2
-msgid "An error occurred"
-msgstr ""
-
-#: build/index.js:1
-#: includes/admin/CPT.php:282
+#: includes/admin/CPT.php:284
 msgid "Dismiss BFCM offer"
 msgstr ""
 
 #: build/index.js:1
-#: includes/admin/CPT.php:282
+#: includes/admin/CPT.php:284
 #: build/admin/dashboard.js:2
 msgid "Dismiss"
 msgstr ""
@@ -2681,7 +2470,7 @@ msgstr ""
 #. %d: Discount percentage.
 #. translators: %d: Discount percentage.
 #: build/index.js:1
-#: includes/admin/Deal.php:115
+#: includes/admin/Deal.php:112
 #: build/admin/dashboard.js:2
 #, php-format,js-format
 msgid "%d%% OFF"
@@ -3285,7 +3074,17 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:2
+msgid "Activated"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
 msgid "Activate"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "Activating…"
 msgstr ""
 
 #: build/index.js:1
@@ -3456,6 +3255,11 @@ msgstr ""
 #: build/index.js:1
 #: build/admin/dashboard.js:2
 msgid "Secure checkout"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "Powered by Freemius"
 msgstr ""
 
 #: build/index.js:1
@@ -4555,59 +4359,23 @@ msgid "Need more block like this? Checkout the bundle ➡ <a>bBlocks</a>"
 msgstr ""
 
 #: build/index.js:1
-msgid "My palettes"
+msgid "Only an administrator can change these colors. You can use them in any color option."
 msgstr ""
 
 #: build/index.js:1
-msgid "Delete palette"
+msgid "Blocks that use these colors follow every change you make here."
 msgstr ""
 
 #: build/index.js:1
-msgid "Save the colors above as a palette of your own, to switch back to it any time."
+msgid "No palette is saved yet, so blocks keep their own default colors. Once you save, every default color you have not changed follows these colors."
 msgstr ""
 
 #: build/index.js:1
-msgid "Save current colors as a palette"
+msgid "Ready-made palettes, saved palettes and custom colors are part of the Pro plugin."
 msgstr ""
 
 #: build/index.js:1
-msgid "These colors are already saved"
-msgstr ""
-
-#: build/index.js:1
-msgid "My palette"
-msgstr ""
-
-#: build/index.js:1
-msgid "Palette name"
-msgstr ""
-
-#: build/index.js:1
-msgid "Add palette"
-msgstr ""
-
-#: build/index.js:1
-msgid "Ready-made palettes"
-msgstr ""
-
-#: build/index.js:1
-msgid "Custom colors"
-msgstr ""
-
-#: build/index.js:1
-msgid "Color name"
-msgstr ""
-
-#: build/index.js:1
-msgid "Delete"
-msgstr ""
-
-#: build/index.js:1
-msgid "Add color"
-msgstr ""
-
-#: build/index.js:1
-msgid "Add your own brand colors next to the fixed ones."
+msgid "Learn more"
 msgstr ""
 
 #: build/index.js:1
@@ -4620,18 +4388,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Discard"
-msgstr ""
-
-#: build/index.js:1
-msgid "Only an administrator can change these colors. You can use them in any color option."
-msgstr ""
-
-#: build/index.js:1
-msgid "Blocks that use these colors follow every change you make here."
-msgstr ""
-
-#: build/index.js:1
-msgid "No palette is saved yet, so blocks keep their own default colors. Once you save, every default color you have not changed follows these colors."
 msgstr ""
 
 #: build/index.js:1
@@ -4770,6 +4526,48 @@ msgstr ""
 
 #: build/index.js:1
 #: build/template-library.js:1
+msgid "Connect to the Template Library"
+msgstr ""
+
+#. %s: The template server's host name.
+#: build/index.js:1
+#: build/template-library.js:1
+#, js-format
+msgid "The templates are loaded from %s, a service run by bPlugins. Nothing is sent to it until you connect."
+msgstr ""
+
+#: build/index.js:1
+#: build/template-library.js:1
+msgid "Once connected, browsing the library sends this plugin's name and version, the template type, category and page, and the keywords you search for. Template thumbnails load from the same server in your browser. Your site address and your content are not sent."
+msgstr ""
+
+#: build/index.js:1
+#: build/template-library.js:1
+msgid "Terms of service"
+msgstr ""
+
+#: build/index.js:1
+#: build/template-library.js:1
+msgid "Privacy policy"
+msgstr ""
+
+#: build/index.js:1
+#: build/template-library.js:1
+msgid "Connect"
+msgstr ""
+
+#: build/index.js:1
+#: build/template-library.js:1
+msgid "You can disconnect at any time from the bottom of the library's sidebar."
+msgstr ""
+
+#: build/index.js:1
+#: build/template-library.js:1
+msgid "Only an administrator can connect the Template Library."
+msgstr ""
+
+#: build/index.js:1
+#: build/template-library.js:1
 msgid "Filters & Categories"
 msgstr ""
 
@@ -4798,6 +4596,18 @@ msgstr ""
 msgid "Categories"
 msgstr ""
 
+#. %s: The template server's host name.
+#: build/index.js:1
+#: build/template-library.js:1
+#, js-format
+msgid "Templates load from %s."
+msgstr ""
+
+#: build/index.js:1
+#: build/template-library.js:1
+msgid "Disconnect"
+msgstr ""
+
 #: build/index.js:1
 #: build/template-library.js:1
 msgid "Remove from favorites"
@@ -4816,6 +4626,11 @@ msgstr ""
 #: build/index.js:1
 #: build/template-library.js:1
 msgid "No Templates Found!!"
+msgstr ""
+
+#: build/index.js:1
+#: build/template-library.js:1
+msgid "Could not save your choice. Please try again."
 msgstr ""
 
 #: build/index.js:1
@@ -5058,28 +4873,28 @@ msgid "Sorry, we couldn't find the ShortCode you are looking for."
 msgstr ""
 
 #. translators: %d: Lifetime discount percentage.
-#: includes/admin/Deal.php:87
+#: includes/admin/Deal.php:84
 #, php-format
 msgid "up to %d%%"
 msgstr ""
 
 #. translators: %d: Discount percentage.
-#: includes/admin/Deal.php:89
+#: includes/admin/Deal.php:86
 #, php-format
 msgid "%d%%"
 msgstr ""
 
 #. translators: %d: Lifetime discount percentage.
-#: includes/admin/Deal.php:113
+#: includes/admin/Deal.php:110
 #, php-format
 msgid "UP TO %d%%"
 msgstr ""
 
-#: includes/admin/Deal.php:119
+#: includes/admin/Deal.php:116
 msgid "Black Friday Deal - Advanced Posts"
 msgstr ""
 
-#: includes/admin/Deal.php:120
+#: includes/admin/Deal.php:117
 msgid "Black Friday"
 msgstr ""
 
@@ -5087,11 +4902,12 @@ msgstr ""
 #: includes/Rest.php:78
 #: includes/Rest.php:85
 #: includes/Rest.php:99
-#: includes/Templates/Templates.php:35
-#: includes/Templates/Templates.php:101
-#: includes/Templates/Templates.php:136
-#: includes/Templates/Templates.php:165
-#: includes/Templates/Templates.php:252
+#: includes/Templates/Templates.php:50
+#: includes/Templates/Templates.php:118
+#: includes/Templates/Templates.php:170
+#: includes/Templates/Templates.php:195
+#: includes/Templates/Templates.php:290
+#: includes/Templates/Templates.php:355
 msgid "Invalid Request"
 msgstr ""
 
@@ -5100,15 +4916,15 @@ msgstr ""
 msgid "Invalid post type"
 msgstr ""
 
-#: includes/Options.php:58
+#: includes/Options.php:60
 msgid "Permission denied."
 msgstr ""
 
-#: includes/Options.php:69
+#: includes/Options.php:71
 msgid "All plugin data will be deleted when uninstalled."
 msgstr ""
 
-#: includes/Options.php:70
+#: includes/Options.php:72
 msgid "Plugin data will be preserved when uninstalled."
 msgstr ""
 
@@ -5116,16 +4932,21 @@ msgstr ""
 msgid "Loading posts…"
 msgstr ""
 
-#: includes/Templates/Templates.php:39
-#: includes/Templates/Templates.php:105
-#: includes/Templates/Templates.php:140
-#: includes/Templates/Templates.php:169
-#: includes/Templates/Templates.php:256
+#: includes/Templates/Templates.php:54
+#: includes/Templates/Templates.php:122
+#: includes/Templates/Templates.php:174
+#: includes/Templates/Templates.php:199
+#: includes/Templates/Templates.php:294
+#: includes/Templates/Templates.php:359
 msgid "Insufficient Permissions"
 msgstr ""
 
-#: includes/Templates/Templates.php:179
+#: includes/Templates/Templates.php:219
 msgid "Failed to fetch templates"
+msgstr ""
+
+#: includes/Templates/Templates.php:385
+msgid "The Template Library is not connected."
 msgstr ""
 
 #: includes/Tracker.php:72
