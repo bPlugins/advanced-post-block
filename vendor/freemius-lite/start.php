@@ -20,7 +20,6 @@ if ( ! class_exists( 'BPluginsFSLite' ) ) {
 		protected object  $config;
 		public    string  $prefix = '';
 		protected string  $plugin_file;
-		private   ?object $lc = null;
 
 		public function __construct( array $config = [] ) {
 			foreach ( [ '__FILE__', 'slug', 'id' ] as $key ) {
@@ -37,8 +36,9 @@ if ( ! class_exists( 'BPluginsFSLite' ) ) {
 			}
 		}
 
+		// The lite SDK only runs the opt-in form of a free plugin: it has no licence and is never premium.
 		public function is_premium(): bool {
-			return (bool) ( $this->lc->isPipe ?? false );
+			return false;
 		}
 
 		public function can_use_premium_feature(): bool  { return $this->is_premium(); }

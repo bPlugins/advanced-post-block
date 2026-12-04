@@ -3,6 +3,8 @@
 //     pagination and publish
 //  2. the published page renders the posts and pages through them over REST
 //  3. a page with the frontend filter narrows the posts by category
+//  4. default colours stay as they were until a Global Colors palette is saved, then follow it
+//  5. the Featured and New badges show on the posts that earn them, and nowhere while they are off
 //
 // Every post, term and page made here is deleted again by id, so the suite can also run
 // against a real development site (WP_BASE_URL), not only the throwaway wp-env one.
@@ -191,5 +193,137 @@ test.describe('Advanced Post Block', () => {
 		await expect.poll(() => titles(block)).toHaveLength(5);
 
 		expect(errors, 'uncaught JS errors on the front end').toEqual([]);
+	});
+
+	// Badges: decided in the browser from what the server says about each post.
+	test('shows the Featured and New badges on the posts that earn them', async ({ page }) => {
+		const errors = collectPageErrors(page);
+
+		// One sticky post from 2020 and one published just now; the other posts earn nothing
+		const stickyId = created.posts[2];
+		const fresh = await rest(page, 'POST', '/wp/v2/posts', { title: `${PREFIX} fresh post`, status: 'publish', categories: [created.categories[0]] });
+		created.posts.push(fresh.id);
+		await rest(page, 'POST', `/wp/v2/posts/${stickyId}`, { sticky: true });
+
+		try {
+			const query = { layout: 'grid', postsPerPage: 10, selectedCategories: created.categories };
+			const made = await rest(page, 'POST', '/wp/v2/pages', {
+				title: `${PREFIX} badges page`,
+				status: 'publish',
+				// Only what was changed is saved; everything else comes from the defaults
+				content: [pageMarkup({ ...query, badges: { enabled: true } }), pageMarkup(query)].join('\n\n')
+			});
+			created.pages.push(made.id);
+
+			await page.goto(`/?page_id=${made.id}`);
+			const [withBadges, without] = [page.locator('.wp-block-ap-block-posts').nth(0), page.locator('.wp-block-ap-block-posts').nth(1)];
+			await expect.poll(() => titles(withBadges)).toHaveLength(6);
+			await expect.poll(() => titles(without)).toHaveLength(6);
+
+			const badgesOf = id => withBadges.locator(`.apbPost-${id} .apbBadge`).allInnerTexts();
+			expect(await badgesOf(stickyId), 'the sticky post is Featured').toEqual(['Featured']);
+			expect(await badgesOf(fresh.id), 'the post published just now is New').toEqual(['New']);
+			expect(await badgesOf(created.posts[0]), 'an old post that is not sticky has no badge').toEqual([]);
+			// These posts have no feature image, so the badges sit above the title
+			await expect(withBadges.locator(`.apbPost-${stickyId} .apbText > .apbBadges.inContent`)).toBeVisible();
+			await expect(without.locator('.apbBadge'), 'badges are off unless turned on').toHaveCount(0);
+		} finally {
+			// Deleting a post does not take it off the sticky list
+			await rest(page, 'POST', `/wp/v2/posts/${stickyId}`, { sticky: false });
+		}
+
+		expect(errors, 'uncaught JS errors on the front end').toEqual([]);
+	});
+
+	// Global Colors: a block's default colours follow the site palette, but only once an administrator saves one.
+	// The site's own palette is put back afterwards, so this can run against a real development site too.
+	test.describe('Global Colors', () => {
+		// The palette is the color_palette key of the plugin's options
+		const OPTION = 'apb_options';
+		const KEY = 'color_palette';
+		const primary = 'rgb(47, 125, 79)'; // #2f7d4f, the palette saved below
+		const heading = 'rgb(19, 36, 22)'; // #132416
+		let saved; // what the site had: undefined until read, null when no palette was saved
+		let pageId;
+
+		// Saves a palette, or removes it with null
+		const settings = async (page, palette) => {
+			const data = { [OPTION]: { [KEY]: palette } };
+			await rest(page, 'GET', '/wp/v2/settings'); // sets the nonce
+			const response = await page.request.post('/?rest_route=/wp/v2/settings', { headers: { 'X-WP-Nonce': rest.nonce }, data });
+			return { status: response.status(), body: await response.json() };
+		};
+
+		const readColors = page => page.evaluate(() => {
+			const css = el => el ? { color: getComputedStyle(el).color, bg: getComputedStyle(el).backgroundColor } : null;
+			const [plain, picked] = [...document.querySelectorAll('.wp-block-ap-block-posts')];
+			return {
+				printed: getComputedStyle(document.documentElement).getPropertyValue('--apb-color-primary').trim(),
+				plain: css(plain.querySelector('.apbReadMore a')),
+				picked: css(picked.querySelector('.apbReadMore a')),
+				title: getComputedStyle(plain.querySelector('.apbTitle a, .apbTitle')).color,
+				reference: getComputedStyle(picked.querySelector('.apbTitle a, .apbTitle')).color
+			};
+		});
+
+		test.beforeAll(async ({ browser }) => {
+			const page = await adminPage(browser);
+			rest.nonce = null;
+			saved = (await rest(page, 'GET', '/wp/v2/settings'))[OPTION]?.[KEY] || null;
+			expect((await settings(page, null)).status, 'the site palette is removed for the tests').toBe(200);
+
+			// One block left on its defaults, one with colours picked by hand. "--" is escaped inside a
+			// block comment, as the editor does.
+			const query = { layout: 'grid', postsPerPage: 2, selectedCategories: created.categories };
+			const content = [
+				pageMarkup(query),
+				pageMarkup({ ...query, readMoreColors: { color: '#ffffff', bg: '#010203' }, titleColor: 'var(--apb-color-primary, rgb(1, 2, 3))' })
+			].join('\n\n').replace(/--apb/g, '\\u002d\\u002dapb');
+			const made = await rest(page, 'POST', '/wp/v2/pages', { title: `${PREFIX} global colors page`, status: 'publish', content });
+			created.pages.push(made.id);
+			pageId = made.id;
+			await page.context().close();
+		});
+
+		test.afterAll(async ({ browser }) => {
+			const page = await adminPage(browser);
+			rest.nonce = null;
+			const { status } = await settings(page, saved);
+			expect(status, 'the site palette is put back').toBe(200);
+			await page.context().close();
+		});
+
+		test('keeps the colours a block always had until a palette is saved', async ({ page }) => {
+			const errors = collectPageErrors(page);
+			await page.goto(`/?page_id=${pageId}`);
+			await expect.poll(() => page.locator('.apbReadMore a').count()).toBe(4);
+
+			const colors = await readColors(page);
+			expect(colors.printed, 'no palette is printed').toBe('');
+			expect(colors.plain, 'the default Read More button is unchanged').toEqual({ color: 'rgb(255, 255, 255)', bg: 'rgb(20, 110, 245)' });
+			expect(colors.picked, 'a picked colour stays').toEqual({ color: 'rgb(255, 255, 255)', bg: 'rgb(1, 2, 3)' });
+			expect(colors.reference, 'a palette reference uses the colour saved with it').toBe('rgb(1, 2, 3)');
+			expect(colors.title, 'the title keeps the theme colour').not.toBe(heading);
+
+			expect(errors, 'uncaught JS errors on the front end').toEqual([]);
+		});
+
+		test('follows the palette once an administrator saves one', async ({ page }) => {
+			const errors = collectPageErrors(page);
+			const { status } = await settings(page, { colors: { primary: '#2f7d4f', 'on-primary': '#fffff0', heading: '#132416' } });
+			expect(status).toBe(200);
+
+			await page.goto(`/?page_id=${pageId}`);
+			await expect.poll(() => page.locator('.apbReadMore a').count()).toBe(4);
+
+			const colors = await readColors(page);
+			expect(colors.printed, 'the palette is printed').toBe('#2f7d4f');
+			expect(colors.plain, 'the default colours follow the palette').toEqual({ color: 'rgb(255, 255, 240)', bg: primary });
+			expect(colors.picked, 'a picked colour still stays').toEqual({ color: 'rgb(255, 255, 255)', bg: 'rgb(1, 2, 3)' });
+			expect(colors.reference, 'a palette reference follows the palette').toBe(primary);
+			expect(colors.title, 'the title follows Heading').toBe(heading);
+
+			expect(errors, 'uncaught JS errors on the front end').toEqual([]);
+		});
 	});
 });

@@ -147,15 +147,15 @@
     "paginationColors": {
       "type": "object",
       "default": {
-        "color": "#fff",
-        "bg": "#146EF5"
+        "color": "",
+        "bg": ""
       }
     },
     "paginationHovColors": {
       "type": "object",
       "default": {
-        "color": "#fff",
-        "bg": "#070127"
+        "color": "",
+        "bg": ""
       }
     },
     "paginationPadding": {
@@ -225,16 +225,16 @@
           "labelColor": "",
           "item": {
             "colors": {
-              "color": "#070127",
+              "color": "",
               "bg": "#fff"
             },
             "hoverColors": {
-              "color": "#146EF5",
+              "color": "",
               "bg": "#fff"
             },
             "activeColors": {
-              "color": "#fff",
-              "bg": "#146EF5"
+              "color": "",
+              "bg": ""
             },
             "padding": {
               "vertical": "6px",
@@ -242,13 +242,13 @@
             },
             "border": {
               "width": "1px",
-              "color": "#0c0d3c1a",
+              "color": "",
               "radius": "50px"
             },
-            "activeBorderColor": "#146EF5"
+            "activeBorderColor": ""
           },
           "resultCountColor": "",
-          "resetColor": "#146EF5"
+          "resetColor": ""
         }
       }
     },
@@ -279,7 +279,7 @@
       "type": "object",
       "default": {
         "width": "1px",
-        "color": "#0c0d3c1a",
+        "color": "",
         "radius": "5px"
       }
     },
@@ -287,7 +287,7 @@
       "type": "object",
       "default": {
         "width": "1px",
-        "color": "#0c0d3c1a",
+        "color": "",
         "radius": "5px"
       }
     },
@@ -339,7 +339,7 @@
     },
     "sliderPageColor": {
       "type": "string",
-      "default": "#146EF5"
+      "default": ""
     },
     "sliderPageWidth": {
       "type": "string",
@@ -361,7 +361,7 @@
     },
     "sliderPrevNextColor": {
       "type": "string",
-      "default": "#146EF5"
+      "default": ""
     },
     "tickerDirection": {
       "type": "string",
@@ -417,8 +417,8 @@
         "styles": {
           "headerBG": "",
           "hovHeaderBG": "",
-          "indicatorColor": "#6b7280",
-          "indicatorActiveColor": "#146EF5"
+          "indicatorColor": "",
+          "indicatorActiveColor": ""
         }
       }
     },
@@ -468,13 +468,11 @@
     "titleTypo": {
       "type": "object",
       "default": {
-        "fontFamily": "Roboto",
         "fontSize": {
           "desktop": "25px",
           "tablet": "22px",
           "mobile": "20px"
-        },
-        "googleFontLink": "https://fonts.googleapis.com/css2?family=Roboto&display=swap"
+        }
       }
     },
     "titleColor": {
@@ -573,7 +571,7 @@
     },
     "metaLinkColor": {
       "type": "string",
-      "default": "#146EF5"
+      "default": ""
     },
     "metaIconColor": {
       "type": "string",
@@ -582,8 +580,8 @@
     "metaColorsOnImage": {
       "type": "object",
       "default": {
-        "color": "#fff",
-        "bg": "#146EF5"
+        "color": "",
+        "bg": ""
       }
     },
     "metaMargin": {
@@ -665,22 +663,22 @@
     "readMoreColors": {
       "type": "object",
       "default": {
-        "color": "#fff",
-        "bg": "#146EF5"
+        "color": "",
+        "bg": ""
       }
     },
     "readMoreHovColors": {
       "type": "object",
       "default": {
-        "color": "#fff",
-        "bg": "#FF7A00"
+        "color": "",
+        "bg": ""
       }
     },
     "readMorePadding": {
       "type": "object",
       "default": {
-        "vertical": "12px",
-        "horizontal": "35px"
+        "vertical": "10px",
+        "horizontal": "28px"
       }
     },
     "readMoreBorder": {
@@ -821,6 +819,41 @@
             "left": "10px"
           },
           "typography": {}
+        }
+      }
+    },
+    "badges": {
+      "type": "object",
+      "default": {
+        "enabled": false,
+        "position": "topLeft",
+        "max": 2,
+        "sticky": {
+          "enabled": true,
+          "label": ""
+        },
+        "new": {
+          "enabled": true,
+          "label": "",
+          "days": 7
+        },
+        "styles": {
+          "colors": {
+            "color": "",
+            "bg": ""
+          },
+          "typography": {},
+          "padding": {
+            "top": "4px",
+            "right": "10px",
+            "bottom": "4px",
+            "left": "10px"
+          },
+          "radius": "50px",
+          "offset": {
+            "x": "10px",
+            "y": "10px"
+          }
         }
       }
     }

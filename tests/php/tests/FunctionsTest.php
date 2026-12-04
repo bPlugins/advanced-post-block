@@ -77,4 +77,21 @@ class FunctionsTest extends WP_UnitTestCase {
 		$this->assertStringNotContainsString( 'javascript', Functions::sanitizeIcon( 'javascript:alert(1)' ) );
 		$this->assertSame( '', Functions::sanitizeIcon( null ) );
 	}
+
+	/**
+	 * Each arranged post says whether it is sticky: the Featured badge is decided from it in the browser.
+	 */
+	public function test_arranged_posts_say_which_are_sticky() {
+		$sticky = self::factory()->post->create_and_get( [ 'post_title' => 'Sticky' ] );
+		$plain = self::factory()->post->create_and_get( [ 'post_title' => 'Plain' ] );
+		stick_post( $sticky->ID );
+
+		$arranged = Functions::arrangedPosts( [ $sticky, $plain ], 'post' );
+
+		$this->assertTrue( $arranged[0]['isSticky'] );
+		$this->assertFalse( $arranged[1]['isSticky'] );
+
+		// The dates the New badge is decided from.
+		$this->assertSame( $sticky->post_date_gmt, $arranged[0]['dateGMT'] );
+	}
 }
