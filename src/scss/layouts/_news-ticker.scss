@@ -14,8 +14,8 @@
 			display: flex;
 			align-items: center;
 			padding: 0 25px 0 15px;
-			background: vars.$primaryColor;
-			color: #fff;
+			background: vars.$primary;
+			color: vars.$onPrimary;
 			font-weight: bold;
 			font-size: 14px;
 			white-space: nowrap;
@@ -123,8 +123,8 @@
 			align-items: center;
 			justify-content: center;
 			align-self: stretch;
-			background: vars.$primaryColor;
-			color: #fff;
+			background: vars.$primary;
+			color: vars.$onPrimary;
 			border: none;
 			cursor: pointer;
 			padding: 4px;
@@ -132,7 +132,7 @@
 			outline: none;
 
 			&:hover {
-				background: darken(vars.$primaryColor, 10%);
+				background: vars.$secondary;
 			}
 
 			svg {

@@ -1,20 +1,23 @@
 import { createRoot } from 'react-dom/client';
 
+import DealPage from '../../../bpl-tools/Admin/DealPage';
+
 import './dashboard.scss';
 import App from './Components/App';
-import { dashboardInfo } from './utils/data';
+import { dashboardInfo, dealPageInfo } from './utils/data';
 
-document.addEventListener('DOMContentLoaded', () => {
-	const dashboardEl = document.getElementById('apbDashboard');
+// Reads the JSON printed on the container, renders into it, then removes the attribute
+const mount = (id, render) => {
+	const el = document.getElementById(id);
 
-	// Freemius opt-in/licence screens render on this page in place of the dashboard container
-	if (!dashboardEl) {
+	// Freemius opt-in/licence screens render on these pages in place of the container
+	if (!el) {
 		return;
 	}
 
 	let info = {};
 	try {
-		const raw = dashboardEl.dataset.info;
+		const raw = el.dataset.info;
 		if (raw && raw !== 'undefined' && raw !== '') {
 			info = JSON.parse(raw);
 		}
@@ -23,7 +26,14 @@ document.addEventListener('DOMContentLoaded', () => {
 		console.warn('Advanced Post Block: Invalid data JSON', e);
 	}
 
-	createRoot(dashboardEl).render(<App {...dashboardInfo(info)} />);
+	createRoot(el).render(render(info));
 
-	dashboardEl.removeAttribute('data-info');
+	el.removeAttribute('data-info');
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+	mount('apbDashboard', info => <App {...dashboardInfo(info)} />);
+
+	// The sale page, shown under its own submenu while a sale runs
+	mount('apbDeal', info => <DealPage {...dealPageInfo(info)} />);
 });

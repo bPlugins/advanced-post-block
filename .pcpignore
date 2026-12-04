@@ -1,0 +1,24 @@
+# Plugin Check: paths that are not in the release zip (see "zip" in package.json).
+# One path per line from the plugin folder; a trailing slash marks a folder.
+
+# Folders
+.git/
+.github/
+bin/
+node_modules/
+src/
+tests/
+
+# Files
+.DS_Store
+.eslintrc.js
+.gitignore
+babel.config.js
+gulpfile.mjs
+package.json
+package-lock.json
+phpcs.xml.dist
+readme.md
+RELEASE.md
+webpack.config.js
+*.zip

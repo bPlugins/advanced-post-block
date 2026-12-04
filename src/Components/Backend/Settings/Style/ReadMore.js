@@ -4,9 +4,9 @@ import { TabPanel, PanelBody, PanelRow, SelectControl } from '@wordpress/compone
 import { Label, BtnGroup, ColorsControl, Typography, HelpTooltip, ShadowControl, Notice } from '../../../../../../bpl-tools/Components';
 import { BorderControl, SpaceControl } from '../../../../../../bpl-tools/Components/Deprecated';
 import { normalHoverTabs } from '../../../../../../bpl-tools/utils/options';
-import { primaryColor, secondaryColor } from '../../../../../../bpl-tools/utils/data';
 
 import { aligns } from '../../../../utils/options';
+import { defaultColors } from '../../../../utils/colors';
 
 const ReadMore = ({ attributes, setAttributes, updateObj }) => {
 	const { isReadMore, readMoreAlign, readMoreTypo, readMoreColors, readMoreHovColors, readMorePadding, readMoreBorder, readMore = {} } = attributes;
@@ -28,7 +28,7 @@ const ReadMore = ({ attributes, setAttributes, updateObj }) => {
 
 		<TabPanel className='bPlTabPanel small mt20' activeClass='activeTab' tabs={normalHoverTabs}>{tab => <>
 			{'normal' === tab.name && <>
-				<ColorsControl className='mt10' label={<>{__('Colors:', 'advanced-post-block')} <HelpTooltip text={__('Set button text and background colors.', 'advanced-post-block')} /></>} value={readMoreColors} onChange={val => setAttributes({ readMoreColors: val })} defaults={{ color: '#fff', bg: primaryColor }} />
+				<ColorsControl className='mt10' label={<>{__('Colors:', 'advanced-post-block')} <HelpTooltip text={__('Set button text and background colors.', 'advanced-post-block')} /></>} value={readMoreColors} onChange={val => setAttributes({ readMoreColors: val })} fallbacks={defaultColors.readMore} />
 
 				<BorderControl label={__('Border:', 'advanced-post-block')} value={readMoreBorder} onChange={val => setAttributes({ readMoreBorder: val })} defaults={{ radius: '3px' }} />
 
@@ -36,7 +36,7 @@ const ReadMore = ({ attributes, setAttributes, updateObj }) => {
 			</>}
 
 			{'hover' === tab.name && <>
-				<ColorsControl className='mt10' label={__('Hover Colors:', 'advanced-post-block')} value={readMoreHovColors} onChange={val => setAttributes({ readMoreHovColors: val })} defaults={{ color: '#fff', bg: secondaryColor }} />
+				<ColorsControl className='mt10' label={__('Hover Colors:', 'advanced-post-block')} value={readMoreHovColors} onChange={val => setAttributes({ readMoreHovColors: val })} fallbacks={defaultColors.readMoreHover} />
 
 				<BorderControl className='mt10' label={__('Hover Border:', 'advanced-post-block')} value={hoverBorder} onChange={val => updateObj('readMore', val, 'styles', 'hoverBorder')} defaults={{ radius: '3px' }} />
 

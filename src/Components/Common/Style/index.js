@@ -6,6 +6,7 @@ import Title from './Title';
 import Meta from './Meta';
 import Image from './Image';
 import CategoryBadge from './CategoryBadge';
+import Badges from './Badges';
 import Excerpt from './Excerpt';
 import ReadMore from './ReadMore';
 import Pagination from './Pagination';
@@ -52,6 +53,7 @@ const Style = ({ attributes, id }) => {
 			${Meta(props)}
 			${Image(props)}
 			${CategoryBadge(props)}
+			${Badges(props)}
 			${Excerpt(props)}
 			${ReadMore(props)}
 			${Grid(props)}

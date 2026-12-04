@@ -109,7 +109,7 @@
 	.#{vars.$prefix}FilterItem,
 	.#{vars.$prefix}FilterReset {
 		&:focus-visible {
-			outline: 2px solid vars.$primaryColor;
+			outline: 2px solid vars.$primary;
 			outline-offset: 2px;
 		}
 	}
@@ -146,7 +146,7 @@
 	}
 
 	.#{vars.$prefix}LoadError .#{vars.$prefix}FilterReset {
-		color: vars.$primaryColor;
+		color: vars.$primary;
 	}
 
 	.#{vars.$prefix}FilterNoResults {
@@ -156,7 +156,7 @@
 		gap: 8px;
 		padding: 32px 16px;
 		text-align: center;
-		border: 1px dashed rgba(12, 13, 60, 0.2);
+		border: 1px dashed var(--apb-color-border, rgba(12, 13, 60, 0.2));
 		border-radius: 5px;
 
 		p {

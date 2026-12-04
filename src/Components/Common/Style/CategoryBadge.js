@@ -1,4 +1,5 @@
 import { isValidCSS, getColorsCSS, getBoxCSS, getTypoCSS } from '../../../../../bpl-tools/utils/getCSS';
+import { defaultColors, withDefaultColors } from '../../../utils/colors';
 
 const CategoryBadge = ({ attributes, postSl, prefix }) => {
 	const { metaColorsOnImage, categoryOnImage = {} } = attributes;
@@ -17,7 +18,7 @@ const CategoryBadge = ({ attributes, postSl, prefix }) => {
 			${isValidCSS('margin', getBoxCSS(margin))}
 		}
 		${postSl} .${prefix}CatsBadge a{
-			${getColorsCSS(metaColorsOnImage)}
+			${getColorsCSS(withDefaultColors(metaColorsOnImage, defaultColors.metaOnImage))}
 			${isValidCSS('padding', getBoxCSS(padding))}
 			${isValidCSS('border-radius', getBoxCSS(radius))}
 		}

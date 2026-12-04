@@ -1,4 +1,4 @@
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 
 import { gridIcon, masonryIcon, sliderIcon, tickerIcon } from '../../utils/icons';
 import { gutenbergTabIcon, templateTabIcon, shortcodeTabIcon, pageBuilderTabIcon, postSectionDemoIcon, allPostsDemoIcon } from './icons';
@@ -21,7 +21,7 @@ export const bfcmBannerInfo = {
 	],
 	ctaText: __('Unlock PRO Features →', 'advanced-post-block'),
 	ctaUrl: `https://bplugins.com/products/${slug}/pricing/?utm_source=admin&utm_medium=dashboard&utm_campaign=bfcm2026`,
-	endDate: '2026-12-05T23:59:59',
+	endDate: '2026-12-07T23:59:59Z',
 	colors: {
 		brandBg: 'linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%)',
 		brandBorder: '#bfdbfe',
@@ -43,7 +43,10 @@ export const dashboardInfo = (info) => {
 		licenseActiveNonce,
 		deleteDataOnUninstall = false,
 		uninstallNonce = '',
-		currentUser = null
+		currentUser = null,
+		dealEndTime = 0,
+		dealUrl = '',
+		dealOffText = ''
 	} = info;
 
 	const proSuffix = isPremium ? ' Pro' : '';
@@ -60,7 +63,25 @@ export const dashboardInfo = (info) => {
 		adminUrl,
 		currentUser,
 		displayOurPlugins: true,
-		bfcmBanner: bfcmBannerInfo,
+		// The end of the sale and the sale page come from PHP (APB\Admin\Deal), so every promotion ends together and leads to the same page
+		bfcmBanner: {
+			...bfcmBannerInfo,
+			...(dealEndTime ? { endDate: new Date(dealEndTime).toISOString() } : {}),
+			...(dealUrl ? { ctaUrl: dealUrl, ctaNewTab: false } : {}),
+			// "45%" or "up to 60%", from APB\Admin\Deal
+			...(dealOffText ? {
+				badgeText: sprintf(
+					/* translators: %s: The discount, e.g. "45%" or "up to 60%". */
+					__('Save %s', 'advanced-post-block'),
+					dealOffText
+				),
+				description: sprintf(
+					/* translators: %s: The discount, e.g. "45%" or "up to 60%". */
+					__('Get %s off on Advanced Post Block Pro this Black Friday!<br />Adds precision filtering, layout enhancements, and deeper content control.', 'advanced-post-block'),
+					dealOffText
+				)
+			} : {})
+		},
 		media: {
 			logo: `https://ps.w.org/${slug}/assets/icon-256x256.png`,
 			banner: `https://ps.w.org/${slug}/assets/banner-772x250.png`,
@@ -206,6 +227,22 @@ export const welcomeInfo = (adminUrl) => ({
 		]
 	},
 	changelogs: [
+		{
+			version: '2.6.0 - 2 Dec 2026',
+			type: 'new',
+			list: [
+				'<strong>New:</strong> Plugin Colors: Set eight colors in the new <strong>Advanced Post Block Colors</strong> panel (Primary, Secondary, On Primary, Heading, Text, Muted, Surface, and Border), and every block color you have not changed follows them. Color pickers get a <strong>Palette</strong> tab. Existing blocks keep their colors until you click <strong>Save colors</strong>.',
+				'<strong>New:</strong> Frontend Filter: Let visitors filter the posts by category or tag without reloading the page, with an "All" choice, a label, hide empty terms, chosen terms only, a result count, a Clear button, and custom "no results" text. Filter requests are signed, so visitors can only change what the filter offers. Not available in the Ticker and News Ticker layouts.',
+				'<strong>New:</strong> Frontend Filter Styling: Colors for the normal, hover, and active choices, the active border, the label, the result count, and the Clear button, plus border, padding, and spacing.',
+				'<strong>New:</strong> Date Range: Show only posts from <strong>Any Time</strong>, <strong>In the Last…</strong> days, weeks, months, or years, or a <strong>Custom Range</strong>.',
+				'<strong>New:</strong> Post Badges: <strong>Featured</strong> on sticky posts and <strong>New</strong> on recent posts, on the image or above the title, with your own labels, number of days, colors, typography, padding, radius, and position.',
+				'<strong>New:</strong> Pagination: <strong>Limit Number of Pages</strong> caps how many pages visitors can go through.',
+				'<strong>New:</strong> Category Badge Typography: Give the category badge its own typography. Until you do, it uses the meta typography.',
+				'<strong>Improvement:</strong> Include Posts and Exclude Posts: Search posts by title or pick them from a list. Chosen posts show their titles, and typing IDs still works.',
+				'<strong>Improvement:</strong> Exclude Current Post now works in the editor preview too.',
+				'<strong>Fix:</strong> Clicking a post link in the editor preview a second time no longer crashes the editor.'
+			]
+		},
 		{
 			version: '2.5.3 - 17 Nov 2026',
 			type: 'new',
@@ -415,10 +452,14 @@ export const welcomeInfo = (adminUrl) => ({
 		__('Accordion Pro Themes: Thumbnail, Numbered FAQ, Split Panel, and Minimal Lines.', 'advanced-post-block'),
 		__('Ticker and News Ticker options.', 'advanced-post-block'),
 		__('Advanced Query: Presets, Custom Taxonomies, and Search.', 'advanced-post-block'),
+		__('Frontend Filter: more taxonomies, search, sorting, author and month filters, post counts, and shareable URLs.', 'advanced-post-block'),
+		__('Date Range: Today, This Week, This Month, and This Year, and the Last Modified date.', 'advanced-post-block'),
 		__('Tags and Custom Taxonomies in the meta row, each with its own icon.', 'advanced-post-block'),
 		__('Infinity Scroll with a trigger offset, spinner, and loading label.', 'advanced-post-block'),
 		__('Meta sorting and gaps, custom meta icons, date formats, and reading time seconds.', 'advanced-post-block'),
-		__('Image Lazy Loading, the Scale Up hover animation, and title ellipsis.', 'advanced-post-block')
+		__('Image Lazy Loading, the Scale Up hover animation, and title ellipsis.', 'advanced-post-block'),
+		__('Color Palettes: 17 ready-made palettes, My Palettes, and custom colors.', 'advanced-post-block'),
+		__('Badges: Updated, Popular, Hot and custom badges, ribbon and sticker shapes, icons, and a color pair per badge.', 'advanced-post-block')
 	],
 })
 
@@ -732,10 +773,79 @@ export const pricingInfo = {
 	}
 }
 
+// Sale page (the "Black Friday" submenu). Dates, discount and coupon come from PHP (APB\Admin\Deal).
+export const dealPageInfo = (info) => {
+	const { version, endTime = 0, discount = 0, upTo = 0, coupon = '', dashboardUrl = '' } = info;
+	const { media, freemius } = dashboardInfo({ version });
+	const utm = 'utm_source=admin&utm_medium=deal-page&utm_campaign=bfcm2026';
+
+	const endDate = new Date(endTime).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+
+	return {
+		name: 'Advanced Post Block',
+		version,
+		media,
+		freemius,
+		deal: {
+			endTime,
+			discount,
+			upTo,
+			coupon,
+			label: __('Black Friday · Cyber Monday', 'advanced-post-block'),
+			licenses: pricingInfo.licenses,
+			featured: 'unlimited',
+			hero: {
+				description: __('You are on the free version. Upgrade at our lowest price of the year and unlock premium layouts, the full template catalog, query presets and infinite scroll.', 'advanced-post-block')
+			},
+			spotlight: {
+				licenses: 1,
+				cycle: 'lifetime',
+				tag: __('Best Value Deal', 'advanced-post-block'),
+				items: [
+					{
+						title: __('Grid 1 and Timeline layouts', 'advanced-post-block'),
+						description: __('Premium layouts with full timeline customization', 'advanced-post-block')
+					},
+					{
+						title: __('Full Pro template catalog', 'advanced-post-block'),
+						description: __('Every Pro design inside the built-in Template Library', 'advanced-post-block')
+					},
+					{
+						title: __('Query presets', 'advanced-post-block'),
+						description: __('Popular, Random, Sticky, Most Comments and Related', 'advanced-post-block')
+					},
+					{
+						title: __('Custom taxonomy and search filters', 'advanced-post-block'),
+						description: __('Plus extra order-by options for any query', 'advanced-post-block')
+					},
+					{
+						title: __('Infinite Scroll', 'advanced-post-block'),
+						description: __('With a trigger offset, spinner and loading label', 'advanced-post-block')
+					},
+					{
+						title: __('Four extra accordion themes', 'advanced-post-block'),
+						description: __('Multiple open panels and hover animations', 'advanced-post-block')
+					}
+				]
+			},
+			pricingUrl: `https://bplugins.com/products/${slug}/pricing/?${utm}`,
+			supportUrl: 'https://bplugins.com/support/',
+			dashboardUrl,
+			terms: sprintf(
+				/* translators: %s: Last day of the sale. */
+				__('Sale ends %s. Prices are in USD.', 'advanced-post-block'),
+				endDate
+			)
+		}
+	};
+};
+
 export const settingsInfo = {
 	ajaxAction: 'apbSaveUninstallOption',
 	cleanupItems: [
 		__('All shortcode posts (apb post type)', 'advanced-post-block'),
-		__('Post view tracking data', 'advanced-post-block')
+		__('Post view tracking data', 'advanced-post-block'),
+		__('Advanced Post Block Colors: the color palette and your saved palettes', 'advanced-post-block'),
+		__('Plugin settings and Template Library favorites', 'advanced-post-block')
 	]
 }

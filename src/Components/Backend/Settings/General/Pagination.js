@@ -4,9 +4,9 @@ import { PanelBody, SelectControl, TextControl, ToggleControl, RangeControl, __e
 import { Badge, BtnGroup, ColorsControl, HelpTooltip, Notice } from '../../../../../../bpl-tools/Components';
 import { SpaceControl } from '../../../../../../bpl-tools/Components/Deprecated';
 import { pxUnit, emUnit } from '../../../../../../bpl-tools/utils/options';
-import { primaryColor, titleColor } from '../../../../../../bpl-tools/utils/data';
 
 import { loadMoreTypes, flexAligns } from '../../../../utils/options';
+import { defaultColors } from '../../../../utils/colors';
 
 const Pagination = ({ attributes, setAttributes, updateObj }) => {
 	const { isPostsPerPageAll, isPagination, paginationPrevLabel, paginationNextLabel, paginationColors, paginationHovColors, paginationPadding, paginationSpacing, loadMore = {} } = attributes;
@@ -59,9 +59,9 @@ const Pagination = ({ attributes, setAttributes, updateObj }) => {
 		{'button' === loadMoreType && <TextControl className='mt20' label={<>{__('Button Label', 'advanced-post-block')} <Badge size='regular' /></>} value={btnLabel} onChange={val => updateObj('loadMore', val, 'button', 'label')} />}
 
 
-		<ColorsControl label={__('Colors', 'advanced-post-block')} value={paginationColors} onChange={val => setAttributes({ paginationColors: val })} defaults={{ color: '#fff', bg: primaryColor }} />
+		<ColorsControl label={__('Colors', 'advanced-post-block')} value={paginationColors} onChange={val => setAttributes({ paginationColors: val })} fallbacks={defaultColors.pagination} />
 
-		<ColorsControl label={__('Active/Hover Colors', 'advanced-post-block')} value={paginationHovColors} onChange={val => setAttributes({ paginationHovColors: val })} defaults={{ color: '#fff', bg: titleColor }} />
+		<ColorsControl label={__('Active/Hover Colors', 'advanced-post-block')} value={paginationHovColors} onChange={val => setAttributes({ paginationHovColors: val })} fallbacks={defaultColors.paginationHover} />
 
 		<SpaceControl className='mt20' label={__('Padding:', 'advanced-post-block')} value={paginationPadding} onChange={val => setAttributes({ paginationPadding: val })} defaults={{ vertical: '8px', horizontal: '15px' }} />
 

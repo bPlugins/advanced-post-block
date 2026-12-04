@@ -109,7 +109,7 @@
 
 			&:hover {
 				.#{vars.$prefix}Title a {
-					color: vars.$primaryColor;
+					color: vars.$primary;
 				}
 
 				.#{vars.$prefix}Thumb img {
@@ -182,12 +182,12 @@
 				}
 
 				&::-webkit-scrollbar-thumb {
-					background: rgba(vars.$primaryColor, 0.3);
+					background: color-mix(in srgb, #{vars.$primary} 30%, transparent);
 					border-radius: 10px;
 					transition: background 0.3s;
 
 					&:hover {
-						background: vars.$primaryColor;
+						background: vars.$primary;
 					}
 				}
 			}

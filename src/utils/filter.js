@@ -8,15 +8,16 @@ export const filterStyleDefaults = {
 	typo: { fontSize: { desktop: '14px' }, fontWeight: 500 },
 	labelColor: '',
 	item: {
-		colors: { color: '#070127', bg: '#fff' },
-		hoverColors: { color: '#146EF5', bg: '#fff' },
-		activeColors: { color: '#fff', bg: '#146EF5' },
+		// Empty colours follow the site palette: see utils/colors.js.
+		colors: { color: '', bg: '#fff' },
+		hoverColors: { color: '', bg: '#fff' },
+		activeColors: { color: '', bg: '' },
 		padding: { vertical: '6px', horizontal: '14px' },
-		border: { width: '1px', color: '#0c0d3c1a', radius: '50px' },
-		activeBorderColor: '#146EF5'
+		border: { width: '1px', color: '', radius: '50px' },
+		activeBorderColor: ''
 	},
 	resultCountColor: '',
-	resetColor: '#146EF5'
+	resetColor: ''
 };
 
 export const taxonomyFacetDefaults = {

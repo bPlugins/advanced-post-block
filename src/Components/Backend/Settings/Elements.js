@@ -1,5 +1,6 @@
 import Sorting from './Elements/Sorting';
 import FeatureImage from './Elements/FeatureImage';
+import Badges from './Elements/Badges';
 import Title from './Elements/Title';
 import MetaData from './Elements/MetaData';
 import Excerpt from './Elements/Excerpt';
@@ -14,6 +15,7 @@ const Elements = (props) => {
 	return <>
 		{(isTitle || isMeta || isExcerpt) && !isNewsTicker && <Sorting {...props} />}
 		{!isNewsTicker && !isAccordion && <FeatureImage {...props} />}
+		{!isNewsTicker && <Badges {...props} />}
 		<Title {...props} />
 		{!isNewsTicker && <MetaData {...props} />}
 		{!isNewsTicker && <Excerpt {...props} />}

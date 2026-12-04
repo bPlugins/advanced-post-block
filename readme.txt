@@ -5,7 +5,7 @@ Tags: block, post grid, post slider, post filter, post list
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.5.3
+Stable tag: 2.6.0
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -22,6 +22,8 @@ Advanced Post Block lets you add dynamic post grids, lists, sliders, and tickers
 It supports grid, list, masonry, slider, ticker, accordion, and news-style layouts, allowing you to create dynamic post displays for blogs, magazines, and content-heavy websites. The plugin includes flexible query parameters such as category, tag, author, keyword search, and custom taxonomy filtering, along with query presets for faster setup.
 
 Recent additions include AJAX-based post loading, pagination, load more, and infinite scroll, enabling seamless content browsing without page reloads. It also supports post view tracking and sorting by popularity, helping highlight trending or most-viewed content.
+
+The latest version adds a frontend filter that lets visitors narrow the posts by category or tag, date ranges such as the last 30 days, a color panel that sets the colors of every block at once, and badges such as **Featured** and **New** on the posts that earn them.
 
 A built-in Template Library lets you skip the setup entirely - import ready-made, professionally designed post layouts in one click straight from the editor toolbar, with search, category and Free/Pro filters, live previews, and a favorites tab to keep the layouts you use most within reach.
 
@@ -55,7 +57,7 @@ Each layout includes sub-layouts such as Title Meta, Left or Right Image, Overla
 
 ### Filtering and Query Controls
 
-- Easily select and organize the content you want to display:
+Easily select and organize the content you want to display:
 
 - Display standard posts, pages, or any custom post type.
 
@@ -63,7 +65,11 @@ Each layout includes sub-layouts such as Title Meta, Left or Right Image, Overla
 
 - Control post order and offset.
 
-- Include or exclude exact posts by ID.
+- Include or exclude exact posts, found by title or ID.
+
+- Show only posts from a date range, such as the last 30 days or between two dates.
+
+- Let visitors filter the posts by category or tag on the page, without a reload.
 
 - Split long lists across pages with pagination or prev/next navigation.
 
@@ -77,6 +83,10 @@ Fine-tune the look and feel of your content listings:
 - Customize post titles, excerpts, and read more links.
 
 - Display post metadata such as date, author, and categories, with control over visibility and styling.
+
+- Set eight colors once in the **Advanced Post Block Colors** panel, and every block follows them.
+
+- Mark sticky and recent posts with **Featured** and **New** badges.
 
 
 ### Responsive and Performance-Focused
@@ -104,9 +114,13 @@ Everything you need to build a professional and modern content display:
 
 - **Dynamic Post Query:** Advanced filtering by post type (posts, pages, or any custom post type), posts per page, categories, **tags**, authors, taxonomy relation (AND/OR), and post order.
 
-- **Post Precision:** Use **Post Offset** to skip the first "N" posts, target exact content with **Include Posts** and **Exclude Posts** by ID, or **Exclude Sticky Posts** from any query.
+- **Post Precision:** Use **Post Offset** to skip the first "N" posts, target exact content with **Include Posts** and **Exclude Posts** (search by title or enter IDs), or **Exclude Sticky Posts** from any query.
 
-- **Pagination & AJAX:** Numbered **Pagination**, prev/next **Navigation**, and a **Load More** button with a custom label - with alignment, colors, active/hover colors, padding, spacing, and back-to-top on page change.
+- **Date Range:** Show only posts from **Any Time**, **In the Last…** days, weeks, months, or years, or a **Custom Range**.
+
+- **Frontend Filter:** Let visitors filter the posts by category or tag without a page reload, with an "All" choice, a label, hide empty terms, chosen terms only, a result count, a Clear button, custom "no results" text, and full styling.
+
+- **Pagination & AJAX:** Numbered **Pagination**, prev/next **Navigation**, and a **Load More** button with a custom label - with **Limit Number of Pages**, alignment, colors, active/hover colors, padding, spacing, and back-to-top on page change.
 
 - **Element Visibility:** Full control to show or hide thumbnails, titles, metadata, excerpts, and read more buttons.
 
@@ -120,11 +134,15 @@ Everything you need to build a professional and modern content display:
 
 - **Meta Separator Color:** Give the character between meta items its own color.
 
-- **Category Badge Styling:** Set the padding, border radius and margin of the on-image category badge.
+- **Category Badge Styling:** Set the typography, padding, border radius and margin of the category badge.
+
+- **Post Badges:** Show **Featured** on sticky posts and **New** on recent posts, on the image or above the title, with your own labels, number of days, colors, typography, padding, radius, and position.
 
 - **Dynamic Excerpt:** Display excerpt from post excerpt or content with limit, alignment, typography, colors, and margin.
 
 - **Customized Read More:** Show Read More button with custom label and icon with link tab and style for alignment, typography, padding, colors, borders, shadows and hover animation.
+
+- **Plugin Colors:** Set eight colors (Primary, Secondary, On Primary, Heading, Text, Muted, Surface, and Border) in the **Advanced Post Block Colors** panel. Every block color you have not changed follows them, and color pickers get a **Palette** tab.
 
 - **Interactive Container Design:** Alignment, backgrounds, borders, and shadows with padding support for article blocks and content areas.
 
@@ -158,6 +176,10 @@ Everything you need to build a professional and modern content display:
 
 - **Post Precision:** **Exclude the current post** from any query.
 
+- **Frontend Filter Pro:** Filter on any taxonomy as Pills, a Dropdown, Checkboxes, or a Searchable Dropdown, with multiple choices and post counts. Place the filters above the posts or in a sidebar, apply them instantly or with a button, add Search, Sort, Author, and Month filters and active filter chips, and **Keep Filters in the URL** so visitors can share a filtered view.
+
+- **Date Range Pro:** **Today**, **This Week**, **This Month**, and **This Year**, and filtering by the **Last Modified Date**.
+
 - **More Load More Types:** **Infinite Scroll** with a trigger offset, spinner and loading label.
 
 - **Feature Image:** Lazy load images and apply the **Scale Up** hover animation.
@@ -183,6 +205,10 @@ Everything you need to build a professional and modern content display:
 - **Meta Comment Icon:** Replace the default comment icon with your own.
 
 - **Post View Count:** Replace the default view count icon with your own.
+
+- **Color Palettes:** 17 **Ready-made Palettes** that all pass WCAG AA contrast, **My Palettes** to save your own (up to 20), and up to 30 named **Custom Colors**.
+
+- **Badges Pro:** **Updated**, **Popular**, and **Hot** badges, **Custom Badges** such as "Sponsored" on chosen posts or terms, **Ribbon** and **Sticker** shapes, icons, and colors for each badge.
 
 - **Custom Query Hook:** Leverage the **`apb_query`** filter for deep developer-level control.
 
@@ -353,6 +379,18 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 
 == Changelog ==
+
+= 2.6.0 - 2 Dec 2026 =
+* **New:** Plugin Colors: Set eight colors in the new **Advanced Post Block Colors** panel (Primary, Secondary, On Primary, Heading, Text, Muted, Surface, and Border), and every block color you have not changed follows them. Color pickers get a **Palette** tab. Existing blocks keep their colors until you click **Save colors**.
+* **New:** Frontend Filter: Let visitors filter the posts by category or tag without reloading the page, with an "All" choice, a label, hide empty terms, chosen terms only, a result count, a Clear button, and custom "no results" text. Filter requests are signed, so visitors can only change what the filter offers. Not available in the Ticker and News Ticker layouts.
+* **New:** Frontend Filter Styling: Colors for the normal, hover, and active choices, the active border, the label, the result count, and the Clear button, plus border, padding, and spacing.
+* **New:** Date Range: Show only posts from **Any Time**, **In the Last…** days, weeks, months, or years, or a **Custom Range**.
+* **New:** Post Badges: **Featured** on sticky posts and **New** on recent posts, on the image or above the title, with your own labels, number of days, colors, typography, padding, radius, and position.
+* **New:** Pagination: **Limit Number of Pages** caps how many pages visitors can go through.
+* **New:** Category Badge Typography: Give the category badge its own typography. Until you do, it uses the meta typography.
+* **Improvement:** Include Posts and Exclude Posts: Search posts by title or pick them from a list. Chosen posts show their titles, and typing IDs still works.
+* **Improvement:** Exclude Current Post now works in the editor preview too.
+* **Fix:** Clicking a post link in the editor preview a second time no longer crashes the editor.
 
 = 2.5.3 - 17 Nov 2026 =
 * **Improvement:** Fix minor issues.

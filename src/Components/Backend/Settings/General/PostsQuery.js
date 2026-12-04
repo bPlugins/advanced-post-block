@@ -1,11 +1,11 @@
 import { __ } from '@wordpress/i18n';
 import { Fragment } from 'react';
-import { PanelBody, SelectControl, RangeControl, TextControl, ToggleControl, PanelRow, __experimentalNumberControl as NumberControl } from '@wordpress/components';
+import { PanelBody, SelectControl, RangeControl, ToggleControl, PanelRow, __experimentalNumberControl as NumberControl } from '@wordpress/components';
 import { Label, HelpTooltip, Notice, Badge } from '../../../../../../bpl-tools/Components';
 
 import { postsOrdersBy, postsOrders } from '../../../../utils/options';
-import { strToIntArr } from '../../../../utils/functions';
 import AsyncTokenField from './AsyncTokenField';
+import PostTokenField from './PostTokenField';
 import DateRange from './DateRange';
 
 const PostsQuery = ({ attributes, setAttributes, postTypes }) => {
@@ -70,11 +70,11 @@ const PostsQuery = ({ attributes, setAttributes, postTypes }) => {
 			<Notice>{__('`Post Offset` will not work if `Post Per Page` is -1', 'advanced-post-block')}</Notice>
 		</>}
 
-		<TextControl className='mt20' label={<>{__('Include Posts:', 'advanced-post-block')} <HelpTooltip text={__('Specific post IDs to display (separated by commas).', 'advanced-post-block')} /></>} value={postsInclude?.join(',')} onChange={val => setAttributes({ postsInclude: strToIntArr(val) })} />
-		<Notice>{__('Enter the posts id by coma separated Ex: `23,45,16`', 'advanced-post-block')}</Notice>
+		<PostTokenField className='mt20' label={<>{__('Include Posts:', 'advanced-post-block')} <HelpTooltip text={__('Show only these posts.', 'advanced-post-block')} /></>} value={postsInclude} onChange={val => setAttributes({ postsInclude: val })} postType={postType} />
+		<Notice>{__('Search by title or choose from the list. Post IDs work too, Ex: `23,45,16`', 'advanced-post-block')}</Notice>
 
-		<TextControl className='mt20' label={<>{__('Exclude Posts:', 'advanced-post-block')} <HelpTooltip text={__('Post IDs to skip (separated by commas).', 'advanced-post-block')} /></>} value={postsExclude?.join(',')} onChange={val => setAttributes({ postsExclude: strToIntArr(val) })} />
-		<Notice>{__('Enter the posts id by coma separated Ex: `23,45,16`', 'advanced-post-block')}</Notice>
+		<PostTokenField className='mt20' label={<>{__('Exclude Posts:', 'advanced-post-block')} <HelpTooltip text={__('Never show these posts.', 'advanced-post-block')} /></>} value={postsExclude} onChange={val => setAttributes({ postsExclude: val })} postType={postType} />
+		<Notice>{__('Search by title or choose from the list. Post IDs work too, Ex: `23,45,16`', 'advanced-post-block')}</Notice>
 
 		<ToggleControl className='mt20' label={<>{__('Exclude Sticky Posts', 'advanced-post-block')} <Badge size='regular' /> <HelpTooltip text={__('Completely remove sticky posts from the results.', 'advanced-post-block')} /></>} checked={isExcludeSticky} onChange={val => setAttributes({ isExcludeSticky: val })} />
 

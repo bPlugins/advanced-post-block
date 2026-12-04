@@ -5,6 +5,7 @@ import { Label, ColorControl, BtnGroup, Typography, HelpTooltip } from '../../..
 import { SpaceControl } from '../../../../../../bpl-tools/Components/Deprecated';
 
 import { aligns } from '../../../../utils/options';
+import { defaultColors } from '../../../../utils/colors';
 
 const Excerpt = ({ attributes, setAttributes, updateObj }) => {
 	const { isExcerpt, excerptAlign, excerptTypo, excerptColor, excerptMargin, excerpt = {} } = attributes;
@@ -22,7 +23,7 @@ const Excerpt = ({ attributes, setAttributes, updateObj }) => {
 
 		<Typography value={excerptTypo} onChange={val => setAttributes({ excerptTypo: val })} defaults={{ fontSize: { desktop: 15, tablet: 15, mobile: 15 } }} />
 
-		<ColorControl label={__('Color:', 'advanced-post-block')} value={excerptColor} onChange={val => setAttributes({ excerptColor: val })} defaultColor='' />
+		<ColorControl label={__('Color:', 'advanced-post-block')} value={excerptColor} onChange={val => setAttributes({ excerptColor: val })} fallback={defaultColors.text.excerpt} />
 
 		<ColorControl label={__('Hover Color:', 'advanced-post-block')} value={hoverColor} onChange={val => updateObj('excerpt', val, 'styles', 'hoverColor')} defaultColor='' />
 

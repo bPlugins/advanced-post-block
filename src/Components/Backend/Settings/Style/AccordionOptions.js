@@ -4,6 +4,7 @@ import { PanelBody, TabPanel } from '@wordpress/components';
 import { ColorControl, Label, Notice } from '../../../../../../bpl-tools/Components';
 import { SpaceControl } from '../../../../../../bpl-tools/Components/Deprecated';
 import { normalHoverTabs } from '../../../../../../bpl-tools/utils/options';
+import { defaultColors } from '../../../../utils/colors';
 
 const AccordionOptions = ({ attributes, setAttributes }) => {
 	const { layout, accordion = {} } = attributes;
@@ -26,9 +27,9 @@ const AccordionOptions = ({ attributes, setAttributes }) => {
 
 		<SpaceControl className='mt20' label={__('Header Padding:', 'advanced-post-block')} value={headerPadding} onChange={val => setStyles({ headerPadding: val })} defaults={{ side: 2, vertical: '18px', horizontal: '20px' }} />
 
-		<ColorControl className='mt20' label={__('Indicator Color:', 'advanced-post-block')} value={indicatorColor} onChange={val => setStyles({ indicatorColor: val })} defaultColor='' />
+		<ColorControl className='mt20' label={__('Indicator Color:', 'advanced-post-block')} value={indicatorColor} onChange={val => setStyles({ indicatorColor: val })} fallback={defaultColors.accordion.indicator} />
 
-		<ColorControl label={__('Indicator Active Color:', 'advanced-post-block')} value={indicatorActiveColor} onChange={val => setStyles({ indicatorActiveColor: val })} defaultColor='' />
+		<ColorControl label={__('Indicator Active Color:', 'advanced-post-block')} value={indicatorActiveColor} onChange={val => setStyles({ indicatorActiveColor: val })} fallback={defaultColors.accordion.indicatorActive} />
 
 		<Notice className='mt20'>{__('Body background uses Content Background, item border/shadow use the Article panel (open state = Hover Border), body padding uses Content Padding.', 'advanced-post-block')}</Notice>
 

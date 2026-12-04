@@ -5,7 +5,7 @@ import { Badge, BoxControl, ColorControl, ColorsControl, Typography, HelpTooltip
 import { SpaceControl } from '../../../../../../bpl-tools/Components/Deprecated';
 
 import { normalHoverTabs } from '../../../../../../bpl-tools/utils/options';
-import { primaryColor } from '../../../../../../bpl-tools/utils/data';
+import { defaultColors } from '../../../../utils/colors';
 
 const MetaData = (props) => {
 	const { attributes, setAttributes, updateObj } = props;
@@ -21,11 +21,11 @@ const MetaData = (props) => {
 
 		<TabPanel className='bPlTabPanel small mt10' activeClass='activeTab' tabs={normalHoverTabs}>{tab => <>
 			{'normal' === tab.name && <>
-				<ColorControl label={__('Text Color:', 'advanced-post-block')} value={metaTextColor} onChange={val => setAttributes({ metaTextColor: val })} defaultColor='' />
+				<ColorControl label={__('Text Color:', 'advanced-post-block')} value={metaTextColor} onChange={val => setAttributes({ metaTextColor: val })} fallback={defaultColors.text.meta} />
 
-				<ColorControl label={__('Link Color:', 'advanced-post-block')} value={metaLinkColor} onChange={val => setAttributes({ metaLinkColor: val })} defaultColor={primaryColor} />
+				<ColorControl label={__('Link Color:', 'advanced-post-block')} value={metaLinkColor} onChange={val => setAttributes({ metaLinkColor: val })} fallback={defaultColors.metaLink} />
 
-				<ColorControl label={__('Icon Color:', 'advanced-post-block')} value={metaIconColor} onChange={val => setAttributes({ metaIconColor: val })} defaultColor='' />
+				<ColorControl label={__('Icon Color:', 'advanced-post-block')} value={metaIconColor} onChange={val => setAttributes({ metaIconColor: val })} fallback={defaultColors.text.meta} />
 			</>}
 
 			{'hover' === tab.name && <>
@@ -65,7 +65,7 @@ const CategoriesBadge = ({ attributes, setAttributes, updateObj }) => {
 
 		{hasTypography && <Button className='mt10' variant='secondary' size='small' onClick={() => updateObj('categoryOnImage', {}, 'styles', 'typography')}>{__('Use Meta Typography', 'advanced-post-block')}</Button>}
 
-		<ColorsControl className='mt20' label={__('Colors:', 'advanced-post-block')} value={metaColorsOnImage} onChange={val => setAttributes({ metaColorsOnImage: val })} defaults={{ color: '#fff', bg: primaryColor }} />
+		<ColorsControl className='mt20' label={__('Colors:', 'advanced-post-block')} value={metaColorsOnImage} onChange={val => setAttributes({ metaColorsOnImage: val })} fallbacks={defaultColors.metaOnImage} />
 
 		<BoxControl className='mt20' label={<>{__('Padding:', 'advanced-post-block')} <Badge size='regular' /></>} values={padding} onChange={val => updateObj('categoryOnImage', val, 'styles', 'padding')} />
 

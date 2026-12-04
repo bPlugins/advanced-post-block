@@ -3,9 +3,9 @@ import { PanelBody } from '@wordpress/components';
 
 import { ColorControl, BtnGroup, Typography, HelpTooltip } from '../../../../../../bpl-tools/Components';
 import { SpaceControl } from '../../../../../../bpl-tools/Components/Deprecated';
-import { primaryColor } from '../../../../../../bpl-tools/utils/data';
 
 import { aligns } from '../../../../utils/options';
+import { defaultColors } from '../../../../utils/colors';
 
 const Title = ({ attributes, setAttributes, updateObj }) => {
 	const { layout, isTitle, titleTypo, titleColor, titleMargin, title = {} } = attributes;
@@ -23,7 +23,7 @@ const Title = ({ attributes, setAttributes, updateObj }) => {
 
 		<BtnGroup label={__('Text Align:', 'advanced-post-block')} value={textAlign} onChange={val => updateObj('title', val, 'styles', 'textAlign')} options={aligns?.filter(a => 'justify' !== a.value)} isIcon={true} size='small' />
 
-		<ColorControl label={__('Color:', 'advanced-post-block')} value={titleColor} onChange={val => setAttributes({ titleColor: val })} defaultColor={primaryColor} />
+		<ColorControl label={__('Color:', 'advanced-post-block')} value={titleColor} onChange={val => setAttributes({ titleColor: val })} fallback={defaultColors.text.title} />
 
 		<ColorControl label={__('Hover Color:', 'advanced-post-block')} value={hoverColor} onChange={val => updateObj('title', val, 'styles', 'hoverColor')} defaultColor='' />
 

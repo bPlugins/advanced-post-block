@@ -1,4 +1,5 @@
 import { primaryColor, secondaryColor } from '../../../bpl-tools/utils/data';
+import { paletteRef, defaultColors } from './colors';
 
 // Presets the border/hover-border SIDES + radius so the dynamic Base border
 // renders per accordion theme (card = all sides, line themes = a single edge).
@@ -29,8 +30,11 @@ export const accordionThemeSwitch = (theme, attributes) => {
 	};
 };
 
+// Colours are saved as palette references, so they follow the palette: the standard sub-layouts
+// use the roles, the overlay ones light tints that stay readable on the dark overlay.
 export const subLayoutSwitch = (val, attributes) => {
 	const { columns } = attributes;
+	const { overlay } = defaultColors;
 	let newAttrs = {};
 
 	switch (val) {
@@ -41,11 +45,11 @@ export const subLayoutSwitch = (val, attributes) => {
 			newAttrs = {
 				contentBG: { color: '' },
 				hoverContentBG: { color: '' },
-				titleColor: primaryColor,
+				titleColor: paletteRef('primary', primaryColor),
 				metaCategoryIn: 'image',
 				metaTextColor: '',
-				metaLinkColor: secondaryColor,
-				metaIconColor: primaryColor,
+				metaLinkColor: paletteRef('secondary', secondaryColor),
+				metaIconColor: paletteRef('primary', primaryColor),
 				excerptColor: ''
 			};
 			break;
@@ -55,14 +59,14 @@ export const subLayoutSwitch = (val, attributes) => {
 		case 'overlay-box':
 		case 'overlay-content-box':
 			newAttrs = {
-				contentBG: { color: '#000000b3' },
-				hoverContentBG: { color: '#000000b3' },
-				titleColor: '#e7f0fe',
+				contentBG: { color: overlay.bg },
+				hoverContentBG: { color: overlay.bg },
+				titleColor: overlay.title,
 				metaCategoryIn: 'content',
-				metaTextColor: '#fff',
-				metaLinkColor: '#b6d2fc',
-				metaIconColor: '#e7f0fe',
-				excerptColor: '#fff'
+				metaTextColor: overlay.text,
+				metaLinkColor: overlay.link,
+				metaIconColor: overlay.icon,
+				excerptColor: overlay.text
 			};
 			break;
 
@@ -70,12 +74,13 @@ export const subLayoutSwitch = (val, attributes) => {
 			newAttrs = {
 				contentBG: { type: 'gradient', gradient: 'linear-gradient(0deg, #000000bf 0%, #0000 100%)' },
 				hoverContentBG: { type: 'gradient', gradient: 'linear-gradient(0deg, #000000bf 0%, #0000 100%)' },
-				titleColor: '#fff',
+				// The gradient fades out behind the title, so the title stays pure white.
+				titleColor: overlay.text,
 				metaCategoryIn: 'content',
-				metaTextColor: '#fff',
-				metaLinkColor: '#b6d2fc',
-				metaIconColor: '#e7f0fe',
-				excerptColor: '#fff'
+				metaTextColor: overlay.text,
+				metaLinkColor: overlay.link,
+				metaIconColor: overlay.icon,
+				excerptColor: overlay.text
 			};
 			break;
 

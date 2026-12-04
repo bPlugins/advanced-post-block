@@ -1,6 +1,7 @@
 import Article from './Style/Article';
 import Content from './Style/Content';
 import FeatureImage from './Style/FeatureImage';
+import Badges from './Style/Badges';
 import SliderOptions from './Style/SliderOptions';
 import AccordionOptions from './Style/AccordionOptions';
 import Title from './Style/Title';
@@ -22,6 +23,8 @@ const Style = (props) => {
 		<Content {...props} />
 
 		{!isNewsTicker && !isAccordion && <FeatureImage {...props} />}
+
+		{!isNewsTicker && <Badges {...props} />}
 
 		<SliderOptions {...props} />
 

@@ -7,6 +7,7 @@ import { updateData } from '../../../../../../bpl-tools/utils/functions';
 import { pxUnit, emUnit } from '../../../../../../bpl-tools/utils/options';
 
 import { fillFilter, filterStyleDefaults, supportsFilter } from '../../../../utils/filter';
+import { defaultColors } from '../../../../utils/colors';
 
 const stateTabs = [
 	{ name: 'normal', title: __('Normal', 'advanced-post-block') },
@@ -40,17 +41,17 @@ const FilterOptions = ({ attributes, setAttributes }) => {
 
 		<TabPanel className='bPlTabPanel small' activeClass='activeTab' tabs={stateTabs}>{tab => <>
 			{'normal' === tab.name && <>
-				<ColorsControl className='mt10' label={__('Colors:', 'advanced-post-block')} value={item.colors} onChange={val => update(val, 'item', 'colors')} defaults={defaults.item.colors} />
+				<ColorsControl className='mt10' label={__('Colors:', 'advanced-post-block')} value={item.colors} onChange={val => update(val, 'item', 'colors')} defaults={defaults.item.colors} fallbacks={{ color: defaultColors.filter.item }} />
 
-				<BorderControl className='mt10' label={__('Border:', 'advanced-post-block')} value={item.border} onChange={val => update(val, 'item', 'border')} defaults={defaults.item.border} />
+				<BorderControl className='mt10' label={__('Border:', 'advanced-post-block')} value={item.border} onChange={val => update(val, 'item', 'border')} defaults={defaults.item.border} colorFallback={defaultColors.border} />
 			</>}
 
-			{'hover' === tab.name && <ColorsControl className='mt10' label={__('Hover Colors:', 'advanced-post-block')} value={item.hoverColors} onChange={val => update(val, 'item', 'hoverColors')} defaults={defaults.item.hoverColors} />}
+			{'hover' === tab.name && <ColorsControl className='mt10' label={__('Hover Colors:', 'advanced-post-block')} value={item.hoverColors} onChange={val => update(val, 'item', 'hoverColors')} defaults={defaults.item.hoverColors} fallbacks={{ color: defaultColors.filter.hover }} />}
 
 			{'active' === tab.name && <>
-				<ColorsControl className='mt10' label={__('Active Colors:', 'advanced-post-block')} value={item.activeColors} onChange={val => update(val, 'item', 'activeColors')} defaults={defaults.item.activeColors} />
+				<ColorsControl className='mt10' label={__('Active Colors:', 'advanced-post-block')} value={item.activeColors} onChange={val => update(val, 'item', 'activeColors')} fallbacks={defaultColors.filter.active} />
 
-				<ColorControl className='mt10' label={__('Active Border Color:', 'advanced-post-block')} value={item.activeBorderColor} onChange={val => update(val, 'item', 'activeBorderColor')} defaultColor={defaults.item.activeBorderColor} />
+				<ColorControl className='mt10' label={__('Active Border Color:', 'advanced-post-block')} value={item.activeBorderColor} onChange={val => update(val, 'item', 'activeBorderColor')} fallback={defaultColors.filter.activeBorder} />
 			</>}
 		</>}</TabPanel>
 
@@ -61,7 +62,7 @@ const FilterOptions = ({ attributes, setAttributes }) => {
 
 		<ColorControl label={__('Result Count Color:', 'advanced-post-block')} value={resultCountColor} onChange={val => update(val, 'resultCountColor')} defaultColor={defaults.resultCountColor} />
 
-		<ColorControl className='mt20' label={__('Clear Button Color:', 'advanced-post-block')} value={resetColor} onChange={val => update(val, 'resetColor')} defaultColor={defaults.resetColor} />
+		<ColorControl className='mt20' label={__('Clear Button Color:', 'advanced-post-block')} value={resetColor} onChange={val => update(val, 'resetColor')} fallback={defaultColors.filter.reset} />
 	</PanelBody>;
 };
 export default FilterOptions;

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Advanced Post Block
  * Description: Enhance your WordPress posts with customizable layouts, responsive design, and feature-rich elements.
- * Version: 2.5.3
+ * Version: 2.6.0
  * Author: bPlugins
  * Author URI: https://bplugins.com
  * Plugin URI: https://bplugins.com/products/advanced-post-block/
@@ -20,13 +20,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 if ( function_exists( 'apb_fs' ) ) {
 	apb_fs()->set_basename( true, __FILE__ );
 } else {
-	define( 'APB_VERSION', ( defined( 'WP_DEBUG' ) && WP_DEBUG ) ? time() : '2.5.3' );
+	define( 'APB_VERSION', ( defined( 'WP_DEBUG' ) && WP_DEBUG ) ? time() : '2.6.0' );
 	define( 'APB_DIR_URL', plugin_dir_url( __FILE__ ) );
 	define( 'APB_DIR_PATH', plugin_dir_path( __FILE__ ) );
 	define( 'APB_OPTIONS_KEY', 'apb_options' );
 
 	require_once APB_DIR_PATH . 'includes/fs-lite.php';
 	require_once APB_DIR_PATH . 'includes/admin/CPT.php';
+	require_once APB_DIR_PATH . 'includes/admin/Deal.php';
 	require_once APB_DIR_PATH . 'includes/Posts.php';
 	require_once APB_DIR_PATH . 'includes/Tracker.php';
 	require_once APB_DIR_PATH . 'includes/Ajax.php';
@@ -34,6 +35,10 @@ if ( function_exists( 'apb_fs' ) ) {
 	require_once APB_DIR_PATH . 'includes/Rest.php';
 	require_once APB_DIR_PATH . 'includes/Options.php';
 	require_once APB_DIR_PATH . 'includes/Templates/Templates.php';
+	require_once APB_DIR_PATH . 'includes/GlobalColors.php';
+
+	// The plugin's own colour palette; blocks save a reference to it.
+	\APB\GlobalColors::init();
 
 	if ( ! class_exists( 'APBPlugin' ) ) {
 		/**
@@ -131,16 +136,16 @@ if ( function_exists( 'apb_fs' ) ) {
 
 					$links['help-and-demos'] = sprintf( '<a href="%s" style="%s">%s</a>', $helpDemosLink, 'color:#FF7A00;font-weight:bold', __( 'Help & Demos', 'advanced-post-block' ) );
 
-					$isExpired = time() > strtotime( '2026-12-05 23:59:59' );
-					$isPremium = function_exists( 'apb_fs' ) && apb_fs()->can_use_premium_code();
-
-					if ( ! $isExpired && ! $isPremium ) {
-						$bfcmUrl = 'https://bplugins.com/products/advanced-post-block/pricing/?utm_source=admin&utm_medium=plugins&utm_campaign=bfcm2026';
+					if ( \APB\Admin\Deal::isActive() ) {
 						$links['bfcm-deal'] = sprintf(
-							'<a href="%s" style="%s" target="_blank" rel="noopener noreferrer">%s</a>',
-							esc_url( $bfcmUrl ),
+							'<a href="%s" style="%s">%s</a>',
+							esc_url( \APB\Admin\Deal::url() ),
 							'color: #dc2626; font-weight: 700;',
-							__( 'Get Pro Now and Save 45% in this BFCM!', 'advanced-post-block' )
+							sprintf(
+								/* translators: %s: The discount, e.g. "45%" or "up to 60%". */
+								__( 'Get Pro Now and Save %s in this BFCM!', 'advanced-post-block' ),
+								\APB\Admin\Deal::offText()
+							)
 						);
 					}
 				}
@@ -160,6 +165,22 @@ if ( function_exists( 'apb_fs' ) ) {
 				// only resolves against WP_LANG_DIR - point them at the bundled JSON files.
 				wp_set_script_translations( 'ap-block-posts-editor-script', 'advanced-post-block', APB_DIR_PATH . 'languages' );
 				wp_set_script_translations( 'ap-block-posts-view-script', 'advanced-post-block', APB_DIR_PATH . 'languages' );
+
+				// Titles, excerpts and meta text have no colour of their own and use the theme's. Once an
+				// administrator saves a palette they follow it too. Not before: a var()
+				// without a value would make them inherit instead of using the theme's colours. A colour
+				// picked in the block is printed under the block's id and still wins.
+				if ( \APB\GlobalColors::isSaved() ) {
+					wp_add_inline_style(
+						'ap-block-posts-style',
+						'.wp-block-ap-block-posts .apbTitle,.wp-block-ap-block-posts .apbTitle a{color:var(--apb-color-heading)}'
+						. '.wp-block-ap-block-posts .apbExcerpt{color:var(--apb-color-text)}'
+						. '.wp-block-ap-block-posts .apbMeta .metaItem{color:var(--apb-color-muted)}'
+						. '.wp-block-ap-block-posts .apbMeta .metaItem svg{fill:var(--apb-color-muted);color:var(--apb-color-muted)}'
+						. '.wp-block-ap-block-posts .apbFilterLabel{color:var(--apb-color-heading)}'
+						. '.wp-block-ap-block-posts .apbFilterResultCount{color:var(--apb-color-muted)}'
+					);
+				}
 			}
 
 			/**
@@ -247,6 +268,9 @@ if ( function_exists( 'apb_fs' ) ) {
 								'isPremium' => function_exists( 'apb_fs' ) && apb_fs()->can_use_premium_code(),
 								'isBFCMDismissed' => self::isBFCMPromotionDismissed(),
 								'dismissNonce' => wp_create_nonce( 'apb_dismiss_bfcm' ),
+								'dealEndTime' => \APB\Admin\Deal::endTime() * 1000,
+								'dealUrl' => \APB\Admin\Deal::url(),
+								'dealOffText' => \APB\Admin\Deal::offText(),
 								'adminUrl' => admin_url(),
 								'currentUser' => [
 									'name' => wp_get_current_user()->display_name,

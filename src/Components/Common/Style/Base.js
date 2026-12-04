@@ -1,15 +1,16 @@
 import { isValidCSS, getBackgroundCSS, getBorderCSS, getSpaceCSS, getMultiShadowCSS } from '../../../../../bpl-tools/utils/getCSS';
+import { withBorderColor } from '../../../utils/colors';
 
 const Base = ({ attributes, postSl, newsTickerSl, contentFlexAlign, prefix }) => {
 	const { contentBG, hoverContentBG = {}, contentPadding, border, hoverBorder = {}, shadow = [], hoverShadow = [] } = attributes;
 
 	return `
 		${postSl}{
-			${getBorderCSS(border)}
+			${getBorderCSS(withBorderColor(border))}
 			${isValidCSS('box-shadow', getMultiShadowCSS(shadow))}
 		}
 		${postSl}:hover{
-			${getBorderCSS(hoverBorder)}
+			${getBorderCSS(withBorderColor(hoverBorder))}
 			${isValidCSS('box-shadow', getMultiShadowCSS(hoverShadow))}
 		}
 
@@ -22,12 +23,12 @@ const Base = ({ attributes, postSl, newsTickerSl, contentFlexAlign, prefix }) =>
 
 		${newsTickerSl}{
 			${getBackgroundCSS(contentBG)}
-			${getBorderCSS(border)}
+			${getBorderCSS(withBorderColor(border))}
 			${isValidCSS('box-shadow', getMultiShadowCSS(shadow))}
 		}
 		${newsTickerSl}:hover{
 			${getBackgroundCSS(hoverContentBG)}
-			${getBorderCSS(hoverBorder)}
+			${getBorderCSS(withBorderColor(hoverBorder))}
 			${isValidCSS('box-shadow', getMultiShadowCSS(hoverShadow))}
 		}
 

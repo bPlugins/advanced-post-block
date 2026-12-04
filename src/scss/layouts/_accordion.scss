@@ -3,8 +3,8 @@
 
 .wp-block-ap-block-posts {
 	.#{vars.$prefix}AccordionPosts {
-		--apb-acc-accent: #{vars.$primaryColor};
-		--apb-acc-line: #e6e8ee;
+		--apb-acc-accent: #{vars.$primary};
+		--apb-acc-line: #{vars.$lineColor};
 		display: flex;
 		flex-direction: column;
 		width: 100%;

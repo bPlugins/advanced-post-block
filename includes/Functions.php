@@ -186,6 +186,8 @@ class Functions {
 						'sec' => floor( $contentWords % 200 / ( 200 / 60 ) ),
 					],
 					'status' => $post->post_status,
+					// A fact for the status badges (src/utils/badges.js), which are decided in the browser.
+					'isSticky' => is_sticky( $id ),
 				],
 				$contentOrExcerptArr
 			);

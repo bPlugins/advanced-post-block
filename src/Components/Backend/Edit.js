@@ -25,7 +25,8 @@ const Edit = props => {
 	return <>
 		{layout && <Settings {...{ attributes, setAttributes }} />}
 
-		<div {...blockProps}>
+		{/* The preview shows real post links. Following one would load that post inside the editor canvas and crash the editor. */}
+		<div {...blockProps} onClickCapture={e => e.target.closest?.('a[href]') && e.preventDefault()}>
 			{!layout ?
 				<div className='apbLayoutSelector'>
 					<h2>{__('Select/Choose Preferred Posts Layout', 'advanced-post-block')}</h2>

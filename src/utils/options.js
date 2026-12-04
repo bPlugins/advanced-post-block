@@ -44,6 +44,12 @@ export const contentHeights = [
 	{ label: __('Auto', 'advanced-post-block'), value: 'auto' },
 	{ label: __('Fill Available Space', 'advanced-post-block'), value: 'fill' }
 ];
+export const badgePositions = [
+	{ label: __('Top Left', 'advanced-post-block'), value: 'topLeft' },
+	{ label: __('Top Right', 'advanced-post-block'), value: 'topRight' },
+	{ label: __('Bottom Left', 'advanced-post-block'), value: 'bottomLeft' },
+	{ label: __('Bottom Right', 'advanced-post-block'), value: 'bottomRight' }
+];
 export const categoriesPosition = [
 	{ label: __('With Meta', 'advanced-post-block'), value: 'content' },
 	{ label: __('On Image', 'advanced-post-block'), value: 'image' },

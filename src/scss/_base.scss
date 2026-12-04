@@ -53,7 +53,7 @@
 }
 
 .#{vars.$prefix}Loading {
-	color: vars.$primaryColor;
+	color: vars.$primary;
 	font-size: 21px;
 	font-weight: bold;
 	display: flex;
@@ -63,7 +63,7 @@
 
 	.components-spinner {
 		margin-top: 0;
-		color: vars.$primaryColor;
+		color: vars.$primary;
 	}
 }
 

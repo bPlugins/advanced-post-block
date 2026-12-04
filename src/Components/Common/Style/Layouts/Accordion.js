@@ -1,5 +1,5 @@
 import { isValidCSS, getBorderCSS, getMultiShadowCSS, getSpaceCSS } from '../../../../../../bpl-tools/utils/getCSS';
-import { primaryColor } from '../../../../../../bpl-tools/utils/data';
+import { defaultColors, withBorderColor } from '../../../../utils/colors';
 
 // The item carries `.apbPost`, so the shared modules (Typography, Title, Meta,
 // Excerpt, ReadMore) and Base (border + shadow + Content Background) already
@@ -12,6 +12,11 @@ const Accordion = ({ attributes, mainSl, prefix }) => {
 	// Item spacing (Row Gap control).
 	const gap = ('' !== rowGap && undefined !== rowGap && null !== rowGap) ? `${rowGap}px` : '';
 	const { headerBG, hovHeaderBG, headerPadding, indicatorColor, indicatorActiveColor } = styles || {};
+	// An empty colour follows the palette. A block saved before these options existed has no value
+	// at all and keeps the theme's colour, as it always did.
+	const paletteColor = (value, fallback) => undefined === value ? '' : value || fallback;
+	const indicator = paletteColor(indicatorColor, defaultColors.accordion.indicator);
+	const indicatorActive = paletteColor(indicatorActiveColor, defaultColors.accordion.indicatorActive);
 
 	const wrapSl = `${mainSl} .${prefix}AccordionPosts`;
 	const itemSl = `${wrapSl} .${prefix}AccordionItem`;
@@ -20,7 +25,7 @@ const Accordion = ({ attributes, mainSl, prefix }) => {
 	const indicatorSl = `${wrapSl} .${prefix}AccordionIndicator`;
 
 	// Open/active accent = the Hover Border color (falls back to base border, then primary).
-	const accentColor = hoverBorder?.color || border?.color || primaryColor;
+	const accentColor = hoverBorder?.color || border?.color || defaultColors.border;
 
 	// Per-theme default header padding (overridden by the Header Padding control).
 	const themeHeaderPadding = {
@@ -31,13 +36,13 @@ const Accordion = ({ attributes, mainSl, prefix }) => {
 	return `
 		${wrapSl} {
 			--apb-acc-accent: ${accentColor};
-			${border?.color ? `--apb-acc-line: ${border.color};` : ''}
+			--apb-acc-line: ${border?.color || defaultColors.border};
 			${isValidCSS('gap', gap)}
 			${maxWidth?.desktop ? `max-width: ${maxWidth.desktop}; margin-inline: auto;` : ''}
 		}
 
 		${itemSl}.is-open {
-			${getBorderCSS(hoverBorder)}
+			${getBorderCSS(withBorderColor(hoverBorder))}
 			${isValidCSS('box-shadow', getMultiShadowCSS(hoverShadow))}
 		}
 
@@ -57,11 +62,11 @@ const Accordion = ({ attributes, mainSl, prefix }) => {
 		}
 
 		${indicatorSl} {
-			${isValidCSS('color', indicatorColor)}
+			${isValidCSS('color', indicator)}
 		}
 
 		${indicatorSl}.upIcon {
-			${isValidCSS('color', indicatorActiveColor)}
+			${isValidCSS('color', indicatorActive)}
 		}
 	`;
 }

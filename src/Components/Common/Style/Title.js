@@ -1,4 +1,5 @@
 import { isValidCSS, getSpaceCSS } from '../../../../../bpl-tools/utils/getCSS';
+import { colorCSS } from '../../../utils/colors';
 
 const Title = ({ attributes, postTitleSl, postSl, prefix }) => {
 	const { contentAlign, titleColor, titleMargin, title = {} } = attributes;
@@ -9,7 +10,7 @@ const Title = ({ attributes, postTitleSl, postSl, prefix }) => {
 	return `
 		${postTitleSl}, ${postTitleSl} a{
 			${isValidCSS('text-align', textAlign || contentAlign)}
-			${isValidCSS('color', titleColor)}
+			${colorCSS('color', titleColor)}
 		}
 		${postTitleSl}{
 			${isValidCSS('margin', getSpaceCSS(titleMargin))}

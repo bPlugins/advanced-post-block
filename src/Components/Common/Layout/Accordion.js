@@ -8,6 +8,7 @@ import Excerpt from '../Single/Excerpt';
 import ReadMore from '../Single/ReadMore';
 import FeatureImage from '../Single/FeatureImage';
 import MetaCategoryBadge from '../Single/MetaCategoryBadge';
+import Badges from '../Single/Badges';
 import { classNames } from '../../../utils/functions';
 import { prefix } from '../../../utils/data';
 
@@ -53,10 +54,13 @@ const AccordionItem = ({ post, attributes, index, id, theme, isOpen, onToggle })
 			>
 				{'left' === iconPosition && indicator}
 
-				{'thumbnail' === theme && <FeatureImage post={post} attributes={{ ...attributes, metaCategoryIn: 'content' }} />}
+				{/* The thumbnail is too small for labels: the category and the badges sit beside the title. */}
+				{'thumbnail' === theme && <FeatureImage post={post} attributes={{ ...attributes, metaCategoryIn: 'content', badges: null }} />}
 
 				<span className={`${prefix}AccordionHeaderText`}>
 					<Title post={post} attributes={attributes} />
+
+					<Badges post={post} attributes={attributes} location='inline' />
 
 					{/* Category on the right of the title when position is "With Title" */}
 					<MetaCategoryBadge post={post} attributes={attributes} location='aboveContent' />

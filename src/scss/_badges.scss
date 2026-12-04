@@ -1,0 +1,114 @@
+@use 'variables' as vars;
+
+// Status badges on a post card: Featured and New (Components/Common/Single/Badges.js).
+// The block's own style (Components/Common/Style/Badges.js) sets the colours, padding, radius and
+// the two offsets; what is here is the layout and the look while those are empty.
+.#{vars.$prefix}Badges {
+	--apb-badge-x: 10px;
+	--apb-badge-y: 10px;
+
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	box-sizing: border-box;
+	max-width: calc(100% - var(--apb-badge-x) * 2);
+	z-index: 2;
+	// What is under the badges (the image link) stays clickable.
+	pointer-events: none;
+
+	&.topLeft,
+	&.topRight,
+	&.bottomLeft,
+	&.bottomRight {
+		position: absolute;
+	}
+
+	&.topLeft,
+	&.topRight {
+		top: var(--apb-badge-y);
+	}
+
+	&.bottomLeft,
+	&.bottomRight {
+		bottom: var(--apb-badge-y);
+	}
+
+	&.topLeft,
+	&.bottomLeft {
+		left: var(--apb-badge-x);
+		align-items: flex-start;
+	}
+
+	&.topRight,
+	&.bottomRight {
+		right: var(--apb-badge-x);
+		align-items: flex-end;
+	}
+
+	// An overlay card leaves only a strip free beside its text, so there the badges sit side by side.
+	&.onCard {
+		flex-direction: row;
+		flex-wrap: wrap;
+		align-items: center;
+
+		&.topRight,
+		&.bottomRight {
+			justify-content: flex-end;
+		}
+	}
+
+	// Above the title of a card without an image.
+	&.inContent {
+		flex-direction: row;
+		flex-wrap: wrap;
+		max-width: 100%;
+		margin-bottom: 10px;
+	}
+
+	// Beside the title (accordion).
+	&.inline {
+		display: inline-flex;
+		flex-direction: row;
+		flex-shrink: 0;
+		max-width: 100%;
+	}
+
+	// A category label that shares the corner is stacked with the badges; its links still work.
+	.#{vars.$prefix}CatsBadge {
+		pointer-events: auto;
+	}
+}
+
+.#{vars.$prefix}Badge {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	box-sizing: border-box;
+	max-width: 100%;
+	padding: 4px 10px;
+	border-radius: 50px;
+	color: vars.$onPrimary;
+	background: vars.$primary;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.4;
+	white-space: nowrap;
+
+	.#{vars.$prefix}BadgeLabel {
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+}
+
+// The hover overlay hides the card's text until it is pointed at. The badges in its corner show
+// until then and make way for the text, which carries them above its title.
+.#{vars.$prefix}Post.#{vars.$prefix}Overlay.#{vars.$prefix}OverlayHover {
+	>.#{vars.$prefix}Badges {
+		opacity: 1;
+	}
+
+	&:hover>.#{vars.$prefix}Badges {
+		opacity: 0;
+	}
+}

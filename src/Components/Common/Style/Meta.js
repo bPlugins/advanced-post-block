@@ -1,4 +1,5 @@
 import { isValidCSS, getSpaceCSS } from '../../../../../bpl-tools/utils/getCSS';
+import { defaultColors, colorCSS } from '../../../utils/colors';
 
 const Meta = ({ attributes, postMetaSl, contentFlexAlign }) => {
 	const { metaTextColor, metaLinkColor, metaIconColor, metaMargin, meta = {}, } = attributes;
@@ -18,14 +19,14 @@ const Meta = ({ attributes, postMetaSl, contentFlexAlign }) => {
 			${isValidCSS('color', hoverColor)}
 		}
 		${postMetaSl} a{
-			${isValidCSS('color', metaLinkColor)}
+			${colorCSS('color', metaLinkColor || defaultColors.metaLink)}
 		}
 		${postMetaSl} a:hover{
 			${isValidCSS('color', linkHoverColor)}
 		}
 		${postMetaSl} .metaItem svg{
-			${isValidCSS('fill', metaIconColor)}
-			${isValidCSS('color', metaIconColor)}
+			${colorCSS('fill', metaIconColor)}
+			${colorCSS('color', metaIconColor)}
 		}
 		${postMetaSl} .metaItem:hover svg{
 			${isValidCSS('fill', iconHoverColor)}

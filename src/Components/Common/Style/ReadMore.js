@@ -1,4 +1,5 @@
 import { isValidCSS, getColorsCSS, getSpaceCSS, getBorderCSS, getMultiShadowCSS } from '../../../../../bpl-tools/utils/getCSS';
+import { defaultColors, withDefaultColors } from '../../../utils/colors';
 
 const ReadMore = ({ attributes, postReadMoreSl }) => {
 	const { readMoreAlign, readMoreColors, readMoreHovColors, readMorePadding, readMoreBorder, readMore = {} } = attributes;
@@ -11,13 +12,13 @@ const ReadMore = ({ attributes, postReadMoreSl }) => {
 			${isValidCSS('text-align', readMoreAlign)}
 		}
 		${postReadMoreSl} a{
-			${getColorsCSS(readMoreColors)}
+			${getColorsCSS(withDefaultColors(readMoreColors, defaultColors.readMore))}
 			${isValidCSS('padding', getSpaceCSS(readMorePadding))}
 			${getBorderCSS(readMoreBorder)}
 			${isValidCSS('box-shadow', getMultiShadowCSS(shadow))}
 		}
 		${postReadMoreSl} a:hover{
-			${getColorsCSS(readMoreHovColors)}
+			${getColorsCSS(withDefaultColors(readMoreHovColors, defaultColors.readMoreHover))}
 			${getBorderCSS(hoverBorder)}
 			${isValidCSS('box-shadow', getMultiShadowCSS(hoverShadow))}
 			${'zoom-in' === hoverAnimation ? 'transform: scale(1.05);' : ''}
