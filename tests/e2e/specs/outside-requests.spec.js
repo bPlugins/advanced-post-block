@@ -70,12 +70,17 @@ const recordOutsideRequests = (context, baseURL) => {
 	return seen;
 };
 
-// Opens a screen and waits until it stops loading, lazy requests included
+// Waits until the page goes quiet, lazy requests included. The block editor never quite does
+// (it keeps saving and previewing), so this gives up after a while: recording goes on regardless.
+const settle = async page => {
+	await page.waitForLoadState('networkidle', { timeout: 10_000 }).catch(() => {});
+	await page.waitForTimeout(1500);
+};
+
 const visit = async (page, url, screen) => {
 	recordOutsideRequests.screen = screen;
 	await page.goto(url);
-	await page.waitForLoadState('networkidle');
-	await page.waitForTimeout(1500);
+	await settle(page);
 };
 
 test.describe.configure({ mode: 'serial' });
@@ -111,12 +116,15 @@ test.describe('No outside requests before consent', () => {
 	});
 
 	test('every screen of the plugin stays on the site', async ({ page, context, baseURL }) => {
+		test.setTimeout(240_000); // a dozen screens, each given time to go quiet
 		const outside = recordOutsideRequests(context, baseURL);
 		const screens = [];
 
 		// The plugin's admin pages, found in its menu, and every tab of its dashboard
 		await visit(page, `/wp-admin/edit.php?post_type=${CPT}`, `edit.php?post_type=${CPT}`);
-		const menuPages = await page.locator(`#adminmenu a[href*="post_type=${CPT}&page="]`).evaluateAll(links => links.map(a => a.href));
+		// Free: the dashboard and the sale page under the post type. Pro without a license: Freemius
+		// replaces the whole menu with one link to its activation page (admin.php?page=advanced-post-block).
+		const menuPages = await page.locator('#adminmenu a[href*="page=advanced-post-block"]').evaluateAll(links => [...new Set(links.map(a => a.href))]);
 		for (const href of menuPages) {
 			await visit(page, href, href.replace(/.*\?/, ''));
 			screens.push(href);
@@ -136,7 +144,7 @@ test.describe('No outside requests before consent', () => {
 		const iframe = page.locator('iframe[name="editor-canvas"]');
 		const canvas = (await iframe.count()) ? page.frameLocator('iframe[name="editor-canvas"]') : page;
 		await expect(canvas.locator(`[data-type="${BLOCK}"]`).first()).toBeVisible({ timeout: 30_000 });
-		await page.waitForLoadState('networkidle');
+		await settle(page);
 
 		// Other bPlugins plugins add the same button; this one sits in the plugin's own wrapper
 		const libraryButton = page.locator('.apbTemplateLibrary .bPlTemplatesButton');
@@ -148,8 +156,7 @@ test.describe('No outside requests before consent', () => {
 			recordOutsideRequests.screen = 'Template Library (not connected)';
 			await libraryButton.click();
 			await expect(page.getByRole('heading', { name: /connect to the template library/i })).toBeVisible();
-			await page.waitForLoadState('networkidle');
-			await page.waitForTimeout(1500);
+			await settle(page);
 		} else {
 			test.info().annotations.push({ type: 'note', description: !consent ? 'This build has no Template Library Connect step; the library was not opened.' : consent.granted ? 'The Template Library is already connected on this site; it was not opened.' : 'The Template Library button is not in the editor toolbar; the library was not opened.' });
 		}
