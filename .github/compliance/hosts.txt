@@ -1,0 +1,20 @@
+# Outside hosts the shipped code mentions but never contacts: links a person may click, and
+# strings inside bundled libraries. Every other host must be described under
+# "== External services ==" in readme.txt. Read by guidelines.py hosts.
+#
+# Only add a host here when nothing requests it: no fetch, no wp_remote_*, no <script>, <img>,
+# <iframe> or CSS url() that loads on its own. tests/e2e/specs/outside-requests.spec.js loads every
+# screen in a browser and fails if one of these is requested after all.
+# `*.example.com` covers example.com and its subdomains.
+
+www.gnu.org           # License URI in the plugin header and the readme
+facebook.com          # "Join the community" link on the dashboard
+github.com            # CSSLint rule help links inside the Ace code editor (custom CSS field)
+www.fontspring.com    # CSSLint rule help text inside the Ace code editor
+cdnjs.cloudflare.com  # html5shiv snippet text in the Ace editor's snippet list, never loaded
+www.apple.com         # QuickTime snippet text in the Ace editor's snippet list, never loaded
+www.ibm.com           # doctype id the Ace HTML mode compares against, never loaded
+reactrouter.com       # React Router error message text
+fb.me                 # prop-types error message text
+bit.ly                # Immer error message text
+dashboard.freemius.com  # Pro: "recover your license" link on the Activation page

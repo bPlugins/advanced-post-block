@@ -56,6 +56,9 @@ fi
 find "$WT" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
 git archive --format=tar HEAD -- "${SHIP[@]}" "${CI[@]}" | tar -x -C "$WT"
 printf 'node_modules\n*.zip\n.DS_Store\n' > "$WT/.gitignore"   # stripped again from the release zip
+# GitHub's "Source code" downloads of a release tag leave these out. Written here, not on
+# development: the git archive above obeys export-ignore and would drop the CI files.
+printf '.github export-ignore\ntests export-ignore\nphpcs.xml.dist export-ignore\n.gitignore export-ignore\n.gitattributes export-ignore\n' > "$WT/.gitattributes"
 
 cd "$WT"
 git add -A

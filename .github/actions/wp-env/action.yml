@@ -12,6 +12,10 @@ inputs:
   slug:
     description: Plugin folder in the workspace, mounted as the plugin under test
     required: true
+  mu-plugins:
+    description: Optional folder in the workspace mounted as wp-content/mu-plugins (test helpers)
+    required: false
+    default: ''
 
 runs:
   using: composite
@@ -27,12 +31,15 @@ runs:
       env:
         PHP_VERSION: ${{ inputs.php }}
         SLUG: ${{ inputs.slug }}
+        MU_PLUGINS: ${{ inputs.mu-plugins }}
       run: |
+        MAPPINGS=''
+        [ -n "$MU_PLUGINS" ] && MAPPINGS=", \"mappings\": { \"wp-content/mu-plugins\": \"./$MU_PLUGINS\" }"
         cat > .wp-env.json <<EOF
         {
           "phpVersion": "$PHP_VERSION",
           "plugins": [ "./$SLUG" ],
-          "config": { "WP_DEBUG": true, "WP_DEBUG_LOG": true, "WP_DEBUG_DISPLAY": false, "SCRIPT_DEBUG": false }
+          "config": { "WP_DEBUG": true, "WP_DEBUG_LOG": true, "WP_DEBUG_DISPLAY": false, "SCRIPT_DEBUG": false }$MAPPINGS
         }
         EOF
         cat .wp-env.json

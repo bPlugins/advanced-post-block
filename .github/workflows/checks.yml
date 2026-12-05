@@ -16,7 +16,11 @@ name: Checks
 #                 replay its signed REST request (and a tampered one), deactivate/re-activate;
 #                 fail on ANY PHP error in debug.log
 #   phpunit       tests/php on the WordPress test suite (wp-env), PHP 7.4 and 8.3
-#   e2e           tests/e2e: Playwright in the block editor and on the front end
+#   guidelines    WordPress.org guidelines that a script can check (.github/compliance/guidelines.py):
+#                 no licence checks or Pro-only code in a free build (5), every outside host
+#                 described under "External services" in readme.txt (6, 7, 9), no broken readme links (12)
+#   e2e           tests/e2e: Playwright in the block editor and on the front end, and every screen
+#                 of the plugin with no outside request before consent (6, 7, 9)
 #
 # wp-env runs on PHP 7.4 again: .github/actions/wp-env rebuilds the Debian 11
 # based wordpress:php7.4 image against archive.debian.org before starting.
@@ -48,6 +52,16 @@ on:
         required: false
         default: true
         type: boolean
+      free_build:
+        description: The tree is the free (WordPress.org) build, so it must hold no Pro or licence code
+        required: false
+        default: true
+        type: boolean
+      guidelines_ignore:
+        description: Extended regex of paths the guideline checks leave out (third-party SDKs)
+        required: false
+        default: '^$'
+        type: string
 
 permissions:
   contents: read   # cs2pr annotations only need the job log; no checks: write needed
@@ -331,6 +345,34 @@ jobs:
           retention-days: 7
 
   # ---------------------------------------------------------------------------
+  guidelines:
+    name: WordPress.org guidelines
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: ${{ inputs.slug }}
+    env:
+      IGNORE: ${{ inputs.guidelines_ignore }}
+      MAIN_FILE: ${{ inputs.main_file }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+          path: ${{ inputs.slug }}
+          persist-credentials: false
+
+      - name: No Pro or licence code in the free build (guideline 5)
+        if: inputs.free_build
+        run: python3 .github/compliance/guidelines.py trialware --ignore "$IGNORE"
+
+      - name: Every outside host is described in the readme (guidelines 6, 7, 9)
+        run: python3 .github/compliance/guidelines.py hosts --ignore "$IGNORE"
+
+      - name: No broken links in the readme (guideline 12)
+        run: python3 .github/compliance/guidelines.py links --main "$MAIN_FILE"
+
+  # ---------------------------------------------------------------------------
   e2e:
     name: Playwright e2e (PHP 8.3)
     runs-on: ubuntu-24.04   # ubuntu-latest is 26.04, which Playwright's --with-deps doesn't support yet
@@ -350,6 +392,7 @@ jobs:
         with:
           php: '8.3'
           slug: ${{ inputs.slug }}
+          mu-plugins: ${{ inputs.slug }}/tests/e2e/mu-plugins   # records the plugin's outside requests
 
       - name: Install Playwright
         working-directory: ${{ inputs.slug }}/tests/e2e
@@ -362,6 +405,7 @@ jobs:
         env:
           CI: 'true'
           WP_BASE_URL: http://localhost:8888
+          PLUGIN_SLUG: ${{ inputs.slug }}
         run: npx playwright test
 
       - name: Container logs
