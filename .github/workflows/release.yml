@@ -31,6 +31,7 @@ jobs:
       slug: advanced-post-block
       main_file: plugin.php
       plugin_check_blocking: true
+      free_build: true               # WordPress.org build: no Pro or licence code
     secrets: inherit
 
   release:
@@ -77,7 +78,7 @@ jobs:
           VERSION: ${{ steps.ver.outputs.version }}
         run: |
           rm -rf dist && mkdir -p "dist/$SLUG"
-          rsync -a --exclude='.git' --exclude='.github' --exclude='.gitignore' --exclude='.DS_Store' \
+          rsync -a --exclude='.git' --exclude='.github' --exclude='.gitignore' --exclude='.gitattributes' --exclude='.DS_Store' \
             --exclude='tests' --exclude='phpcs.xml.dist' "$SLUG/" "dist/$SLUG/"
           ZIP="$SLUG-$VERSION.zip"
           (cd dist && zip -rq "../$ZIP" "$SLUG")

@@ -32,6 +32,7 @@ jobs:
       main_file: plugin.php
       ref: ${{ github.event_name == 'schedule' && 'testing' || '' }}
       plugin_check_blocking: true
+      free_build: true               # WordPress.org build: no Pro or licence code
     secrets: inherit
 
   result:

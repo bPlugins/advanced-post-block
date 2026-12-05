@@ -1,0 +1,18 @@
+# Identifiers that only Pro code has. If one shows up in the free build, Pro code got bundled
+# into it (WordPress.org guideline 5: no locked features in the free plugin).
+# One Python regex per line; `#` starts a comment. Read by guidelines.py trialware.
+# Add a line whenever a new Pro feature gets a name of its own.
+
+# Badges: ribbon and sticker shapes, and the code that switches Pro badges off without a licence
+apbBadgesRibbon
+apbBadgesSticker
+\blimitBadges\b
+\bPRO_BADGE_TYPES\b
+
+# Global Colors: ready-made palettes, My Palettes and custom colours (bpl-tools/GlobalColors/Pro)
+bPlGCPreset
+bPlGCSavedPalette
+bPlGCNewPalette
+bPlGCAddPalette
+bPlGCCustom
+\bMAX_PALETTES\b
