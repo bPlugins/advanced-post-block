@@ -27,7 +27,9 @@ const Ticker = ({ posts, attributes }) => {
 		<div className={`${prefix}TickerWrapper`} ref={tickerWrapperRef}></div>
 		<div className={`${prefix}TickerPosts`} ref={tickerRef}>
 			<div>
-				{posts.map(post => <SubLayout key={post.id} {...{ post, attributes }} />)}
+				{posts.map(post => <div key={post.id} className={`${prefix}TickerItem`}>
+					<SubLayout {...{ post, attributes }} />
+				</div>)}
 			</div>
 		</div>
 	</>

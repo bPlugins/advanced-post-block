@@ -1,6 +1,7 @@
 import { __, sprintf, _n } from '@wordpress/i18n';
 
 import { sanitizeHTML } from '../../../bpl-tools/utils/common';
+import { getTypoCSS } from '../../../bpl-tools/utils/getCSS';
 
 // The trailing ellipsis is a premium-only option, so nothing is appended here.
 export const truncate = (str, limit = {}) => {
@@ -20,6 +21,14 @@ export const truncate = (str, limit = {}) => {
 
 	return str;
 };
+
+// Fonts load from Google Fonts only after an administrator turned that on in the plugin's Settings.
+// The PHP side prints window.apbGoogleFonts = true for the editor and the frontend only then.
+export const isGoogleFontsOn = () => true === window.apbGoogleFonts;
+
+// The Google Fonts @import for a typography value, or nothing while Google Fonts are off. The chosen
+// font family is applied either way and shows when the theme or the visitor's device provides it.
+export const googleFontLink = typo => isGoogleFontsOn() ? getTypoCSS('', typo)?.googleFontLink || '' : '';
 
 export const strToIntArr = str => str?.trim().split(',').map(id => id ? parseInt(id) : id);
 export const filterNaN = array => array?.filter(id => id && !isNaN(id));

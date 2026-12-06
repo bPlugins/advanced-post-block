@@ -25,23 +25,17 @@
 		}
 
 		@include mix.mobile {
+			// Smaller arrows on phones. Swiper draws them as SVG icons sized by this variable.
+			--swiper-navigation-size: 30px;
 
 			.swiper-button-prev,
 			.swiper-rtl .swiper-button-next {
 				left: 0;
-
-				&::after {
-					font-size: 30px;
-				}
 			}
 
 			.swiper-button-next,
 			.swiper-rtl .swiper-button-prev {
 				right: 0;
-
-				&::after {
-					font-size: 30px;
-				}
 			}
 		}
 	}

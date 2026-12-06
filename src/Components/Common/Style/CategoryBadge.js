@@ -1,5 +1,6 @@
 import { isValidCSS, getColorsCSS, getBoxCSS, getTypoCSS } from '../../../../../bpl-tools/utils/getCSS';
 import { defaultColors, withDefaultColors } from '../../../utils/colors';
+import { googleFontLink } from '../../../utils/functions';
 
 const CategoryBadge = ({ attributes, postSl, prefix }) => {
 	const { metaColorsOnImage, categoryOnImage = {} } = attributes;
@@ -12,7 +13,7 @@ const CategoryBadge = ({ attributes, postSl, prefix }) => {
 	const badgeTypo = getTypoCSS(`${postSl} .${prefix}CatsBadge a`, typography);
 
 	return `
-		${badgeTypo?.googleFontLink}
+		${googleFontLink(typography)}
 		${badgeTypo?.styles}
 		${postSl} .${prefix}CatsBadge{
 			${isValidCSS('margin', getBoxCSS(margin))}

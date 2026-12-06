@@ -879,9 +879,14 @@
     "file:./index.js",
     "wp-api-request",
     "wp-api",
-    "easyTicker"
+    "easyTicker",
+    "apb-swiper",
+    "apb-masonry"
   ],
-  "editorStyle": "file:./index.css",
+  "editorStyle": [
+    "file:./index.css",
+    "apb-swiper"
+  ],
   "style": "file:./view.css",
   "render": "file:./render.php",
   "viewScript": [

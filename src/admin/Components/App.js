@@ -8,6 +8,7 @@ import OurPlugins from '../../../../bpl-tools/Admin/OurPlugins';
 import Settings from '../../../../bpl-tools/Admin/Settings';
 
 import Layout from './Layout';
+import GoogleFontsSetting from './GoogleFontsSetting';
 import { demoInfo, pricingInfo, settingsInfo, welcomeInfo } from '../utils/data';
 
 const App = (props) => {
@@ -26,7 +27,9 @@ const App = (props) => {
 
 				<Route path='feature-comparison' element={<FeatureCompare plans={['free', 'pro']} {...props} />} />
 
-				<Route path='settings' element={<Settings {...props} {...settingsInfo} />} />
+				<Route path='settings' element={<Settings {...props} {...settingsInfo}>
+					<GoogleFontsSetting {...props} />
+				</Settings>} />
 
 				<Route path='our-plugins' element={<OurPlugins {...props} />} />
 

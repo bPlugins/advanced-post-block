@@ -42,8 +42,20 @@ $apbRequest = [
 
 $attributes['frontendFilter'] = is_array( $apbFilterStyles ) ? array_merge( $apbFilter, [ 'styles' => $apbFilterStyles ] ) : $apbFilter;
 
+// Each layout library loads only on pages that use its layout.
+APBPlugin::registerLibraries();
+
 if ( 'ticker' === $layout ) {
 	wp_enqueue_script( 'easyTicker' );
+}
+
+if ( 'slider' === $layout || 'newsTicker' === $layout ) {
+	wp_enqueue_script( 'apb-swiper' );
+	wp_enqueue_style( 'apb-swiper' );
+}
+
+if ( 'masonry' === $layout ) {
+	wp_enqueue_script( 'apb-masonry' );
 }
 
 $skeletonAllowedTags = [

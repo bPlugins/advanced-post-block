@@ -23,8 +23,7 @@ const PREFIX = 'APB outside requests';
 const SCREEN_HOSTS = {
 	'#/pricing': ['api.bplugins.com'],
 	'#/feature-comparison': ['api.bplugins.com'],
-	'#/our-plugins': ['api.wordpress.org', 'ps.w.org'],
-	'page=advanced-post-block-deal': ['api.bplugins.com']
+	'#/our-plugins': ['api.wordpress.org', 'ps.w.org']
 };
 
 // WordPress itself loads these in wp-admin (avatars, emoji fallback); they are not the plugin's doing.
@@ -122,7 +121,7 @@ test.describe('No outside requests before consent', () => {
 
 		// The plugin's admin pages, found in its menu, and every tab of its dashboard
 		await visit(page, `/wp-admin/edit.php?post_type=${CPT}`, `edit.php?post_type=${CPT}`);
-		// Free: the dashboard and the sale page under the post type. Pro without a license: Freemius
+		// Free: the dashboard under the post type. Pro without a license: Freemius
 		// replaces the whole menu with one link to its activation page (admin.php?page=advanced-post-block).
 		const menuPages = await page.locator('#adminmenu a[href*="page=advanced-post-block"]').evaluateAll(links => [...new Set(links.map(a => a.href))]);
 		for (const href of menuPages) {
@@ -138,6 +137,10 @@ test.describe('No outside requests before consent', () => {
 
 		// The Plugins screen, where the usage-tracking opt-in lives
 		await visit(page, '/wp-admin/plugins.php', 'plugins.php');
+
+		// The usage-tracking opt-in screen (Freemius Lite, free build). Its plugin icon and Freemius logo are
+		// bundled files, so it must not reach ps.w.org or img.freemius.com before anyone opts in.
+		await visit(page, `/wp-admin/admin.php?page=${SLUG}-opt-in`, 'opt-in screen');
 
 		// The block editor with the block in a page, and the Template Library before it is connected
 		await visit(page, `/wp-admin/post.php?post=${created.draftId}&action=edit`, 'block editor');

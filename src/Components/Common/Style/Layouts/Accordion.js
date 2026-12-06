@@ -35,10 +35,10 @@ const Accordion = ({ attributes, mainSl, prefix }) => {
 
 	return `
 		${wrapSl} {
-			--apb-acc-accent: ${accentColor};
-			--apb-acc-line: ${border?.color || defaultColors.border};
+			${isValidCSS('--apb-acc-accent', accentColor)}
+			${isValidCSS('--apb-acc-line', border?.color || defaultColors.border)}
 			${isValidCSS('gap', gap)}
-			${maxWidth?.desktop ? `max-width: ${maxWidth.desktop}; margin-inline: auto;` : ''}
+			${maxWidth?.desktop && isValidCSS('max-width', maxWidth.desktop) ? `${isValidCSS('max-width', maxWidth.desktop)} margin-inline: auto;` : ''}
 		}
 
 		${itemSl}.is-open {

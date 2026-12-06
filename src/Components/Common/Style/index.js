@@ -16,6 +16,7 @@ import Grid from './Layouts/Grid';
 import Slider from './Layouts/Slider';
 import Magazine from './Layouts/Magazine';
 import Accordion from './Layouts/Accordion';
+import Ticker from './Layouts/Ticker';
 
 const Style = ({ attributes, id }) => {
 	const { contentAlign } = attributes;
@@ -60,6 +61,7 @@ const Style = ({ attributes, id }) => {
 			${Slider(props)}
 			${Magazine(props)}
 			${Accordion(props)}
+			${Ticker(props)}
 			${Filter(props)}
 		`.replace(/\s+/g, ' ')
 	}} />

@@ -1,4 +1,4 @@
-import { __, sprintf } from '@wordpress/i18n';
+import { __ } from '@wordpress/i18n';
 
 import { gridIcon, masonryIcon, sliderIcon, tickerIcon } from '../../utils/icons';
 import { gutenbergTabIcon, templateTabIcon, shortcodeTabIcon, pageBuilderTabIcon, postSectionDemoIcon, allPostsDemoIcon } from './icons';
@@ -10,47 +10,16 @@ import proThumbnail from '../../assets/image/thumbnail-pro.png';
 
 const slug = 'advanced-post-block';
 
-export const bfcmBannerInfo = {
-	pluginName: 'Advanced Post Block',
-	slug,
-	brandName: 'ADVANCED POST BLOCK',
-	logo,
-	badgeText: __('Save 45%', 'advanced-post-block'),
-	heading: __('Black Friday Sale: Upgrade to Advanced Post Block Pro', 'advanced-post-block'),
-	description: __('Get 45% off on Advanced Post Block Pro this Black Friday!<br />Adds precision filtering, layout enhancements, and deeper content control.', 'advanced-post-block'),
-	features: [
-		__('Premium Templates', 'advanced-post-block'),
-		__('Timeline & Grid 1 Layouts', 'advanced-post-block'),
-		__('Query Presets & Deeper Filtering', 'advanced-post-block'),
-		__('Infinite Scroll', 'advanced-post-block')
-	],
-	ctaText: __('Unlock PRO Features →', 'advanced-post-block'),
-	ctaUrl: `https://bplugins.com/products/${slug}/pricing/?utm_source=admin&utm_medium=dashboard&utm_campaign=bfcm2026`,
-	endDate: '2026-12-07T23:59:59Z',
-	colors: {
-		brandBg: 'linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%)',
-		brandBorder: '#bfdbfe',
-		brandColor: '#1e40af',
-		badgeBg: '#ffedd5',
-		badgeColor: '#ea580c',
-		buttonBg: '#2563eb',
-		buttonColor: '#ffffff'
-	}
-};
-
 export const dashboardInfo = (info) => {
 	const {
 		version,
 		isPremium,
-		isBFCMDismissed = false,
-		dismissNonce = '',
 		adminUrl = '',
 		deleteDataOnUninstall = false,
 		uninstallNonce = '',
-		currentUser = null,
-		dealEndTime = 0,
-		dealUrl = '',
-		dealOffText = ''
+		googleFonts = false,
+		googleFontsNonce = '',
+		currentUser = null
 	} = info;
 
 	const proSuffix = isPremium ? ' Pro' : '';
@@ -62,30 +31,9 @@ export const dashboardInfo = (info) => {
 		slug,
 		version,
 		isPremium,
-		isBFCMDismissed,
-		dismissNonce,
 		adminUrl,
 		currentUser,
 		displayOurPlugins: true,
-		// The end of the sale and the sale page come from PHP (APB\Admin\Deal), so every promotion ends together and leads to the same page
-		bfcmBanner: {
-			...bfcmBannerInfo,
-			...(dealEndTime ? { endDate: new Date(dealEndTime).toISOString() } : {}),
-			...(dealUrl ? { ctaUrl: dealUrl, ctaNewTab: false } : {}),
-			// "45%" or "up to 60%", from APB\Admin\Deal
-			...(dealOffText ? {
-				badgeText: sprintf(
-					/* translators: %s: The discount, e.g. "45%" or "up to 60%". */
-					__('Save %s', 'advanced-post-block'),
-					dealOffText
-				),
-				description: sprintf(
-					/* translators: %s: The discount, e.g. "45%" or "up to 60%". */
-					__('Get %s off on Advanced Post Block Pro this Black Friday!<br />Adds precision filtering, layout enhancements, and deeper content control.', 'advanced-post-block'),
-					dealOffText
-				)
-			} : {})
-		},
 		media: {
 			logo,
 			thumbnail,
@@ -107,6 +55,8 @@ export const dashboardInfo = (info) => {
 		},
 		deleteDataOnUninstall,
 		uninstallNonce,
+		googleFonts,
+		googleFontsNonce,
 		startButton: {
 			label: __('Start Now', 'advanced-post-block'),
 			url: `${adminUrl}post-new.php?post_type=apb`
@@ -230,8 +180,8 @@ export const welcomeInfo = (adminUrl) => ({
 	},
 	changelogs: [
 		{
-			version: '2.6.1 - 4 Dec 2026',
-			type: 'new',
+			version: '2.6.1 - 5 Dec 2026',
+			type: 'security',
 			list: [
 				'<strong>Privacy:</strong> Template Library: It no longer contacts the template server until an administrator clicks <strong>Connect</strong>, and an administrator can disconnect it again. Its requests no longer include your site URL, and nothing is requested when the editor loads.',
 				'<strong>Privacy:</strong> Title Typography: No Google font is loaded by default. The title uses your theme\'s font until you choose one.',
@@ -239,7 +189,18 @@ export const welcomeInfo = (adminUrl) => ({
 				'<strong>Improvement:</strong> Plugin Colors: The color panel only holds what the free plugin does - the eight colors. Ready-made palettes, saved palettes, and custom colors are part of the separate Pro plugin.',
 				'<strong>Improvement:</strong> Template Library: Pro templates are listed with a link to the Pro plugin, and their content is no longer sent to the editor.',
 				'<strong>Improvement:</strong> Admin Dashboard: Removed the license screen, which belongs to the Pro plugin.',
-				'<strong>Security:</strong> Template Library: Favorites are always saved to the plugin\'s own option.'
+				'<strong>Security:</strong> Template Library: Favorites are always saved to the plugin\'s own option.',
+				'<strong>Privacy:</strong> Google Fonts: A font chosen in the Typography settings loads from Google only after an administrator turns on <strong>Load Google Fonts</strong> in Help & Demos > Settings. It is off by default. If your site already uses a Google font, turn it on to keep that font.',
+				'<strong>Privacy:</strong> Demos: Each demo opens on the demo site in a new tab instead of loading in a frame inside the dashboard.',
+				'<strong>Improvement:</strong> Usage tracking opt-in: The opt-in screen opens only right after the plugin is activated on its own, not after a bulk activation or on a later visit.',
+				'<strong>Improvement:</strong> While Advanced Post Block Pro is active, the free plugin pauses itself and never deactivates Pro.',
+				'<strong>Improvement:</strong> Admin Menu: The Advanced Posts menu moved below the core content menus.',
+				'<strong>Update:</strong> Libraries: Swiper 14.5.0, react-responsive-masonry 2.9.0 and jQuery Easy Ticker 3.5.0. Each now loads only on pages that use its layout, so pages without a slider, news ticker, masonry or ticker load about 140 KB less.',
+				'<strong>Security:</strong> Shortcode: <code>[apb id=...]</code> now shows only the plugin\'s own shortcode posts, and only their Advanced Posts block, never the content of other posts or pages.',
+				'<strong>Security:</strong> Post View Count: A view is counted only from the post\'s own page, once per visitor per post per day, and at most 120 a minute per post, so views can no longer be inflated by scripted requests.',
+				'<strong>Security:</strong> Style values saved in the block (such as the slider height, pagination gap, and accordion colors and width) are checked before they reach the page\'s CSS.',
+				'<strong>Privacy:</strong> Usage tracking opt-in: The opt-in screen shows the plugin icon and the Freemius logo from files bundled with the plugin, so opening it contacts no other server.',
+				'<strong>Improvement:</strong> Removed the Black Friday notice, its link on the Plugins screen, and the sale page.'
 			]
 		},
 		{
@@ -481,6 +442,8 @@ export const welcomeInfo = (adminUrl) => ({
 export const demoInfo = {
 	allInOneLabel: __('See All Demos', 'advanced-post-block'),
 	allInOneLink: 'https://apb.bplugins.com/all-demos-in-one-place/',
+	// Each demo opens on the demo site in a new tab; the dashboard itself loads nothing from it.
+	openInNewTab: true,
 	demos: [
 		{
 			icon: gridIcon,
@@ -787,73 +750,6 @@ export const pricingInfo = {
 		selected: 3, // choose from licenses item
 	}
 }
-
-// Sale page (the "Black Friday" submenu). Dates, discount and coupon come from PHP (APB\Admin\Deal).
-export const dealPageInfo = (info) => {
-	const { version, endTime = 0, discount = 0, upTo = 0, coupon = '', dashboardUrl = '' } = info;
-	const { media, freemius } = dashboardInfo({ version });
-	const utm = 'utm_source=admin&utm_medium=deal-page&utm_campaign=bfcm2026';
-
-	const endDate = new Date(endTime).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
-
-	return {
-		name: 'Advanced Post Block',
-		version,
-		media,
-		freemius,
-		deal: {
-			endTime,
-			discount,
-			upTo,
-			coupon,
-			label: __('Black Friday · Cyber Monday', 'advanced-post-block'),
-			licenses: pricingInfo.licenses,
-			featured: 'unlimited',
-			hero: {
-				description: __('You are on the free version. Upgrade at our lowest price of the year and unlock premium layouts, the full template catalog, query presets and infinite scroll.', 'advanced-post-block')
-			},
-			spotlight: {
-				licenses: 1,
-				cycle: 'lifetime',
-				tag: __('Best Value Deal', 'advanced-post-block'),
-				items: [
-					{
-						title: __('Grid 1 and Timeline layouts', 'advanced-post-block'),
-						description: __('Premium layouts with full timeline customization', 'advanced-post-block')
-					},
-					{
-						title: __('Full Pro template catalog', 'advanced-post-block'),
-						description: __('Every Pro design inside the built-in Template Library', 'advanced-post-block')
-					},
-					{
-						title: __('Query presets', 'advanced-post-block'),
-						description: __('Popular, Random, Sticky, Most Comments and Related', 'advanced-post-block')
-					},
-					{
-						title: __('Custom taxonomy and search filters', 'advanced-post-block'),
-						description: __('Plus extra order-by options for any query', 'advanced-post-block')
-					},
-					{
-						title: __('Infinite Scroll', 'advanced-post-block'),
-						description: __('With a trigger offset, spinner and loading label', 'advanced-post-block')
-					},
-					{
-						title: __('Four extra accordion themes', 'advanced-post-block'),
-						description: __('Multiple open panels and hover animations', 'advanced-post-block')
-					}
-				]
-			},
-			pricingUrl: `https://bplugins.com/products/${slug}/pricing/?${utm}`,
-			supportUrl: 'https://bplugins.com/support/',
-			dashboardUrl,
-			terms: sprintf(
-				/* translators: %s: Last day of the sale. */
-				__('Sale ends %s. Prices are in USD.', 'advanced-post-block'),
-				endDate
-			)
-		}
-	};
-};
 
 export const settingsInfo = {
 	ajaxAction: 'apbSaveUninstallOption',

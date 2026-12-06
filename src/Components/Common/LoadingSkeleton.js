@@ -1,5 +1,7 @@
 import { __ } from '@wordpress/i18n';
 
+import { isValidCSS } from '../../../../bpl-tools/utils/getCSS';
+
 import { prefix } from '../../utils/data';
 
 const SkeletonArticle = () => <article className={`${prefix}Post`}>
@@ -53,7 +55,7 @@ const LoadingSkeleton = ({ attributes }) => {
 
 	return <div className={`${prefix}LoadingPlaceholder`}>
 		{layout === 'slider' ? <>
-			<style>{`.${prefix}SliderSkeleton article { min-height: ${sliderHeight}; }`}</style>
+			<style>{`.${prefix}SliderSkeleton article { ${isValidCSS('min-height', sliderHeight)} }`}</style>
 			<div className={`${prefix}SliderSkeleton`}>
 				<div className='swiper-wrapper'>
 					{renderSkeletons(Math.max(1, colD))}

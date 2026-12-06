@@ -16,7 +16,9 @@ const Ticker = ({ posts, attributes, id }) => {
 
 	return <div className={`${prefix}TickerPosts`}>
 		<div>
-			{posts.map(post => <SubLayout key={post.id} {...{ post, attributes }} />)}
+			{posts.map(post => <div key={post.id} className={`${prefix}TickerItem`}>
+				<SubLayout {...{ post, attributes }} />
+			</div>)}
 		</div>
 	</div>
 }

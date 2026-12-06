@@ -1,7 +1,8 @@
 import { __ } from '@wordpress/i18n';
 import { PanelBody, PanelRow } from '@wordpress/components';
 
-import { Label, ColorControl, BtnGroup, Typography, HelpTooltip } from '../../../../../../bpl-tools/Components';
+import { Label, ColorControl, BtnGroup, HelpTooltip } from '../../../../../../bpl-tools/Components';
+import Typography from '../../Typography';
 import { SpaceControl } from '../../../../../../bpl-tools/Components/Deprecated';
 
 import { aligns } from '../../../../utils/options';

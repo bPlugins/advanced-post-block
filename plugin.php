@@ -17,8 +17,27 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; }
 
-if ( function_exists( 'apb_fs' ) ) {
-	apb_fs()->set_basename( true, __FILE__ );
+/*
+ * Advanced Post Block Pro contains everything this plugin does. While Pro is active this plugin
+ * stays idle, so the block and its settings are never loaded twice. It never deactivates Pro, or
+ * itself: the administrator decides which plugin to keep.
+ */
+require_once __DIR__ . '/includes/pro-active.php';
+
+if ( function_exists( 'apb_fs' ) || apb_is_pro_active() ) {
+	add_action(
+		'admin_notices',
+		static function () {
+			global $pagenow;
+			if ( 'plugins.php' !== $pagenow || ! current_user_can( 'activate_plugins' ) ) {
+				return;
+			}
+			printf(
+				'<div class="notice notice-info"><p>%s</p></div>',
+				esc_html__( 'Advanced Post Block Pro is active, so the free Advanced Post Block plugin is paused. Pro includes everything it does, so you can deactivate the free plugin.', 'advanced-post-block' )
+			);
+		}
+	);
 } else {
 	define( 'APB_VERSION', ( defined( 'WP_DEBUG' ) && WP_DEBUG ) ? time() : '2.6.1' );
 	define( 'APB_DIR_URL', plugin_dir_url( __FILE__ ) );
@@ -27,7 +46,6 @@ if ( function_exists( 'apb_fs' ) ) {
 
 	require_once APB_DIR_PATH . 'includes/fs-lite.php';
 	require_once APB_DIR_PATH . 'includes/admin/CPT.php';
-	require_once APB_DIR_PATH . 'includes/admin/Deal.php';
 	require_once APB_DIR_PATH . 'includes/Posts.php';
 	require_once APB_DIR_PATH . 'includes/Tracker.php';
 	require_once APB_DIR_PATH . 'includes/Ajax.php';
@@ -60,67 +78,6 @@ if ( function_exists( 'apb_fs' ) ) {
 				add_action( 'enqueue_block_assets', [ $this, 'enqueueBlockAssets' ] );
 
 				add_filter( 'plugin_action_links', [ $this, 'pluginActionLinks' ], 10, 2 );
-				add_action( 'wp_ajax_apb_dismiss_bfcm_banner', [ $this, 'ajaxDismissBFCM' ] );
-			}
-
-			/**
-			 * Checks whether the current user has dismissed the BFCM promotion in wp_options.
-			 *
-			 * @param int $user_id User ID; 0 means the current user.
-			 * @return bool
-			 */
-			public static function isBFCMPromotionDismissed( $user_id = 0 ) {
-				if ( ! $user_id ) {
-					$user_id = get_current_user_id();
-				}
-				if ( ! $user_id ) {
-					return false;
-				}
-				$options   = get_option( APB_OPTIONS_KEY, [] );
-				$dismissed = isset( $options['bfcm_2026_dismissed'] ) && is_array( $options['bfcm_2026_dismissed'] )
-					? $options['bfcm_2026_dismissed']
-					: [];
-				return in_array( (int) $user_id, array_map( 'intval', $dismissed ), true );
-			}
-
-			/**
-			 * Records the user dismissal inside the apb_options array in wp_options.
-			 *
-			 * @param int $user_id User ID; 0 means the current user.
-			 * @return bool
-			 */
-			public static function dismissBFCMPromotion( $user_id = 0 ) {
-				if ( ! $user_id ) {
-					$user_id = get_current_user_id();
-				}
-				if ( ! $user_id ) {
-					return false;
-				}
-				$options   = get_option( APB_OPTIONS_KEY, [] );
-				if ( ! is_array( $options ) ) {
-					$options = [];
-				}
-				$dismissed = isset( $options['bfcm_2026_dismissed'] ) && is_array( $options['bfcm_2026_dismissed'] )
-					? array_map( 'intval', $options['bfcm_2026_dismissed'] )
-					: [];
-				$user_id = (int) $user_id;
-				if ( ! in_array( $user_id, $dismissed, true ) ) {
-					$dismissed[] = $user_id;
-					$options['bfcm_2026_dismissed'] = array_values( array_unique( $dismissed ) );
-					update_option( APB_OPTIONS_KEY, $options );
-				}
-				return true;
-			}
-
-			/**
-			 * Handles AJAX request to dismiss the BFCM promotional banner.
-			 *
-			 * @return void
-			 */
-			public function ajaxDismissBFCM() {
-				check_ajax_referer( 'apb_dismiss_bfcm', 'nonce' );
-				self::dismissBFCMPromotion();
-				wp_send_json_success();
 			}
 
 			/**
@@ -135,19 +92,6 @@ if ( function_exists( 'apb_fs' ) ) {
 					$helpDemosLink = admin_url( 'edit.php?post_type=apb&page=advanced-post-block#/welcome' );
 
 					$links['help-and-demos'] = sprintf( '<a href="%s" style="%s">%s</a>', $helpDemosLink, 'color:#FF7A00;font-weight:bold', __( 'Help & Demos', 'advanced-post-block' ) );
-
-					if ( \APB\Admin\Deal::isActive() ) {
-						$links['bfcm-deal'] = sprintf(
-							'<a href="%s" style="%s">%s</a>',
-							esc_url( \APB\Admin\Deal::url() ),
-							'color: #dc2626; font-weight: 700;',
-							sprintf(
-								/* translators: %s: The discount, e.g. "45%" or "up to 60%". */
-								__( 'Get Pro Now and Save %s in this BFCM!', 'advanced-post-block' ),
-								\APB\Admin\Deal::offText()
-							)
-						);
-					}
 				}
 
 				return $links;
@@ -159,12 +103,21 @@ if ( function_exists( 'apb_fs' ) ) {
 			 * @return void
 			 */
 			public function onInit() {
+				self::registerLibraries();
 				register_block_type( __DIR__ . '/build' );
 
 				// Core registers the block.json script translations without a path, which
 				// only resolves against WP_LANG_DIR - point them at the bundled JSON files.
 				wp_set_script_translations( 'ap-block-posts-editor-script', 'advanced-post-block', APB_DIR_PATH . 'languages' );
 				wp_set_script_translations( 'ap-block-posts-view-script', 'advanced-post-block', APB_DIR_PATH . 'languages' );
+
+				// A font chosen in the block's Typography settings loads from Google Fonts only after an
+				// administrator turned that on (Help & Demos > Settings). Until then the scripts never add
+				// the Google Fonts link and nothing is requested from Google.
+				if ( \APB\Options::googleFonts() ) {
+					wp_add_inline_script( 'ap-block-posts-editor-script', 'window.apbGoogleFonts = true;', 'before' );
+					wp_add_inline_script( 'ap-block-posts-view-script', 'window.apbGoogleFonts = true;', 'before' );
+				}
 
 				// Titles, excerpts and meta text have no colour of their own and use the theme's. Once an
 				// administrator saves a palette they follow it too. Not before: a var()
@@ -260,8 +213,38 @@ if ( function_exists( 'apb_fs' ) ) {
 			 * @return void
 			 */
 			public function enqueueBlockAssets() {
-				wp_register_script( 'easyTicker', APB_DIR_URL . 'public/js/easy-ticker.min.js', [ 'jquery' ], '3.2.1', true );
-				wp_set_script_translations( 'easyTicker', 'advanced-post-block', APB_DIR_PATH . 'languages' );
+				self::registerLibraries();
+			}
+
+			/**
+			 * Registers the layout libraries. Each is its own file, loaded on the frontend only when a
+			 * block uses its layout (see render.php); the editor loads them all (see block.json).
+			 *
+			 * @return void
+			 */
+			public static function registerLibraries() {
+				if ( wp_script_is( 'easyTicker', 'registered' ) ) {
+					return;
+				}
+
+				// Ticker layout: jQuery Easy Ticker, https://github.com/vaakash/jquery-easy-ticker.
+				wp_register_script( 'easyTicker', APB_DIR_URL . 'public/js/easy-ticker.min.js', [ 'jquery' ], '3.5.0', true );
+
+				// Slider and News Ticker layouts: Swiper, https://github.com/nolimits4web/swiper.
+				wp_register_script( 'apb-swiper', APB_DIR_URL . 'public/js/swiper-bundle.min.js', [], '14.5.0', true );
+				wp_register_style( 'apb-swiper', APB_DIR_URL . 'public/css/swiper-bundle.min.css', [], '14.5.0' );
+
+				// Masonry layout: react-responsive-masonry, https://github.com/cedricdelpoux/react-responsive-masonry.
+				// Its browser build reads prop types from a global PropTypes, which WordPress doesn't load.
+				// It only uses them to describe its props, so a no-op stand-in (what prop-types itself
+				// ships for production) is set for the moment the file runs, then removed.
+				wp_register_script( 'apb-masonry', APB_DIR_URL . 'public/js/react-responsive-masonry.min.js', [ 'react' ], '2.9.0', true );
+				wp_add_inline_script(
+					'apb-masonry',
+					'window.apbPropTypesStandIn=!window.PropTypes;if(window.apbPropTypesStandIn){var apbNoop=function(){};apbNoop.isRequired=apbNoop;var apbOf=function(){return apbNoop;};window.PropTypes={any:apbNoop,array:apbNoop,bigint:apbNoop,bool:apbNoop,func:apbNoop,number:apbNoop,object:apbNoop,string:apbNoop,symbol:apbNoop,node:apbNoop,element:apbNoop,elementType:apbNoop,arrayOf:apbOf,instanceOf:apbOf,objectOf:apbOf,oneOf:apbOf,oneOfType:apbOf,shape:apbOf,exact:apbOf,checkPropTypes:apbNoop,resetWarningCache:apbNoop};}',
+					'before'
+				);
+				wp_add_inline_script( 'apb-masonry', 'if(window.apbPropTypesStandIn){delete window.PropTypes;}delete window.apbPropTypesStandIn;', 'after' );
 			}
 
 			/**
@@ -280,17 +263,14 @@ if ( function_exists( 'apb_fs' ) ) {
 							[
 								'version' => APB_VERSION,
 								'isPremium' => false, // This is the free plugin; Pro is a separate plugin.
-								'isBFCMDismissed' => self::isBFCMPromotionDismissed(),
-								'dismissNonce' => wp_create_nonce( 'apb_dismiss_bfcm' ),
-								'dealEndTime' => \APB\Admin\Deal::endTime() * 1000,
-								'dealUrl' => \APB\Admin\Deal::url(),
-								'dealOffText' => \APB\Admin\Deal::offText(),
 								'adminUrl' => admin_url(),
 								'currentUser' => [
 									'name' => wp_get_current_user()->display_name,
 								],
 								'deleteDataOnUninstall' => (bool) \APB\Options::getOptions()['delete_data_on_uninstall'],
 								'uninstallNonce' => wp_create_nonce( 'apbSaveUninstallOption' ),
+								'googleFonts' => \APB\Options::googleFonts(),
+								'googleFontsNonce' => wp_create_nonce( 'apbSaveGoogleFonts' ),
 							]
 						)
 					);

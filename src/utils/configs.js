@@ -72,16 +72,14 @@ export const setSliderHeight = (id) => {
 	});
 }
 
-export const tickerConfig = (attributes) => {
-	const { rowGap } = attributes;
-
+// The gap between items is CSS (see Style/Layouts/Ticker.js), so the ticker counts it in its height.
+export const tickerConfig = () => {
 	return {
 		direction: 'up',
 		easing: 'swing',
 		speed: 'slow',
 		interval: 2000,
 		height: 'auto',
-		gap: rowGap,
 		visible: 3,
 		mousePause: true
 	}

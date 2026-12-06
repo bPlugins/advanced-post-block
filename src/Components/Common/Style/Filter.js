@@ -2,6 +2,7 @@ import { isValidCSS, getColorsCSS, getSpaceCSS, getBorderCSS, getTypoCSS } from 
 
 import { getFilter } from '../../../utils/filter';
 import { defaultColors, withDefaultColors, withBorderColor } from '../../../utils/colors';
+import { googleFontLink } from '../../../utils/functions';
 
 const Filter = ({ attributes, mainSl, prefix }) => {
 	const { enabled, alignment, styles } = getFilter(attributes);
@@ -32,7 +33,7 @@ const Filter = ({ attributes, mainSl, prefix }) => {
 	const justify = { left: 'flex-start', center: 'center', right: 'flex-end' }[alignment] || 'flex-start';
 
 	return `
-		${getTypoCSS('', typo)?.googleFontLink}
+		${googleFontLink(typo)}
 		${getTypoCSS(textSl, typo)?.styles}
 
 		${layoutSl}{

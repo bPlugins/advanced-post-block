@@ -22,7 +22,7 @@ const Pagination = ({ attributes, loadMoreSl }) => {
 
 		@media only screen and (max-width: 640px) {
 			${loadMoreSl}{
-				gap: calc( ${paginationSpacing} / 2 );
+				${isValidCSS('gap', paginationSpacing ? `calc( ${paginationSpacing} / 2 )` : '')}
 			}
 			${loadMoreSl} .loadMoreBtn{
 				font-size: 12px;

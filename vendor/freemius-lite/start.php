@@ -50,15 +50,10 @@ if ( ! class_exists( 'BPluginsFSLite' ) ) {
 			deactivate_plugins( plugin_basename( $this->plugin_file ) );
 		}
 
-		public function set_basename( bool $is_premium, string $file ): void {
-			if ( ! function_exists( 'is_plugin_active' ) ) {
-				require_once ABSPATH . 'wp-admin/includes/plugin.php';
-			}
-			$b = basename( $file );
-			$s = $this->config->slug ?? '';
-			if ( is_plugin_active( "$s/$b" ) )     { deactivate_plugins( "$s/$b" ); }
-			if ( is_plugin_active( "$s-pro/$b" ) ) { deactivate_plugins( "$s-pro/$b" ); }
-		}
+		// Kept for the premium plugin, which calls it when it finds this SDK already loaded. It
+		// deliberately does nothing: a free plugin never deactivates another plugin. The free plugin
+		// stays idle while its premium version is active instead.
+		public function set_basename( bool $is_premium, string $file ): void {}
 	}
 }
 

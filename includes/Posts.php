@@ -370,13 +370,13 @@ class Posts {
 			'tablet' => 2,
 			'mobile' => 1,
 		];
-		$sliderHeight = $attributes['sliderHeight'] ?? '350px';
+		$sliderHeight = Functions::cssLength( $attributes['sliderHeight'] ?? '350px', '350px' );
 		$sliderIsPage = $attributes['sliderIsPage'] ?? true;
 		$sliderIsPrevNext = $attributes['sliderIsPrevNext'] ?? true;
 		$tickerVisible = $attributes['tickerVisible'] ?? 3;
 		$accordion = $attributes['accordion'] ?? [];
 		$accordionTheme = ! empty( $accordion['theme'] ) ? $accordion['theme'] : 'classic';
-		$accordionMaxWidth = ! empty( $accordion['maxWidth'] ) ? $accordion['maxWidth']['desktop'] : '';
+		$accordionMaxWidth = Functions::cssLength( $accordion['maxWidth']['desktop'] ?? '' );
 
 		$colD = $columns['desktop'];
 		$colT = $columns['tablet'];

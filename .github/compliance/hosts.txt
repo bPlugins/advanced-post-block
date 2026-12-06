@@ -18,3 +18,4 @@ reactrouter.com       # React Router error message text
 fb.me                 # prop-types error message text
 bit.ly                # Immer error message text
 dashboard.freemius.com  # Pro: "recover your license" link on the Activation page
+swiperjs.com          # Licence header inside the bundled Swiper files (public/js, public/css)

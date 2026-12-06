@@ -18,6 +18,7 @@ module.exports = {
 		wp: 'readonly',
 		jQuery: 'readonly',
 		Swiper: 'readonly',
+		ReactResponsiveMasonry: 'readonly',
 		wpApiSettings: 'readonly',
 		apbpricingurl: 'readonly',
 		apbtemplatenonce: 'readonly',

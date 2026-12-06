@@ -18,7 +18,7 @@
 		"i18n-mo": "wp i18n make-mo languages/",
 		"i18n": "npm run i18n-pot && npm run i18n-json && npm run i18n-mo",
 		"plugin-zip": "wp-scripts plugin-zip",
-		"zip": "zip -r advanced-post-block.zip build includes languages public vendor index.php plugin.php readme.txt uninstall.php",
+		"zip": "zip -r advanced-post-block.zip babel.config.js build includes languages public src vendor index.php package.json plugin.php readme.txt uninstall.php webpack.config.js",
 		"copy-zip": "cp advanced-post-block.zip /Volumes/ExternalSSD/downloads/",
 		"bundle": "gulp clean && npm run clean:cache && npm run lint && npm run build && npm run i18n && find . -name '.DS_Store' -delete && npm run zip && npm run copy-zip",
 		"push:testing": "bash bin/push-testing.sh",
@@ -27,9 +27,7 @@
 	},
 	"dependencies": {
 		"immer": "^10.1.1",
-		"react-responsive-masonry": "^2.3.0",
-		"react-router-dom": "^7.8.0",
-		"swiper": "^11.1.14"
+		"react-router-dom": "^7.8.0"
 	},
 	"devDependencies": {
 		"@playwright/test": "^1.59.1",

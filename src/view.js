@@ -1,5 +1,4 @@
 import { createRoot } from 'react-dom';
-import 'swiper/css/bundle';
 
 import './style.scss';
 import APBPosts from './Components/Frontend/APBPosts';
