@@ -43,6 +43,26 @@ class Functions {
 	}
 
 	/**
+	 * A CSS length such as 350px, 2.5rem or 80%, or the fallback. Block attributes reach CSS through
+	 * this, so a saved value can never add declarations or rules to the page.
+	 *
+	 * @param mixed  $value    The saved value.
+	 * @param string $fallback What to use when the value is not a plain length.
+	 * @return string
+	 */
+	public static function cssLength( $value, $fallback = '' ) {
+		if ( is_int( $value ) || is_float( $value ) ) {
+			$value = $value . 'px';
+		}
+
+		if ( is_string( $value ) && preg_match( '/^(?:\d+(?:\.\d+)?|\.\d+)(?:px|em|rem|%|vh|vw|vmin|vmax|ch|ex)$/D', trim( $value ) ) ) {
+			return trim( $value );
+		}
+
+		return $fallback;
+	}
+
+	/**
 	 * Filters an array to include only numeric values (IDs).
 	 *
 	 * @param array $array The array to filter.

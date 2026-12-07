@@ -12,295 +12,73 @@ License URI: http://www.gnu.org/licenses/gpl-3.0.html
 Advanced Post Block lets you add dynamic post grids, lists, sliders, and tickers. Filter content by category, tag, author, or custom post type.
 
 == Description ==
-**​The Ultimate Gutenberg Block to Display Posts, Pages, and Custom Content Beautifully**
-
+**The Gutenberg block to display posts, pages, and custom post types beautifully**
 
 [**Advanced Post Block**](https://bplugins.com/products/advanced-post-block/) | [**Documentation**](https://bplugins.com/docs/advanced-post-block/) | [**Pricing**](https://bplugins.com/products/advanced-post-block/pricing/) | [**Support**](https://bplugins.com/support/) | [**Demo**](https://bplugins.com/products/advanced-post-block/#demos)
 
-[**Advanced Post Block**](https://bplugins.com/products/advanced-post-block/) is a Gutenberg blocks plugin for displaying posts, pages, and custom post types in WordPress with advanced query controls, filtering, and multiple layout options.
-
-It supports grid, list, masonry, slider, ticker, accordion, and news-style layouts, allowing you to create dynamic post displays for blogs, magazines, and content-heavy websites. The plugin includes flexible query parameters such as category, tag, author, keyword search, and custom taxonomy filtering, along with query presets for faster setup.
-
-Recent additions include AJAX-based post loading, pagination, load more, and infinite scroll, enabling seamless content browsing without page reloads. It also supports post view tracking and sorting by popularity, helping highlight trending or most-viewed content.
-
-The latest version adds a frontend filter that lets visitors narrow the posts by category or tag, date ranges such as the last 30 days, a color panel that sets the colors of every block at once, and badges such as **Featured** and **New** on the posts that earn them.
-
-A built-in Template Library lets you skip the setup entirely - import ready-made, professionally designed post layouts in one click straight from the editor toolbar, with search, category and Free/Pro filters, live previews, and a favorites tab to keep the layouts you use most within reach.
-
-You can control the visibility and structure of post elements, including featured images, titles, metadata, excerpts, and read more links. Built for performance and responsiveness, the plugin integrates directly with the WordPress block editor to create structured, customizable content layouts without coding.
+Advanced Post Block shows your posts, pages, and custom post types in grids, lists, masonry, sliders, tickers, accordions, and magazine layouts. Pick the posts with flexible query controls, style every part of each post, and let visitors filter, page through, or load more posts without a page reload. It works in the block editor, needs no code, and also works anywhere through a shortcode.
 
 https://youtube.com/watch?v=pVgYL0n-oD4
 
-
-### Layout Options
-
-Choose from various display styles:
-
-- **Grid:** Arrange posts in a column-based format.
-
-- **Masonry:** Automatically position posts in a staggered, flowing layout.
-
-- **Slider:** Create carousel-style post sections.
-
-- **Ticker:** Show content as a scrolling headline list.
-
-- **News Ticker:** Run headlines through a compact bar with its own label ribbon - ideal for breaking news and announcements.
-
-- **Accordion:** Display posts as collapsible panels that expand on click - perfect for FAQs, documentation, and long lists.
-
-- **Magazine 1:** Pair a large hero post with a scrollable sidebar list of secondary posts - the classic editorial front page.
-
-- **Magazine 2:** Stack a full-width hero post above a responsive grid of the remaining posts.
-
-Each layout includes sub-layouts such as Title Meta, Left or Right Image, Overlay Content, and Overlay Half Content.
-
-
-### Filtering and Query Controls
-
-Easily select and organize the content you want to display:
-
-- Display standard posts, pages, or any custom post type.
-
-- Filter by categories, tags, or authors.
-
-- Control post order and offset.
-
-- Include or exclude exact posts, found by title or ID.
-
-- Show only posts from a date range, such as the last 30 days or between two dates.
-
-- Let visitors filter the posts by category or tag on the page, without a reload.
-
-- Split long lists across pages with pagination or prev/next navigation.
-
-
-### Design Customization
-
-Fine-tune the look and feel of your content listings:
-
-- Show or hide featured images, and choose whether they link to the post.
-
-- Customize post titles, excerpts, and read more links.
-
-- Display post metadata such as date, author, and categories, with control over visibility and styling.
-
-- Set eight colors once in the **Advanced Post Block Colors** panel, and every block follows them.
-
-- Mark sticky and recent posts with **Featured** and **New** badges.
-
-
-### Responsive and Performance-Focused
-
-All layouts are optimized for mobile and desktop devices. The plugin is built to load efficiently and minimize impact on performance.
-
-
-### Key Features – Free Version
-
-Everything you need to build a professional and modern content display:
-
-- **Template Library:** Import ready-made post layouts in one click from the editor toolbar, with search (title, category, keyword), category and Free/Pro filters with live counts, live scrolling previews, and a Favorites tab to save the layouts you use most.
-
-- **Core Layouts:** Choose from professional Grid, Masonry, Slider, Ticker and News Ticker views.
-
-- **Accordion Layout:** Display posts as collapsible panels with **Classic** and **Card Stack** themes, single open mode, expand icon controls, and header styling.
-
-- **Magazine 1 Layout:** Front-page editorial look - a large hero post beside a scrollable sidebar list, with its own sidebar list layout and a responsive hero min-height.
-
-- **Magazine 2 Layout:** A full-width hero post above a responsive grid of the remaining posts, with its own grid sub-layout and a responsive hero min-height.
-
-- **Flexible Sub-layouts:** Optimize displays with Default, Left/Right Image, Overlay Content, **Overlay Half Content**, and Title-Meta layouts.
-
-- **Slider Options:** Customize the slider layout with loop, touch move, autoplay, speed, effect, pagination and navigation with the customization and styling.
-
-- **Dynamic Post Query:** Advanced filtering by post type (posts, pages, or any custom post type), posts per page, categories, **tags**, authors, taxonomy relation (AND/OR), and post order.
-
-- **Post Precision:** Use **Post Offset** to skip the first "N" posts, target exact content with **Include Posts** and **Exclude Posts** (search by title or enter IDs), or **Exclude Sticky Posts** from any query.
-
-- **Date Range:** Show only posts from **Any Time**, **In the Last…** days, weeks, months, or years, or a **Custom Range**.
-
-- **Frontend Filter:** Let visitors filter the posts by category or tag without a page reload, with an "All" choice, a label, hide empty terms, chosen terms only, a result count, a Clear button, custom "no results" text, and full styling.
-
-- **Pagination & AJAX:** Numbered **Pagination**, prev/next **Navigation**, and a **Load More** button with a custom label - with **Limit Number of Pages**, alignment, colors, active/hover colors, padding, spacing, and back-to-top on page change.
-
-- **Element Visibility:** Full control to show or hide thumbnails, titles, metadata, excerpts, and read more buttons.
-
-- **Sortable Elements:** Drag and drop to rearrange the Post Title, Metadata, and Excerpt inside each post.
-
-- **Feature Image Settings:** Pick the **image size**, set a **fallback image**, toggle link, set dimensions (Width/Height), adjust image fitting (Cover/Contain), apply a normal or hover **grayscale** filter, and animate the corner radius on hover.
-
-- **Title Control:** Customize post title with enable link, select tag, **word/character limit**, typography, alignment, colors, and margin.
-
-- **Flexible Metadata:** Show or hide the post author (with an optional **author link**), date (with a **“Time Ago”** display), categories with position, **reading time** with a custom label, comment counts, and the **post view count** - with a custom **separator**, typography, different colors and margin.
-
-- **Meta Separator Color:** Give the character between meta items its own color.
-
-- **Category Badge Styling:** Set the typography, padding, border radius and margin of the category badge.
-
-- **Post Badges:** Show **Featured** on sticky posts and **New** on recent posts, on the image or above the title, with your own labels, number of days, colors, typography, padding, radius, and position.
-
-- **Dynamic Excerpt:** Display excerpt from post excerpt or content with limit, alignment, typography, colors, and margin.
-
-- **Customized Read More:** Show Read More button with custom label and icon with link tab and style for alignment, typography, padding, colors, borders, shadows and hover animation.
-
-- **Plugin Colors:** Set eight colors (Primary, Secondary, On Primary, Heading, Text, Muted, Surface, and Border) in the **Advanced Post Block Colors** panel. Every block color you have not changed follows them, and color pickers get a **Palette** tab.
-
-- **Interactive Container Design:** Alignment, backgrounds, borders, and shadows with padding support for article blocks and content areas.
-
-- **Shortcode Support:** Seamlessly display post blocks anywhere on your site using shortcodes.
-
-- **Responsive Ready:** Fully optimized for a perfect experience on mobile, tablet, and desktop devices.
-
-- **Developer Friendly:** Built with clean code following the best WordPress developmental standards.
-
-
-### Pro Version – Unlock Premium Power
-[**Advanced Post Block Pro**](https://bplugins.com/products/advanced-post-block/pricing/) adds precision filtering, layout enhancements, and deeper content control for high-performing websites.
-
-**What’s Included in Pro:**
-
-- **Premium Templates:** Unlock the full Template Library - import Pro-only, professionally designed post layouts in one click.
-
-- **Exclusive Layouts:** Unlock the **Grid 1** and **Timeline** layouts, plus the **List Left/Right Even-Odd** and **Overlay Content Box** sub-layouts.
-
-- **Timeline Layout:** Lay posts out as a dated sequence, **Vertical** or **Horizontal**, with control over max width, orientation, line width, dot style, dot position and dot size, a date shown **Inline**, in the **Gutter** or on a **Badge**, and **Year/Month** grouping.
-
-- **Accordion Pro:** Unlock the **With Thumbnail**, **Numbered FAQ**, **Split Panel**, and **Minimal Lines** themes, multiple open panels, custom animation speed, 12 extra indicator icon sets, and Lift/Zoom hover animations.
-
-- **Ticker Options:** Set the ticker direction, speed, interval, height, visible post count, and pause on mouse hover.
-
-- **News Ticker Options:** Set the news ticker label, theme, type, direction, speed, animation, and pause on mouse hover.
-
-- **Query Presets:** Instant query configurations for **Popular**, **Random**, **Sticky**, **Most Comments**, **Related Posts**, and more.
-
-- **Deeper Filtering:** Filter by **Custom Taxonomies**, run a **Search Query**, and order by **Post ID**, **Name (Slug)**, **Comment Count**, or **Include Posts** order.
-
-- **Post Precision:** **Exclude the current post** from any query.
-
-- **Frontend Filter Pro:** Filter on any taxonomy as Pills, a Dropdown, Checkboxes, or a Searchable Dropdown, with multiple choices and post counts. Place the filters above the posts or in a sidebar, apply them instantly or with a button, add Search, Sort, Author, and Month filters and active filter chips, and **Keep Filters in the URL** so visitors can share a filtered view.
-
-- **Date Range Pro:** **Today**, **This Week**, **This Month**, and **This Year**, and filtering by the **Last Modified Date**.
-
-- **More Load More Types:** **Infinite Scroll** with a trigger offset, spinner and loading label.
-
-- **Feature Image:** Lazy load images and apply the **Scale Up** hover animation.
-
-- **Title Ellipsis:** Append a trailing ellipsis to titles trimmed by the word/character limit.
-
-- **Excerpt Control:** Pull the excerpt from the **Yoast SEO**, **Rank Math**, or **All in One SEO** meta description, and toggle its trailing ellipsis.
-
-- **Advanced Read More:** 14 extra arrow icons, an icon gap and left/right icon position, an **Auto/Bottom** button position, and a pulse hover animation.
-
-- **Metadata Customization:** Set the gap between meta items, drag-and-drop reorder them, and set the meta alignment.
-
-- **Meta Author:** Set a custom author icon.
-
-- **Meta Date:** Preset or custom date formats and a custom date icon.
-
-- **Meta Category:** Top Left, Top Right and Bottom Right on-image positions, plus a custom category icon.
-
-- **Custom Taxonomies:** Show custom taxonomy terms in the meta row, each with its own custom icon.
-
-- **Meta Reading Time:** Show the reading time **with seconds**, and replace the default reading time icon with your own.
-
-- **Meta Comment Icon:** Replace the default comment icon with your own.
-
-- **Post View Count:** Replace the default view count icon with your own.
-
-- **Color Palettes:** 17 **Ready-made Palettes** that all pass WCAG AA contrast, **My Palettes** to save your own (up to 20), and up to 30 named **Custom Colors**.
-
-- **Badges Pro:** **Updated**, **Popular**, and **Hot** badges, **Custom Badges** such as "Sponsored" on chosen posts or terms, **Ribbon** and **Sticker** shapes, icons, and colors for each badge.
-
-- **Custom Query Hook:** Leverage the **`apb_query`** filter for deep developer-level control.
-
-
-### How to Use – Step-by-Step Setup
-
-Getting started is fast and beginner-friendly.
+### Layouts
+
+- **Grid:** Posts in columns.
+- **Masonry:** A staggered, flowing layout.
+- **Slider:** A carousel of posts.
+- **Ticker:** A scrolling list of headlines.
+- **News Ticker:** Headlines in a compact bar with a label, for breaking news.
+- **Accordion:** Collapsible panels, with **Classic** and **Card Stack** themes.
+- **Magazine 1:** A large hero post beside a scrollable list.
+- **Magazine 2:** A full-width hero post above a grid.
+
+Each layout has sub-layouts: Default, Left or Right Image, Overlay Content, Overlay Half Content, and Title Meta.
+
+### Key Features
+
+- **Template Library:** Import ready-made layouts in one click from the editor toolbar, with search, category and Free/Pro filters, live previews, and Favorites. Connect it once to load the layouts.
+- **Query:** Posts, pages, or any custom post type; posts per page; categories, tags, and authors with AND/OR; order and offset; include or exclude posts by title or ID; exclude sticky posts.
+- **Date Range:** Any time, the last N days, weeks, months, or years, or a custom range.
+- **Frontend Filter:** Visitors filter by category or tag without a reload, with an "All" choice, result count, Clear button, and full styling.
+- **Pagination:** Numbered pages, prev/next, or a Load More button, with a page limit and full styling.
+- **Element Control:** Show, hide, and drag to reorder the image, title, metadata, excerpt, and Read More.
+- **Featured Image:** Image size, fallback image, link, width, height, fit, grayscale, and hover radius.
+- **Title and Excerpt:** Tag, link, word or character limit, typography, colors, and spacing.
+- **Metadata:** Author (with link), date or "time ago", categories, reading time, comments, and view count, with a separator and its own colors.
+- **Post Badges:** **Featured** on sticky posts and **New** on recent posts, with your own labels and styles.
+- **Read More:** Label, icon, typography, colors, borders, shadow, and hover animation.
+- **Plugin Colors:** Set eight colors once in the **Advanced Post Block Colors** panel and every block follows them.
+- **Slider Options:** Loop, touch, autoplay, speed, effect, pagination, and arrows.
+- **Container Design:** Backgrounds, borders, shadows, and padding for posts and content.
+- **Shortcode:** Show any saved block with `[apb id="..."]`.
+- **Responsive:** Separate settings for desktop, tablet, and mobile.
+
+### Pro Features
+
+[**Advanced Post Block Pro**](https://bplugins.com/products/advanced-post-block/pricing/) is a separate plugin that adds:
+
+- **Layouts:** **Grid 1** and **Timeline**, plus the **List Left/Right Even-Odd** and **Overlay Content Box** sub-layouts.
+- **Templates:** Pro layouts in the Template Library.
+- **Accordion:** Four more themes, multiple open panels, and more icons and animations.
+- **Ticker and News Ticker:** Direction, speed, interval, height, visible posts, label, theme, and animation.
+- **Query:** Presets (Popular, Random, Related, and more), custom taxonomies, search, more order options, and excluding the current post.
+- **Frontend Filter:** Any taxonomy as pills, dropdowns, or checkboxes, search, sort, author, and month filters, a sidebar, and shareable filter URLs.
+- **More:** Infinite scroll, lazy loading, SEO plugin excerpts, custom meta icons and date formats, taxonomy terms in the meta row, ready-made and saved color palettes, more badges, and the `apb_query` filter.
+
+### How to Use
 
 https://youtube.com/watch?v=milYZrqLJsE
 
-You can set up your first post grid in just a few clicks.
+1. Install and activate **Advanced Post Block**.
+2. Open a post or page in the block editor and click **+**.
+3. Add the **Advanced Post Block** block.
+4. Choose a layout and the posts to show, then style it in the block settings.
+5. Save and publish.
 
+Did you like this plugin, or have a feature request? [Share your feedback](mailto:support@bplugins.com).
 
-**Step-by-Step Setup:**
+### Other plugins by bPlugins
 
-- Install and activate the **Advanced Post Block** plugin.
-
-- Open a post or page in the Gutenberg editor.
-
-- Click the + icon.
-
-- Find the block called **Advanced Post Block** under the **"Advanced Post Block"** category.
-
-- Choose your layout style, post type, and configure display settings.
-
-- Save and publish.
-
-- That’s it!
-
-
-**Gutenberg Block Support**
-Using the Block Editor? You’re covered.
-
-- Easily find the **Advanced Post Block** in the Gutenberg block library.
-
-- Drag and drop to add dynamic post lists to any page or post.
-
-- Customize layout and design using the right-hand block settings panel.
-
-
-[**Live Demo**](https://bplugins.com/products/advanced-post-block/#demos) | [**Upgrade to Pro**](https://bplugins.com/products/advanced-post-block/pricing/)
-
-
-### User Feedback
-
-#### ⭐⭐⭐⭐⭐ [Excellent Plugin](https://wordpress.org/support/topic/excellent-plugin-8873/)
-
-❛❛***Amazing plugin, with now option to showcase pages instead of posts as well. Just perfect!***❜❜
-
-***-[sophibee](https://profiles.wordpress.org/sophibee/)***
-
-
-#### ⭐⭐⭐⭐⭐ [It does what I need it to do very well](https://wordpress.org/support/topic/it-does-what-i-need-it-to-do-very-well/)
-
-❛❛***This plugin works good, has many options and sounds like more to come. What I like best is the support. Nothing better then a quick reply and they were able help out too! Looking forward to much more style control maybe in a future update.***❜❜
-
-***-[eMBurr](https://profiles.wordpress.org/emburr/)***
-
-
-#### ⭐⭐⭐⭐⭐ [Great Job!](https://wordpress.org/support/topic/great-job-1273/)
-
-❛❛***I love the layout! Makes things fast and easy.***❜❜
-
-***-[Tori Chambers](https://profiles.wordpress.org/torichambers/)***
-
-
-#### ⭐⭐⭐⭐⭐ [Wonderful plugin, exceptional support](https://wordpress.org/support/topic/wonderful-plugin-exceptional-support/)
-
-❛❛***I’ll be completely honest, the level of support offered by the plugin creator is exceptional! This is the best plugin for your blog posts arrangement, it makes your blog look wonderful and well-organized.***❜❜
-
-***-[husainghasra](https://profiles.wordpress.org/husainghasra/)***
-
-
-#### - Did you like this plugin? Dislike it? Have a feature request? [Please share your feedback with us](mailto:support@bplugins.com 'Send feedback')
-
-
-### Check out the Parent Plugin of this plugin-
-
-[**B Blocks**](https://bblockswp.com) – A blocks collection and page building tool for Gutenberg.
-
-
-### Check out our other WordPress Plugins-
-
-[**Html5 Video Player**](https://bplugins.com/products/html5-video-player/) – Display videos as single and playlist in multiple skins.
-
-[**PDF Poster**](https://bplugins.com/products/pdf-poster/) – Display/Embed PDF files with different styles.
-
-[**Html5 Audio Player**](https://bplugins.com/products/html5-audio-player/) – Listen audios with awesome visuals.
-
-[**StreamCast**](https://bplugins.com/products/streamcast-radio-player/) – Customizable radio player with different skins.
-
-[**3D Viewer**](https://bplugins.com/products/3d-viewer/) – Embed 3D models and 3D products with interaction.
+[**B Blocks**](https://bblockswp.com), [**Html5 Video Player**](https://bplugins.com/products/html5-video-player/), [**PDF Poster**](https://bplugins.com/products/pdf-poster/), [**Html5 Audio Player**](https://bplugins.com/products/html5-audio-player/), [**StreamCast**](https://bplugins.com/products/streamcast-radio-player/), and [**3D Viewer**](https://bplugins.com/products/3d-viewer/).
 
 
 == Installation ==
@@ -330,6 +108,10 @@ Yes! All the custom posts that come to your site. You just need to select that c
 = I have a custom post type, but it's not showing up for selection! =
 
 It's possible that your custom post type is not supported by the REST API. You can add REST API support for your custom content types by following the steps outlined in this article: [Adding REST API Support for Custom Content Types](https://developer.wordpress.org/rest-api/extending-the-rest-api/adding-rest-api-support-for-custom-content-types).
+
+= How are post views counted, and is any personal data stored? =
+
+When someone opens a single post, their browser tells your site once, and the view is added to the post. Each visitor counts once per post per day, and one post can gain at most 120 views a minute. To recognize a returning visitor, the plugin keeps a one-way hash of their IP address and browser for one day, plus a cookie in their browser for one day; the IP address itself is never stored, and nothing is sent to any other server.
 
 = What is available post queries? =
 
@@ -380,7 +162,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == Changelog ==
 
-= 2.6.1 - 4 Dec 2026 =
+= 2.6.1 - 5 Dec 2026 =
 * **Privacy:** Template Library: It no longer contacts the template server until an administrator clicks **Connect**, and an administrator can disconnect it again. Its requests no longer include your site URL, and nothing is requested when the editor loads.
 * **Privacy:** Title Typography: No Google font is loaded by default. The title uses your theme's font until you choose one.
 * **Privacy:** Admin Dashboard: The plugin's logo and preview images are bundled with the plugin, and the dashboard no longer loads a web font, so opening it contacts no other server.
@@ -388,7 +170,18 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * **Improvement:** Template Library: Pro templates are listed with a link to the Pro plugin, and their content is no longer sent to the editor.
 * **Improvement:** Admin Dashboard: Removed the license screen, which belongs to the Pro plugin.
 * **Security:** Template Library: Favorites are always saved to the plugin's own option.
-* **Improvement:** Readme: Every external service the plugin can connect to is now documented, and a broken license link is fixed.
+* **Privacy:** Google Fonts: A font chosen in the Typography settings loads from Google only after an administrator turns on **Load Google Fonts** in Help & Demos > Settings. It is off by default. If your site already uses a Google font, turn it on to keep that font.
+* **Privacy:** Demos: Each demo opens on the demo site in a new tab instead of loading in a frame inside the dashboard.
+* **Improvement:** Usage tracking opt-in: The opt-in screen opens only right after the plugin is activated on its own, not after a bulk activation or on a later visit.
+* **Improvement:** While Advanced Post Block Pro is active, the free plugin pauses itself and never deactivates Pro.
+* **Improvement:** Admin Menu: The Advanced Posts menu moved below the core content menus.
+* **Update:** Libraries: Swiper 14.5.0, react-responsive-masonry 2.9.0 and jQuery Easy Ticker 3.5.0. Each now loads only on pages that use its layout, so pages without a slider, news ticker, masonry or ticker load about 140 KB less.
+* **Security:** Shortcode: `[apb id=...]` now shows only the plugin's own shortcode posts, and only their Advanced Posts block, never the content of other posts or pages.
+* **Security:** Post View Count: A view is counted only from the post's own page, once per visitor per post per day, and at most 120 a minute per post, so views can no longer be inflated by scripted requests.
+* **Security:** Style values saved in the block (such as the slider height, pagination gap, and accordion colors and width) are checked before they reach the page's CSS.
+* **Privacy:** Usage tracking opt-in: The opt-in screen shows the plugin icon and the Freemius logo from files bundled with the plugin, so opening it contacts no other server.
+* **Improvement:** Removed the Black Friday notice, its link on the Plugins screen, and the sale page.
+* **Improvement:** Readme: Every external service the plugin can connect to is now documented, the description is shorter so WordPress.org shows the whole of it, and a broken license link is fixed.
 
 = 2.6.0 - 2 Dec 2026 =
 * **New:** Plugin Colors: Set eight colors in the new **Advanced Post Block Colors** panel (Primary, Secondary, On Primary, Heading, Text, Muted, Surface, and Border), and every block color you have not changed follows them. Color pickers get a **Palette** tab. Existing blocks keep their colors until you click **Save colors**.
@@ -801,8 +594,20 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == Source Code ==
 
-You can find the source code, report bugs, and contribute to the development of this plugin on our GitHub repository:
-[**Advanced Post Block on GitHub**](https://github.com/bPlugins/advanced-post-block)
+The JavaScript and CSS in the `build` folder are compiled. Their human-readable source ships with the plugin in the `src` folder, together with `package.json`, `webpack.config.js` and `babel.config.js`, and is also public on GitHub:
+
+* **Plugin:** [github.com/bPlugins/advanced-post-block](https://github.com/bPlugins/advanced-post-block). The `main` branch is the source of the latest release.
+* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [2.0.0](https://github.com/bPlugins/bpl-tools/tree/v2.0.0)
+* **Usage-tracking opt-in (`vendor/freemius-lite`):** [github.com/bPlugins/freemius-lite-sdk](https://github.com/bPlugins/freemius-lite-sdk)
+
+To build it yourself, with Node.js 18 or later:
+
+1. Put the `advanced-post-block` and `bpl-tools` folders side by side in the same parent folder.
+2. In `bpl-tools`, run `npm install --legacy-peer-deps`.
+3. In `advanced-post-block`, run `npm install`, then `npm run build`.
+4. The compiled files are written to `build`.
+
+You can also report bugs and contribute on GitHub.
 
 
 == External services ==
@@ -813,7 +618,7 @@ This plugin can connect to the services below. Each one is contacted only after 
 Loads ready-made layouts into the Template Library in the block editor. It is off by default: nothing is requested from the server until an administrator opens the Template Library and clicks **Connect**. An administrator can disconnect it again from the bottom of the library's sidebar.
 
 * **When:** Only after an administrator connected it, and only when someone opens the Template Library, browses or searches it.
-* **Data sent:** The plugin slug and version, the template type (patterns or pages), category, search keywords, and page number. Your site URL is not sent. Template thumbnails load from the same server in your browser.
+* **Data sent:** The plugin slug and version, the template type (patterns or pages), category, search keywords, and page number. Your site URL is not sent. Template thumbnails load from the same server in your browser without a referrer, so the server sees your IP address and browser but not your site address.
 * **Usage reporting (separate opt-in):** If you also allowed usage tracking, importing a template or adding or removing a favorite sends the event name, the template ID, and the plugin slug. Nothing is reported if you did not opt in.
 * **Terms of service:** https://bplugins.com/terms-of-service/
 * **Privacy policy:** https://bplugins.com/privacy-policy/
@@ -827,15 +632,15 @@ Optional and off by default. After activation the plugin shows an opt-in screen;
 * **Privacy policy:** https://bplugins.com/privacy-policy/ and https://freemius.com/privacy/
 
 = Google Fonts (fonts.googleapis.com and fonts.gstatic.com) =
-Used only for a block that has a Google font chosen in its Typography settings, by you or by a template you imported from the Template Library. No font is loaded by default.
+Off by default. Fonts load from Google only after an administrator turns on **Load Google Fonts** in **Advanced Posts > Help & Demos > Settings**, and only for a block that has a font chosen in its Typography settings, by you or by a template you imported from the Template Library. While it is off, nothing is requested from Google and a chosen font shows only if your theme or the visitor's device has it.
 
-* **When:** When a page that shows such a block is opened, in the editor and on your site.
+* **When:** Only while Load Google Fonts is on, when a page that shows such a block is opened, in the editor and on your site.
 * **Data sent:** The browser of the person viewing the page requests the font from Google, which receives the font name, their IP address, and their browser details.
 * **Terms of service:** https://developers.google.com/fonts/terms
 * **Privacy policy:** https://policies.google.com/privacy
 
 = bPlugins product API (api.bplugins.com) =
-Loads the current plans and prices of Advanced Post Block Pro for the plugin's own **Pricing**, **Feature Comparison**, and sale pages.
+Loads the current plans and prices of Advanced Post Block Pro for the plugin's own **Pricing** and **Feature Comparison** pages.
 
 * **When:** Only when an administrator opens one of those pages.
 * **Data sent:** The product ID. The request is made by your browser, so the server also receives your IP address and the address of your site as the origin of the request.
@@ -843,18 +648,18 @@ Loads the current plans and prices of Advanced Post Block Pro for the plugin's o
 * **Privacy policy:** https://bplugins.com/privacy-policy/
 
 = Freemius checkout (checkout.freemius.com) =
-Processes the purchase when you buy the Pro plugin from the Pricing or sale page.
+Processes the purchase when you buy the Pro plugin. The buy buttons on the **Pricing** and **Feature Comparison** pages open the checkout in a new browser tab. The plugin loads no Freemius script for this.
 
 * **When:** Only when you click a buy button.
-* **Data sent:** The plan you chose, and what you type into the checkout (such as your name, email address, and payment details), which goes directly to Freemius.
+* **Data sent:** The plan, number of sites, and billing cycle you chose, and what you type into the checkout (such as your name, email address, and payment details), which goes directly to Freemius. Your browser opens the checkout, so Freemius also receives your IP address and browser details.
 * **Terms of service:** https://freemius.com/terms/
 * **Privacy policy:** https://freemius.com/privacy/
 
-= Demo previews (apb.bplugins.com) =
-The **Demos** page of the plugin's dashboard lists demo layouts. A demo is loaded from the demo site only when you open it.
+= Demo site (apb.bplugins.com) =
+The **Demos** page of the plugin's dashboard links to demo layouts. The page itself loads nothing from the demo site; a demo opens on the demo site in a new browser tab.
 
 * **When:** Only when you click a demo.
-* **Data sent:** Your browser loads the demo page in a frame, so the demo site receives your IP address and browser details. Nothing from your site is sent.
+* **Data sent:** Your browser opens the demo page in a new tab, so the demo site receives your IP address and browser details. Nothing from your site is sent.
 * **Terms of service:** https://bplugins.com/terms-of-service/
 * **Privacy policy:** https://bplugins.com/privacy-policy/
 
@@ -881,19 +686,22 @@ This plugin bundles the following third-party JavaScript/PHP libraries.
 * **Source:** https://github.com/vaakash/jquery-easy-ticker
 * **GitHub:** https://github.com/vaakash/jquery-easy-ticker
 * **License:** MIT – [https://github.com/vaakash/jquery-easy-ticker/blob/master/LICENSE](https://github.com/vaakash/jquery-easy-ticker/blob/master/LICENSE)
-* **Purpose:** Provides smooth vertical scrolling for the News Ticker layout.
+* **Version and file:** 3.5.0, `public/js/easy-ticker.min.js` (the official build from the project's `dist` folder; readable source in its `src` folder).
+* **Purpose:** Scrolls the posts in the Ticker layout. Loaded only on pages with a Ticker layout.
 
 = Swiper =
 * **Source:** https://swiperjs.com/
 * **GitHub:** https://github.com/nolimits4web/swiper
 * **License:** MIT – [https://github.com/nolimits4web/swiper/blob/master/LICENSE](https://github.com/nolimits4web/swiper/blob/master/LICENSE)
-* **Purpose:** Modern touch slider used for Slider and News Ticker components.
+* **Version and files:** 14.5.0, `public/js/swiper-bundle.min.js` and `public/css/swiper-bundle.min.css` (the official bundle from the `swiper` npm package, which also ships the readable `swiper-bundle.js`).
+* **Purpose:** Touch slider for the Slider and News Ticker layouts. Loaded only on pages with one of those layouts.
 
 = react-responsive-masonry =
 * **Source:** https://github.com/cedricdelpoux/react-responsive-masonry
 * **GitHub:** https://github.com/cedricdelpoux/react-responsive-masonry
 * **License:** MIT – [https://github.com/cedricdelpoux/react-responsive-masonry/blob/master/LICENCE.md](https://github.com/cedricdelpoux/react-responsive-masonry/blob/master/LICENCE.md)
-* **Purpose:** Handles responsive masonry layouts for post displays.
+* **Version and file:** 2.9.0, `public/js/react-responsive-masonry.min.js` (the official browser build from the package's `umd` folder, which also ships the readable `react-responsive-masonry.js`).
+* **Purpose:** Arranges the posts in the Masonry layout. Loaded only on pages with a Masonry layout.
 
 = Freemius Lite SDK =
 * **Source:** [https://bplugins.com/](https://bplugins.com/)

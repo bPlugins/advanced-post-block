@@ -1,0 +1,156 @@
+$primaryColor: #146EF5;
+$secondaryColor: #ff7a00;
+$titleColor: #070127;
+$contentColor: #485781;
+
+$prefix: 'apb';
+
+.#{$prefix}NotFound {
+	color: red;
+	text-align: center;
+	font-size: 20px;
+}
+
+// Posts
+.wp-block-ap-block-posts {
+	>.#{$prefix}TickerPosts {
+		display: none;
+		visibility: hidden;
+		height: 0px;
+		overflow: hidden;
+	}
+}
+
+.bPlPanelBody {
+	.link {
+		font-weight: 500;
+		text-decoration: none;
+		color: $primaryColor;
+		cursor: pointer;
+	}
+}
+
+.apbLayoutSelector {
+	width: 100%;
+	background: #fff;
+	padding: 24px;
+	border-radius: 12px;
+	box-shadow: 0 1px 5px rgba(0, 0, 0, 0.2);
+
+	h2 {
+		font-size: 22px;
+		font-weight: 500;
+		text-align: center;
+		color: $titleColor;
+		margin: 0px 0 25px 0;
+	}
+
+	.apbLayouts {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		flex-wrap: wrap;
+		gap: 20px;
+
+		.apbLayout {
+			min-width: 220px;
+			max-width: 350px;
+			min-height: 120px;
+			position: relative;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			gap: 16px;
+			padding: 16px;
+			border: 1px solid #E2E8F0;
+			border-radius: 8px;
+			cursor: pointer;
+
+			.proBadge {
+				display: none;
+			}
+
+			svg {
+				width: 60px;
+				height: 60px;
+				fill: $contentColor;
+			}
+
+			.label {
+				color: $titleColor;
+				font-size: 18px;
+				font-weight: 600;
+			}
+
+			&:hover {
+				box-shadow: 0 0 0 3px #E2E8F01a;
+			}
+		}
+	}
+
+	p {
+		font-size: 16px;
+		font-weight: 500;
+		text-align: center;
+		color: #485781;
+		margin: 16px 0 0 0;
+	}
+
+	.proLayoutsNotice {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 16px;
+		color: $secondaryColor;
+		background: #fff7ed;
+		padding: 16px;
+		border: 2px solid $secondaryColor;
+		border-radius: 16px;
+		margin-top: 16px;
+
+		svg {
+			width: 28px;
+			height: 28px;
+			fill: currentColor;
+		}
+
+		p {
+			color: inherit;
+			font-size: 16px;
+			font-weight: 600;
+			margin: 0;
+		}
+
+		a {
+			color: inherit;
+			font-weight: 700;
+			text-decoration: underline;
+		}
+	}
+}
+
+// Accordion indicator-icon picker preview (inspector)
+.apbAccIndicatorPreview {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+
+	svg {
+		width: 16px;
+		height: 16px;
+		fill: currentColor;
+	}
+}
+
+// Posts Query > Date Range: "In the last" number and unit share the row.
+.apbDateLast {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 8px;
+
+	.components-base-control,
+	.components-base-control__field {
+		margin-bottom: 0;
+	}
+}

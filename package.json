@@ -1,0 +1,52 @@
+{
+	"name": "advanced-post-block",
+	"version": "1.0.0",
+	"description": "Display posts in a beautiful way.",
+	"author": "Wasek Bellah",
+	"license": "GPL-3.0-or-later",
+	"main": "build/index.js",
+	"scripts": {
+		"lint": "eslint src",
+		"lint:css": "wp-scripts lint-style",
+		"lint:js": "wp-scripts lint-js",
+		"format": "wp-scripts format",
+		"start": "wp-scripts start --webpack-copy-php",
+		"build": "wp-scripts build --webpack-copy-php",
+		"clean:cache": "rm -rf node_modules/.cache/babel-loader languages/advanced-post-block-js.pot",
+		"i18n-pot": "node ../bpl-tools/i18n/normalize-js-pot.js advanced-post-block && wp i18n make-pot . languages/advanced-post-block.pot --exclude=\"src\" --merge=languages/advanced-post-block-js.pot && cp ./languages/advanced-post-block.pot ./languages/advanced-post-block-en_US.po",
+		"i18n-json": "wp i18n make-json languages/ --no-purge",
+		"i18n-mo": "wp i18n make-mo languages/",
+		"i18n": "npm run i18n-pot && npm run i18n-json && npm run i18n-mo",
+		"plugin-zip": "wp-scripts plugin-zip",
+		"zip": "zip -r advanced-post-block.zip babel.config.js build includes languages public src vendor index.php package.json plugin.php readme.txt uninstall.php webpack.config.js",
+		"copy-zip": "cp advanced-post-block.zip /Volumes/ExternalSSD/downloads/",
+		"bundle": "gulp clean && npm run clean:cache && npm run lint && npm run build && npm run i18n && find . -name '.DS_Store' -delete && npm run zip && npm run copy-zip",
+		"push:testing": "bash bin/push-testing.sh",
+		"release": "bash bin/release.sh",
+		"ship": "bash ../bpl-tools/bin/source-ref.sh check && npm run bundle && bash ../bpl-tools/bin/source-ref.sh stamp && git add -A build languages readme.txt .bpl-tools-ref && (git diff --cached --quiet || git commit -m \"Build $(grep -m1 \"Version:\" plugin.php | sed -E \"s/.*Version: *//\" | tr -d \"\\r \")\") && git push origin development && npm run push:testing"
+	},
+	"dependencies": {
+		"immer": "^10.1.1",
+		"react-router-dom": "^7.8.0"
+	},
+	"devDependencies": {
+		"@playwright/test": "^1.59.1",
+		"@wordpress/babel-plugin-makepot": "^6.53.0",
+		"@wordpress/blob": "^4.36.0",
+		"@wordpress/block-editor": "^14.21.0",
+		"@wordpress/blocks": "^13.10.0",
+		"@wordpress/components": "^33.0.0",
+		"@wordpress/compose": "^7.26.0",
+		"@wordpress/data": "^10.26.0",
+		"@wordpress/date": "^5.36.0",
+		"@wordpress/i18n": "^5.26.0",
+		"@wordpress/scripts": "^27.9.0",
+		"@wp-playground/cli": "^3.1.18",
+		"del": "^8.0.0",
+		"dotenv": "^17.2.3",
+		"eslint-webpack-plugin": "^4.2.0",
+		"gulp": "^5.0.1",
+		"gulp-freemius-deploy": "^1.0.11",
+		"gulp-zip": "^6.1.0"
+	}
+}

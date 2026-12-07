@@ -384,16 +384,25 @@ if (!class_exists('FreemiusLiteAdmin')) {
 
 		/* ----- redirect ----- */
 
+		/*
+		 * The opt-in screen opens once, on the first admin page after the plugin was activated on its
+		 * own. Never after a bulk or network activation, an activation by WP-CLI, or an update, and
+		 * never a second time.
+		 */
 		public function maybe_redirect(): void
 		{
-			if (!current_user_can('activate_plugins')) {
+			$key = "{$this->prefix}-activation-redirect";
+			if (!get_transient($key)) {
 				return;
 			}
+			delete_transient($key);
+
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only reads the flag core adds after a bulk activation.
+			if (isset($_GET['activate-multi']) || wp_doing_ajax() || is_network_admin() || !current_user_can('activate_plugins')) {
+				return;
+			}
+			// The opt-in screen was already shown.
 			if (get_option("{$this->prefix}-redirect", false)) {
-				return;
-			}
-			$uri = isset($_SERVER['REQUEST_URI']) ? esc_url_raw(wp_unslash($_SERVER['REQUEST_URI'])) : '';
-			if (false !== strpos($uri, 'post.php') || false !== strpos($uri, 'post-new.php')) {
 				return;
 			}
 			update_option("{$this->prefix}-redirect", true, true);
@@ -426,6 +435,11 @@ if (!class_exists('FreemiusLiteAdmin')) {
 
 		public function on_activate(): void
 		{
+			// Lets maybe_redirect() open the opt-in screen on the next admin page. Not for WP-CLI.
+			if (!(defined('WP_CLI') && WP_CLI)) {
+				set_transient("{$this->prefix}-activation-redirect", 1, 5 * MINUTE_IN_SECONDS);
+			}
+
 			// Double-guard: no remote calls without explicit consent.
 			if (!$this->has_opted_in()) {
 				return;
@@ -585,9 +599,30 @@ if (!class_exists('FreemiusLiteAdmin')) {
 				'user_first_name' => $u->user_firstname,
 				'user_last_name' => $u->user_lastname,
 				'plugin_name' => $this->plugin_name,
+				// Images shown on the opt-in screen. Both are files in the plugin, so opening the screen makes no outside request.
+				'plugin_icon' => $this->plugin_icon(),
+				'connect_logo' => plugins_url('assets/connect.svg', dirname(__DIR__) . '/start.php'),
 				'data' => $pd,
 				'site' => $site,
 			];
+		}
+
+		/**
+		 * URL of the plugin's icon, from the plugin's own files: the 'icon' config value, else the first
+		 * icon file found in the plugin. Empty when there is none.
+		 */
+		private function plugin_icon(): string
+		{
+			if (!empty($this->config->icon)) {
+				return (string) $this->config->icon;
+			}
+			$dir = plugin_dir_path($this->plugin_file);
+			foreach (['public/images/icon-128x128.png', 'public/images/icon-256x256.png', 'assets/images/icon-128x128.png', 'assets/icon-128x128.png'] as $file) {
+				if (file_exists($dir . $file)) {
+					return plugins_url($file, $this->plugin_file);
+				}
+			}
+			return '';
 		}
 
 		/* ----- consent & tracking checks ----- */

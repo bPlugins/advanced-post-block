@@ -1,0 +1,18 @@
+$primaryColor: #146EF5;
+
+// Colours the stylesheet sets itself. Each follows the Global Colors palette once an administrator
+// saves one and is today's colour until then. The block's own colour options are in src/utils/colors.js.
+// $primaryColor stays a plain colour for Sass colour functions (editor UI only).
+$primary: var(--apb-color-primary, #{$primaryColor});
+$secondary: var(--apb-color-secondary, #{darken($primaryColor, 10%)});
+$onPrimary: var(--apb-color-on-primary, #fff);
+$lineColor: var(--apb-color-border, #e6e8ee);
+$loadingColor1: var(--apb-color-surface, #e1f3ff);
+$loadingColor2: var(--apb-color-border, #ebeeff);
+$loadingColor3: var(--apb-color-border, #bbdefb);
+
+$prefix: 'apb';
+
+// Breakpoints
+$tablet: 1024px;
+$mobile: 640px;

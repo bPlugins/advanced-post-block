@@ -25,7 +25,6 @@ class CPT {
 	public function __construct() {
 		add_action( 'admin_menu', [ $this, 'adminMenu' ] );
 		add_action( 'admin_enqueue_scripts', [ $this, 'adminEnqueueScripts' ] );
-		add_action( 'admin_notices', [ $this, 'renderBFCMBannerNotice' ] );
 		add_action( 'init', [ $this, 'onInit' ] );
 		add_shortcode( 'apb', [ $this, 'onAddShortcode' ] );
 		add_filter( 'manage_apb_posts_columns', [ $this, 'manageAPBPostsColumns' ], 10 );
@@ -91,7 +90,8 @@ class CPT {
 				'show_in_rest'			=> true,
 				'publicly_queryable'	=> false,
 				'exclude_from_search'	=> true,
-				'menu_position'			=> 14,
+				// Below the core content menus (Posts 5, Media 10, Pages 20, Comments 25), above Appearance (60).
+				'menu_position'			=> 58,
 				'menu_icon'				=> 'data:image/svg+xml;base64,' . base64_encode( $menuIcon ),
 				'has_archive'			=> false,
 				'hierarchical'			=> false,
@@ -118,7 +118,8 @@ class CPT {
 		}
 		$post = get_post( $post_id );
 
-		if ( ! $post ) {
+		// Only the plugin's own shortcode posts: never another post type's content.
+		if ( ! $post || $this->post_type !== $post->post_type ) {
 			return '';
 		}
 
@@ -131,7 +132,7 @@ class CPT {
 				return $this->displayContent( $post );
 
 			case 'private':
-				if ( current_user_can( 'read_private_posts' ) ) {
+				if ( current_user_can( 'read_post', $post_id ) ) {
 					return $this->displayContent( $post );
 				}
 				return '';
@@ -150,18 +151,24 @@ class CPT {
 	}
 
 	/**
-	 * Parses and renders the first block of the post content.
+	 * Renders the Advanced Posts block of a shortcode post, and nothing else from its content.
 	 *
 	 * @param \WP_Post $post The post object.
 	 * @return string Rendered block content.
 	 */
 	public function displayContent( $post ) {
-		$blocks = parse_blocks( $post->post_content );
+		foreach ( parse_blocks( $post->post_content ) as $block ) {
+			if ( 'ap-block/posts' !== $block['blockName'] ) {
+				continue;
+			}
 
-		global $allowedposttags;
-		$allowed_html = wp_parse_args( [ 'style' => [] ], $allowedposttags );
+			global $allowedposttags;
+			$allowed_html = wp_parse_args( [ 'style' => [] ], $allowedposttags );
 
-		return wp_kses( render_block( $blocks[0] ), $allowed_html );
+			return wp_kses( render_block( $block ), $allowed_html );
+		}
+
+		return '';
 	}
 
 	/**
@@ -205,87 +212,6 @@ class CPT {
 			return true;
 		}
 		return $use;
-	}
-
-	/**
-	 * Renders the BFCM promotional banner on the CPT list table screen (edit.php?post_type=apb).
-	 *
-	 * @return void
-	 */
-	public function renderBFCMBannerNotice() {
-		$screen = get_current_screen();
-		if ( ! $screen || 'apb' !== $screen->post_type || 'edit' !== $screen->base ) {
-			return;
-		}
-
-		if ( ! Deal::isActive() ) {
-			return;
-		}
-
-		if ( class_exists( '\APBPlugin' ) && \APBPlugin::isBFCMPromotionDismissed() ) {
-			return;
-		}
-
-		$nonce = wp_create_nonce( 'apb_dismiss_bfcm' );
-		?>
-		<div class="bPlBFCMBanner apb-cpt-bfcm-banner" id="apbBFCMBanner" data-nonce="<?php echo esc_attr( $nonce ); ?>" style="margin: 16px 20px 16px 0;">
-			<div class="bPlBFCMBrand" style="background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border-right: 1px solid #bfdbfe;">
-				<img src="<?php echo esc_url( APB_DIR_URL . 'public/images/icon-256x256.png' ); ?>" alt="ADVANCED POST BLOCK" class="bPlBFCMBrandLogo" />
-				<span class="bPlBFCMBrandTitle" style="color: #1e40af;">ADVANCED POST BLOCK</span>
-			</div>
-			<div class="bPlBFCMContent">
-				<div class="bPlBFCMHeadingRow">
-					<h3 class="bPlBFCMHeading"><?php esc_html_e( 'Black Friday Sale: Upgrade to Advanced Post Block Pro', 'advanced-post-block' ); ?></h3>
-					<span class="bPlBFCMBadge">
-						<?php
-						/* translators: %s: The discount, e.g. "45%" or "up to 60%". */
-						echo esc_html( sprintf( __( 'Save %s', 'advanced-post-block' ), Deal::offText() ) );
-						?>
-					</span>
-				</div>
-				<p class="bPlBFCMDescription">
-					<?php
-					/* translators: %s: The discount, e.g. "45%" or "up to 60%". */
-					echo wp_kses( sprintf( __( 'Get %s off on Advanced Post Block Pro this Black Friday!<br />Adds precision filtering, layout enhancements, and deeper content control.', 'advanced-post-block' ), esc_html( Deal::offText() ) ), [ 'br' => [] ] );
-					?>
-				</p>
-				<ul class="bPlBFCMFeatures">
-					<li class="bPlBFCMFeatureItem">
-						<span class="bPlBFCMCheck">
-							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" width="14" height="14" fill="#16a34a"><path d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z"/></svg>
-						</span>
-						<span><?php esc_html_e( 'Premium Templates', 'advanced-post-block' ); ?></span>
-					</li>
-					<li class="bPlBFCMFeatureItem">
-						<span class="bPlBFCMCheck">
-							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" width="14" height="14" fill="#16a34a"><path d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z"/></svg>
-						</span>
-						<span><?php esc_html_e( 'Timeline & Grid 1 Layouts', 'advanced-post-block' ); ?></span>
-					</li>
-					<li class="bPlBFCMFeatureItem">
-						<span class="bPlBFCMCheck">
-							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" width="14" height="14" fill="#16a34a"><path d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z"/></svg>
-						</span>
-						<span><?php esc_html_e( 'Query Presets & Deeper Filtering', 'advanced-post-block' ); ?></span>
-					</li>
-					<li class="bPlBFCMFeatureItem">
-						<span class="bPlBFCMCheck">
-							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" width="14" height="14" fill="#16a34a"><path d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z"/></svg>
-						</span>
-						<span><?php esc_html_e( 'Infinite Scroll', 'advanced-post-block' ); ?></span>
-					</li>
-				</ul>
-			</div>
-			<div class="bPlBFCMActions">
-				<a href="<?php echo esc_url( Deal::url() ); ?>" class="bPlBFCMCtaButton">
-					<?php esc_html_e( 'Unlock PRO Features →', 'advanced-post-block' ); ?>
-				</a>
-			</div>
-			<button type="button" class="bPlBFCMDismiss" id="apbBFCMDismissBtn" aria-label="<?php esc_attr_e( 'Dismiss BFCM offer', 'advanced-post-block' ); ?>" title="<?php esc_attr_e( 'Dismiss', 'advanced-post-block' ); ?>">
-				<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" width="16" height="16" fill="currentColor"><path d="M480-424 284-228q-11 11-28 11t-28-11q-11-11-11-28t11-28l196-196-196-196q-11-11-11-28t11-28q11-11 28-11t28 11l196 196 196-196q11-11 28-11t28 11q11 11 11 28t-11 28L536-480l196 196q11 11 11 28t-11 28q-11 11-28 11t-28-11L480-424Z"/></svg>
-			</button>
-		</div>
-		<?php
 	}
 }
 new CPT();

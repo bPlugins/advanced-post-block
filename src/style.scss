@@ -1,0 +1,27 @@
+@use 'scss/variables' as vars;
+@use 'scss/mixins' as mix;
+@use 'scss/animations';
+@use 'scss/base';
+@use 'scss/placeholder';
+@use 'scss/post';
+@use 'scss/badges';
+@use 'scss/layouts';
+@use 'scss/load-more';
+@use 'scss/filter';
+
+// Dynamic Column Generation
+@for $i from 1 through 6 {
+	@include mix.generate-columns($i);
+}
+
+@include mix.tablet {
+	@for $i from 1 through 6 {
+		@include mix.generate-tablet-columns($i);
+	}
+}
+
+@include mix.mobile {
+	@for $i from 1 through 6 {
+		@include mix.generate-mobile-columns($i);
+	}
+}

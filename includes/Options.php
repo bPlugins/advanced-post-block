@@ -17,6 +17,7 @@ class Options {
 	 */
 	public function __construct() {
 		add_action( 'wp_ajax_apbSaveUninstallOption', [ $this, 'saveUninstallOption' ] );
+		add_action( 'wp_ajax_apbSaveGoogleFonts', [ $this, 'saveGoogleFonts' ] );
 	}
 
 	/**
@@ -28,7 +29,9 @@ class Options {
 		$defaults = [
 			'delete_data_on_uninstall' => false,
 			// Whether an administrator connected the Template Library to the template server. Off until they do.
-			'template_library' => false,
+			'template_consent' => false,
+			// Whether fonts chosen in a block's Typography settings load from Google Fonts. Off until an administrator turns it on.
+			'google_fonts' => false,
 		];
 
 		$options = get_option( APB_OPTIONS_KEY, [] );
@@ -70,6 +73,41 @@ class Options {
 				'message' => $enabled
 					? __( 'All plugin data will be deleted when uninstalled.', 'advanced-post-block' )
 					: __( 'Plugin data will be preserved when uninstalled.', 'advanced-post-block' ),
+			]
+		);
+	}
+
+	/**
+	 * Whether an administrator allowed fonts to load from Google Fonts.
+	 *
+	 * @return bool
+	 */
+	public static function googleFonts() {
+		return (bool) self::getOptions()['google_fonts'];
+	}
+
+	/**
+	 * Saves the "Load Google Fonts" option via AJAX.
+	 *
+	 * @return void
+	 */
+	public function saveGoogleFonts() {
+		check_ajax_referer( 'apbSaveGoogleFonts', 'nonce' );
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( __( 'Permission denied.', 'advanced-post-block' ) );
+		}
+
+		$enabled = isset( $_POST['enabled'] ) && 'true' === sanitize_text_field( wp_unslash( $_POST['enabled'] ) );
+
+		self::updateOptions( [ 'google_fonts' => $enabled ] );
+
+		wp_send_json_success(
+			[
+				'enabled' => $enabled,
+				'message' => $enabled
+					? __( 'Google Fonts are on. Fonts chosen in the blocks now load from Google.', 'advanced-post-block' )
+					: __( 'Google Fonts are off. Nothing is loaded from Google.', 'advanced-post-block' ),
 			]
 		);
 	}
