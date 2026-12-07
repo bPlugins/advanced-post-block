@@ -16,11 +16,16 @@ name: Checks
 #                 replay its signed REST request (and a tampered one), deactivate/re-activate;
 #                 fail on ANY PHP error in debug.log
 #   phpunit       tests/php on the WordPress test suite (wp-env), PHP 7.4 and 8.3
-#   guidelines    WordPress.org guidelines that a script can check (.github/compliance/guidelines.py):
+#   guidelines    The WordPress.org compliance checklist, as far as a script can check it
+#                 (.github/compliance/guidelines.py; item-by-item map in .github/compliance/COVERAGE.md):
 #                 no licence checks or Pro-only code in a free build (5), every outside host
-#                 described under "External services" in readme.txt (6, 7, 9), no broken readme links (12)
-#   e2e           tests/e2e: Playwright in the block editor and on the front end, and every screen
-#                 of the plugin with no outside request before consent (6, 7, 9)
+#                 described under "External services" in readme.txt (6, 7, 9), no broken readme links (12),
+#                 header and readme agree (1, 12, 15), forbidden PHP, guards, remote/timestamped
+#                 enqueues, updaters (8, 11), zip contents, bundled core/non-GPL libraries, blocks (1, 4, 13)
+#   e2e           tests/e2e: Playwright in the block editor and on the front end, every screen
+#                 of the plugin with no outside request before consent (6, 7, 9), and its manners
+#                 on core screens: no stray assets or sticky notices, no bulk-activation redirect,
+#                 no front-end credit (10, 11)
 #
 # wp-env runs on PHP 7.4 again: .github/actions/wp-env rebuilds the Debian 11
 # based wordpress:php7.4 image against archive.debian.org before starting.
@@ -355,6 +360,8 @@ jobs:
     env:
       IGNORE: ${{ inputs.guidelines_ignore }}
       MAIN_FILE: ${{ inputs.main_file }}
+      FREE: ${{ inputs.free_build && '--free' || '' }}   # directory-only rules for WordPress.org builds
+    # Every step runs even when an earlier one fails, so one run lists everything to fix.
     steps:
       - uses: actions/checkout@v4
         with:
@@ -363,14 +370,28 @@ jobs:
           persist-credentials: false
 
       - name: No Pro or licence code in the free build (guideline 5)
-        if: inputs.free_build
+        if: ${{ inputs.free_build && !cancelled() }}
         run: python3 .github/compliance/guidelines.py trialware --ignore "$IGNORE"
 
       - name: Every outside host is described in the readme (guidelines 6, 7, 9)
+        if: ${{ !cancelled() }}
         run: python3 .github/compliance/guidelines.py hosts --ignore "$IGNORE"
 
       - name: No broken links in the readme (guideline 12)
+        if: ${{ !cancelled() }}
         run: python3 .github/compliance/guidelines.py links --main "$MAIN_FILE"
+
+      - name: Plugin header and readme.txt agree, versions and requirements (guidelines 1, 12, 15)
+        if: ${{ !cancelled() }}
+        run: python3 .github/compliance/guidelines.py readme --main "$MAIN_FILE" $FREE
+
+      - name: No code the review team rejects (guidelines 8, 11, security and structure)
+        if: ${{ !cancelled() }}
+        run: python3 .github/compliance/guidelines.py code --ignore "$IGNORE" $FREE
+
+      - name: The zip holds only what should ship (guidelines 1, 4, 13, blocks)
+        if: ${{ !cancelled() }}
+        run: python3 .github/compliance/guidelines.py package --ignore "$IGNORE" $FREE
 
   # ---------------------------------------------------------------------------
   e2e:
