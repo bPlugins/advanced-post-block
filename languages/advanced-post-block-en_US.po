@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-05T10:58:56+00:00\n"
+"POT-Creation-Date: 2026-12-07T02:01:15+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: advanced-post-block\n"
@@ -1338,10 +1338,6 @@ msgstr ""
 msgid "Space around the post title."
 msgstr ""
 
-#: build/index.js:1
-msgid "Google Fonts are off on this site, so this font shows only if the theme or the visitor's device has it. An administrator can turn Google Fonts on in Advanced Posts > Help & Demos > Settings."
-msgstr ""
-
 #. %d: Number of posts found.
 #: build/index.js:1
 #: build/view.js:1
@@ -1846,11 +1842,6 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:1
-msgid "Start Now"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
 msgid "Lumen Folio"
 msgstr ""
 
@@ -1876,6 +1867,11 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:1
+msgid "Start Now"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
 msgid "Slider"
 msgstr ""
 
@@ -1896,32 +1892,12 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:1
-msgid "News Ticker"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Accordion"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Magazine 2"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
 msgid "Ticker"
 msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:1
 msgid "Side Image"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Layouts"
 msgstr ""
 
 #: build/index.js:1
@@ -1961,7 +1937,27 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:1
+msgid "News Ticker"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
+msgid "Accordion"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
+msgid "Magazine 2"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
 msgid "All Posts"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
+msgid "Layouts"
 msgstr ""
 
 #: build/index.js:1
@@ -2343,11 +2339,6 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:1
-msgid "Browse ready-made demos - click any card to open a live, interactive preview."
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
 msgid "Search demos…"
 msgstr ""
 
@@ -2369,50 +2360,6 @@ msgstr ""
 #: build/index.js:1
 #: build/admin/dashboard.js:1
 msgid "Open demo"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Preview"
-msgstr ""
-
-#. 1: Current demo position, 2: Total number of demos.
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-#, js-format
-msgid "%1$d of %2$d"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Open in new tab"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Close demo"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Previous demo"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Loading demo…"
-msgstr ""
-
-#. %s: Demo title.
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-#, js-format
-msgid "%s demo"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Next demo"
 msgstr ""
 
 #. 1: Number of demos, 2: Demo category name. <search /> is replaced with the search term.
@@ -2724,6 +2671,11 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:1
+msgid "Loading the latest pricing…"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
 msgid "Pick the plan that fits your project"
 msgstr ""
 
@@ -2799,7 +2751,7 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:1
-msgid "Yes — you can upgrade any time from your account. We prorate the difference automatically."
+msgid "Yes - you can upgrade any time from your account. We prorate the difference automatically."
 msgstr ""
 
 #: build/index.js:1
@@ -2918,11 +2870,6 @@ msgstr ""
 #: build/index.js:1
 #: build/admin/dashboard.js:1
 msgid "/yr"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Loading the latest pricing…"
 msgstr ""
 
 #: build/index.js:1
@@ -3384,6 +3331,7 @@ msgstr ""
 
 #. %d: Button number.
 #: build/index.js:1
+#, js-format
 msgid "Button %d"
 msgstr ""
 
@@ -3832,6 +3780,30 @@ msgid "Drag and drop to sort"
 msgstr ""
 
 #: build/index.js:1
+msgid "Google Fonts are off."
+msgstr ""
+
+#: build/index.js:1
+msgid "This font shows only if your theme or the visitor's device has it."
+msgstr ""
+
+#: build/index.js:1
+msgid "Turn on Google Fonts"
+msgstr ""
+
+#: build/index.js:1
+msgid "Ask an administrator to turn on Google Fonts."
+msgstr ""
+
+#: build/index.js:1
+msgid "Load Google Font"
+msgstr ""
+
+#: build/index.js:1
+msgid "Weight:"
+msgstr ""
+
+#: build/index.js:1
 msgid "Font Size:"
 msgstr ""
 
@@ -3861,14 +3833,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Search Font"
-msgstr ""
-
-#: build/index.js:1
-msgid "Load Google Font"
-msgstr ""
-
-#: build/index.js:1
-msgid "Weight:"
 msgstr ""
 
 #: build/index.js:1
@@ -4079,6 +4043,41 @@ msgstr ""
 
 #: build/index.js:1
 #: build/template-library.js:1
+msgid "Plugin name and version"
+msgstr ""
+
+#: build/index.js:1
+#: build/template-library.js:1
+msgid "Template type, category and results page"
+msgstr ""
+
+#: build/index.js:1
+#: build/template-library.js:1
+msgid "Your search keywords"
+msgstr ""
+
+#: build/index.js:1
+#: build/template-library.js:1
+msgid "Templates you import or favorite"
+msgstr ""
+
+#: build/index.js:1
+#: build/template-library.js:1
+msgid "Only with usage tracking"
+msgstr ""
+
+#: build/index.js:1
+#: build/template-library.js:1
+msgid "Thumbnails, loaded in your browser"
+msgstr ""
+
+#: build/index.js:1
+#: build/template-library.js:1
+msgid "The server sees your IP address, as any website does."
+msgstr ""
+
+#: build/index.js:1
+#: build/template-library.js:1
 msgid "Connect to the Template Library"
 msgstr ""
 
@@ -4086,22 +4085,22 @@ msgstr ""
 #: build/index.js:1
 #: build/template-library.js:1
 #, js-format
-msgid "The templates are loaded from %s, a service run by bPlugins. Nothing is sent to it until you connect."
+msgid "Ready-made templates are loaded from %s, a service run by bPlugins. Nothing is sent to it until you connect."
 msgstr ""
 
 #: build/index.js:1
 #: build/template-library.js:1
-msgid "Once connected, browsing the library sends this plugin's name and version, the template type, category and page, and the keywords you search for. Template thumbnails load from the same server in your browser. Your site address and your content are not sent."
+msgid "Shared while you browse"
 msgstr ""
 
 #: build/index.js:1
 #: build/template-library.js:1
-msgid "Terms of service"
+msgid "Never shared:"
 msgstr ""
 
 #: build/index.js:1
 #: build/template-library.js:1
-msgid "Privacy policy"
+msgid "your site address or any of your content."
 msgstr ""
 
 #: build/index.js:1
@@ -4117,6 +4116,16 @@ msgstr ""
 #: build/index.js:1
 #: build/template-library.js:1
 msgid "Only an administrator can connect the Template Library."
+msgstr ""
+
+#: build/index.js:1
+#: build/template-library.js:1
+msgid "Terms of service"
+msgstr ""
+
+#: build/index.js:1
+#: build/template-library.js:1
+msgid "Privacy policy"
 msgstr ""
 
 #: build/index.js:1
@@ -4368,7 +4377,7 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: plugin.php
-#: plugin.php:150
+#: plugin.php:152
 msgid "Advanced Post Block"
 msgstr ""
 
