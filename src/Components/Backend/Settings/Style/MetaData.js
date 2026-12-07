@@ -1,8 +1,7 @@
 import { __ } from '@wordpress/i18n';
 import { TabPanel, PanelBody, Button } from '@wordpress/components';
 
-import { Badge, BoxControl, ColorControl, ColorsControl, HelpTooltip, Notice } from '../../../../../../bpl-tools/Components';
-import Typography from '../../Typography';
+import { Badge, BoxControl, ColorControl, ColorsControl, HelpTooltip, Notice, Typography } from '../../../../../../bpl-tools/Components';
 import { SpaceControl } from '../../../../../../bpl-tools/Components/Deprecated';
 
 import { normalHoverTabs } from '../../../../../../bpl-tools/utils/options';

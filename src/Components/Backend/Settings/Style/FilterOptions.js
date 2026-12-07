@@ -1,8 +1,7 @@
 import { __ } from '@wordpress/i18n';
 import { PanelBody, TabPanel, __experimentalUnitControl as UnitControl } from '@wordpress/components';
 
-import { ColorsControl, ColorControl } from '../../../../../../bpl-tools/Components';
-import Typography from '../../Typography';
+import { ColorsControl, ColorControl, Typography } from '../../../../../../bpl-tools/Components';
 import { BorderControl, SpaceControl } from '../../../../../../bpl-tools/Components/Deprecated';
 import { updateData } from '../../../../../../bpl-tools/utils/functions';
 import { pxUnit, emUnit } from '../../../../../../bpl-tools/utils/options';

@@ -1,8 +1,7 @@
 import { __ } from '@wordpress/i18n';
 import { TabPanel, PanelBody, PanelRow, SelectControl } from '@wordpress/components';
 
-import { Label, BtnGroup, ColorsControl, HelpTooltip, ShadowControl, Notice } from '../../../../../../bpl-tools/Components';
-import Typography from '../../Typography';
+import { Label, BtnGroup, ColorsControl, HelpTooltip, ShadowControl, Notice, Typography } from '../../../../../../bpl-tools/Components';
 import { BorderControl, SpaceControl } from '../../../../../../bpl-tools/Components/Deprecated';
 import { normalHoverTabs } from '../../../../../../bpl-tools/utils/options';
 

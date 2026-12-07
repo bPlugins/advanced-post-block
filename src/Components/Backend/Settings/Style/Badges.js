@@ -1,8 +1,7 @@
 import { __ } from '@wordpress/i18n';
 import { PanelBody, __experimentalUnitControl as UnitControl } from '@wordpress/components';
 
-import { BoxControl, ColorsControl, HelpTooltip, Notice } from '../../../../../../bpl-tools/Components';
-import Typography from '../../Typography';
+import { BoxControl, ColorsControl, HelpTooltip, Notice, Typography } from '../../../../../../bpl-tools/Components';
 import { pxUnit, perUnit, emUnit, remUnit } from '../../../../../../bpl-tools/utils/options';
 
 import { defaultColors } from '../../../../utils/colors';

@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { __ } from '@wordpress/i18n';
 import { useBlockProps } from '@wordpress/block-editor';
 
+import { setGoogleFonts } from '../../../../bpl-tools/utils/googleFonts';
 import { tabController } from '../../../../bpl-tools/utils/functions';
 import { crownIcon } from '../../../../bpl-tools/utils/icons';
 import useIframeAssetSync from '../../../../bpl-tools/hooks/useIframeAssetSync';
@@ -17,6 +18,11 @@ const Edit = props => {
 	const { layout, subLayout, columns, accordion = {} } = attributes;
 	const { theme = 'classic' } = accordion || {};
 	const blockProps = useBlockProps();
+
+	// Printed by plugin.php: whether Google Fonts are on and, for administrators while they are off,
+	// where to turn them on. bpl-tools' Typography controls and getTypoCSS() follow it.
+	const googleFonts = { enabled: Boolean(apbgooglefonts ?? false), settingsUrl: apbgooglefontsurl ?? '' };
+	setGoogleFonts(googleFonts);
 
 	useIframeAssetSync(['ap-block-posts-editor-style-css', 'ap-block-posts-style-css', 'apb-template-library-style-css']);
 

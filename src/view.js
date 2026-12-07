@@ -2,6 +2,11 @@ import { createRoot } from 'react-dom';
 
 import './style.scss';
 import APBPosts from './Components/Frontend/APBPosts';
+import { setGoogleFonts } from '../../bpl-tools/utils/googleFonts';
+import { isGoogleFontsOn } from './utils/functions';
+
+// Google Font links only after an administrator turned Google Fonts on (const apbgooglefonts)
+setGoogleFonts(isGoogleFontsOn());
 
 document.addEventListener('DOMContentLoaded', () => {
 	const postsEls = document.querySelectorAll('.wp-block-ap-block-posts');

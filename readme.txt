@@ -597,7 +597,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 The JavaScript and CSS in the `build` folder are compiled. Their human-readable source ships with the plugin in the `src` folder, together with `package.json`, `webpack.config.js` and `babel.config.js`, and is also public on GitHub:
 
 * **Plugin:** [github.com/bPlugins/advanced-post-block](https://github.com/bPlugins/advanced-post-block). The `main` branch is the source of the latest release.
-* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools)
+* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [1.1.0](https://github.com/bPlugins/bpl-tools/tree/v1.1.0)
 * **Usage-tracking opt-in (`vendor/freemius-lite`):** [github.com/bPlugins/freemius-lite-sdk](https://github.com/bPlugins/freemius-lite-sdk)
 
 To build it yourself, with Node.js 18 or later:
@@ -618,7 +618,7 @@ This plugin can connect to the services below. Each one is contacted only after 
 Loads ready-made layouts into the Template Library in the block editor. It is off by default: nothing is requested from the server until an administrator opens the Template Library and clicks **Connect**. An administrator can disconnect it again from the bottom of the library's sidebar.
 
 * **When:** Only after an administrator connected it, and only when someone opens the Template Library, browses or searches it.
-* **Data sent:** The plugin slug and version, the template type (patterns or pages), category, search keywords, and page number. Your site URL is not sent. Template thumbnails load from the same server in your browser.
+* **Data sent:** The plugin slug and version, the template type (patterns or pages), category, search keywords, and page number. Your site URL is not sent. Template thumbnails load from the same server in your browser without a referrer, so the server sees your IP address and browser but not your site address.
 * **Usage reporting (separate opt-in):** If you also allowed usage tracking, importing a template or adding or removing a favorite sends the event name, the template ID, and the plugin slug. Nothing is reported if you did not opt in.
 * **Terms of service:** https://bplugins.com/terms-of-service/
 * **Privacy policy:** https://bplugins.com/privacy-policy/
@@ -648,10 +648,10 @@ Loads the current plans and prices of Advanced Post Block Pro for the plugin's o
 * **Privacy policy:** https://bplugins.com/privacy-policy/
 
 = Freemius checkout (checkout.freemius.com) =
-Processes the purchase when you buy the Pro plugin from the Pricing page.
+Processes the purchase when you buy the Pro plugin. The buy buttons on the **Pricing** and **Feature Comparison** pages open the checkout in a new browser tab. The plugin loads no Freemius script for this.
 
 * **When:** Only when you click a buy button.
-* **Data sent:** The plan you chose, and what you type into the checkout (such as your name, email address, and payment details), which goes directly to Freemius.
+* **Data sent:** The plan, number of sites, and billing cycle you chose, and what you type into the checkout (such as your name, email address, and payment details), which goes directly to Freemius. Your browser opens the checkout, so Freemius also receives your IP address and browser details.
 * **Terms of service:** https://freemius.com/terms/
 * **Privacy policy:** https://freemius.com/privacy/
 

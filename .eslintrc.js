@@ -21,6 +21,8 @@ module.exports = {
 		ReactResponsiveMasonry: 'readonly',
 		wpApiSettings: 'readonly',
 		apbpricingurl: 'readonly',
+		apbgooglefonts: 'readonly',
+		apbgooglefontsurl: 'readonly',
 		apbtemplatenonce: 'readonly',
 		apbtemplateconsent: 'readonly',
 		apbPostViewTracker: 'readonly'

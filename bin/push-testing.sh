@@ -33,6 +33,11 @@ CONST=$(grep -m1 -E "define\( *'[A-Z_]+_VERSION'" "$MAIN_FILE" | grep -oE "'[0-9
 [ -f build/index.asset.php ] || { echo "✖ build/ is missing or stale — run: npm run bundle"; exit 1; }
 for p in "${SHIP[@]}"; do [ -e "$p" ] || { echo "✖ Shipping path missing: $p"; exit 1; }; done
 
+# build/ must come from a released bpl-tools version, so it can be rebuilt from the public
+# source (recorded by `npm run ship` in .bpl-tools-ref and readme.txt)
+[ -f ../bpl-tools/bin/source-ref.sh ] || { echo "✖ ../bpl-tools/bin/source-ref.sh not found — check out bpl-tools next to this plugin"; exit 1; }
+bash ../bpl-tools/bin/source-ref.sh verify
+
 src_sha=$(git rev-parse --short HEAD)
 git fetch -q origin
 

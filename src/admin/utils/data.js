@@ -442,8 +442,7 @@ export const welcomeInfo = (adminUrl) => ({
 export const demoInfo = {
 	allInOneLabel: __('See All Demos', 'advanced-post-block'),
 	allInOneLink: 'https://apb.bplugins.com/all-demos-in-one-place/',
-	// Each demo opens on the demo site in a new tab; the dashboard itself loads nothing from it.
-	openInNewTab: true,
+	// Each demo opens on the demo site in a new tab (bpl-tools Demos); the dashboard itself loads nothing from it.
 	demos: [
 		{
 			icon: gridIcon,
@@ -451,152 +450,122 @@ export const demoInfo = {
 			children: [
 				{
 					title: __('Retro Print Teal', 'advanced-post-block'),
-					type: 'iframe',
 					url: 'https://apb.bplugins.com/demo/retro-print-teal/'
 				},
 				{
 					title: __('Strata Daily', 'advanced-post-block'),
-					type: 'iframe',
 					url: 'https://apb.bplugins.com/demo/strata-daily/'
 				},
 				{
 					title: __('Willow Journal', 'advanced-post-block'),
-					type: 'iframe',
 					url: 'https://apb.bplugins.com/demo/willow-journal/'
 				},
 				{
 					title: __('Sable Folio', 'advanced-post-block'),
-					type: 'iframe',
 					url: 'https://apb.bplugins.com/demo/sable-folio/'
 				},
 				{
 					title: __('Solstice Review', 'advanced-post-block'),
-					type: 'iframe',
 					url: 'https://apb.bplugins.com/demo/solstice-review/'
 				},
 				{
 					title: __('Slate Ledger', 'advanced-post-block'),
-					type: 'iframe',
 					url: 'https://apb.bplugins.com/demo/slate-ledger/'
 				},
 				{
 					title: __('Lumen Review', 'advanced-post-block'),
-					type: 'iframe',
 					url: 'https://apb.bplugins.com/demo/lumen-review/'
 				},
 				{
 					title: __('Vellum Folio', 'advanced-post-block'),
-					type: 'iframe',
 					url: 'https://apb.bplugins.com/demo/vellum-folio/'
 				},
 				{
 					title: __('Meridian Ledger', 'advanced-post-block'),
-					type: 'iframe',
 					url: 'https://apb.bplugins.com/demo/meridian-ledger/'
 				},
 				{
 					title: __('Meridian Journal Gallery', 'advanced-post-block'),
-					type: 'iframe',
 					url: 'https://apb.bplugins.com/demo/meridian-journal-gallery/'
 				},
 				{
 					title: __('Slate Stand Gallery', 'advanced-post-block'),
-					type: 'iframe',
 					url: 'https://apb.bplugins.com/demo/slate-stand-gallery/'
 				},
 				{
 					title: __('Slate Edition', 'advanced-post-block'),
-					type: 'iframe',
 					url: 'https://apb.bplugins.com/demo/slate-edition/'
 				},
 				{
 					title: __('Meridian Edition', 'advanced-post-block'),
-					type: 'iframe',
 					url: 'https://apb.bplugins.com/demo/meridian-edition/'
 				},
 				{
 					title: __('Vellum Ledger', 'advanced-post-block'),
-					type: 'iframe',
 					url: 'https://apb.bplugins.com/demo/vellum-ledger/'
 				},
 				{
 					title: __('Obsidian Review', 'advanced-post-block'),
-					type: 'iframe',
 					url: 'https://apb.bplugins.com/demo/obsidian-review/'
 				},
 				{
 					title: __('Obsidian Journal', 'advanced-post-block'),
-					type: 'iframe',
 					url: 'https://apb.bplugins.com/demo/obsidian-journal/'
 				},
 				{
 					title: __('Obsidian Press', 'advanced-post-block'),
-					type: 'iframe',
 					url: 'https://apb.bplugins.com/demo/obsidian-press/'
 				},
 				{
 					title: __('Meridian Daily', 'advanced-post-block'),
-					type: 'iframe',
 					url: 'https://apb.bplugins.com/demo/meridian-daily/'
 				},
 				{
 					title: __('Aurora Daily', 'advanced-post-block'),
-					type: 'iframe',
 					url: 'https://apb.bplugins.com/demo/aurora-daily/'
 				},
 				{
 					title: __('Vista Daily', 'advanced-post-block'),
-					type: 'iframe',
 					url: 'https://apb.bplugins.com/demo/vista-daily/'
 				},
 				{
 					title: __('Compact Cyber Neon', 'advanced-post-block'),
-					type: 'iframe',
 					url: 'https://apb.bplugins.com/demo/compact-cyber-neon/'
 				},
 				{
 					title: __('Compact Neo Brutal', 'advanced-post-block'),
-					type: 'iframe',
 					url: 'https://apb.bplugins.com/demo/compact-neo-brutal/'
 				},
 				{
 					title: __('Compact Elite Clean', 'advanced-post-block'),
-					type: 'iframe',
 					url: 'https://apb.bplugins.com/demo/compact-elite-clean/'
 				},
 				{
 					title: __('Minimal Cyber Neon', 'advanced-post-block'),
-					type: 'iframe',
 					url: 'https://apb.bplugins.com/demo/minimal-cyber-neon/'
 				},
 				{
 					title: __('Minimal Neo Brutal', 'advanced-post-block'),
-					type: 'iframe',
 					url: 'https://apb.bplugins.com/demo/minimal-neo-brutal/'
 				},
 				{
 					title: __('Minimal Elite Clean', 'advanced-post-block'),
-					type: 'iframe',
 					url: 'https://apb.bplugins.com/demo/minimal-elite-clean/'
 				},
 				{
 					title: __('Default', 'advanced-post-block'),
-					type: 'iframe',
 					url: 'https://apb.bplugins.com/demo/grid-default-layout/',
 				},
 				{
 					title: __('Title Meta', 'advanced-post-block'),
-					type: 'iframe',
 					url: 'https://apb.bplugins.com/demo/grid-title-meta-layout/'
 				},
 				{
 					title: __('Side Image', 'advanced-post-block'),
-					type: 'iframe',
 					url: 'https://apb.bplugins.com/demo/grid-side-image-layout/'
 				},
 				{
 					title: __('Overlay', 'advanced-post-block'),
-					type: 'iframe',
 					url: 'https://apb.bplugins.com/demo/grid-overlay-layout/'
 				}
 			]
@@ -606,12 +575,10 @@ export const demoInfo = {
 			children: [
 				{
 					title: __('Basalt Press', 'advanced-post-block'),
-					type: 'iframe',
 					url: 'https://apb.bplugins.com/demo/basalt-press/'
 				},
 				{
 					title: __('Lumen Folio', 'advanced-post-block'),
-					type: 'iframe',
 					url: 'https://apb.bplugins.com/demo/lumen-folio/'
 				}
 			]
@@ -622,27 +589,22 @@ export const demoInfo = {
 			children: [
 				{
 					title: __('Vista Dispatch', 'advanced-post-block'),
-					type: 'iframe',
 					url: 'https://apb.bplugins.com/demo/vista-dispatch/'
 				},
 				{
 					title: __('Default', 'advanced-post-block'),
-					type: 'iframe',
 					url: 'https://apb.bplugins.com/demo/masonry-default-layout/'
 				},
 				{
 					title: __('Title Meta', 'advanced-post-block'),
-					type: 'iframe',
 					url: 'https://apb.bplugins.com/demo/masonry-title-meta-layout/'
 				},
 				{
 					title: __('Side Image', 'advanced-post-block'),
-					type: 'iframe',
 					url: 'https://apb.bplugins.com/demo/masonry-side-image-layout/'
 				},
 				{
 					title: __('Overlay', 'advanced-post-block'),
-					type: 'iframe',
 					url: 'https://apb.bplugins.com/demo/masonry-overlay-layout/'
 				}
 			]
@@ -653,12 +615,10 @@ export const demoInfo = {
 			children: [
 				{
 					title: __('Side Image', 'advanced-post-block'),
-					type: 'iframe',
 					url: 'https://apb.bplugins.com/demo/slider-side-image-layout/'
 				},
 				{
 					title: __('Overlay', 'advanced-post-block'),
-					type: 'iframe',
 					url: 'https://apb.bplugins.com/demo/slider-overlay-layout/'
 				}
 			]
@@ -668,12 +628,10 @@ export const demoInfo = {
 			children: [
 				{
 					title: __('Mica Gazette', 'advanced-post-block'),
-					type: 'iframe',
 					url: 'https://apb.bplugins.com/demo/mica-gazette/'
 				},
 				{
 					title: __('Quartz Stand', 'advanced-post-block'),
-					type: 'iframe',
 					url: 'https://apb.bplugins.com/demo/quartz-stand/'
 				}
 			]
@@ -684,12 +642,10 @@ export const demoInfo = {
 			children: [
 				{
 					title: __('Side Image', 'advanced-post-block'),
-					type: 'iframe',
 					url: 'https://apb.bplugins.com/demo/ticker-side-image-layout/'
 				},
 				{
 					title: __('Overlay', 'advanced-post-block'),
-					type: 'iframe',
 					url: 'https://apb.bplugins.com/demo/ticker-overlay-layout/'
 				}
 			]
@@ -700,27 +656,22 @@ export const demoInfo = {
 			children: [
 				{
 					title: __('Post Section (Design 1)', 'advanced-post-block'),
-					type: 'iframe',
 					url: 'https://apb.bplugins.com/demo/design-1/'
 				},
 				{
 					title: __('Post Section (Design 2)', 'advanced-post-block'),
-					type: 'iframe',
 					url: 'https://apb.bplugins.com/demo/post-section-design-2/'
 				},
 				{
 					title: __('Post Section (Design 3)', 'advanced-post-block'),
-					type: 'iframe',
 					url: 'https://apb.bplugins.com/demo/post-section-design-3/'
 				},
 				{
 					title: __('Post Section (Design 4)', 'advanced-post-block'),
-					type: 'iframe',
 					url: 'https://apb.bplugins.com/demo/post-section-design-4/'
 				},
 				{
 					title: __('Post Section (Design 5)', 'advanced-post-block'),
-					type: 'iframe',
 					url: 'https://apb.bplugins.com/demo/post-section-design-5/'
 				}
 			]
@@ -728,7 +679,6 @@ export const demoInfo = {
 		{
 			icon: allPostsDemoIcon,
 			title: __('All Posts', 'advanced-post-block'),
-			type: 'iframe',
 			url: 'https://apb.bplugins.com/demo/all-posts/'
 		}
 	]

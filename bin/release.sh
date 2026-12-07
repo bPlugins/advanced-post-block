@@ -5,7 +5,8 @@
 # After the `testing` branch is green:
 #   1. checks the testing tree still matches development's shipping files
 #   2. checks the latest testing.yml run on GitHub succeeded (if `gh` is installed)
-#   3. tags the `testing` commit with the plugin version (e.g. 1.0.9) and pushes the tag
+#   3. confirms the bpl-tools version build/ came from is tagged on GitHub (see .bpl-tools-ref),
+#      then tags the `testing` commit with the plugin version (e.g. 1.0.9) and pushes the tag
 #      → release.yml re-runs the checks and deploys
 #   4. fast-forwards `main` to `development` (main = released source)
 #
@@ -73,6 +74,10 @@ else
 fi
 
 # ---- 3. tag the testing commit --------------------------------------------------
+# build/ must come from a bpl-tools version that is on GitHub (recorded in .bpl-tools-ref by
+# `npm run ship`), so this release can be rebuilt from the public source
+bash ../bpl-tools/bin/source-ref.sh confirm
+
 git tag -a "$VERSION" -m "Release $VERSION" "$test_sha"
 git push -q origin "refs/tags/$VERSION"
 echo "✔ Tagged $TEST_BRANCH @ ${test_sha:0:7} as $VERSION"

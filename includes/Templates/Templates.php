@@ -18,7 +18,7 @@ class Templates {
 	/**
 	 * The key of the plugin's options that says the library is connected.
 	 */
-	const CONSENT_KEY = 'template_library';
+	const CONSENT_KEY = 'template_consent';
 
 	/**
 	 * The option that holds the favourite template IDs.

@@ -29,7 +29,7 @@ class Options {
 		$defaults = [
 			'delete_data_on_uninstall' => false,
 			// Whether an administrator connected the Template Library to the template server. Off until they do.
-			'template_library' => false,
+			'template_consent' => false,
 			// Whether fonts chosen in a block's Typography settings load from Google Fonts. Off until an administrator turns it on.
 			'google_fonts' => false,
 		];

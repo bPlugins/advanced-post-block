@@ -113,11 +113,13 @@ if ( function_exists( 'apb_fs' ) || apb_is_pro_active() ) {
 
 				// A font chosen in the block's Typography settings loads from Google Fonts only after an
 				// administrator turned that on (Help & Demos > Settings). Until then the scripts never add
-				// the Google Fonts link and nothing is requested from Google.
-				if ( \APB\Options::googleFonts() ) {
-					wp_add_inline_script( 'ap-block-posts-editor-script', 'window.apbGoogleFonts = true;', 'before' );
-					wp_add_inline_script( 'ap-block-posts-view-script', 'window.apbGoogleFonts = true;', 'before' );
-				}
+				// the Google Fonts link and nothing is requested from Google. The editor gets the same
+				// flag in enqueueBlockEditorAssets(); the two scripts never share a page.
+				wp_add_inline_script(
+					'ap-block-posts-view-script',
+					sprintf( 'const apbgooglefonts = %s;', wp_json_encode( \APB\Options::googleFonts() ) ),
+					'before'
+				);
 
 				// Titles, excerpts and meta text have no colour of their own and use the theme's. Once an
 				// administrator saves a palette they follow it too. Not before: a var()
@@ -176,11 +178,16 @@ if ( function_exists( 'apb_fs' ) || apb_is_pro_active() ) {
 			 * @return void
 			 */
 			public function enqueueBlockEditorAssets() {
+				$google_fonts = \APB\Options::googleFonts();
+
 				wp_add_inline_script(
 					'ap-block-posts-editor-script',
 					sprintf(
-						'const apbpricingurl = %s;',
-						wp_json_encode( admin_url( 'edit.php?post_type=apb&page=advanced-post-block#/pricing' ) )
+						'const apbpricingurl = %s; const apbgooglefonts = %s; const apbgooglefontsurl = %s;',
+						wp_json_encode( admin_url( 'edit.php?post_type=apb&page=advanced-post-block#/pricing' ) ),
+						wp_json_encode( $google_fonts ),
+						// While Google Fonts are off, the Typography controls link administrators to the setting.
+						wp_json_encode( ! $google_fonts && current_user_can( 'manage_options' ) ? admin_url( 'edit.php?post_type=apb&page=advanced-post-block#/settings' ) : '' )
 					),
 					'before'
 				);

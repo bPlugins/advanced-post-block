@@ -23,12 +23,14 @@ export const truncate = (str, limit = {}) => {
 };
 
 // Fonts load from Google Fonts only after an administrator turned that on in the plugin's Settings.
-// The PHP side prints window.apbGoogleFonts = true for the editor and the frontend only then.
-export const isGoogleFontsOn = () => true === window.apbGoogleFonts;
+// plugin.php prints `const apbgooglefonts` before the editor and view scripts, true only after an
+// administrator turned Google Fonts on.
+export const isGoogleFontsOn = () => 'undefined' !== typeof apbgooglefonts && true === apbgooglefonts;
 
-// The Google Fonts @import for a typography value, or nothing while Google Fonts are off. The chosen
-// font family is applied either way and shows when the theme or the visitor's device provides it.
-export const googleFontLink = typo => isGoogleFontsOn() ? getTypoCSS('', typo)?.googleFontLink || '' : '';
+// The Google Fonts @import for a typography value, or nothing while Google Fonts are off: bpl-tools
+// builds it only after setGoogleFonts() (Edit.js, view.js). The chosen font family is applied either
+// way and shows when the theme or the visitor's device provides it.
+export const googleFontLink = typo => getTypoCSS('', typo)?.googleFontLink || '';
 
 export const strToIntArr = str => str?.trim().split(',').map(id => id ? parseInt(id) : id);
 export const filterNaN = array => array?.filter(id => id && !isNaN(id));
