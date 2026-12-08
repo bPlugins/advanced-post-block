@@ -9,6 +9,7 @@ import Settings from '../../../../bpl-tools/Admin/Settings';
 
 import Layout from './Layout';
 import GoogleFontsSetting from './GoogleFontsSetting';
+import ViewCounterSetting from './ViewCounterSetting';
 import { demoInfo, pricingInfo, settingsInfo, welcomeInfo } from '../utils/data';
 
 const App = (props) => {
@@ -29,6 +30,7 @@ const App = (props) => {
 
 				<Route path='settings' element={<Settings {...props} {...settingsInfo}>
 					<GoogleFontsSetting {...props} />
+					<ViewCounterSetting {...props} />
 				</Settings>} />
 
 				<Route path='our-plugins' element={<OurPlugins {...props} />} />

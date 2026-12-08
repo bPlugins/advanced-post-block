@@ -2,6 +2,9 @@
  * APB Post View Tracker
  * Tracks post views via AJAX. Sets no cookie.
  *
+ * Asks the site for a token, then sends the view with it a few seconds later; the token is fetched
+ * here rather than printed in the page, so a page served from a page cache still counts.
+ *
  * With the WP Consent API active (CookieYes, Complianz and other consent tools support it), the view
  * is sent only with the visitor's consent to statistics, and as soon as they give it on this page.
  *
@@ -13,7 +16,13 @@
 	}
 	window.apbViewTracked = true;
 
-	const { ajaxUrl, nonce, postId } = apbPostViewTracker;
+	const { ajaxUrl, postId, wait = 4000 } = apbPostViewTracker;
+
+	const post = (action, data = {}) => fetch(ajaxUrl, {
+		method: 'POST',
+		credentials: 'same-origin',
+		body: new URLSearchParams({ action, post_id: postId, ...data })
+	}).then(res => res.json());
 
 	let sent = false;
 	const send = () => {
@@ -22,11 +31,16 @@
 		}
 		sent = true;
 
-		fetch(ajaxUrl, {
-			method: 'POST',
-			headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-			body: `action=apb_post_view&post_id=${postId}&nonce=${nonce}`
-		});
+		post('apb_post_view_token')
+			.then(res => {
+				if (!res || !res.success) {
+					return;
+				}
+
+				const { issued, token, nonce } = res.data;
+				setTimeout(() => post('apb_post_view', { issued, token, nonce }).catch(() => { }), wait);
+			})
+			.catch(() => { });
 	};
 
 	// Without the WP Consent API there is nothing to wait for. With it, wp_has_consent() also answers

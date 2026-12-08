@@ -17,6 +17,10 @@ class Options {
 	 */
 	public function __construct() {
 		add_action( 'wp_ajax_apbSaveUninstallOption', [ $this, 'saveUninstallOption' ] );
+		add_action( 'wp_ajax_apbSaveViewCounter', [ $this, 'saveViewCounter' ] );
+
+		// Settles the view counter's default before anything saves the options (see viewCounter()).
+		add_action( 'init', [ self::class, 'viewCounter' ], 1 );
 		add_action( 'wp_ajax_apbSaveGoogleFonts', [ $this, 'saveGoogleFonts' ] );
 	}
 
@@ -108,6 +112,66 @@ class Options {
 				'message' => $enabled
 					? __( 'Google Fonts are on. Fonts chosen in the blocks now load from Google.', 'advanced-post-block' )
 					: __( 'Google Fonts are off. Nothing is loaded from Google.', 'advanced-post-block' ),
+			]
+		);
+	}
+
+	/**
+	 * Whether the plugin counts post views ("Count post views" on the Settings page).
+	 *
+	 * Off on new sites. The first time this runs after an update, it is switched on if posts already
+	 * have view counts, so a site that used the counter keeps it.
+	 *
+	 * @return bool
+	 */
+	public static function viewCounter() {
+		$options = get_option( APB_OPTIONS_KEY, [] );
+
+		if ( is_array( $options ) && array_key_exists( 'view_counter', $options ) ) {
+			return (bool) $options['view_counter'];
+		}
+
+		$counted = (bool) get_posts(
+			[
+				'post_type'              => 'any',
+				'post_status'            => 'any',
+				'meta_key'               => 'apb_post_views_count', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Runs once.
+				'fields'                 => 'ids',
+				'posts_per_page'         => 1,
+				'no_found_rows'          => true,
+				'suppress_filters'       => true,
+				'update_post_meta_cache' => false,
+				'update_post_term_cache' => false,
+			]
+		);
+
+		self::updateOptions( [ 'view_counter' => $counted ] );
+
+		return $counted;
+	}
+
+	/**
+	 * Saves the "Count post views" option via AJAX.
+	 *
+	 * @return void
+	 */
+	public function saveViewCounter() {
+		check_ajax_referer( 'apbSaveViewCounter', 'nonce' );
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( __( 'Permission denied.', 'advanced-post-block' ) );
+		}
+
+		$enabled = isset( $_POST['enabled'] ) && 'true' === sanitize_text_field( wp_unslash( $_POST['enabled'] ) );
+
+		self::updateOptions( [ 'view_counter' => $enabled ] );
+
+		wp_send_json_success(
+			[
+				'enabled' => $enabled,
+				'message' => $enabled
+					? __( 'Post views are counted.', 'advanced-post-block' )
+					: __( 'Post views are not counted. Existing counts are kept.', 'advanced-post-block' ),
 			]
 		);
 	}

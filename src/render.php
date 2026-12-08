@@ -83,7 +83,7 @@ $skeletonAllowedTags = [
 	<?php echo get_block_wrapper_attributes( [ 'class' => "align$align" ] ); ?>
 	id='<?php echo esc_attr( $apbId ); ?>'
 	data-nonce='<?php echo esc_attr( wp_json_encode( wp_create_nonce( 'wp_rest' ) ) ); ?>'
-	data-attributes='<?php echo esc_attr( wp_json_encode( array_merge( $attributes ?? [], [ 'currentPostId' => get_the_ID() ] ), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) ); ?>'
+	data-attributes='<?php echo esc_attr( wp_json_encode( array_merge( APB\Functions::withoutFontLinks( $attributes ?? [] ), [ 'currentPostId' => get_the_ID() ] ), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) ); ?>'
 	data-request='<?php echo esc_attr( wp_json_encode( $apbRequest, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) ); ?>'
 >
 	<?php echo wp_kses( APB\Posts::loadingPlaceholder( $attributes ?? [], 'apb' ), $skeletonAllowedTags ); ?>

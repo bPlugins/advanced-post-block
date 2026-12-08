@@ -63,6 +63,24 @@ class Functions {
 	}
 
 	/**
+	 * The block attributes without the Google Fonts link a typography setting stores. The link is
+	 * worked out again in the browser, and only while Google Fonts are on, so the page doesn't
+	 * need to carry it.
+	 *
+	 * @param mixed $data Attributes, or part of them.
+	 * @return mixed
+	 */
+	public static function withoutFontLinks( $data ) {
+		if ( ! is_array( $data ) ) {
+			return $data;
+		}
+
+		unset( $data['googleFontLink'] );
+
+		return array_map( [ self::class, 'withoutFontLinks' ], $data );
+	}
+
+	/**
 	 * Filters an array to include only numeric values (IDs).
 	 *
 	 * @param array $array The array to filter.
@@ -136,15 +154,6 @@ class Functions {
 
 		$taxOfPostType = array_diff( get_object_taxonomies( $postType ), array( 'post_format', 'category' ) );
 
-		// Check if seo plugins are active
-		if ( ! function_exists( 'is_plugin_active' ) ) {
-			require_once ABSPATH . 'wp-admin/includes/plugin.php';
-		}
-
-		$isYoastActive = is_plugin_active( 'wordpress-seo/wp-seo.php' );
-		$isRankMathActive = is_plugin_active( 'seo-by-rank-math/rank-math.php' );
-		$isAIOSEActive = is_plugin_active( 'all-in-one-seo-pack/all_in_one_seo_pack.php' ) || is_plugin_active( 'all-in-one-seo-pack-pro/all_in_one_seo_pack.php' );
-
 		foreach ( $posts as $post ) {
 			$id = $post->ID;
 			$content = preg_replace( '/(<([^>]+)>)/i', '', $post->post_content );
@@ -203,7 +212,6 @@ class Functions {
 					'taxonomies' => $taxonomies,
 					'readTime' => [
 						'min' => floor( $contentWords / 200 ),
-						'sec' => floor( $contentWords % 200 / ( 200 / 60 ) ),
 					],
 					'status' => $post->post_status,
 					// A fact for the status badges (src/utils/badges.js), which are decided in the browser.

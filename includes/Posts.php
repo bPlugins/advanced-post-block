@@ -14,21 +14,6 @@ require_once APB_DIR_PATH . 'includes/Functions.php';
  */
 class Posts {
 	/**
-	 * Constructor.
-	 * Registers excerpt filters.
-	 */
-	public function __construct() {
-		add_filter(
-			'apb_excerpt_filter',
-			function ( $plainText, $htmlContent ) {
-				return $htmlContent;
-			},
-			10,
-			2
-		);
-	}
-
-	/**
 	 * Builds WP_Query arguments based on block attributes.
 	 *
 	 * @param array $queryAttr Block attributes.
@@ -41,8 +26,9 @@ class Posts {
 		$postType = $queryAttr['postType'] ?? 'post';
 		$isPostsPerPageAll = $queryAttr['isPostsPerPageAll'] ?? false;
 		$postsPerPage = $queryAttr['postsPerPage'] ?? 12;
-		$postsOrderBy = $queryAttr['postsOrderBy'] ?? 'date';
-		$postsOrder = $queryAttr['postsOrder'] ?? 'desc';
+		// The orders the block offers. Anything else saved on a block (Premium orders included) sorts by date.
+		$postsOrderBy = in_array( $queryAttr['postsOrderBy'] ?? '', [ 'none', 'author', 'title', 'date', 'modified', 'rand' ], true ) ? $queryAttr['postsOrderBy'] : 'date';
+		$postsOrder = 'asc' === strtolower( (string) ( $queryAttr['postsOrder'] ?? '' ) ) ? 'asc' : 'desc';
 		$postsOffset = $queryAttr['postsOffset'] ?? 0;
 		$currentPostId = $queryAttr['currentPostId'] ?? 0;
 		$isExcludeSticky = $queryAttr['isExcludeSticky'] ?? false;
@@ -361,8 +347,18 @@ class Posts {
 	 * @return string Loading placeholder HTML.
 	 */
 	public static function loadingPlaceholder( $attributes, $prefix ) {
-		$countQuery = new \WP_Query( self::arrangeQuery( $attributes ?? [] ) );
-		$postCount = $countQuery->found_posts;
+		// How many posts the first page shows: IDs only, and never more placeholders than a page can
+		// reasonably hold, even with "All" selected.
+		$countQuery = new \WP_Query(
+			array_merge(
+				self::arrangeQuery( $attributes ?? [] ),
+				[
+					'fields' => 'ids',
+					'no_found_rows' => true,
+				]
+			)
+		);
+		$postCount = min( 36, (int) $countQuery->post_count );
 
 		$layout = $attributes['layout'] ?? '';
 		$columns = $attributes['columns'] ?? [
@@ -373,9 +369,10 @@ class Posts {
 		$sliderHeight = Functions::cssLength( $attributes['sliderHeight'] ?? '350px', '350px' );
 		$sliderIsPage = $attributes['sliderIsPage'] ?? true;
 		$sliderIsPrevNext = $attributes['sliderIsPrevNext'] ?? true;
-		$tickerVisible = $attributes['tickerVisible'] ?? 3;
+		$tickerVisible = 3; // The ticker shows three posts at a time.
 		$accordion = $attributes['accordion'] ?? [];
-		$accordionTheme = ! empty( $accordion['theme'] ) ? $accordion['theme'] : 'classic';
+		// The free themes; a Premium theme saved on the block shows Classic.
+		$accordionTheme = in_array( $accordion['theme'] ?? '', [ 'classic', 'card-stack' ], true ) ? $accordion['theme'] : 'classic';
 		$accordionMaxWidth = Functions::cssLength( $accordion['maxWidth']['desktop'] ?? '' );
 
 		$colD = $columns['desktop'];
@@ -486,7 +483,7 @@ class Posts {
 						?>
 						<div class='<?php echo esc_attr( $gridClass ); ?>'>
 							<?php
-							foreach ( range( 1, $postCount ) as $item ) {
+							foreach ( range( 1, max( 1, $postCount ) ) as $item ) {
 								// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- self::skeletonArticle is properly escaped
 								echo self::skeletonArticle( $prefix );
 							}

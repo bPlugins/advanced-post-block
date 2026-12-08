@@ -21,9 +21,14 @@ class Templates {
 	const CONSENT_KEY = 'template_consent';
 
 	/**
-	 * The option that holds the favourite template IDs.
+	 * The option that held the favourite template IDs for the whole site, before each user had their own.
 	 */
 	const FAVORITES_OPTION = 'apbFavoritesTemplates';
+
+	/**
+	 * User meta key of each user's favourite templates.
+	 */
+	const FAVORITES_META = 'apb_favorite_templates';
 
 	/**
 	 * Registers the AJAX handlers.
@@ -279,7 +284,25 @@ class Templates {
 		}
 	}
 	/**
-	 * Reads or updates the site's favourite templates.
+	 * The current user's favourite templates. Each user has their own list; one who has none yet
+	 * starts from the list that used to be shared by the whole site.
+	 *
+	 * @return array{patterns: int[], pages: int[]}
+	 */
+	private static function get_favorites() {
+		$userId = get_current_user_id();
+		$saved = metadata_exists( 'user', $userId, self::FAVORITES_META )
+			? get_user_meta( $userId, self::FAVORITES_META, true )
+			: get_option( self::FAVORITES_OPTION, [] );
+
+		return [
+			'patterns'	=> array_values( array_unique( array_map( 'absint', (array) ( $saved['patterns'] ?? [] ) ) ) ),
+			'pages'		=> array_values( array_unique( array_map( 'absint', (array) ( $saved['pages'] ?? [] ) ) ) ),
+		];
+	}
+
+	/**
+	 * Reads or updates the current user's favourite templates.
 	 *
 	 * @return void
 	 */
@@ -294,18 +317,9 @@ class Templates {
 			wp_send_json_error( __( 'Insufficient Permissions', 'advanced-post-block' ) );
 		}
 
-		// Always this plugin's own option, whatever the request says.
-		$optionKey = self::FAVORITES_OPTION;
-
 		// Save when a favorites payload is posted, then return the current state
 		if ( isset( $_POST['favorites'] ) ) {
-			$before = get_option(
-				$optionKey,
-				[
-					'patterns' => [],
-					'pages' => [],
-				]
-			);
+			$before = self::get_favorites();
 
 			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- a JSON string, and every decoded value is hard-cast through absint() below.
 			$raw = json_decode( wp_unslash( $_POST['favorites'] ), true );
@@ -315,11 +329,12 @@ class Templates {
 				'pages'		=> array_values( array_unique( array_map( 'absint', (array) ( $raw['pages'] ?? [] ) ) ) ),
 			];
 
-			update_option( $optionKey, $favorites, false );
+			// Only this user's own list: one user can't change another's favourites.
+			update_user_meta( get_current_user_id(), self::FAVORITES_META, $favorites );
 
 			// Tell the pattern library which templates were added or removed.
 			foreach ( [ 'patterns', 'pages' ] as $favType ) {
-				$was = array_map( 'absint', (array) ( $before[ $favType ] ?? [] ) );
+				$was = $before[ $favType ];
 
 				foreach ( array_diff( $favorites[ $favType ], $was ) as $id ) {
 					$this->track_event( 'favorite', $id );
@@ -331,15 +346,7 @@ class Templates {
 			}
 		}
 
-		wp_send_json_success(
-			get_option(
-				$optionKey,
-				[
-					'patterns' => [],
-					'pages' => [],
-				]
-			)
-		);
+		wp_send_json_success( self::get_favorites() );
 	}
 
 	/**

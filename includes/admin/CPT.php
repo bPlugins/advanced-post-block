@@ -55,7 +55,10 @@ class CPT {
 	 * @return void
 	 */
 	public function adminEnqueueScripts( $hook ) {
-		if ( 'edit.php' === $hook || 'post.php' === $hook ) {
+		// Only the ShortCode list uses them (the copy-shortcode column), not other post types' screens.
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+
+		if ( 'edit.php' === $hook && $screen && $this->post_type === $screen->post_type ) {
 			wp_enqueue_style( 'apb-admin-post', APB_DIR_URL . 'build/admin/post.css', [], APB_VERSION );
 			wp_enqueue_script( 'apb-admin-post', APB_DIR_URL . 'build/admin/post.js', [], APB_VERSION, true );
 			wp_set_script_translations( 'apb-admin-post', 'advanced-post-block', APB_DIR_PATH . 'languages' );

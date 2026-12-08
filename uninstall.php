@@ -42,3 +42,4 @@ delete_post_meta_by_key( 'apb_post_views_count' );
 // 3. Delete plugin options.
 delete_option( 'apb_options' ); // Includes the color palette and the Template Library setting.
 delete_option( 'apbFavoritesTemplates' ); // Template Library favorites.
+delete_metadata( 'user', 0, 'apb_favorite_templates', '', true ); // Each user's Template Library favorites.

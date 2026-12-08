@@ -10,7 +10,8 @@ import { getFilter, getQueryAttr, filterForRequest } from '../../utils/filter';
 
 const APBPosts = ({ attributes, id }) => {
 	// wpApiSettings is globally available in the WP admin context
-	const hasApi = typeof wpApiSettings !== 'undefined';
+	// The REST root and nonce from wp-api, which the editor script depends on.
+	const { root: restRoot = '', nonce: restNonce = '' } = window.wpApiSettings || {};
 
 	// The editor sends the unsaved attributes; the server accepts them from logged-in editors only.
 	const attrs = JSON.stringify({
@@ -19,8 +20,8 @@ const APBPosts = ({ attributes, id }) => {
 	});
 
 	const request = useMemo(() => ({
-		url: `${hasApi ? wpApiSettings.root : '/wp-json/'}apb/v1/posts`,
-		nonce: hasApi ? wpApiSettings.nonce : '',
+		url: restRoot ? `${restRoot}apb/v1/posts` : '',
+		nonce: restNonce,
 		attrs
 	}), [attrs]);
 

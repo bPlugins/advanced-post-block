@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-08T04:03:57+00:00\n"
+"POT-Creation-Date: 2026-12-08T11:08:39+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: advanced-post-block\n"
@@ -125,7 +125,7 @@ msgid "Excerpt From:"
 msgstr ""
 
 #: build/index.js:1
-msgid "Choose where to pull the excerpt text from: the manual excerpt field, the post content, or an SEO meta description."
+msgid "Choose where to pull the excerpt text from: the manual excerpt field or the post content."
 msgstr ""
 
 #: build/index.js:1
@@ -257,7 +257,7 @@ msgid "Custom author icons are available in the Premium version."
 msgstr ""
 
 #: build/index.js:1
-#: includes/admin/CPT.php:183
+#: includes/admin/CPT.php:186
 msgid "Date"
 msgstr ""
 
@@ -1353,7 +1353,7 @@ msgid "Filter posts"
 msgstr ""
 
 #: build/index.js:1
-#: includes/Posts.php:460
+#: includes/Posts.php:457
 #: build/view.js:1
 msgid "Trending Now"
 msgstr ""
@@ -1466,7 +1466,37 @@ msgid "Pricing"
 msgstr ""
 
 #: build/index.js:1
-#: includes/admin/CPT.php:198
+#: build/admin/dashboard.js:1
+msgid "When this is on, a view is added to a post each time a visitor opens it, once per visitor per day. Blocks can show the count in their meta row. The plugin sets no cookie: a returning visitor is recognised by a one-way hash of their IP address, kept on your server for one day. With a consent tool that supports the WP Consent API, only visitors who allow statistics are counted. When it is off, nothing is counted and existing counts are kept."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
+msgid "Count post views"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
+msgid "View counting is ON"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
+msgid "View counting is OFF"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
+msgid "Views of single posts are counted"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
+msgid "Nothing is counted"
+msgstr ""
+
+#: build/index.js:1
+#: includes/admin/CPT.php:201
 #: build/admin/post.js:1
 msgid "Copy To Clipboard"
 msgstr ""
@@ -1528,8 +1558,8 @@ msgid "Hit <strong>+ Import</strong> and the template is inserted right into you
 msgstr ""
 
 #: build/index.js:1
-#: includes/admin/CPT.php:78
-#: includes/admin/CPT.php:182
+#: includes/admin/CPT.php:81
+#: includes/admin/CPT.php:185
 #: build/admin/dashboard.js:1
 msgid "ShortCode"
 msgstr ""
@@ -1590,7 +1620,7 @@ msgid "Go to <strong>Advanced Posts &rsaquo; ShortCode Generator</strong>, click
 msgstr ""
 
 #: build/index.js:1
-#: includes/admin/CPT.php:79
+#: includes/admin/CPT.php:82
 #: build/admin/dashboard.js:1
 msgid "ShortCode Generator"
 msgstr ""
@@ -1867,17 +1897,17 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:1
-msgid "Start Now"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
 msgid "Slider"
 msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:1
 msgid "Magazine 1"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
+msgid "Start Now"
 msgstr ""
 
 #: build/index.js:1
@@ -1937,6 +1967,16 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:1
+msgid "All Posts"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
+msgid "Buy Now ➜"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
 msgid "News Ticker"
 msgstr ""
 
@@ -1952,22 +1992,12 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:1
-msgid "All Posts"
+msgid "All shortcode posts (apb post type)"
 msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:1
 msgid "Layouts"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Buy Now ➜"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "All shortcode posts (apb post type)"
 msgstr ""
 
 #: build/index.js:1
@@ -2661,16 +2691,6 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:1
-msgid "Video"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Your browser does not support the video tag."
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
 msgid "Loading the latest pricing…"
 msgstr ""
 
@@ -3067,6 +3087,11 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:1
+msgid "Watch Tutorial (opens in a new tab)"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
 msgid "Need any Assistance?"
 msgstr ""
 
@@ -3142,18 +3167,6 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:1
-msgid "Close video"
-msgstr ""
-
-#. %s: Plugin name.
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-#, js-format
-msgid "%s walkthrough"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
 msgid "Plugin active"
 msgstr ""
 
@@ -3183,7 +3196,7 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:1
-msgid "Play product walkthrough"
+msgid "Watch the quick start video (opens in a new tab)"
 msgstr ""
 
 #: build/index.js:1
@@ -3195,7 +3208,7 @@ msgstr ""
 #: build/index.js:1
 #: build/admin/dashboard.js:1
 #, js-format
-msgid "Go %s Pro & Unlock More!"
+msgid "Go %s Pro & Unlock Everything!"
 msgstr ""
 
 #: build/index.js:1
@@ -3327,6 +3340,10 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Image"
+msgstr ""
+
+#: build/index.js:1
+msgid "Video"
 msgstr ""
 
 #. %d: Button number.
@@ -4309,117 +4326,135 @@ msgstr ""
 msgid "Help & Demos"
 msgstr ""
 
-#: includes/admin/CPT.php:77
+#: includes/admin/CPT.php:80
 msgid "Advanced Posts"
 msgstr ""
 
-#: includes/admin/CPT.php:80
-#: includes/admin/CPT.php:81
+#: includes/admin/CPT.php:83
+#: includes/admin/CPT.php:84
 msgid "Add New ShortCode"
 msgstr ""
 
-#: includes/admin/CPT.php:82
+#: includes/admin/CPT.php:85
 msgid "Edit ShortCode"
 msgstr ""
 
-#: includes/admin/CPT.php:83
+#: includes/admin/CPT.php:86
 msgid "New ShortCode"
 msgstr ""
 
-#: includes/admin/CPT.php:84
+#: includes/admin/CPT.php:87
 msgid "View ShortCode"
 msgstr ""
 
-#: includes/admin/CPT.php:85
+#: includes/admin/CPT.php:88
 msgid "Search ShortCode"
 msgstr ""
 
-#: includes/admin/CPT.php:86
+#: includes/admin/CPT.php:89
 msgid "Sorry, we couldn't find the ShortCode you are looking for."
 msgstr ""
 
-#: includes/Ajax.php:33
+#: includes/Ajax.php:34
+#: includes/Ajax.php:42
 #: includes/Rest.php:78
 #: includes/Rest.php:85
 #: includes/Rest.php:99
-#: includes/Templates/Templates.php:50
-#: includes/Templates/Templates.php:118
-#: includes/Templates/Templates.php:170
-#: includes/Templates/Templates.php:195
-#: includes/Templates/Templates.php:290
-#: includes/Templates/Templates.php:355
+#: includes/Templates/Templates.php:55
+#: includes/Templates/Templates.php:123
+#: includes/Templates/Templates.php:175
+#: includes/Templates/Templates.php:200
+#: includes/Templates/Templates.php:313
+#: includes/Templates/Templates.php:362
 msgid "Invalid Request"
 msgstr ""
 
-#: includes/Ajax.php:41
+#: includes/Ajax.php:50
 #: includes/Rest.php:107
 msgid "Invalid post type"
 msgstr ""
 
-#: includes/Options.php:63
-#: includes/Options.php:98
+#: includes/Options.php:67
+#: includes/Options.php:102
+#: includes/Options.php:162
 msgid "Permission denied."
 msgstr ""
 
-#: includes/Options.php:74
+#: includes/Options.php:78
 msgid "All plugin data will be deleted when uninstalled."
 msgstr ""
 
-#: includes/Options.php:75
+#: includes/Options.php:79
 msgid "Plugin data will be preserved when uninstalled."
 msgstr ""
 
-#: includes/Options.php:109
+#: includes/Options.php:113
 msgid "Google Fonts are on. Fonts chosen in the blocks now load from Google."
 msgstr ""
 
-#: includes/Options.php:110
+#: includes/Options.php:114
 msgid "Google Fonts are off. Nothing is loaded from Google."
 msgstr ""
 
-#: includes/Posts.php:392
+#: includes/Options.php:173
+msgid "Post views are counted."
+msgstr ""
+
+#: includes/Options.php:174
+msgid "Post views are not counted. Existing counts are kept."
+msgstr ""
+
+#: includes/Posts.php:389
 msgid "Loading posts…"
 msgstr ""
 
-#: includes/Templates/Templates.php:54
-#: includes/Templates/Templates.php:122
-#: includes/Templates/Templates.php:174
-#: includes/Templates/Templates.php:199
-#: includes/Templates/Templates.php:294
-#: includes/Templates/Templates.php:359
+#: includes/Templates/Templates.php:59
+#: includes/Templates/Templates.php:127
+#: includes/Templates/Templates.php:179
+#: includes/Templates/Templates.php:204
+#: includes/Templates/Templates.php:317
+#: includes/Templates/Templates.php:366
 msgid "Insufficient Permissions"
 msgstr ""
 
-#: includes/Templates/Templates.php:219
+#: includes/Templates/Templates.php:224
 msgid "Failed to fetch templates"
 msgstr ""
 
-#: includes/Templates/Templates.php:385
+#: includes/Templates/Templates.php:392
 msgid "The Template Library is not connected."
 msgstr ""
 
-#: includes/Tracker.php:180
+#: includes/Tracker.php:187
 msgid "Invalid Post ID"
 msgstr ""
 
-#: includes/Tracker.php:188
+#: includes/Tracker.php:191
 msgid "Post is not published"
 msgstr ""
 
-#: includes/Tracker.php:194
+#: includes/Tracker.php:195
 msgid "Post type is not viewable"
 msgstr ""
 
-#: includes/Tracker.php:200
+#: includes/Tracker.php:201
 msgid "Views are not counted"
 msgstr ""
 
-#: includes/Tracker.php:206
-#: includes/Tracker.php:210
+#: includes/Tracker.php:275
+msgid "Invalid token"
+msgstr ""
+
+#: includes/Tracker.php:279
+msgid "Expired token"
+msgstr ""
+
+#: includes/Tracker.php:295
+#: includes/Tracker.php:299
 msgid "Already viewed"
 msgstr ""
 
-#: includes/Tracker.php:219
+#: includes/Tracker.php:309
 msgid "View incremented"
 msgstr ""
 

@@ -61,7 +61,9 @@ class GoogleFontsTest extends WP_Ajax_UnitTestCase {
 	 */
 	private function reinit() {
 		unregister_block_type( 'ap-block/posts' );
-		( new APBPlugin() )->onInit();
+		$plugin = new APBPlugin();
+		$plugin->onInit();
+		$plugin->enqueueBlockEditorAssets();
 	}
 
 	/**
@@ -72,8 +74,8 @@ class GoogleFontsTest extends WP_Ajax_UnitTestCase {
 
 		$this->reinit();
 
-		$this->assertStringNotContainsString( 'apbGoogleFonts', $this->before( 'ap-block-posts-view-script' ) );
-		$this->assertStringNotContainsString( 'apbGoogleFonts', $this->before( 'ap-block-posts-editor-script' ) );
+		$this->assertStringContainsString( 'const apbgooglefonts = false;', $this->before( 'ap-block-posts-view-script' ) );
+		$this->assertStringContainsString( 'const apbgooglefonts = false;', $this->before( 'ap-block-posts-editor-script' ) );
 	}
 
 	/**
@@ -95,8 +97,8 @@ class GoogleFontsTest extends WP_Ajax_UnitTestCase {
 
 		$this->reinit();
 
-		$this->assertStringContainsString( 'window.apbGoogleFonts = true;', $this->before( 'ap-block-posts-view-script' ) );
-		$this->assertStringContainsString( 'window.apbGoogleFonts = true;', $this->before( 'ap-block-posts-editor-script' ) );
+		$this->assertStringContainsString( 'const apbgooglefonts = true;', $this->before( 'ap-block-posts-view-script' ) );
+		$this->assertStringContainsString( 'const apbgooglefonts = true;', $this->before( 'ap-block-posts-editor-script' ) );
 	}
 
 	/**

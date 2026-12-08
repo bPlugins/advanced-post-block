@@ -31,7 +31,7 @@ https://youtube.com/watch?v=pVgYL0n-oD4
 - **Magazine 1:** A large hero post beside a scrollable list.
 - **Magazine 2:** A full-width hero post above a grid.
 
-Each layout has sub-layouts: Default, Left or Right Image, Overlay Content, Overlay Half Content, and Title Meta.
+Each layout has sub-layouts: Default, Title Meta, Left or Right Image, Overlay Content, Overlay Content Hover, Overlay Box, and Overlay Half Content.
 
 ### Key Features
 
@@ -111,17 +111,19 @@ It's possible that your custom post type is not supported by the REST API. You c
 
 = How are post views counted, and is any personal data stored? =
 
-When someone opens a single post, their browser tells your site once, and the view is added to the post. Each visitor counts once per post per day, and one post can gain at most 120 views a minute. To recognize a returning visitor, the plugin keeps a one-way hash of their IP address and browser on your server for one day; the IP address itself is never stored, nothing is sent to any other server, and the plugin sets no cookie.
+View counting is off on new sites. Turn it on under Advanced Posts > Help & Demos > Settings > Count post views; sites whose posts already had view counts keep it on after updating. While it is off, nothing is counted and existing counts are kept.
 
-If your consent tool supports the WP Consent API (CookieYes, Complianz and others do, with the free WP Consent API plugin installed), views are counted only from visitors who allow statistics, starting from the moment they allow it. To switch the view counter off, add `add_filter( 'apb_post_view_tracking', '__return_false' );` to your theme's functions.php or a code snippets plugin.
+When it is on and someone opens a single post, their browser asks your site for a short-lived token and sends the view with it a few seconds later. Each visitor counts once per post per day, one visitor adds at most 50 views a day, and the site counts at most 300 views a minute. To recognize a returning visitor, the plugin keeps a one-way hash of their IP address on your server for one day; the IP address itself is never stored, nothing is sent to any other server, and the plugin sets no cookie.
+
+If your consent tool supports the WP Consent API (CookieYes, Complianz and others do, with the free WP Consent API plugin installed), views are counted only from visitors who allow statistics, starting from the moment they allow it. You can also switch the counter off from code with `add_filter( 'apb_post_view_tracking', '__return_false' );`.
 
 = What is available post queries? =
 
-For the query, you can change the post type, filter by taxonomies(categories, tags or custom), post per page, post order by, post order, and post offset.
+You can choose the post type, filter posts by categories, tags and authors, and set the posts per page, order by, order, and offset. Custom taxonomies are part of the Pro plugin.
 
 = Can I change post layouts? =
 
-Yes! This plugin has seven main layouts (Grid, Masonry, Slider, Ticker, News Ticker, Magazine 1 and Accordion) and multiple sub-layouts.
+Yes! This plugin has eight main layouts (Grid, Masonry, Slider, Ticker, News Ticker, Magazine 1, Magazine 2 and Accordion) and multiple sub-layouts.
 
 = I want to slide the post! Is it possible? =
 
@@ -171,7 +173,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * **Improvement:** Plugin Colors: The color panel only holds what the free plugin does - the eight colors. Ready-made palettes, saved palettes, and custom colors are part of the separate Pro plugin.
 * **Improvement:** Template Library: Pro templates are listed with a link to the Pro plugin, and their content is no longer sent to the editor.
 * **Improvement:** Admin Dashboard: Removed the license screen, which belongs to the Pro plugin.
-* **Security:** Template Library: Favorites are always saved to the plugin's own option.
+* **Security:** Template Library: Each user now has their own favorites, so one user can no longer change another's. Existing favorites carry over.
 * **Privacy:** Google Fonts: A font chosen in the Typography settings loads from Google only after an administrator turns on **Load Google Fonts** in Help & Demos > Settings. It is off by default. If your site already uses a Google font, turn it on to keep that font.
 * **Privacy:** Demos: Each demo opens on the demo site in a new tab instead of loading in a frame inside the dashboard.
 * **Improvement:** Usage tracking opt-in: The opt-in screen opens only right after the plugin is activated on its own, not after a bulk activation or on a later visit.
@@ -179,12 +181,19 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * **Improvement:** Admin Menu: The Advanced Posts menu moved below the core content menus.
 * **Update:** Libraries: Swiper 14.5.0, react-responsive-masonry 2.9.0 and jQuery Easy Ticker 3.5.0. Each now loads only on pages that use its layout, so pages without a slider, news ticker, masonry or ticker load about 140 KB less.
 * **Security:** Shortcode: `[apb id=...]` now shows only the plugin's own shortcode posts, and only their Advanced Posts block, never the content of other posts or pages.
-* **Security:** Post View Count: A view is counted only from the post's own page, once per visitor per post per day, and at most 120 a minute per post, so views can no longer be inflated by scripted requests.
+* **Privacy:** Post View Count: View counting is now a setting, Count post views, and is off on new sites. Sites whose posts already have view counts keep it on.
+* **Security:** Post View Count: A view needs a token signed for that post and visitor, sent at least 3 seconds after the page asked for it. Each visitor (IP address) counts once per post and at most 50 times a day, and the site counts at most 300 views a minute, so views can no longer be inflated by scripted requests or a changed browser name. The token is fetched when the page loads, so pages served from a page cache are counted.
 * **Privacy:** Post View Count: The plugin no longer sets the `apb_post_viewed_*` cookies. With the WP Consent API (used by CookieYes, Complianz and others), views are counted only from visitors who allow statistics. The new `apb_post_view_tracking` filter switches the view counter off.
 * **Security:** Style values saved in the block (such as the slider height, pagination gap, and accordion colors and width) are checked before they reach the page's CSS.
 * **Privacy:** Usage tracking opt-in: The opt-in screen shows the plugin icon and the Freemius logo from files bundled with the plugin, so opening it contacts no other server.
 * **Update:** Usage tracking opt-in: Uses the Freemius SDK 2.13.5, the same as Advanced Post Block Pro, instead of Freemius Lite. Nothing is sent before you opt in, and activating Pro never deactivates the free plugin.
 * **Improvement:** Removed the Black Friday notice, its link on the Plugins screen, and the sale page.
+* **Improvement:** Settings of the separate Pro plugin saved on a block (accordion themes, multiple open panels and animation speed, the Overlay Content Box sub-layout, meta order and spacing, and Pro order options) no longer take effect in the free plugin. The block uses the free setting instead.
+* **Privacy:** Admin Dashboard: The tutorial video is a link that opens YouTube in a new tab. Nothing from YouTube loads in the dashboard.
+* **Security:** Posts: The older admin-ajax request for posts, used only when the REST API is blocked, now answers only the query the server signed, like the REST route. The loading placeholder shows at most 36 items.
+* **Improvement:** Admin: The shortcode list's script and styles load only on the Advanced Posts list, not on other post types' screens.
+* **Improvement:** The plugin no longer loads `wp-admin/includes/plugin.php` on the front end.
+* **Improvement:** The block no longer prints the Google Fonts links stored in its typography settings into the page; they are worked out again in the browser, and only while Google Fonts are on.
 * **Improvement:** Readme: Every external service the plugin can connect to is now documented, the description is shorter so WordPress.org shows the whole of it, and a broken license link is fixed.
 
 = 2.6.0 - 2 Dec 2026 =
@@ -601,7 +610,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 The JavaScript and CSS in the `build` folder are compiled. Their human-readable source ships with the plugin in the `src` folder, together with `package.json`, `webpack.config.js` and `babel.config.js`, and is also public on GitHub:
 
 * **Plugin:** [github.com/bPlugins/advanced-post-block](https://github.com/bPlugins/advanced-post-block). The `main` branch is the source of the latest release.
-* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [2.0.1](https://github.com/bPlugins/bpl-tools/tree/v2.0.1)
+* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [2.0.2](https://github.com/bPlugins/bpl-tools/tree/v2.0.2)
 * **Usage-tracking opt-in (`vendor/freemius`):** the Freemius WordPress SDK 2.13.5, [github.com/Freemius/wordpress-sdk](https://github.com/Freemius/wordpress-sdk)
 
 To build it yourself, with Node.js 18 or later:
@@ -622,7 +631,7 @@ This plugin can connect to the services below. Each one is contacted only after 
 Loads ready-made layouts into the Template Library in the block editor. It is off by default: nothing is requested from the server until an administrator opens the Template Library and clicks **Connect**. An administrator can disconnect it again from the bottom of the library's sidebar.
 
 * **When:** Only after an administrator connected it, and only when someone opens the Template Library, browses or searches it.
-* **Data sent:** The plugin slug and version, the template type (patterns or pages), category, search keywords, and page number. Your site URL is not sent. Template thumbnails load from the same server in your browser without a referrer, so the server sees your IP address and browser but not your site address.
+* **Data sent:** The plugin slug and version, the template type (patterns or pages), category, search keywords, and page number. Your web server makes these requests, so the server receives its IP address. Your site URL is not sent. Template thumbnails load from the same server in your browser without a referrer, so the server sees your IP address and browser but not your site address.
 * **Usage reporting (separate opt-in):** If you also allowed usage tracking, importing a template or adding or removing a favorite sends the event name, the template ID, and the plugin slug. Nothing is reported if you did not opt in.
 * **Terms of service:** https://bplugins.com/terms-of-service/
 * **Privacy policy:** https://bplugins.com/privacy-policy/
@@ -668,10 +677,10 @@ The **Demos** page of the plugin's dashboard links to demo layouts. The page its
 * **Privacy policy:** https://bplugins.com/privacy-policy/
 
 = YouTube (youtube.com) =
-The tutorial video on the plugin's dashboard is embedded from YouTube.
+The plugin's dashboard links to a tutorial video on YouTube. Nothing is embedded: the dashboard shows a thumbnail bundled with the plugin.
 
-* **When:** Only when you press play.
-* **Data sent:** Your browser loads the video player from YouTube, which receives your IP address and browser details.
+* **When:** Only when you click the video, which opens it on YouTube in a new tab.
+* **Data sent:** Your browser opens the YouTube page, which receives your IP address and browser details. Nothing from your site is sent.
 * **Terms of service:** https://www.youtube.com/t/terms
 * **Privacy policy:** https://policies.google.com/privacy
 
@@ -715,8 +724,15 @@ This plugin bundles the following third-party JavaScript/PHP libraries.
 * **Purpose:** The usage-tracking opt-in screen, and the Account page after you opt in. No data is sent before you opt in.
 * **External Services:** Contacts `wp.freemius.com` and `api.freemius.com` only after you opt in. See "Usage tracking" under External services above.
 
+= Libraries bundled into the build =
+These are compiled into the JavaScript in `build/`. Their readable source is in `node_modules` after the build steps under Source Code.
+
+* **React Router (react-router-dom) 7.8.0:** Page navigation inside the plugin's dashboard. MIT. https://github.com/remix-run/react-router
+* **Immer 11.1.21:** Updates nested block settings in the editor controls. MIT. https://github.com/immerjs/immer
+* **dnd kit (core 6.3.1, sortable 10.0.0, modifiers 9.0.0, utilities 3.2.2):** Drag-and-drop sorting in the editor controls. MIT. https://github.com/clauderic/dnd-kit
+
 = bpl-tools =
 * Source / GitHub: https://github.com/bPlugins/bpl-tools
 * License: GPL-2.0-or-later – https://www.gnu.org/licenses/gpl-2.0.html
 * Purpose: Shared utility library providing admin dashboard components and common Gutenberg editor controls.
-* External Services: Its dashboard pages connect to bPlugins, Freemius, YouTube, and WordPress.org. Each one is described under External services above.
+* External Services: Its dashboard pages connect to bPlugins, Freemius, and WordPress.org, and link to YouTube. Each one is described under External services above.

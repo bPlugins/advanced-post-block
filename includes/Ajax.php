@@ -21,8 +21,9 @@ class Ajax {
 	}
 
 	/**
-	 * Handles the apbPosts AJAX request.
-	 * Fetches posts based on query attributes and pagination.
+	 * Handles the apbPosts AJAX request: the fallback the front end uses when the REST API can't
+	 * be reached. Like the REST route, it only answers the query the server signed when it rendered
+	 * the block, so a visitor can't make it run a query of their own.
 	 *
 	 * @return void
 	 */
@@ -33,19 +34,27 @@ class Ajax {
 			wp_send_json_error( __( 'Invalid Request', 'advanced-post-block' ) );
 		}
 
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitize by Functions::sanitize_array
-		$queryAttr = isset( $_POST['queryAttr'] ) ? Functions::sanitize_array( wp_unslash( $_POST['queryAttr'] ) ) : [];
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- checked against its signature below, then decoded.
+		$query = isset( $_POST['q'] ) ? wp_unslash( $_POST['q'] ) : '';
+		$sig = isset( $_POST['sig'] ) ? sanitize_text_field( wp_unslash( $_POST['sig'] ) ) : '';
+
+		if ( ! Filter::verify( $query, $sig ) ) {
+			wp_send_json_error( __( 'Invalid Request', 'advanced-post-block' ) );
+		}
+
+		$payload = json_decode( $query, true );
+		$queryAttr = isset( $payload['query'] ) && is_array( $payload['query'] ) ? $payload['query'] : [];
 
 		$postType = $queryAttr['postType'] ?? 'post';
-		if ( ! is_post_type_viewable( $postType ) ) {
+		if ( ! is_string( $postType ) || ! is_post_type_viewable( $postType ) ) {
 			wp_send_json_error( __( 'Invalid post type', 'advanced-post-block' ) );
 		}
 
-		$pageNumber = isset( $_POST['pageNumber'] ) ? (int) sanitize_text_field( wp_unslash( $_POST['pageNumber'] ) ) : 1;
+		$pageNumber = isset( $_POST['pageNumber'] ) ? max( 1, (int) sanitize_text_field( wp_unslash( $_POST['pageNumber'] ) ) ) : 1;
 
 		$allPosts = new \WP_Query(
 			array_merge(
-				Posts::arrangeQuery( $queryAttr ?? [] ),
+				Posts::arrangeQuery( $queryAttr ),
 				[
 					'posts_per_page' => 1,
 					'fields' => 'ids',

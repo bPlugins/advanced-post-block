@@ -13,24 +13,24 @@ const slug = 'advanced-post-block';
 export const dashboardInfo = (info) => {
 	const {
 		version,
-		isPremium,
 		adminUrl = '',
 		deleteDataOnUninstall = false,
 		uninstallNonce = '',
 		googleFonts = false,
 		googleFontsNonce = '',
+		viewCounter = false,
+		viewCounterNonce = '',
 		currentUser = null
 	} = info;
 
-	const proSuffix = isPremium ? ' Pro' : '';
-
 	return {
-		name: `Advanced Post Block${proSuffix}`,
-		displayName: `Advanced Post Block${proSuffix} - ${__('Showcase Posts with Grid, List, Card Layouts and Filters', 'advanced-post-block')}`,
+		name: 'Advanced Post Block',
+		displayName: `Advanced Post Block - ${__('Showcase Posts with Grid, List, Card Layouts and Filters', 'advanced-post-block')}`,
 		description: __('Advanced Post Block is a powerful and flexible block plugin that allows you to display posts, display blog posts, and embed custom posts in a fully customizable and responsive layout.', 'advanced-post-block'),
 		slug,
 		version,
-		isPremium,
+		// The free plugin: the shared dashboard shows the free plan and its upgrade cards.
+		isPremium: false,
 		adminUrl,
 		currentUser,
 		displayOurPlugins: true,
@@ -57,6 +57,8 @@ export const dashboardInfo = (info) => {
 		uninstallNonce,
 		googleFonts,
 		googleFontsNonce,
+		viewCounter,
+		viewCounterNonce,
 		startButton: {
 			label: __('Start Now', 'advanced-post-block'),
 			url: `${adminUrl}post-new.php?post_type=apb`
@@ -305,7 +307,7 @@ export const welcomeInfo = (adminUrl) => ({
 				'<strong>New:</strong> Post Title Customization: Choose SEO title tags, set word or character limits with ellipsis, and customize text alignment and hover colors for a professional look.',
 				'<strong>New:</strong> Refined Metadata & Badges: Advanced controls for gaps, separators (including colors), and alignment. Added "Time Ago" formats, View Count tracking with icon selection, hover colors for meta elements, and premium styling for category badges.',
 				'<strong>New:</strong> Interactive Container Design: Elevate your blocks with shadow effects, hover borders, and interactive hover shadows for containers, plus hover background support for content areas.',
-				'<strong>New:</strong> SEO-Ready Content: Pull excerpts directly from Yoast SEO, Rank Math, or AIOSEO meta descriptions. Added custom hover color support for excerpts to match your design.',
+				'<strong>New:</strong> SEO-Ready Content (Pro): Pull excerpts directly from Yoast SEO, Rank Math, or AIOSEO meta descriptions. Added custom hover color support for excerpts to match your design.',
 				'<strong>New:</strong> Engaging "Read More" Buttons: Complete control over arrow icons, including gap adjustment, placement, and professional hover animations.'
 			]
 		},
