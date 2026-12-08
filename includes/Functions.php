@@ -136,15 +136,6 @@ class Functions {
 
 		$taxOfPostType = array_diff( get_object_taxonomies( $postType ), array( 'post_format', 'category' ) );
 
-		// Check if seo plugins are active
-		if ( ! function_exists( 'is_plugin_active' ) ) {
-			require_once ABSPATH . 'wp-admin/includes/plugin.php';
-		}
-
-		$isYoastActive = is_plugin_active( 'wordpress-seo/wp-seo.php' );
-		$isRankMathActive = is_plugin_active( 'seo-by-rank-math/rank-math.php' );
-		$isAIOSEActive = is_plugin_active( 'all-in-one-seo-pack/all_in_one_seo_pack.php' ) || is_plugin_active( 'all-in-one-seo-pack-pro/all_in_one_seo_pack.php' );
-
 		foreach ( $posts as $post ) {
 			$id = $post->ID;
 			$content = preg_replace( '/(<([^>]+)>)/i', '', $post->post_content );
