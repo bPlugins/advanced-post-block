@@ -127,8 +127,8 @@ msgstr ""
 
 #: build/index.js:1
 msgid ""
-"Choose where to pull the excerpt text from: the manual excerpt field, the "
-"post content, or an SEO meta description."
+"Choose where to pull the excerpt text from: the manual excerpt field or the "
+"post content."
 msgstr ""
 
 #: build/index.js:1
@@ -1496,6 +1496,36 @@ msgid "Pricing"
 msgstr ""
 
 #: build/index.js:1
+msgid ""
+"When this is on, a view is added to a post each time a visitor opens it, "
+"once per visitor per day. Blocks can show the count in their meta row. The "
+"plugin sets no cookie: a returning visitor is recognised by a one-way hash "
+"of their IP address, kept on your server for one day. With a consent tool "
+"that supports the WP Consent API, only visitors who allow statistics are "
+"counted. When it is off, nothing is counted and existing counts are kept."
+msgstr ""
+
+#: build/index.js:1
+msgid "Count post views"
+msgstr ""
+
+#: build/index.js:1
+msgid "View counting is ON"
+msgstr ""
+
+#: build/index.js:1
+msgid "View counting is OFF"
+msgstr ""
+
+#: build/index.js:1
+msgid "Views of single posts are counted"
+msgstr ""
+
+#: build/index.js:1
+msgid "Nothing is counted"
+msgstr ""
+
+#: build/index.js:1
 msgid "Copy To Clipboard"
 msgstr ""
 
@@ -1856,15 +1886,15 @@ msgid "Title Meta"
 msgstr ""
 
 #: build/index.js:1
-msgid "Start Now"
-msgstr ""
-
-#: build/index.js:1
 msgid "Slider"
 msgstr ""
 
 #: build/index.js:1
 msgid "Magazine 1"
+msgstr ""
+
+#: build/index.js:1
+msgid "Start Now"
 msgstr ""
 
 #: build/index.js:1
@@ -1912,6 +1942,14 @@ msgid "Post Section (Design 5)"
 msgstr ""
 
 #: build/index.js:1
+msgid "All Posts"
+msgstr ""
+
+#: build/index.js:1
+msgid "Buy Now ➜"
+msgstr ""
+
+#: build/index.js:1
 msgid "News Ticker"
 msgstr ""
 
@@ -1924,19 +1962,11 @@ msgid "Magazine 2"
 msgstr ""
 
 #: build/index.js:1
-msgid "All Posts"
+msgid "All shortcode posts (apb post type)"
 msgstr ""
 
 #: build/index.js:1
 msgid "Layouts"
-msgstr ""
-
-#: build/index.js:1
-msgid "Buy Now ➜"
-msgstr ""
-
-#: build/index.js:1
-msgid "All shortcode posts (apb post type)"
 msgstr ""
 
 #: build/index.js:1
@@ -2539,14 +2569,6 @@ msgid "%s out of 5"
 msgstr ""
 
 #: build/index.js:1
-msgid "Video"
-msgstr ""
-
-#: build/index.js:1
-msgid "Your browser does not support the video tag."
-msgstr ""
-
-#: build/index.js:1
 msgid "Loading the latest pricing…"
 msgstr ""
 
@@ -2889,6 +2911,10 @@ msgid "Read Documentation →"
 msgstr ""
 
 #: build/index.js:1
+msgid "Watch Tutorial (opens in a new tab)"
+msgstr ""
+
+#: build/index.js:1
 msgid "Need any Assistance?"
 msgstr ""
 
@@ -2955,15 +2981,6 @@ msgid "Upgrade to Pro"
 msgstr ""
 
 #: build/index.js:1
-msgid "Close video"
-msgstr ""
-
-#: build/index.js:1
-#. %s: Plugin name.
-msgid "%s walkthrough"
-msgstr ""
-
-#: build/index.js:1
 msgid "Plugin active"
 msgstr ""
 
@@ -2986,7 +3003,7 @@ msgid "Hi <strong>%s</strong>,"
 msgstr ""
 
 #: build/index.js:1
-msgid "Play product walkthrough"
+msgid "Watch the quick start video (opens in a new tab)"
 msgstr ""
 
 #: build/index.js:1
@@ -2995,7 +3012,7 @@ msgstr ""
 
 #: build/index.js:1
 #. %s: Plugin name.
-msgid "Go %s Pro & Unlock More!"
+msgid "Go %s Pro & Unlock Everything!"
 msgstr ""
 
 #: build/index.js:1
@@ -3124,6 +3141,10 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Image"
+msgstr ""
+
+#: build/index.js:1
+msgid "Video"
 msgstr ""
 
 #: build/index.js:1
