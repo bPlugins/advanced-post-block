@@ -1,5 +1,5 @@
 # Copyright (C) 2026 bPlugins
-# This file is distributed under the GPLv3.
+# This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
 "Project-Id-Version: Advanced Post Block 2.6.1\n"
@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-07T02:01:15+00:00\n"
+"POT-Creation-Date: 2026-12-08T04:03:57+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: advanced-post-block\n"
@@ -3904,22 +3904,6 @@ msgid "Discard"
 msgstr ""
 
 #: build/index.js:1
-msgid "Upgrade to PRO"
-msgstr ""
-
-#: build/index.js:1
-msgid "Explore new features in Pro"
-msgstr ""
-
-#: build/index.js:1
-msgid "To unlock those features! Upgrade to Pro"
-msgstr ""
-
-#: build/index.js:1
-msgid "Upgrade Now"
-msgstr ""
-
-#: build/index.js:1
 msgid "Stuck!! Get Support"
 msgstr ""
 
@@ -3954,91 +3938,6 @@ msgstr ""
 #: build/index.js:1
 #: build/template-library.js:1
 msgid "Get Pro"
-msgstr ""
-
-#: build/index.js:1
-msgid "Premium Deal"
-msgstr ""
-
-#: build/index.js:1
-msgid "Go Professional"
-msgstr ""
-
-#: build/index.js:1
-msgid "Power Up The Site"
-msgstr ""
-
-#: build/index.js:1
-msgid "Get access to premium features and enhance your website."
-msgstr ""
-
-#: build/index.js:1
-msgid "Unlock Now"
-msgstr ""
-
-#: build/index.js:1
-msgid "RECOMMENDED"
-msgstr ""
-
-#: build/index.js:1
-msgid "Premium Plan"
-msgstr ""
-
-#: build/index.js:1
-msgid "Use every premium features."
-msgstr ""
-
-#: build/index.js:1
-msgid "Go Premium"
-msgstr ""
-
-#: build/index.js:1
-msgid "PRO SUBSCRIPTION"
-msgstr ""
-
-#: build/index.js:1
-msgid "Unlock More with Plugin Pro!"
-msgstr ""
-
-#: build/index.js:1
-msgid "The free features of Plugin do a lot-still, without PRO, you're holding yourself back from getting more."
-msgstr ""
-
-#: build/index.js:1
-msgid "Gain full access to all pro campaigns"
-msgstr ""
-
-#: build/index.js:1
-msgid "Create unlimited discount offers"
-msgstr ""
-
-#: build/index.js:1
-msgid "No campaign feature restrictions"
-msgstr ""
-
-#: build/index.js:1
-msgid "Fast support guaranteed"
-msgstr ""
-
-#: build/index.js:1
-msgid "Access New Pro features at launch"
-msgstr ""
-
-#: build/index.js:1
-msgid "Fluid experience ensured"
-msgstr ""
-
-#: build/index.js:1
-msgid "With PRO, You’ll Get:"
-msgstr ""
-
-#: build/index.js:1
-msgid "Close modal"
-msgstr ""
-
-#. %s: Option label.
-#: build/index.js:1
-msgid "%s - Pro"
 msgstr ""
 
 #: build/index.js:1
@@ -4499,25 +4398,28 @@ msgstr ""
 msgid "The Template Library is not connected."
 msgstr ""
 
-#: includes/Tracker.php:146
+#: includes/Tracker.php:180
 msgid "Invalid Post ID"
 msgstr ""
 
-#: includes/Tracker.php:154
+#: includes/Tracker.php:188
 msgid "Post is not published"
 msgstr ""
 
-#: includes/Tracker.php:160
+#: includes/Tracker.php:194
 msgid "Post type is not viewable"
 msgstr ""
 
-#: includes/Tracker.php:166
-#: includes/Tracker.php:172
-#: includes/Tracker.php:176
+#: includes/Tracker.php:200
+msgid "Views are not counted"
+msgstr ""
+
+#: includes/Tracker.php:206
+#: includes/Tracker.php:210
 msgid "Already viewed"
 msgstr ""
 
-#: includes/Tracker.php:201
+#: includes/Tracker.php:219
 msgid "View incremented"
 msgstr ""
 

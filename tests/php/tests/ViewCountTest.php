@@ -1,9 +1,24 @@
 <?php
 /**
- * Post view count: only real views of a published post, once per visitor, never in a flood.
+ * Post view count: only real views of a published post, once per visitor, never in a flood, only
+ * with consent, and with no cookie.
  *
  * @package APB
  */
+
+if ( ! function_exists( 'wp_has_consent' ) ) {
+	/**
+	 * Stand-in for the WP Consent API's function: like the real one, it answers through the
+	 * wp_has_consent filter, yes by default.
+	 *
+	 * @param string      $category     Consent category.
+	 * @param string|null $requested_by Plugin asking.
+	 * @return bool
+	 */
+	function wp_has_consent( $category, $requested_by = null ) {
+		return (bool) apply_filters( 'wp_has_consent', true, $category, $requested_by );
+	}
+}
 
 /**
  * The view endpoint is open to visitors, so it must not let a script inflate the count.
@@ -121,6 +136,70 @@ class ViewCountTest extends WP_Ajax_UnitTestCase {
 		}
 
 		$this->assertSame( APB\Tracker::MAX_PER_MINUTE, $this->views( $this->post ) );
+	}
+
+	/**
+	 * Without consent to statistics, nothing is counted and nothing about the visitor is kept.
+	 */
+	public function test_waits_for_statistics_consent() {
+		$asked = [];
+		$deny  = function ( $allowed, $category, $requested_by ) use ( &$asked ) {
+			$asked[] = [ $category, $requested_by ];
+			return false;
+		};
+		add_filter( 'wp_has_consent', $deny, 10, 3 );
+
+		$response = $this->view( $this->post );
+
+		$this->assertFalse( $response['success'] );
+		$this->assertSame( 0, $this->views( $this->post ) );
+		$this->assertSame( [ 'statistics', plugin_basename( APB_DIR_PATH . 'plugin.php' ) ], $asked[0] ?? null );
+
+		remove_filter( 'wp_has_consent', $deny, 10 );
+		$this->view( $this->post );
+
+		$this->assertSame( 1, $this->views( $this->post ), 'Counted once consent is given.' );
+	}
+
+	/**
+	 * The apb_post_view_tracking filter switches the counter off: no script, no count.
+	 */
+	public function test_can_be_switched_off() {
+		add_filter( 'apb_post_view_tracking', '__return_false' );
+
+		// A fresh script registry, so a script another test enqueued doesn't count here.
+		$GLOBALS['wp_scripts'] = new WP_Scripts(); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+
+		$this->go_to( get_permalink( $this->post ) );
+		do_action( 'wp_enqueue_scripts' );
+		$this->assertFalse( wp_script_is( 'apb-post-view-tracker', 'enqueued' ), 'The tracker script is not loaded.' );
+
+		$response = $this->view( $this->post );
+		$this->assertFalse( $response['success'] );
+		$this->assertSame( 0, $this->views( $this->post ) );
+
+		remove_filter( 'apb_post_view_tracking', '__return_false' );
+		$this->go_to( get_permalink( $this->post ) );
+		do_action( 'wp_enqueue_scripts' );
+		$this->assertTrue( wp_script_is( 'apb-post-view-tracker', 'enqueued' ), 'Loaded again once switched on.' );
+	}
+
+	/**
+	 * The plugin tells the WP Consent API that it waits for consent.
+	 */
+	public function test_registers_with_the_consent_api() {
+		$this->assertTrue( apply_filters( 'wp_consent_api_registered_' . plugin_basename( APB_DIR_PATH . 'plugin.php' ), false ) );
+	}
+
+	/**
+	 * The plugin sets no cookie: the code that counts a view has no setcookie() call.
+	 */
+	public function test_sets_no_cookie() {
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+		$code = file_get_contents( APB_DIR_PATH . 'includes/Tracker.php' );
+
+		$this->assertStringNotContainsString( 'setcookie', $code );
+		$this->assertStringNotContainsString( 'apb_post_viewed_', $code );
 	}
 
 	/**

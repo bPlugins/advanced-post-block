@@ -7,7 +7,7 @@ Tested up to: 7.1
 Requires PHP: 7.4
 Stable tag: 2.6.1
 License: GPLv3 or later
-License URI: http://www.gnu.org/licenses/gpl-3.0.html
+License URI: https://www.gnu.org/licenses/gpl-3.0.txt
 
 Advanced Post Block lets you add dynamic post grids, lists, sliders, and tickers. Filter content by category, tag, author, or custom post type.
 
@@ -111,7 +111,9 @@ It's possible that your custom post type is not supported by the REST API. You c
 
 = How are post views counted, and is any personal data stored? =
 
-When someone opens a single post, their browser tells your site once, and the view is added to the post. Each visitor counts once per post per day, and one post can gain at most 120 views a minute. To recognize a returning visitor, the plugin keeps a one-way hash of their IP address and browser for one day, plus a cookie in their browser for one day; the IP address itself is never stored, and nothing is sent to any other server.
+When someone opens a single post, their browser tells your site once, and the view is added to the post. Each visitor counts once per post per day, and one post can gain at most 120 views a minute. To recognize a returning visitor, the plugin keeps a one-way hash of their IP address and browser on your server for one day; the IP address itself is never stored, nothing is sent to any other server, and the plugin sets no cookie.
+
+If your consent tool supports the WP Consent API (CookieYes, Complianz and others do, with the free WP Consent API plugin installed), views are counted only from visitors who allow statistics, starting from the moment they allow it. To switch the view counter off, add `add_filter( 'apb_post_view_tracking', '__return_false' );` to your theme's functions.php or a code snippets plugin.
 
 = What is available post queries? =
 
@@ -178,8 +180,10 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * **Update:** Libraries: Swiper 14.5.0, react-responsive-masonry 2.9.0 and jQuery Easy Ticker 3.5.0. Each now loads only on pages that use its layout, so pages without a slider, news ticker, masonry or ticker load about 140 KB less.
 * **Security:** Shortcode: `[apb id=...]` now shows only the plugin's own shortcode posts, and only their Advanced Posts block, never the content of other posts or pages.
 * **Security:** Post View Count: A view is counted only from the post's own page, once per visitor per post per day, and at most 120 a minute per post, so views can no longer be inflated by scripted requests.
+* **Privacy:** Post View Count: The plugin no longer sets the `apb_post_viewed_*` cookies. With the WP Consent API (used by CookieYes, Complianz and others), views are counted only from visitors who allow statistics. The new `apb_post_view_tracking` filter switches the view counter off.
 * **Security:** Style values saved in the block (such as the slider height, pagination gap, and accordion colors and width) are checked before they reach the page's CSS.
 * **Privacy:** Usage tracking opt-in: The opt-in screen shows the plugin icon and the Freemius logo from files bundled with the plugin, so opening it contacts no other server.
+* **Update:** Usage tracking opt-in: Uses the Freemius SDK 2.13.5, the same as Advanced Post Block Pro, instead of Freemius Lite. Nothing is sent before you opt in, and activating Pro never deactivates the free plugin.
 * **Improvement:** Removed the Black Friday notice, its link on the Plugins screen, and the sale page.
 * **Improvement:** Readme: Every external service the plugin can connect to is now documented, the description is shorter so WordPress.org shows the whole of it, and a broken license link is fixed.
 
@@ -597,8 +601,8 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 The JavaScript and CSS in the `build` folder are compiled. Their human-readable source ships with the plugin in the `src` folder, together with `package.json`, `webpack.config.js` and `babel.config.js`, and is also public on GitHub:
 
 * **Plugin:** [github.com/bPlugins/advanced-post-block](https://github.com/bPlugins/advanced-post-block). The `main` branch is the source of the latest release.
-* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [2.0.0](https://github.com/bPlugins/bpl-tools/tree/v2.0.0)
-* **Usage-tracking opt-in (`vendor/freemius-lite`):** [github.com/bPlugins/freemius-lite-sdk](https://github.com/bPlugins/freemius-lite-sdk)
+* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [2.0.1](https://github.com/bPlugins/bpl-tools/tree/v2.0.1)
+* **Usage-tracking opt-in (`vendor/freemius`):** the Freemius WordPress SDK 2.13.5, [github.com/Freemius/wordpress-sdk](https://github.com/Freemius/wordpress-sdk)
 
 To build it yourself, with Node.js 18 or later:
 
@@ -623,13 +627,13 @@ Loads ready-made layouts into the Template Library in the block editor. It is of
 * **Terms of service:** https://bplugins.com/terms-of-service/
 * **Privacy policy:** https://bplugins.com/privacy-policy/
 
-= Usage tracking (api.bplugins.com and wp.freemius.com) =
-Optional and off by default. After activation the plugin shows an opt-in screen; nothing is sent if you skip it. You can opt out later from the plugin's row on the Plugins screen.
+= Usage tracking (Freemius: wp.freemius.com and api.freemius.com) =
+Optional and off by default. The plugin uses the Freemius SDK, which bPlugins sells the Pro plugin through. After activation it shows an opt-in screen; nothing is sent if you click **Skip**. You can opt out later from the plugin's row on the Plugins screen or from its Account page.
 
-* **When:** Only after you click **Allow & Continue** on the opt-in screen, then when the plugin is activated or deactivated.
-* **Data sent:** Your name and email address, the site URL, site name and language, the WordPress and PHP versions, and the plugin version.
-* **Terms of service:** https://bplugins.com/terms-of-service/ and https://freemius.com/terms/
-* **Privacy policy:** https://bplugins.com/privacy-policy/ and https://freemius.com/privacy/
+* **When:** Only after you click **Allow & Continue** on the opt-in screen. Your browser then sends the opt-in to wp.freemius.com, and from then on the plugin tells api.freemius.com when it is activated, deactivated, updated or uninstalled, and syncs the site data once a day. If you skipped the opt-in, deactivating the plugin sends nothing unless you fill in the deactivation feedback form and untick **Anonymous feedback**.
+* **Data sent:** Your WordPress user's first and last name and email address; the site's homepage URL and title, language, and WordPress and PHP versions; the plugin and SDK versions and whether the plugin is active; and, unless you turn it off on the opt-in screen, the names, slugs and versions of your plugins and themes.
+* **Terms of service:** https://freemius.com/terms/
+* **Privacy policy:** https://freemius.com/privacy/
 
 = Google Fonts (fonts.googleapis.com and fonts.gstatic.com) =
 Off by default. Fonts load from Google only after an administrator turns on **Load Google Fonts** in **Advanced Posts > Help & Demos > Settings**, and only for a block that has a font chosen in its Typography settings, by you or by a template you imported from the Template Library. While it is off, nothing is requested from Google and a chosen font shows only if your theme or the visitor's device has it.
@@ -703,12 +707,13 @@ This plugin bundles the following third-party JavaScript/PHP libraries.
 * **Version and file:** 2.9.0, `public/js/react-responsive-masonry.min.js` (the official browser build from the package's `umd` folder, which also ships the readable `react-responsive-masonry.js`).
 * **Purpose:** Arranges the posts in the Masonry layout. Loaded only on pages with a Masonry layout.
 
-= Freemius Lite SDK =
-* **Source:** [https://bplugins.com/](https://bplugins.com/)
-* **GitHub:** [https://github.com/bPlugins/freemius-lite-sdk](https://github.com/bPlugins/freemius-lite-sdk)
-* **License:** GPL-2.0-or-later – [https://www.gnu.org/licenses/gpl-2.0.html](https://www.gnu.org/licenses/gpl-2.0.html)
-* **Purpose:** Provides an opt-in consent form for usage tracking and analytics to help improve the plugin. No data is sent before explicit user consent.
-* **External Services:** Communicates with `api.bplugins.com` (activation events) and `wp.freemius.com` (opt-in processing) only after user opt-in. See "Usage tracking" under External services above.
+= Freemius SDK =
+* **Source:** [https://freemius.com/](https://freemius.com/)
+* **GitHub:** [https://github.com/Freemius/wordpress-sdk](https://github.com/Freemius/wordpress-sdk)
+* **License:** GPLv3 – [https://github.com/Freemius/wordpress-sdk/blob/master/LICENSE.txt](https://github.com/Freemius/wordpress-sdk/blob/master/LICENSE.txt)
+* **Version and folder:** 2.13.5, `vendor/freemius`
+* **Purpose:** The usage-tracking opt-in screen, and the Account page after you opt in. No data is sent before you opt in.
+* **External Services:** Contacts `wp.freemius.com` and `api.freemius.com` only after you opt in. See "Usage tracking" under External services above.
 
 = bpl-tools =
 * Source / GitHub: https://github.com/bPlugins/bpl-tools

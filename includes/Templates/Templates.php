@@ -440,29 +440,15 @@ class Templates {
 	/**
 	 * Whether the site owner agreed to share usage data.
 	 *
-	 * The apb_fs() helper is the Freemius SDK in Pro, and also in Free when another active
-	 * plugin loads the full SDK - it knows if the site is registered and allows
-	 * tracking. Otherwise it is freemius-lite, which keeps the opt-in in its
-	 * accounts option: the site must have finished opting in (not skipped, not
-	 * waiting on email confirmation) and still allow site and event tracking.
+	 * The apb_fs() helper is the Freemius SDK: the site must have finished opting in (not
+	 * skipped, not waiting on email confirmation) and not opted out of tracking since.
 	 *
 	 * @return bool
 	 */
 	private static function can_track() {
-		if ( function_exists( 'apb_fs' ) && method_exists( apb_fs(), 'is_tracking_allowed' ) ) {
-			$allowed = apb_fs()->is_tracking_allowed();
-		} else {
-			$slug		= 'advanced-post-block';
-			$accounts	= (array) get_option( 'fs_lite_accounts', [] );
-			$data		= (array) ( $accounts['plugin_data'][ $slug ] ?? [] );
-			$site		= (object) ( $accounts['sites'][ $slug ] ?? [] );
-
-			$allowed = ! empty( $site->public_key )
-				&& empty( ( (array) ( $data['is_anonymous'] ?? [] ) )['is'] )
-				&& empty( $accounts['admin_notices'][ $slug ]['activation_pending'] )
-				&& ! empty( $data['is_site_tracking_allowed'] )
-				&& ! empty( $data['is_events_tracking_allowed'] );
-		}
+		$allowed = function_exists( 'apb_fs' )
+			&& apb_fs()->is_registered()
+			&& apb_fs()->is_tracking_allowed();
 
 		return (bool) apply_filters( 'apb_templates_tracking_allowed', $allowed );
 	}

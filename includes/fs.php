@@ -1,0 +1,53 @@
+<?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; }
+
+if ( ! function_exists( 'apb_fs' ) ) {
+	/**
+	 * Freemius SDK instance for the plugin, created on first call.
+	 *
+	 * Nothing is sent to Freemius until the site owner clicks "Allow & Continue" on the opt-in
+	 * screen; skipping it sends nothing.
+	 *
+	 * @return object
+	 */
+	function apb_fs() {
+		global $apb_fs;
+
+		if ( ! isset( $apb_fs ) ) {
+			require_once APB_DIR_PATH . '/vendor/freemius/start.php';
+
+			$apb_fs = fs_dynamic_init(
+				[
+					'id'				=> '14262',
+					'slug'				=> 'advanced-post-block',
+					'premium_slug'		=> 'advanced-post-block-pro',
+					'type'				=> 'plugin',
+					'public_key'		=> 'pk_87f141adce326dfb96ba4e12d8a36',
+					'is_premium'		=> false,
+					'premium_suffix'	=> 'Pro',
+					'has_addons'		=> false,
+					'has_paid_plans'	=> true,
+					'menu'				=> [
+						'slug'			=> 'edit.php?post_type=apb',
+						'first-path'	=> 'edit.php?post_type=apb&page=advanced-post-block',
+						'contact'		=> false,
+						'support'		=> false,
+						'affiliation'	=> false,
+						'pricing'		=> false, // The plugin's own Pricing page links to the hosted checkout.
+					],
+				]
+			);
+
+			// The SDK deactivates the free plugin when Pro is activated (and the other way round).
+			// Neither plugin deactivates another: while Pro is active this one stays idle, and the
+			// administrator decides which plugin to keep.
+			$apb_fs->add_filter( 'deactivate_on_activation', '__return_false' );
+		}
+
+		return $apb_fs;
+	}
+
+	apb_fs();
+	do_action( 'apb_fs_loaded' );
+}

@@ -6,7 +6,7 @@
  * Author: bPlugins
  * Author URI: https://bplugins.com
  * Plugin URI: https://bplugins.com/products/advanced-post-block/
- * License: GPLv3
+ * License: GPLv3 or later
  * License URI: https://www.gnu.org/licenses/gpl-3.0.txt
  * Text Domain: advanced-post-block
  * Requires at least: 6.5
@@ -39,12 +39,12 @@ if ( function_exists( 'apb_fs' ) || apb_is_pro_active() ) {
 		}
 	);
 } else {
-	define( 'APB_VERSION', ( defined( 'WP_DEBUG' ) && WP_DEBUG ) ? time() : '2.6.1' );
+	define( 'APB_VERSION', '2.6.1' );
 	define( 'APB_DIR_URL', plugin_dir_url( __FILE__ ) );
 	define( 'APB_DIR_PATH', plugin_dir_path( __FILE__ ) );
 	define( 'APB_OPTIONS_KEY', 'apb_options' );
 
-	require_once APB_DIR_PATH . 'includes/fs-lite.php';
+	require_once APB_DIR_PATH . 'includes/fs.php';
 	require_once APB_DIR_PATH . 'includes/admin/CPT.php';
 	require_once APB_DIR_PATH . 'includes/Posts.php';
 	require_once APB_DIR_PATH . 'includes/Tracker.php';

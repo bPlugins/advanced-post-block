@@ -3,7 +3,8 @@ import { PanelBody, SelectControl, TextControl, ToggleControl } from '@wordpress
 
 import { Badge, HelpTooltip, Notice } from '../../../../../../bpl-tools/Components';
 
-import { PremiumBadge, PremiumPanel } from '../../../../../../bpl-tools/ProControls';
+import PremiumBadge from '../../../../../../bpl-tools/ProControls/PremiumPanel/PremiumBadge';
+import PremiumPanel from '../../../../../../bpl-tools/ProControls/PremiumPanel';
 
 import { pricingUrl } from '../../../../utils/data';
 import { categoriesPosition } from '../../../../utils/options';
