@@ -27,15 +27,16 @@ const buildUrl = (request, selection, pageNumber, withFacets) => {
 };
 
 // The admin-ajax action the block used before the REST route existed. It cannot filter, so it
-// only stands in when the REST API is unreachable and the visitor has picked nothing.
+// only stands in when the REST API is unreachable and the visitor has picked nothing. Like the
+// REST route, it only answers the query the server signed.
 const legacyRequest = (legacy, pageNumber) => new Promise((resolve, reject) => {
-	if (!legacy?.queryAttr || !window.wp?.ajax) {
+	if (!legacy?.query || !legacy?.sig || !window.wp?.ajax) {
 		reject(new Error('unavailable'));
 		return;
 	}
 
 	window.wp.ajax
-		.post(postsAjaxHandler, { _wpnonce: legacy.nonce, queryAttr: legacy.queryAttr, pageNumber })
+		.post(postsAjaxHandler, { _wpnonce: legacy.nonce, q: legacy.query, sig: legacy.sig, pageNumber })
 		.done(resolve)
 		.fail(reject);
 });
@@ -48,7 +49,7 @@ const legacyRequest = (legacy, pageNumber) => new Promise((resolve, reject) => {
  * @param {number}	pageNumber		Page to load.
  * @param {string}	loadMoreType	'button' adds to the posts already shown.
  * @param {boolean}	withFacets		Ask for the filter choices too (the editor has no server-rendered copy).
- * @param {Object}	legacy			{ nonce, queryAttr } for the admin-ajax stand-in.
+ * @param {Object}	legacy			{ nonce, query, sig } for the admin-ajax stand-in.
  */
 const usePostsQuery = ({ request, selection, pageNumber, loadMoreType = '', withFacets = false, legacy = null }) => {
 	const [posts, setPosts] = useState([]);

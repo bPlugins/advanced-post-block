@@ -63,6 +63,24 @@ class Functions {
 	}
 
 	/**
+	 * The block attributes without the Google Fonts link a typography setting stores. The link is
+	 * worked out again in the browser, and only while Google Fonts are on, so the page doesn't
+	 * need to carry it.
+	 *
+	 * @param mixed $data Attributes, or part of them.
+	 * @return mixed
+	 */
+	public static function withoutFontLinks( $data ) {
+		if ( ! is_array( $data ) ) {
+			return $data;
+		}
+
+		unset( $data['googleFontLink'] );
+
+		return array_map( [ self::class, 'withoutFontLinks' ], $data );
+	}
+
+	/**
 	 * Filters an array to include only numeric values (IDs).
 	 *
 	 * @param array $array The array to filter.
@@ -194,7 +212,6 @@ class Functions {
 					'taxonomies' => $taxonomies,
 					'readTime' => [
 						'min' => floor( $contentWords / 200 ),
-						'sec' => floor( $contentWords % 200 / ( 200 / 60 ) ),
 					],
 					'status' => $post->post_status,
 					// A fact for the status badges (src/utils/badges.js), which are decided in the browser.

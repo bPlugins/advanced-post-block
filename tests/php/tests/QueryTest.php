@@ -283,4 +283,45 @@ class QueryTest extends WP_UnitTestCase {
 		$this->assertSame( 7, $this->total( [ 'isExcludeSticky' => true ] ) );
 		unstick_post( self::$posts[2] );
 	}
+
+	/**
+	 * Only the orders the free block offers reach WP_Query; a Premium order saved on a block sorts by date.
+	 */
+	public function test_order_by_allowlist() {
+		foreach ( [ 'none', 'author', 'title', 'date', 'modified', 'rand' ] as $orderBy ) {
+			$this->assertSame( $orderBy, Posts::arrangeQuery( [ 'postsOrderBy' => $orderBy ] )['orderby'] );
+		}
+
+		foreach ( [ 'ID', 'name', 'comment_count', 'post__in', 'meta_value_num', 'date; DROP' ] as $orderBy ) {
+			$this->assertSame( 'date', Posts::arrangeQuery( [ 'postsOrderBy' => $orderBy ] )['orderby'], $orderBy );
+		}
+
+		$this->assertSame( 'asc', Posts::arrangeQuery( [ 'postsOrder' => 'ASC' ] )['order'] );
+		$this->assertSame( 'desc', Posts::arrangeQuery( [ 'postsOrder' => 'sideways' ] )['order'] );
+	}
+
+	/**
+	 * The loading placeholder shows the posts of the first page, never one per post on the site.
+	 */
+	public function test_placeholder_is_bounded() {
+		$html = Posts::loadingPlaceholder(
+			[
+				'layout'            => 'grid',
+				'postType'          => 'post',
+				'postsPerPage'      => 3,
+				'isPostsPerPageAll' => false,
+			],
+			'apb'
+		);
+		$this->assertSame( 3, preg_match_all( '/<article class=["\']apbPost["\']/', $html ) );
+
+		$html = Posts::loadingPlaceholder(
+			[
+				'layout'        => 'ticker',
+				'tickerVisible' => 100000,
+			],
+			'apb'
+		);
+		$this->assertSame( 3, preg_match_all( '/<article class=["\']apbPost["\']/', $html ), 'The ticker always shows three' );
+	}
 }

@@ -26,7 +26,7 @@ const Overlay = ({ post, attributes, postClass }) => {
 
 	const className = classNames(postClass, `${prefix}Overlay`, {
 		[`${prefix}OverlayHover`]: isHover,
-		[`${prefix}OverlayBox`]: 'overlay-box' === subLayout || 'overlay-content-box' === subLayout,
+		[`${prefix}OverlayBox`]: 'overlay-box' === subLayout,
 		[`${prefix}OverlayHalfContent`]: 'overlay-half-content' === subLayout
 	});
 

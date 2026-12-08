@@ -57,7 +57,6 @@ export const subLayoutSwitch = (val, attributes) => {
 		case 'overlay-content':
 		case 'overlay-content-hover':
 		case 'overlay-box':
-		case 'overlay-content-box':
 			newAttrs = {
 				contentBG: { color: overlay.bg },
 				hoverContentBG: { color: overlay.bg },
@@ -94,7 +93,7 @@ export const subLayoutSwitch = (val, attributes) => {
 		newAttrs.columns = { ...columns, desktop: 3 };
 	}
 
-	if (['overlay-box', 'overlay-content-box'].includes(val)) {
+	if ('overlay-box' === val) {
 		newAttrs.contentAlign = 'center';
 	} else {
 		newAttrs.contentAlign = 'left';

@@ -1,0 +1,114 @@
+<?php
+/**
+ * The admin-ajax stand-in for the posts REST route.
+ *
+ * @package APB
+ */
+
+use APB\Filter;
+
+/**
+ * The apbPosts action is open to visitors, so like the REST route it only answers a query the
+ * server signed: a visitor can't make it run a query of their own.
+ */
+class LegacyAjaxTest extends WP_Ajax_UnitTestCase {
+
+	/**
+	 * Starts as a logged-out visitor with three published posts and one draft.
+	 */
+	public function set_up() {
+		parent::set_up();
+
+		remove_action( 'admin_init', '_maybe_update_core' );
+		remove_action( 'admin_init', '_maybe_update_plugins' );
+		remove_action( 'admin_init', '_maybe_update_themes' );
+
+		self::factory()->post->create_many( 3, [ 'post_status' => 'publish' ] );
+		self::factory()->post->create( [ 'post_status' => 'draft' ] );
+		wp_set_current_user( 0 );
+	}
+
+	/**
+	 * Sends one apbPosts request.
+	 *
+	 * @param array $post Posted values; a valid nonce is added.
+	 * @return array|null
+	 */
+	private function call( $post ) {
+		$_POST                = array_merge( [ '_wpnonce' => wp_create_nonce( 'wp_rest' ) ], $post );
+		$_REQUEST             = $_POST;
+		$this->_last_response = '';
+
+		try {
+			$this->_handleAjax( 'apbPosts' );
+		} catch ( WPAjaxDieContinueException $e ) {
+			unset( $e );
+		}
+
+		return json_decode( $this->_last_response, true );
+	}
+
+	/**
+	 * A query signed by the server is answered: published posts only.
+	 */
+	public function test_signed_query_is_answered() {
+		$q = wp_json_encode(
+			[
+				'query'  => Posts_Query_Fixture::attrs(),
+				'filter' => [],
+			]
+		);
+
+		$answer = $this->call(
+			[
+				'q'   => $q,
+				'sig' => Filter::sign( $q ),
+			]
+		);
+
+		$this->assertTrue( $answer['success'] );
+		$this->assertCount( 3, $answer['data']['posts'] );
+		$this->assertSame( 3, $answer['data']['totalPosts'] );
+	}
+
+	/**
+	 * Raw query attributes, a missing signature and a changed query are all refused.
+	 */
+	public function test_unsigned_or_changed_query_is_refused() {
+		$this->assertFalse( $this->call( [ 'queryAttr' => [ 'isPostsPerPageAll' => true, 'postsOrderBy' => 'rand' ] ] )['success'], 'The old raw attributes' );
+
+		$q = wp_json_encode( [ 'query' => Posts_Query_Fixture::attrs() ] );
+		$this->assertFalse( $this->call( [ 'q' => $q ] )['success'], 'No signature' );
+
+		$changed = wp_json_encode( [ 'query' => array_merge( Posts_Query_Fixture::attrs(), [ 'isPostsPerPageAll' => true ] ) ] );
+		$this->assertFalse(
+			$this->call(
+				[
+					'q'   => $changed,
+					'sig' => Filter::sign( $q ),
+				]
+			)['success'],
+			'A query changed after signing'
+		);
+	}
+}
+
+/**
+ * The query attributes render.php signs for a plain block.
+ */
+class Posts_Query_Fixture {
+
+	/**
+	 * Query attributes as APB\Posts::queryAttr() builds them.
+	 *
+	 * @return array
+	 */
+	public static function attrs() {
+		return APB\Posts::queryAttr(
+			[
+				'postType'     => 'post',
+				'postsPerPage' => 6,
+			]
+		);
+	}
+}

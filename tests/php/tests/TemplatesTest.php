@@ -177,9 +177,15 @@ class TemplatesTest extends WP_Ajax_UnitTestCase {
 	}
 
 	/**
-	 * Favourites always go to the plugin's own option, whatever prefix is posted.
+	 * Each user has their own favourites, in their own user meta, whatever prefix is posted: one
+	 * user can't change another's. A user with none yet starts from the old site-wide list.
 	 */
-	public function test_favorites_use_the_plugins_own_option() {
+	public function test_favorites_belong_to_each_user() {
+		update_option( APB\Templates\Templates::FAVORITES_OPTION, [ 'patterns' => [ 3 ], 'pages' => [] ] );
+
+		$first = get_current_user_id();
+		$this->assertSame( [ 3 ], $this->call( 'apb_template_favorites' )['data']['patterns'], 'Starts from the old site-wide list' );
+
 		$answer = $this->call(
 			'apb_template_favorites',
 			[
@@ -194,7 +200,16 @@ class TemplatesTest extends WP_Ajax_UnitTestCase {
 		);
 
 		$this->assertSame( [ 5, 7, 0 ], $answer['data']['patterns'] );
-		$this->assertSame( [ 5, 7, 0 ], get_option( APB\Templates\Templates::FAVORITES_OPTION )['patterns'] );
+		$this->assertSame( [ 5, 7, 0 ], get_user_meta( $first, APB\Templates\Templates::FAVORITES_META, true )['patterns'] );
+		$this->assertSame( [ 3 ], get_option( APB\Templates\Templates::FAVORITES_OPTION )['patterns'], 'The site-wide list is not changed' );
 		$this->assertFalse( get_option( 'other_pluginFavoritesTemplates' ) );
+
+		// Another editor saving their own list leaves the first user's alone.
+		$this->_setRole( 'editor' );
+		$this->assertNotSame( $first, get_current_user_id() );
+		$this->call( 'apb_template_favorites', [ 'favorites' => wp_json_encode( [ 'patterns' => [ 9 ] ] ) ] );
+
+		$this->assertSame( [ 5, 7, 0 ], get_user_meta( $first, APB\Templates\Templates::FAVORITES_META, true )['patterns'] );
+		$this->assertSame( [ 9 ], get_user_meta( get_current_user_id(), APB\Templates\Templates::FAVORITES_META, true )['patterns'] );
 	}
 }

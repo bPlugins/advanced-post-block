@@ -91,7 +91,7 @@ if ( function_exists( 'apb_fs' ) || apb_is_pro_active() ) {
 				if ( plugin_basename( __FILE__ ) === $file ) {
 					$helpDemosLink = admin_url( 'edit.php?post_type=apb&page=advanced-post-block#/welcome' );
 
-					$links['help-and-demos'] = sprintf( '<a href="%s" style="%s">%s</a>', $helpDemosLink, 'color:#FF7A00;font-weight:bold', __( 'Help & Demos', 'advanced-post-block' ) );
+					$links['help-and-demos'] = sprintf( '<a href="%s" style="%s">%s</a>', esc_url( $helpDemosLink ), 'color:#FF7A00;font-weight:bold', esc_html__( 'Help & Demos', 'advanced-post-block' ) );
 				}
 
 				return $links;
@@ -269,7 +269,6 @@ if ( function_exists( 'apb_fs' ) || apb_is_pro_active() ) {
 						wp_json_encode(
 							[
 								'version' => APB_VERSION,
-								'isPremium' => false, // This is the free plugin; Pro is a separate plugin.
 								'adminUrl' => admin_url(),
 								'currentUser' => [
 									'name' => wp_get_current_user()->display_name,
@@ -278,6 +277,8 @@ if ( function_exists( 'apb_fs' ) || apb_is_pro_active() ) {
 								'uninstallNonce' => wp_create_nonce( 'apbSaveUninstallOption' ),
 								'googleFonts' => \APB\Options::googleFonts(),
 								'googleFontsNonce' => wp_create_nonce( 'apbSaveGoogleFonts' ),
+								'viewCounter' => \APB\Options::viewCounter(),
+								'viewCounterNonce' => wp_create_nonce( 'apbSaveViewCounter' ),
 							]
 						)
 					);

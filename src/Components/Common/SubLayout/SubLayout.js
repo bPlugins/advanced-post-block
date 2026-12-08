@@ -22,11 +22,10 @@ const SubLayout = ({ post, attributes }) => {
 		case 'overlay-content':
 		case 'overlay-content-hover':
 		case 'overlay-box':
-		case 'overlay-content-box':
 		case 'overlay-half-content':
 			return <Overlay post={post} attributes={attributes} postClass={postClass} />;
 		default:
-			// Premium-only sub-layouts (the even/odd lists) can survive in saved content
+			// Premium-only sub-layouts (the even/odd lists, Overlay Content Box) can survive in saved content
 			// after a downgrade - fall back to Default so the post still renders.
 			return <Default post={post} attributes={attributes} postClass={postClass} />;
 	}

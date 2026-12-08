@@ -6,13 +6,12 @@ import Title from '../Single/Title';
 import Meta from '../Single/Meta';
 import Excerpt from '../Single/Excerpt';
 import ReadMore from '../Single/ReadMore';
-import FeatureImage from '../Single/FeatureImage';
 import MetaCategoryBadge from '../Single/MetaCategoryBadge';
 import Badges from '../Single/Badges';
 import { classNames } from '../../../utils/functions';
 import { prefix } from '../../../utils/data';
 
-const AccordionItem = ({ post, attributes, index, id, theme, isOpen, onToggle }) => {
+const AccordionItem = ({ post, attributes, index, id, isOpen, onToggle }) => {
 	const { accordion = {}, elementsSort = ['title', 'meta', 'excerpt'] } = attributes;
 	const { showIcon = true, iconPosition = 'right', indicatorIconUp = '', indicatorIconDown = '' } = accordion || {};
 
@@ -54,9 +53,6 @@ const AccordionItem = ({ post, attributes, index, id, theme, isOpen, onToggle })
 			>
 				{'left' === iconPosition && indicator}
 
-				{/* The thumbnail is too small for labels: the category and the badges sit beside the title. */}
-				{'thumbnail' === theme && <FeatureImage post={post} attributes={{ ...attributes, metaCategoryIn: 'content', badges: null }} />}
-
 				<span className={`${prefix}AccordionHeaderText`}>
 					<Title post={post} attributes={attributes} />
 
@@ -86,9 +82,13 @@ const AccordionItem = ({ post, attributes, index, id, theme, isOpen, onToggle })
 	</div>;
 };
 
+// The free themes. A block saved with a Premium theme shows Classic.
+const freeThemes = ['classic', 'card-stack'];
+
 const Accordion = ({ posts, attributes, id }) => {
 	const { accordion = {} } = attributes;
-	const { theme = 'classic', openMode = 'single', firstOpen = true, duration = 350 } = accordion || {};
+	const { theme: savedTheme = 'classic', firstOpen = true } = accordion || {};
+	const theme = freeThemes.includes(savedTheme) ? savedTheme : 'classic';
 
 	const [openItems, setOpenItems] = useState(() => (firstOpen && posts?.length ? [posts[0].id] : []));
 
@@ -99,30 +99,20 @@ const Accordion = ({ posts, attributes, id }) => {
 		setOpenItems(firstOpen && firstPostId ? [firstPostId] : []);
 	}, [firstOpen, firstPostId]);
 
+	// One panel open at a time: opening one closes the other.
 	const toggle = postId => {
-		setOpenItems(prev => {
-			const isOpen = prev.includes(postId);
-
-			if ('single' === openMode) {
-				return isOpen ? [] : [postId];
-			}
-
-			return isOpen ? prev.filter(item => item !== postId) : [...prev, postId];
-		});
+		setOpenItems(prev => prev.includes(postId) ? [] : [postId]);
 	};
 
-	// Behavioral vars; visual tokens (colors, radius, shadow, fonts) come from the Style module.
-	// Item spacing uses the shared Row Gap control (Layout panel).
-	const styleVars = { '--apb-acc-dur': `${duration}ms` };
-
-	return <div className={`${prefix}AccordionPosts theme-${theme}`} style={styleVars}>
+	// Visual tokens (colors, radius, shadow, fonts) come from the Style module; the animation uses
+	// the stylesheet's default speed. Item spacing uses the shared Row Gap control (Layout panel).
+	return <div className={`${prefix}AccordionPosts theme-${theme}`}>
 		{posts.map((post, index) => <AccordionItem
 			key={post.id}
 			post={post}
 			attributes={attributes}
 			index={index}
 			id={id}
-			theme={theme}
 			isOpen={openItems.includes(post.id)}
 			onToggle={() => toggle(post.id)}
 		/>)}

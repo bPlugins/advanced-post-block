@@ -10,7 +10,11 @@ import { prefix } from '../../../utils/data';
 
 const Meta = ({ post, attributes }) => {
 	const { isMeta, isMetaAuthor, isMetaDate, isMetaCategory, metaCategoryIn, isMetaReadTime, isMetaComment, meta = {} } = attributes;
-	const { sorting = ['author', 'date', 'category', 'readTime', 'comment', 'viewCount', 'taxonomy'], separator = '', gap = '10px' } = meta;
+	const { separator = '' } = meta;
+
+	// The standard order and gap; sorting the items and changing the gap are Premium settings.
+	const sorting = ['author', 'date', 'category', 'readTime', 'comment', 'viewCount'];
+	const gap = '10px';
 
 	const componentMap = (separatorEl) => ({
 		author: <PostMetaAuthor {...{ post, attributes, separatorEl }} />,
@@ -21,8 +25,7 @@ const Meta = ({ post, attributes }) => {
 		viewCount: <PostMetaViewCount {...{ post, attributes, separatorEl }} />
 	});
 
-	// Custom taxonomies are premium-only, so that sorting key is dropped here rather
-	// than rendered - the saved order still round-trips.
+	// Only the items switched on, in the standard order.
 	const visibleMetaElements = sorting.filter(key => {
 		if (key === 'author') return isMetaAuthor;
 		if (key === 'date') return isMetaDate;

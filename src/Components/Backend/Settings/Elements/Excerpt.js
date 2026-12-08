@@ -16,7 +16,7 @@ const Excerpt = ({ attributes, setAttributes }) => {
 		<ToggleControl label={__('Show Excerpt', 'advanced-post-block')} checked={isExcerpt} onChange={val => setAttributes({ isExcerpt: val })} />
 
 		{isExcerpt && <>
-			<SelectControl className='mt20' label={<>{__('Excerpt From:', 'advanced-post-block')} <HelpTooltip text={__('Choose where to pull the excerpt text from: the manual excerpt field, the post content, or an SEO meta description.', 'advanced-post-block')} /></>} labelPosition='left' value={from} onChange={val => setAttributes({
+			<SelectControl className='mt20' label={<>{__('Excerpt From:', 'advanced-post-block')} <HelpTooltip text={__('Choose where to pull the excerpt text from: the manual excerpt field or the post content.', 'advanced-post-block')} /></>} labelPosition='left' value={from} onChange={val => setAttributes({
 				excerpt: { ...excerpt, from: val },
 				isExcerptFromContent: false
 			})} options={excerptFromOptions} />

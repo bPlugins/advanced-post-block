@@ -1,7 +1,7 @@
 <?php
 /**
- * Post view count: only real views of a published post, once per visitor, never in a flood, only
- * with consent, and with no cookie.
+ * Post view count: off until switched on, only real views of a published post, once per visitor,
+ * never in a flood, only with consent, and with no cookie.
  *
  * @package APB
  */
@@ -33,7 +33,7 @@ class ViewCountTest extends WP_Ajax_UnitTestCase {
 	private $post;
 
 	/**
-	 * Starts as a logged-out visitor with a fresh post.
+	 * Starts as a logged-out visitor with a fresh post, on a site where view counting is on.
 	 */
 	public function set_up() {
 		parent::set_up();
@@ -41,6 +41,12 @@ class ViewCountTest extends WP_Ajax_UnitTestCase {
 		remove_action( 'admin_init', '_maybe_update_core' );
 		remove_action( 'admin_init', '_maybe_update_plugins' );
 		remove_action( 'admin_init', '_maybe_update_themes' );
+
+		// Core adds its privacy policy text on admin_init, which every AJAX call fires; after go_to()
+		// left the admin, that reports a notice unrelated to this plugin.
+		remove_action( 'admin_init', [ 'WP_Privacy_Policy_Content', 'add_suggested_content' ], 1 );
+
+		APB\Options::updateOptions( [ 'view_counter' => true ] );
 
 		wp_set_current_user( 0 );
 		$this->post = self::factory()->post->create( [ 'post_status' => 'publish' ] );
@@ -50,22 +56,19 @@ class ViewCountTest extends WP_Ajax_UnitTestCase {
 	}
 
 	/**
-	 * Sends one view, as the tracker script does.
+	 * Calls one of the tracker's AJAX actions.
 	 *
-	 * @param int         $post_id Post ID sent.
-	 * @param string|null $nonce   Nonce sent; the post's own nonce by default.
+	 * @param string $action AJAX action.
+	 * @param array  $post   Posted values.
 	 * @return array|null
 	 */
-	private function view( $post_id, $nonce = null ) {
-		$_POST                = [
-			'post_id' => $post_id,
-			'nonce'   => null === $nonce ? wp_create_nonce( APB\Tracker::nonceAction( $post_id ) ) : $nonce,
-		];
+	private function ajax( $action, $post ) {
+		$_POST                = $post;
 		$_REQUEST             = $_POST;
 		$this->_last_response = '';
 
 		try {
-			$this->_handleAjax( 'apb_post_view' );
+			$this->_handleAjax( $action );
 		} catch ( WPAjaxDieStopException $e ) {
 			return [ 'stopped' => $e->getMessage() ];
 		} catch ( WPAjaxDieContinueException $e ) {
@@ -73,6 +76,47 @@ class ViewCountTest extends WP_Ajax_UnitTestCase {
 		}
 
 		return json_decode( $this->_last_response, true );
+	}
+
+	/**
+	 * A token for the current visitor, as if issued $age seconds ago.
+	 *
+	 * @param int $post_id Post ID.
+	 * @param int $age     Seconds since it was issued.
+	 * @return array issued and token.
+	 */
+	private function token( $post_id, $age = 10 ) {
+		$sign = new ReflectionMethod( APB\Tracker::class, 'sign' );
+		if ( PHP_VERSION_ID < 80100 ) {
+			$sign->setAccessible( true ); // Needed before PHP 8.1 only.
+		}
+		$issued = time() - $age;
+
+		return [
+			'issued' => $issued,
+			'token'  => $sign->invoke( null, $post_id, $issued, APB\Tracker::visitor() ),
+		];
+	}
+
+	/**
+	 * Sends one view, as the tracker script does once the wait is over.
+	 *
+	 * @param int        $post_id Post ID sent.
+	 * @param array|null $token   Token sent; by default a valid one for this post and visitor.
+	 * @param string     $nonce   Nonce sent; the post's own nonce by default.
+	 * @return array|null
+	 */
+	private function view( $post_id, $token = null, $nonce = null ) {
+		return $this->ajax(
+			'apb_post_view',
+			array_merge(
+				[
+					'post_id' => $post_id,
+					'nonce'   => null === $nonce ? wp_create_nonce( APB\Tracker::nonceAction( $post_id ) ) : $nonce,
+				],
+				null === $token ? $this->token( $post_id ) : $token
+			)
+		);
 	}
 
 	/**
@@ -86,11 +130,65 @@ class ViewCountTest extends WP_Ajax_UnitTestCase {
 	}
 
 	/**
-	 * One visitor counts once per post, however often they call.
+	 * The token the page fetches works only after the wait, and only until it expires.
+	 */
+	public function test_token_must_wait() {
+		$issued = $this->ajax( 'apb_post_view_token', [ 'post_id' => $this->post ] );
+
+		$this->assertTrue( $issued['success'] );
+		$this->assertSame( 0, $this->views( $this->post ), 'Asking for a token counts nothing.' );
+
+		$data = $issued['data'];
+		$this->assertFalse( $this->view( $this->post, [ 'issued' => $data['issued'], 'token' => $data['token'] ], $data['nonce'] )['success'], 'Sent at once' );
+		$this->assertFalse( $this->view( $this->post, $this->token( $this->post, APB\Tracker::MAX_TOKEN_AGE + 5 ) )['success'], 'Too old' );
+		$this->assertSame( 0, $this->views( $this->post ) );
+
+		$this->assertTrue( $this->view( $this->post, $this->token( $this->post, APB\Tracker::MIN_TOKEN_AGE ) )['success'] );
+		$this->assertSame( 1, $this->views( $this->post ) );
+	}
+
+	/**
+	 * A token belongs to one post and one visitor, and can't be changed.
+	 */
+	public function test_token_belongs_to_one_post_and_visitor() {
+		$other = self::factory()->post->create( [ 'post_status' => 'publish' ] );
+
+		$this->assertFalse( $this->view( $other, $this->token( $this->post ) )['success'], 'Another post' );
+
+		$token           = $this->token( $this->post );
+		$token['issued'] = $token['issued'] - 1;
+		$this->assertFalse( $this->view( $this->post, $token )['success'], 'Changed time' );
+
+		$this->assertFalse( $this->view( $this->post, [ 'issued' => time() - 10 ] )['success'], 'No token' );
+
+		$token                  = $this->token( $this->post );
+		$_SERVER['REMOTE_ADDR'] = '203.0.113.99';
+		$this->assertFalse( $this->view( $this->post, $token )['success'], 'Another address' );
+
+		$this->assertSame( 0, $this->views( $this->post ) + $this->views( $other ) );
+	}
+
+	/**
+	 * A nonce from one post's request can't count another post.
+	 */
+	public function test_nonce_belongs_to_one_post() {
+		$other = self::factory()->post->create( [ 'post_status' => 'publish' ] );
+
+		$response = $this->view( $other, null, wp_create_nonce( APB\Tracker::nonceAction( $this->post ) ) );
+
+		$this->assertArrayHasKey( 'stopped', $response );
+		$this->assertSame( 0, $this->views( $other ) );
+	}
+
+	/**
+	 * One visitor counts once per post, however often they call, and changing the browser string
+	 * doesn't make them a new visitor; another address does.
 	 */
 	public function test_a_visitor_counts_once() {
 		$this->view( $this->post );
 		$this->view( $this->post );
+
+		$_SERVER['HTTP_USER_AGENT'] = 'Another browser';
 		$this->view( $this->post );
 
 		$this->assertSame( 1, $this->views( $this->post ) );
@@ -102,15 +200,46 @@ class ViewCountTest extends WP_Ajax_UnitTestCase {
 	}
 
 	/**
-	 * A nonce from one post's page can't count another post.
+	 * Addresses in one IPv6 /64 network are one visitor.
 	 */
-	public function test_nonce_belongs_to_one_post() {
-		$other = self::factory()->post->create( [ 'post_status' => 'publish' ] );
+	public function test_ipv6_network_is_one_visitor() {
+		$_SERVER['REMOTE_ADDR'] = '2001:db8:1:2::10';
+		$this->view( $this->post );
 
-		$response = $this->view( $other, wp_create_nonce( APB\Tracker::nonceAction( $this->post ) ) );
+		$_SERVER['REMOTE_ADDR'] = '2001:db8:1:2:ffff::1';
+		$this->view( $this->post );
 
-		$this->assertArrayHasKey( 'stopped', $response );
-		$this->assertSame( 0, $this->views( $other ) );
+		$this->assertSame( 1, $this->views( $this->post ) );
+
+		$_SERVER['REMOTE_ADDR'] = '2001:db8:1:3::10';
+		$this->view( $this->post );
+
+		$this->assertSame( 2, $this->views( $this->post ), 'Another /64 counts.' );
+	}
+
+	/**
+	 * One visitor adds at most MAX_PER_VISITOR views a day, across all posts.
+	 */
+	public function test_visitor_daily_cap() {
+		$posts = self::factory()->post->create_many( APB\Tracker::MAX_PER_VISITOR + 5, [ 'post_status' => 'publish' ] );
+
+		foreach ( $posts as $post_id ) {
+			$this->view( $post_id );
+		}
+
+		$this->assertSame( APB\Tracker::MAX_PER_VISITOR, array_sum( array_map( [ $this, 'views' ], $posts ) ) );
+	}
+
+	/**
+	 * Even from many addresses, the site gains at most MAX_PER_MINUTE views a minute.
+	 */
+	public function test_flood_is_capped() {
+		for ( $i = 0; $i < APB\Tracker::MAX_PER_MINUTE + 15; $i++ ) {
+			$_SERVER['REMOTE_ADDR'] = '198.51.' . intdiv( $i, 250 ) . '.' . ( $i % 250 );
+			$this->view( $this->post );
+		}
+
+		$this->assertSame( APB\Tracker::MAX_PER_MINUTE, $this->views( $this->post ) );
 	}
 
 	/**
@@ -119,23 +248,9 @@ class ViewCountTest extends WP_Ajax_UnitTestCase {
 	public function test_only_published_posts() {
 		$draft = self::factory()->post->create( [ 'post_status' => 'draft' ] );
 
-		$response = $this->view( $draft );
-
-		$this->assertFalse( $response['success'] );
+		$this->assertFalse( $this->ajax( 'apb_post_view_token', [ 'post_id' => $draft ] )['success'] );
+		$this->assertFalse( $this->view( $draft )['success'] );
 		$this->assertSame( 0, $this->views( $draft ) );
-	}
-
-	/**
-	 * Even from many addresses, a post gains at most MAX_PER_MINUTE views a minute.
-	 */
-	public function test_flood_is_capped() {
-		for ( $i = 0; $i < APB\Tracker::MAX_PER_MINUTE + 15; $i++ ) {
-			$_SERVER['REMOTE_ADDR'] = '198.51.100.' . ( $i % 250 ) . '';
-			$_SERVER['HTTP_USER_AGENT'] = 'Bot ' . $i;
-			$this->view( $this->post );
-		}
-
-		$this->assertSame( APB\Tracker::MAX_PER_MINUTE, $this->views( $this->post ) );
 	}
 
 	/**
@@ -149,9 +264,8 @@ class ViewCountTest extends WP_Ajax_UnitTestCase {
 		};
 		add_filter( 'wp_has_consent', $deny, 10, 3 );
 
-		$response = $this->view( $this->post );
-
-		$this->assertFalse( $response['success'] );
+		$this->assertFalse( $this->ajax( 'apb_post_view_token', [ 'post_id' => $this->post ] )['success'], 'No token' );
+		$this->assertFalse( $this->view( $this->post )['success'] );
 		$this->assertSame( 0, $this->views( $this->post ) );
 		$this->assertSame( [ 'statistics', plugin_basename( APB_DIR_PATH . 'plugin.php' ) ], $asked[0] ?? null );
 
@@ -162,26 +276,76 @@ class ViewCountTest extends WP_Ajax_UnitTestCase {
 	}
 
 	/**
-	 * The apb_post_view_tracking filter switches the counter off: no script, no count.
+	 * Loads a single post's page and says whether the tracker script was enqueued.
+	 *
+	 * @return bool
 	 */
-	public function test_can_be_switched_off() {
-		add_filter( 'apb_post_view_tracking', '__return_false' );
-
+	private function scriptLoaded() {
 		// A fresh script registry, so a script another test enqueued doesn't count here.
 		$GLOBALS['wp_scripts'] = new WP_Scripts(); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
 
 		$this->go_to( get_permalink( $this->post ) );
 		do_action( 'wp_enqueue_scripts' );
-		$this->assertFalse( wp_script_is( 'apb-post-view-tracker', 'enqueued' ), 'The tracker script is not loaded.' );
 
-		$response = $this->view( $this->post );
-		$this->assertFalse( $response['success'] );
-		$this->assertSame( 0, $this->views( $this->post ) );
+		return wp_script_is( 'apb-post-view-tracker', 'enqueued' );
+	}
 
+	/**
+	 * The setting and the apb_post_view_tracking filter switch the counter off: no script, no
+	 * token, no count, and existing counts stay.
+	 */
+	public function test_can_be_switched_off() {
+		$this->view( $this->post );
+		$_SERVER['REMOTE_ADDR'] = '203.0.113.11';
+
+		APB\Options::updateOptions( [ 'view_counter' => false ] );
+
+		$this->assertFalse( $this->scriptLoaded(), 'The tracker script is not loaded.' );
+		$this->assertFalse( $this->ajax( 'apb_post_view_token', [ 'post_id' => $this->post ] )['success'] );
+		$this->assertFalse( $this->view( $this->post )['success'] );
+		$this->assertSame( 1, $this->views( $this->post ), 'The existing count is kept.' );
+
+		APB\Options::updateOptions( [ 'view_counter' => true ] );
+		$this->assertTrue( $this->scriptLoaded(), 'Loaded again once switched on.' );
+
+		add_filter( 'apb_post_view_tracking', '__return_false' );
+		$this->assertFalse( $this->scriptLoaded(), 'The filter switches it off too.' );
+		$this->assertFalse( $this->view( $this->post )['success'] );
 		remove_filter( 'apb_post_view_tracking', '__return_false' );
-		$this->go_to( get_permalink( $this->post ) );
-		do_action( 'wp_enqueue_scripts' );
-		$this->assertTrue( wp_script_is( 'apb-post-view-tracker', 'enqueued' ), 'Loaded again once switched on.' );
+	}
+
+	/**
+	 * Off on a new site; on after an update when posts already have counts. Decided once.
+	 */
+	public function test_default_depends_on_existing_counts() {
+		$options = get_option( APB_OPTIONS_KEY, [] );
+		unset( $options['view_counter'] );
+		update_option( APB_OPTIONS_KEY, $options );
+
+		$this->assertFalse( APB\Options::viewCounter(), 'A new site starts with it off.' );
+
+		unset( $options['view_counter'] );
+		update_option( APB_OPTIONS_KEY, $options );
+		update_post_meta( $this->post, 'apb_post_views_count', 7 );
+
+		$this->assertTrue( APB\Options::viewCounter(), 'A site with counts keeps counting.' );
+
+		delete_post_meta( $this->post, 'apb_post_views_count' );
+		$this->assertTrue( APB\Options::viewCounter(), 'Decided once, then stored.' );
+	}
+
+	/**
+	 * The page carries no nonce or token, so a cached copy of it still counts.
+	 */
+	public function test_page_holds_no_token() {
+		$this->assertTrue( $this->scriptLoaded() );
+
+		$data = wp_scripts()->get_data( 'apb-post-view-tracker', 'before' );
+		$data = implode( '', (array) $data );
+
+		$this->assertStringContainsString( '"postId":' . $this->post, $data );
+		$this->assertStringNotContainsString( 'nonce', $data );
+		$this->assertStringNotContainsString( 'token', $data );
 	}
 
 	/**

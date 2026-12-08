@@ -40,7 +40,9 @@ const SkeletonAccordionItem = () => <div className={`${prefix}AccordionItem ${pr
 
 const LoadingSkeleton = ({ attributes }) => {
 	const { layout, columns, isPostsPerPageAll, postsPerPage, sliderHeight, sliderIsPage, sliderIsPrevNext, accordion } = attributes;
-	const { theme: accordionTheme = 'classic', maxWidth = { desktop: '' } } = accordion || {};
+	const { theme: savedAccordionTheme = 'classic', maxWidth = { desktop: '' } } = accordion || {};
+	// The free themes; a Premium theme saved on the block shows Classic.
+	const accordionTheme = ['classic', 'card-stack'].includes(savedAccordionTheme) ? savedAccordionTheme : 'classic';
 
 	const colD = columns?.desktop || 3;
 	const colT = columns?.tablet || 2;
