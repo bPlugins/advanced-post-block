@@ -8,6 +8,11 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Tracker class
  * Handles post view tracking via AJAX.
  *
+ * Sets no cookie: a visitor is recognised for a day by a keyed hash kept on the server. With the
+ * WP Consent API active (CookieYes, Complianz and other consent tools support it), a view is counted
+ * only with the visitor's consent to statistics. Sites can switch the counter off with the
+ * apb_post_view_tracking filter.
+ *
  * @package APB
  */
 class Tracker {
@@ -30,6 +35,36 @@ class Tracker {
 		add_action( 'wp_enqueue_scripts', [ $this, 'wpEnqueueScripts' ] );
 		add_action( 'wp_ajax_apb_post_view', [ $this, 'incrementView' ] );
 		add_action( 'wp_ajax_nopriv_apb_post_view', [ $this, 'incrementView' ] );
+
+		// Tells the WP Consent API that the view counter asks for consent before it counts.
+		add_filter( 'wp_consent_api_registered_' . plugin_basename( APB_DIR_PATH . 'plugin.php' ), '__return_true' );
+	}
+
+	/**
+	 * Whether views of this post are counted at all.
+	 *
+	 * @param int $post_id Post ID.
+	 * @return bool
+	 */
+	public static function isEnabled( $post_id ) {
+		/**
+		 * Filters whether the plugin counts views of a post. Return false to switch the view counter off,
+		 * on the whole site or for some posts: the tracker script is then not loaded and nothing is counted.
+		 *
+		 * @param bool $enabled Whether to count views. Default true.
+		 * @param int  $post_id Post ID.
+		 */
+		return (bool) apply_filters( 'apb_post_view_tracking', true, (int) $post_id );
+	}
+
+	/**
+	 * Whether the visitor allows statistics. Without the WP Consent API there is nothing to ask, so a
+	 * view counts; the API itself also answers yes while no consent tool sets a consent type.
+	 *
+	 * @return bool
+	 */
+	public static function hasConsent() {
+		return ! function_exists( 'wp_has_consent' ) || wp_has_consent( 'statistics', plugin_basename( APB_DIR_PATH . 'plugin.php' ) );
 	}
 
 	/**
@@ -47,12 +82,11 @@ class Tracker {
 			return;
 		}
 
-		// Check if already viewed in this session
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Only checking existence, value is not used.
-		if ( isset( $_COOKIE[ 'apb_post_viewed_' . $post->ID ] ) ) {
+		if ( ! self::isEnabled( $post->ID ) ) {
 			return;
 		}
 
+		// The script itself waits for statistics consent when the WP Consent API is active.
 		wp_enqueue_script( 'apb-post-view-tracker', APB_DIR_URL . 'public/js/tracker.js', [], APB_VERSION, true );
 
 		wp_add_inline_script(
@@ -160,10 +194,10 @@ class Tracker {
 			wp_send_json_error( __( 'Post type is not viewable', 'advanced-post-block' ) );
 		}
 
-		// Prevent duplicate counts even if JS fires twice or bypasses check
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Only checking existence, value is not used.
-		if ( isset( $_COOKIE[ 'apb_post_viewed_' . $post_id ] ) ) {
-			wp_send_json_success( __( 'Already viewed', 'advanced-post-block' ) );
+		// Switched off, or the visitor did not allow statistics: the WP Consent API keeps the choice
+		// in a cookie the browser sends with this request.
+		if ( ! self::isEnabled( $post_id ) || ! self::hasConsent() ) {
+			wp_send_json_error( __( 'Views are not counted', 'advanced-post-block' ) );
 		}
 
 		// The same visitor again within a day: answered like a counted view, so it gives nothing away.
@@ -181,22 +215,6 @@ class Tracker {
 		$views = get_post_meta( $post_id, 'apb_post_views_count', true );
 		$views = $views ? (int) $views : 0;
 		update_post_meta( $post_id, 'apb_post_views_count', $views + 1 );
-
-		// Set cookie for 24 hours (86400 seconds), so the browser skips the request next time.
-		if ( ! headers_sent() ) {
-			setcookie(
-				'apb_post_viewed_' . $post_id,
-				'1',
-				[
-					'expires'	=> time() + 86400,
-					'path'		=> COOKIEPATH,
-					'domain'	=> COOKIE_DOMAIN,
-					'secure'	=> is_ssl(),
-					'httponly'	=> true,
-					'samesite'	=> 'Lax',
-				]
-			);
-		}
 
 		wp_send_json_success( __( 'View incremented', 'advanced-post-block' ) );
 	}

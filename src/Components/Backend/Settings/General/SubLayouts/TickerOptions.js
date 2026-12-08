@@ -1,7 +1,9 @@
 import { __ } from '@wordpress/i18n';
 import { PanelBody } from '@wordpress/components';
 
-import { PremiumBadge, PremiumPanel } from '../../../../../../../bpl-tools/ProControls';
+// From their own files, not the ProControls barrel, which would bundle every Pro control's styles.
+import PremiumBadge from '../../../../../../../bpl-tools/ProControls/PremiumPanel/PremiumBadge';
+import PremiumPanel from '../../../../../../../bpl-tools/ProControls/PremiumPanel';
 
 import { pricingUrl } from '../../../../../utils/data';
 

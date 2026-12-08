@@ -32,6 +32,8 @@ jobs:
       main_file: plugin.php
       plugin_check_blocking: true
       free_build: true               # WordPress.org build: no Pro or licence code
+      debug_ignore: 'vendor/freemius/'
+      guidelines_ignore: '^vendor/freemius/'   # Freemius SDK: its hosts are described by hand under External services in readme.txt
     secrets: inherit
 
   release:

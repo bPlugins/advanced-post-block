@@ -138,9 +138,11 @@ test.describe('No outside requests before consent', () => {
 		// The Plugins screen, where the usage-tracking opt-in lives
 		await visit(page, '/wp-admin/plugins.php', 'plugins.php');
 
-		// The usage-tracking opt-in screen (Freemius Lite, free build). Its plugin icon and Freemius logo are
-		// bundled files, so it must not reach ps.w.org or img.freemius.com before anyone opts in.
-		await visit(page, `/wp-admin/admin.php?page=${SLUG}-opt-in`, 'opt-in screen');
+		// The usage-tracking opt-in screen. The Freemius SDK shows it on the dashboard page until the site owner
+		// allows or skips it (Pro without a license: the activation screen). Its plugin icon
+		// (vendor/freemius/assets/img) and the Freemius logo are bundled files, so it must not reach ps.w.org
+		// or img.freemius.com before anyone opts in.
+		await visit(page, `/wp-admin/edit.php?post_type=${CPT}&page=${SLUG}`, 'opt-in screen');
 
 		// The block editor with the block in a page, and the Template Library before it is connected
 		await visit(page, `/wp-admin/post.php?post=${created.draftId}&action=edit`, 'block editor');

@@ -1,6 +1,6 @@
 <?php
 /**
- * Activation and admin: the opt-in redirect, never deactivating another plugin, the menu position.
+ * Activation and admin: never deactivating another plugin, no tracking before opt-in, the menu position.
  *
  * @package APB
  */
@@ -11,104 +11,37 @@
 class ActivationTest extends WP_UnitTestCase {
 
 	/**
-	 * Every redirect the plugin tried: the location.
-	 *
-	 * @var string[]
-	 */
-	private $redirects = [];
-
-	/**
-	 * The lite SDK's admin part, as the plugin builds it in wp-admin.
-	 *
-	 * @var FreemiusLiteAdmin
-	 */
-	private $fs;
-
-	/**
-	 * Logs in an administrator and records redirects instead of sending them.
+	 * Logs in an administrator, as the SDK only acts for one.
 	 */
 	public function set_up() {
 		parent::set_up();
 
 		wp_set_current_user( self::factory()->user->create( [ 'role' => 'administrator' ] ) );
-
-		$this->redirects = [];
-		add_filter(
-			'wp_redirect',
-			function ( $location ) {
-				$this->redirects[] = $location;
-				return false;
-			}
-		);
-
-		delete_option( 'advanced-post-block-redirect' );
-		delete_transient( 'advanced-post-block-activation-redirect' );
-
-		$this->fs = new FreemiusLiteAdmin(
-			(object) [
-				'id'   => '14262',
-				'slug' => 'advanced-post-block',
-			],
-			APB_DIR_PATH . 'plugin.php'
-		);
 	}
 
 	/**
-	 * Cleans the request flags a test set.
-	 */
-	public function tear_down() {
-		unset( $_GET['activate-multi'] );
-		parent::tear_down();
-	}
-
-	/**
-	 * Visiting wp-admin without having just activated the plugin never redirects.
-	 */
-	public function test_no_redirect_without_activation() {
-		$this->fs->maybe_redirect();
-
-		$this->assertSame( [], $this->redirects );
-	}
-
-	/**
-	 * After a single activation the opt-in screen opens once, never twice.
-	 */
-	public function test_redirect_once_after_a_single_activation() {
-		$this->fs->on_activate();
-		$this->fs->maybe_redirect();
-
-		$this->assertCount( 1, $this->redirects );
-		$this->assertStringContainsString( 'page=advanced-post-block-opt-in', $this->redirects[0] );
-
-		$this->fs->on_activate();
-		$this->fs->maybe_redirect();
-
-		$this->assertCount( 1, $this->redirects );
-	}
-
-	/**
-	 * A bulk activation never redirects, and does not leave a redirect for later.
-	 */
-	public function test_no_redirect_after_a_bulk_activation() {
-		$this->fs->on_activate();
-		$_GET['activate-multi'] = 'true';
-		$this->fs->maybe_redirect();
-		unset( $_GET['activate-multi'] );
-		$this->fs->maybe_redirect();
-
-		$this->assertSame( [], $this->redirects );
-	}
-
-	/**
-	 * The SDK hook the Pro plugin calls deactivates nothing.
+	 * Activating Pro while this plugin is active deactivates neither of them. The Freemius SDK would
+	 * deactivate the free plugin at that point; the plugin switches that step off.
 	 */
 	public function test_never_deactivates_another_plugin() {
+		$this->assertFalse( apb_fs()->apply_filters( 'deactivate_on_activation', true ), 'deactivate_on_activation is switched off.' );
+
 		$active = [ 'advanced-post-block/plugin.php', 'advanced-post-block-pro/plugin.php' ];
 		update_option( 'active_plugins', $active );
 
-		apb_fs()->set_basename( true, WP_PLUGIN_DIR . '/advanced-post-block-pro/plugin.php' );
+		// The SDK's activation handler, outside the free plugin's own activate_ hook: it takes this as
+		// the Pro version being activated, the step that would deactivate the free plugin.
+		apb_fs()->_activate_plugin_event_hook();
 
 		$this->assertSame( $active, get_option( 'active_plugins' ) );
+	}
+
+	/**
+	 * Nothing is sent before the site owner opts in: a new install is neither registered nor tracked.
+	 */
+	public function test_not_registered_before_opt_in() {
+		$this->assertFalse( apb_fs()->is_registered() );
+		$this->assertFalse( apb_fs()->is_tracking_allowed() );
 	}
 
 	/**

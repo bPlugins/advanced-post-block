@@ -2,7 +2,9 @@ import { withSelect } from '@wordpress/data';
 import { InspectorControls, BlockControls, AlignmentToolbar } from '@wordpress/block-editor';
 import { TabPanel } from '@wordpress/components';
 
-import { FrontShortCode, AdvertiseCard } from '../../../../../bpl-tools/ProControls';
+// From their own files, not the ProControls barrel, which would bundle every Pro control's styles.
+import FrontShortCode from '../../../../../bpl-tools/ProControls/FrontShortCode/FrontShortCode';
+import AdvertiseCard from '../../../../../bpl-tools/ProControls/AdvertiseCard';
 import { tabController, updateData } from '../../../../../bpl-tools/utils/functions';
 
 import General from './General';
