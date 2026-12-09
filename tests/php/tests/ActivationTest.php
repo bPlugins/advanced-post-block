@@ -83,4 +83,21 @@ class ActivationTest extends WP_UnitTestCase {
 	public function test_menu_position() {
 		$this->assertSame( 58, get_post_type_object( 'apb' )->menu_position );
 	}
+
+	/**
+	 * The SDK's "You are just one step away" nag, which sits on every admin screen and can't be
+	 * dismissed, is not shown. Its other notices are.
+	 */
+	public function test_opt_in_nag_is_not_shown() {
+		$nag = [
+			'type'   => 'update-nag',
+			'sticky' => false,
+			'title'  => '',
+		];
+
+		$this->assertFalse( apb_fs()->apply_filters( 'show_admin_notice', true, $nag ) );
+		$this->assertTrue( apb_fs()->apply_filters( 'show_admin_notice', true, array_merge( $nag, [ 'title' => 'Heads up' ] ) ), 'A titled notice stays' );
+		$this->assertTrue( apb_fs()->apply_filters( 'show_admin_notice', true, array_merge( $nag, [ 'sticky' => true ] ) ), 'A sticky notice has its own close button' );
+		$this->assertTrue( apb_fs()->apply_filters( 'show_admin_notice', true, array_merge( $nag, [ 'type' => 'success' ] ) ) );
+	}
 }
