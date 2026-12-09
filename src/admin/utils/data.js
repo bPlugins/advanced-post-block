@@ -178,27 +178,22 @@ export const welcomeInfo = (adminUrl) => ({
 	},
 	changelogs: [
 		{
-			version: '2.6.1 - 5 Dec 2026',
+			version: '2.6.1 - 10 Dec 2026',
 			type: 'security',
 			list: [
-				'<strong>Privacy:</strong> Template Library: It no longer contacts the template server until an administrator clicks <strong>Connect</strong>, and an administrator can disconnect it again. Its requests no longer include your site URL, and nothing is requested when the editor loads.',
-				'<strong>Privacy:</strong> Title Typography: No Google font is loaded by default. The title uses your theme\'s font until you choose one.',
-				'<strong>Privacy:</strong> Admin Dashboard: The plugin\'s logo and preview images are bundled with the plugin, and the dashboard no longer loads a web font, so opening it contacts no other server.',
-				'<strong>Improvement:</strong> Plugin Colors: The color panel only holds what the free plugin does - the eight colors. Ready-made palettes, saved palettes, and custom colors are part of the separate Pro plugin.',
-				'<strong>Improvement:</strong> Template Library: Pro templates are listed with a link to the Pro plugin, and their content is no longer sent to the editor.',
-				'<strong>Improvement:</strong> Admin Dashboard: Removed the license screen, which belongs to the Pro plugin.',
-				'<strong>Security:</strong> Template Library: Favorites are always saved to the plugin\'s own option.',
-				'<strong>Privacy:</strong> Google Fonts: A font chosen in the Typography settings loads from Google only after an administrator turns on <strong>Load Google Fonts</strong> in Help & Demos > Settings. It is off by default. If your site already uses a Google font, turn it on to keep that font.',
-				'<strong>Privacy:</strong> Demos: Each demo opens on the demo site in a new tab instead of loading in a frame inside the dashboard.',
-				'<strong>Improvement:</strong> Usage tracking opt-in: The opt-in screen opens only right after the plugin is activated on its own, not after a bulk activation or on a later visit.',
-				'<strong>Improvement:</strong> While Advanced Post Block Pro is active, the free plugin pauses itself and never deactivates Pro.',
-				'<strong>Improvement:</strong> Admin Menu: The Advanced Posts menu moved below the core content menus.',
-				'<strong>Update:</strong> Libraries: Swiper 14.5.0, react-responsive-masonry 2.9.0 and jQuery Easy Ticker 3.5.0. Each now loads only on pages that use its layout, so pages without a slider, news ticker, masonry or ticker load about 140 KB less.',
-				'<strong>Security:</strong> Shortcode: <code>[apb id=...]</code> now shows only the plugin\'s own shortcode posts, and only their Advanced Posts block, never the content of other posts or pages.',
-				'<strong>Security:</strong> Post View Count: A view is counted only from the post\'s own page, once per visitor per post per day, and at most 120 a minute per post, so views can no longer be inflated by scripted requests.',
-				'<strong>Security:</strong> Style values saved in the block (such as the slider height, pagination gap, and accordion colors and width) are checked before they reach the page\'s CSS.',
-				'<strong>Privacy:</strong> Usage tracking opt-in: The opt-in screen shows the plugin icon and the Freemius logo from files bundled with the plugin, so opening it contacts no other server.',
-				'<strong>Improvement:</strong> Removed the Black Friday notice, its link on the Plugins screen, and the sale page.'
+				'<strong>Privacy:</strong> Nothing is loaded from other servers until you allow it. The Template Library connects only after you click <strong>Connect</strong>, Google Fonts are off by default, the dashboard\'s logo and images are bundled, and demos and the tutorial video open in a new tab.',
+				'<strong>Privacy:</strong> Counting post views is now a setting, off on new sites. It sets no cookies and follows the WP Consent API.',
+				'<strong>Security:</strong> Hardened the view counter, the <code>[apb]</code> shortcode, post requests, Template Library favorites and imports, style values, the title tag, image borders and the filter\'s database query.',
+				'<strong>Security:</strong> Freemius requests check the server\'s TLS certificate.',
+				'<strong>New:</strong> The Frontend Filter can show a category filter and a tag filter together.',
+				'<strong>Improvement:</strong> Swiper 14.5, react-responsive-masonry 2.9 and jQuery Easy Ticker 3.5 load only on pages that use them, so other pages load about 140 KB less.',
+				'<strong>Improvement:</strong> Template Library: Pro templates show a blue <strong>Get Access</strong> button.',
+				'<strong>Improvement:</strong> Pro features (ready-made palettes, the license screen, Pro ads and Pro block settings) are no longer part of the free plugin, and the Black Friday notice is removed.',
+				'<strong>Improvement:</strong> Usage tracking uses the Freemius SDK 2.13.5. The opt-in screen shows only right after activation, without a notice on every admin screen.',
+				'<strong>Improvement:</strong> The Advanced Posts menu sits below the core content menus, admin scripts load only where they are needed, and the download is smaller.',
+				'<strong>Fix:</strong> Slider: The arrows no longer show twice, and posts are no longer cut off.',
+				'<strong>Fix:</strong> Badge typography is saved, uninstalling keeps the data Pro uses, the loading placeholder no longer causes a PHP warning, and the layout libraries load even when another plugin registers <code>easyTicker</code>.',
+				'<strong>Update:</strong> React Router 7.18.7 and Immer 11.2.14.'
 			]
 		},
 		{
