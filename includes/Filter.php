@@ -38,7 +38,8 @@ class Filter {
 	}
 
 	/**
-	 * Cleans the `frontendFilter` attribute: one single-choice pill filter on categories or tags.
+	 * Cleans the `frontendFilter` attribute: a single-choice pill filter for each of the block's
+	 * taxonomies the filter works with (categories and tags).
 	 *
 	 * @param mixed  $filter     Raw attribute value.
 	 * @param string $postType   The block's post type.
@@ -70,20 +71,18 @@ class Filter {
 
 			$taxonomy = sanitize_key( $facet['taxonomy'] ?? '' );
 
-			if ( ! in_array( $taxonomy, self::taxonomies(), true ) || ! self::isTaxonomyAllowed( $taxonomy, $postType ) ) {
+			// A taxonomy has one filter: listed twice, its first settings count.
+			if ( isset( $taxonomies[ $taxonomy ] ) || ! in_array( $taxonomy, self::taxonomies(), true ) || ! self::isTaxonomyAllowed( $taxonomy, $postType ) ) {
 				continue;
 			}
 
-			$taxonomies[] = [
+			$taxonomies[ $taxonomy ] = [
 				'taxonomy'	=> $taxonomy,
 				'label'		=> $text( $facet['label'] ?? '' ),
 				'allLabel'	=> $text( $facet['allLabel'] ?? null, __( 'All', 'advanced-post-block' ) ),
 				'terms'		=> array_values( array_filter( array_map( 'absint', (array) ( $facet['terms'] ?? [] ) ) ) ),
 				'hideEmpty'	=> $bool( $facet['hideEmpty'] ?? null, true ),
 			];
-
-			// One taxonomy filter per block.
-			break;
 		}
 
 		$resultCount = $section( 'resultCount' );
@@ -93,7 +92,7 @@ class Filter {
 		return [
 			'enabled'		=> $bool( $filter['enabled'] ?? null, false ),
 			'alignment'		=> $alignment,
-			'taxonomies'	=> $taxonomies,
+			'taxonomies'	=> array_values( $taxonomies ),
 			'resultCount'	=> [ 'enabled' => $bool( $resultCount['enabled'] ?? null, true ) ],
 			'reset'			=> [
 				'enabled'	=> $bool( $reset['enabled'] ?? null, true ),
@@ -165,7 +164,7 @@ class Filter {
 				continue;
 			}
 
-			// A single choice: only the first slug counts.
+			// Pills are a single choice, so each filter takes one term: the first slug.
 			$slugs = array_slice( array_values( array_filter( array_map( 'sanitize_title', explode( ',', $value ) ) ) ), 0, 1 );
 
 			if ( $slugs ) {

@@ -48,6 +48,7 @@ class ActivationTest extends WP_UnitTestCase {
 	 * The free plugin knows when Pro is active, so it can stay idle.
 	 */
 	public function test_knows_when_pro_is_active() {
+		$isProActive = require APB_DIR_PATH . 'includes/pro-active.php';
 		$dir     = WP_PLUGIN_DIR . '/advanced-post-block-pro';
 		$madeFile = false;
 		$madeDir  = false;
@@ -55,7 +56,7 @@ class ActivationTest extends WP_UnitTestCase {
 		// Without a real Pro plugin here, a stand-in file is created and removed again.
 		if ( ! file_exists( $dir . '/plugin.php' ) ) {
 			update_option( 'active_plugins', [ 'advanced-post-block-pro/plugin.php' ] );
-			$this->assertFalse( apb_is_pro_active(), 'An active plugin whose file is missing does not count.' );
+			$this->assertFalse( $isProActive(), 'An active plugin whose file is missing does not count.' );
 
 			$madeDir  = ! file_exists( $dir ) && mkdir( $dir );
 			$madeFile = false !== file_put_contents( $dir . '/plugin.php', "<?php\n" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
@@ -63,10 +64,10 @@ class ActivationTest extends WP_UnitTestCase {
 
 		try {
 			update_option( 'active_plugins', [ 'advanced-post-block/plugin.php', 'advanced-post-block-pro/plugin.php' ] );
-			$this->assertTrue( apb_is_pro_active() );
+			$this->assertTrue( $isProActive() );
 
 			update_option( 'active_plugins', [ 'advanced-post-block/plugin.php' ] );
-			$this->assertFalse( apb_is_pro_active() );
+			$this->assertFalse( $isProActive() );
 		} finally {
 			if ( $madeFile ) {
 				unlink( $dir . '/plugin.php' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.unlink_unlink

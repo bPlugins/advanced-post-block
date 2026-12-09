@@ -17,15 +17,14 @@
 		"i18n": "npm run i18n-pot",
 		"plugin-zip": "wp-scripts plugin-zip",
 		"zip": "zip -r advanced-post-block.zip babel.config.js build includes languages public src vendor changelog.txt index.php package.json plugin.php readme.txt webpack.config.js",
-		"copy-zip": "cp advanced-post-block.zip /Volumes/ExternalSSD/downloads/",
+		"copy-zip": "bash bin/copy-zip.sh",
 		"bundle": "gulp clean && npm run clean:cache && npm run lint && npm run build && npm run i18n && find . -name '.DS_Store' -delete && npm run zip && npm run copy-zip",
 		"push:testing": "bash bin/push-testing.sh",
 		"release": "bash bin/release.sh",
 		"ship": "bash ../bpl-tools/bin/source-ref.sh check && npm run bundle && bash ../bpl-tools/bin/source-ref.sh stamp && git add -A build languages readme.txt .bpl-tools-ref && (git diff --cached --quiet || git commit -m \"Build $(grep -m1 \"Version:\" plugin.php | sed -E \"s/.*Version: *//\" | tr -d \"\\r \")\") && git push origin development && npm run push:testing"
 	},
 	"dependencies": {
-		"immer": "^10.1.1",
-		"react-router-dom": "^7.8.0"
+		"react-router-dom": "^7.18.7"
 	},
 	"devDependencies": {
 		"@playwright/test": "^1.59.1",

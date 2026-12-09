@@ -5,7 +5,7 @@ import { gutenbergTabIcon, templateTabIcon, shortcodeTabIcon, pageBuilderTabIcon
 
 // Bundled with the plugin, so the dashboard loads no image from another server
 import logo from '../../assets/image/icon.png';
-import thumbnail from '../../assets/image/thumbnail.png';
+import thumbnail from '../../assets/image/thumbnail.webp';
 
 const slug = 'advanced-post-block';
 
@@ -421,20 +421,6 @@ export const welcomeInfo = (adminUrl) => ({
 	],
 	changelogsLimit: 6,
 	changelogsReadMoreLabel: __('View More Changelogs', 'advanced-post-block'),
-	proFeatures: [
-		__('More Layouts: Grid 1 and Timeline layouts.', 'advanced-post-block'),
-		__('Accordion Pro Themes: Thumbnail, Numbered FAQ, Split Panel, and Minimal Lines.', 'advanced-post-block'),
-		__('Ticker and News Ticker options.', 'advanced-post-block'),
-		__('Advanced Query: Presets, Custom Taxonomies, and Search.', 'advanced-post-block'),
-		__('Frontend Filter: more taxonomies, search, sorting, author and month filters, post counts, and shareable URLs.', 'advanced-post-block'),
-		__('Date Range: Today, This Week, This Month, and This Year, and the Last Modified date.', 'advanced-post-block'),
-		__('Tags and Custom Taxonomies in the meta row, each with its own icon.', 'advanced-post-block'),
-		__('Infinity Scroll with a trigger offset, spinner, and loading label.', 'advanced-post-block'),
-		__('Meta sorting and gaps, custom meta icons, date formats, and reading time seconds.', 'advanced-post-block'),
-		__('Image Lazy Loading, the Scale Up hover animation, and title ellipsis.', 'advanced-post-block'),
-		__('Color Palettes: 17 ready-made palettes, My Palettes, and custom colors.', 'advanced-post-block'),
-		__('Badges: Updated, Popular, Hot and custom badges, ribbon and sticker shapes, icons, and a color pair per badge.', 'advanced-post-block')
-	],
 })
 
 export const demoInfo = {

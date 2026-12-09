@@ -22,9 +22,9 @@ if ( ! defined( 'ABSPATH' ) ) {
  * stays idle, so the block and its settings are never loaded twice. It never deactivates Pro, or
  * itself: the administrator decides which plugin to keep.
  */
-require_once __DIR__ . '/includes/pro-active.php';
+$apb_pro_is_active = require __DIR__ . '/includes/pro-active.php';
 
-if ( function_exists( 'apb_fs' ) || apb_is_pro_active() ) {
+if ( function_exists( 'apb_fs' ) || $apb_pro_is_active() ) {
 	add_action(
 		'admin_notices',
 		static function () {
@@ -58,236 +58,234 @@ if ( function_exists( 'apb_fs' ) || apb_is_pro_active() ) {
 	// The plugin's own colour palette; blocks save a reference to it.
 	\APB\GlobalColors::init();
 
-	if ( ! class_exists( 'APBPlugin' ) ) {
+	/**
+	 * APBPlugin class
+	 * Main plugin class responsible for initialization, enqueuing assets, and registering block types.
+	 *
+	 * @package APB
+	 */
+	class APBPlugin {
 		/**
-		 * APBPlugin class
-		 * Main plugin class responsible for initialization, enqueuing assets, and registering block types.
-		 *
-		 * @package APB
+		 * Constructor.
+		 * Registers hooks for plugin initialization and asset enqueuing.
 		 */
-		class APBPlugin {
-			/**
-			 * Constructor.
-			 * Registers hooks for plugin initialization and asset enqueuing.
-			 */
-			public function __construct() {
-				add_action( 'init', [ $this, 'onInit' ] );
-				add_filter( 'block_categories_all', [ $this, 'blockCategories' ] );
-				add_action( 'admin_enqueue_scripts', [ $this, 'adminEnqueueScripts' ] );
-				add_action( 'enqueue_block_editor_assets', [ $this, 'enqueueBlockEditorAssets' ] );
-				add_action( 'enqueue_block_assets', [ $this, 'enqueueBlockAssets' ] );
+		public function __construct() {
+			add_action( 'init', [ $this, 'onInit' ] );
+			add_filter( 'block_categories_all', [ $this, 'blockCategories' ] );
+			add_action( 'admin_enqueue_scripts', [ $this, 'adminEnqueueScripts' ] );
+			add_action( 'enqueue_block_editor_assets', [ $this, 'enqueueBlockEditorAssets' ] );
+			add_action( 'enqueue_block_assets', [ $this, 'enqueueBlockAssets' ] );
 
-				add_filter( 'plugin_action_links', [ $this, 'pluginActionLinks' ], 10, 2 );
+			add_filter( 'plugin_action_links', [ $this, 'pluginActionLinks' ], 10, 2 );
+		}
+
+		/**
+		 * Adds custom action links to the plugin entry on the plugins page.
+		 *
+		 * @param array  $links  The existing action links.
+		 * @param string $file   The plugin file name.
+		 * @return array	Modified action links.
+		 */
+		public function pluginActionLinks( $links, $file ) {
+			if ( plugin_basename( __FILE__ ) === $file ) {
+				$helpDemosLink = admin_url( 'edit.php?post_type=apb&page=advanced-post-block#/welcome' );
+
+				$links['help-and-demos'] = sprintf( '<a href="%s" style="%s">%s</a>', esc_url( $helpDemosLink ), 'color:#FF7A00;font-weight:bold', esc_html__( 'Help & Demos', 'advanced-post-block' ) );
 			}
 
-			/**
-			 * Adds custom action links to the plugin entry on the plugins page.
-			 *
-			 * @param array  $links  The existing action links.
-			 * @param string $file   The plugin file name.
-			 * @return array	Modified action links.
-			 */
-			public function pluginActionLinks( $links, $file ) {
-				if ( plugin_basename( __FILE__ ) === $file ) {
-					$helpDemosLink = admin_url( 'edit.php?post_type=apb&page=advanced-post-block#/welcome' );
+			return $links;
+		}
 
-					$links['help-and-demos'] = sprintf( '<a href="%s" style="%s">%s</a>', esc_url( $helpDemosLink ), 'color:#FF7A00;font-weight:bold', esc_html__( 'Help & Demos', 'advanced-post-block' ) );
-				}
+		/**
+		 * Initializes the plugin by registering the block type.
+		 *
+		 * @return void
+		 */
+		public function onInit() {
+			self::registerLibraries();
+			register_block_type( __DIR__ . '/build' );
 
-				return $links;
-			}
+			// Core registers the block.json script translations without a path, which
+			// only resolves against WP_LANG_DIR - point them at the plugin's languages folder too.
+			wp_set_script_translations( 'ap-block-posts-editor-script', 'advanced-post-block', APB_DIR_PATH . 'languages' );
+			wp_set_script_translations( 'ap-block-posts-view-script', 'advanced-post-block', APB_DIR_PATH . 'languages' );
 
-			/**
-			 * Initializes the plugin by registering the block type.
-			 *
-			 * @return void
-			 */
-			public function onInit() {
-				self::registerLibraries();
-				register_block_type( __DIR__ . '/build' );
+			// A font chosen in the block's Typography settings loads from Google Fonts only after an
+			// administrator turned that on (Help & Demos > Settings). Until then the scripts never add
+			// the Google Fonts link and nothing is requested from Google. The editor gets the same
+			// flag in enqueueBlockEditorAssets(); the two scripts never share a page.
+			wp_add_inline_script(
+				'ap-block-posts-view-script',
+				sprintf( 'const apbgooglefonts = %s;', wp_json_encode( \APB\Options::googleFonts() ) ),
+				'before'
+			);
 
-				// Core registers the block.json script translations without a path, which
-				// only resolves against WP_LANG_DIR - point them at the plugin's languages folder too.
-				wp_set_script_translations( 'ap-block-posts-editor-script', 'advanced-post-block', APB_DIR_PATH . 'languages' );
-				wp_set_script_translations( 'ap-block-posts-view-script', 'advanced-post-block', APB_DIR_PATH . 'languages' );
-
-				// A font chosen in the block's Typography settings loads from Google Fonts only after an
-				// administrator turned that on (Help & Demos > Settings). Until then the scripts never add
-				// the Google Fonts link and nothing is requested from Google. The editor gets the same
-				// flag in enqueueBlockEditorAssets(); the two scripts never share a page.
-				wp_add_inline_script(
-					'ap-block-posts-view-script',
-					sprintf( 'const apbgooglefonts = %s;', wp_json_encode( \APB\Options::googleFonts() ) ),
-					'before'
+			// Titles, excerpts and meta text have no colour of their own and use the theme's. Once an
+			// administrator saves a palette they follow it too. Not before: a var()
+			// without a value would make them inherit instead of using the theme's colours. A colour
+			// picked in the block is printed under the block's id and still wins.
+			if ( \APB\GlobalColors::isSaved() ) {
+				wp_add_inline_style(
+					'ap-block-posts-style',
+					'.wp-block-ap-block-posts .apbTitle,.wp-block-ap-block-posts .apbTitle a{color:var(--apb-color-heading)}'
+					. '.wp-block-ap-block-posts .apbExcerpt{color:var(--apb-color-text)}'
+					. '.wp-block-ap-block-posts .apbMeta .metaItem{color:var(--apb-color-muted)}'
+					. '.wp-block-ap-block-posts .apbMeta .metaItem svg{fill:var(--apb-color-muted);color:var(--apb-color-muted)}'
+					. '.wp-block-ap-block-posts .apbFilterLabel{color:var(--apb-color-heading)}'
+					. '.wp-block-ap-block-posts .apbFilterResultCount{color:var(--apb-color-muted)}'
 				);
-
-				// Titles, excerpts and meta text have no colour of their own and use the theme's. Once an
-				// administrator saves a palette they follow it too. Not before: a var()
-				// without a value would make them inherit instead of using the theme's colours. A colour
-				// picked in the block is printed under the block's id and still wins.
-				if ( \APB\GlobalColors::isSaved() ) {
-					wp_add_inline_style(
-						'ap-block-posts-style',
-						'.wp-block-ap-block-posts .apbTitle,.wp-block-ap-block-posts .apbTitle a{color:var(--apb-color-heading)}'
-						. '.wp-block-ap-block-posts .apbExcerpt{color:var(--apb-color-text)}'
-						. '.wp-block-ap-block-posts .apbMeta .metaItem{color:var(--apb-color-muted)}'
-						. '.wp-block-ap-block-posts .apbMeta .metaItem svg{fill:var(--apb-color-muted);color:var(--apb-color-muted)}'
-						. '.wp-block-ap-block-posts .apbFilterLabel{color:var(--apb-color-heading)}'
-						. '.wp-block-ap-block-posts .apbFilterResultCount{color:var(--apb-color-muted)}'
-					);
-				}
-			}
-
-			/**
-			 * Registers custom block categories.
-			 *
-			 * @param array $categories The existing block categories.
-			 * @return array Modified block categories.
-			 */
-			public function blockCategories( $categories ) {
-				return array_merge(
-					[
-						[
-							'slug'	=> 'APBlock',
-							'title'	=> __( 'Advanced Post Block', 'advanced-post-block' ),
-						],
-					],
-					$categories
-				);
-			}
-
-			/**
-			 * Enqueues scripts and styles for the admin dashboard.
-			 *
-			 * @param string $hook The current admin page hook.
-			 * @return void
-			 */
-			public function adminEnqueueScripts( $hook ) {
-				if ( strpos( $hook, 'advanced-post-block' ) ) {
-					wp_enqueue_style( 'apb-admin-dashboard', APB_DIR_URL . 'build/admin/dashboard.css', [], APB_VERSION );
-
-					$asset_file = include APB_DIR_PATH . 'build/admin/dashboard.asset.php';
-					wp_enqueue_script( 'apb-admin-dashboard', APB_DIR_URL . 'build/admin/dashboard.js', array_merge( $asset_file['dependencies'], [ 'wp-util' ] ), APB_VERSION, true );
-					wp_set_script_translations( 'apb-admin-dashboard', 'advanced-post-block', APB_DIR_PATH . 'languages' );
-				}
-			}
-
-			/**
-			 * Enqueues assets for the block editor.
-			 *
-			 * @return void
-			 */
-			public function enqueueBlockEditorAssets() {
-				$google_fonts = \APB\Options::googleFonts();
-
-				wp_add_inline_script(
-					'ap-block-posts-editor-script',
-					sprintf(
-						'const apbpricingurl = %s; const apbgooglefonts = %s; const apbgooglefontsurl = %s;',
-						wp_json_encode( admin_url( 'edit.php?post_type=apb&page=advanced-post-block#/pricing' ) ),
-						wp_json_encode( $google_fonts ),
-						// While Google Fonts are off, the Typography controls link administrators to the setting.
-						wp_json_encode( ! $google_fonts && current_user_can( 'manage_options' ) ? admin_url( 'edit.php?post_type=apb&page=advanced-post-block#/settings' ) : '' )
-					),
-					'before'
-				);
-
-				wp_enqueue_script( 'apb-template-library-script', APB_DIR_URL . 'build/template-library.js', [ 'wp-api', 'wp-block-editor', 'wp-blocks', 'wp-components', 'wp-data', 'wp-dom-ready', 'wp-i18n', 'wp-util', 'react', 'react-dom' ], APB_VERSION, false );
-				wp_set_script_translations( 'apb-template-library-script', 'advanced-post-block', APB_DIR_PATH . 'languages' );
-
-				wp_enqueue_style( 'apb-template-library-style', APB_DIR_URL . 'build/template-library.css', [], APB_VERSION );
-
-				wp_add_inline_script(
-					'apb-template-library-script',
-					sprintf(
-						'const apbtemplatenonce = %s; const apbtemplateconsent = %s;',
-						wp_json_encode( wp_create_nonce( 'apb_template' ) ),
-						wp_json_encode(
-							[
-								// The library contacts the template server only after an administrator connects it.
-								'granted'	=> \APB\Templates\Templates::has_consent(),
-								'canGrant'	=> current_user_can( 'manage_options' ),
-							]
-						)
-					),
-					'before'
-				);
-			}
-
-			/**
-			 * Enqueues assets shared by the editor and frontend.
-			 *
-			 * @return void
-			 */
-			public function enqueueBlockAssets() {
-				self::registerLibraries();
-			}
-
-			/**
-			 * Registers the layout libraries. Each is its own file, loaded on the frontend only when a
-			 * block uses its layout (see render.php); the editor loads them all (see block.json).
-			 *
-			 * @return void
-			 */
-			public static function registerLibraries() {
-				if ( wp_script_is( 'apb-easy-ticker', 'registered' ) ) {
-					return;
-				}
-
-				// Ticker layout: jQuery Easy Ticker, https://github.com/vaakash/jquery-easy-ticker.
-				wp_register_script( 'apb-easy-ticker', APB_DIR_URL . 'public/js/easy-ticker.min.js', [ 'jquery' ], '3.5.0', true );
-
-				// Slider and News Ticker layouts: Swiper, https://github.com/nolimits4web/swiper.
-				wp_register_script( 'apb-swiper', APB_DIR_URL . 'public/js/swiper-bundle.min.js', [], '14.5.0', true );
-				wp_register_style( 'apb-swiper', APB_DIR_URL . 'public/css/swiper-bundle.min.css', [], '14.5.0' );
-
-				// Masonry layout: react-responsive-masonry, https://github.com/cedricdelpoux/react-responsive-masonry.
-				// Its browser build reads prop types from a global PropTypes, which WordPress doesn't load.
-				// It only uses them to describe its props, so a no-op stand-in (what prop-types itself
-				// ships for production) is set for the moment the file runs, then removed.
-				wp_register_script( 'apb-masonry', APB_DIR_URL . 'public/js/react-responsive-masonry.min.js', [ 'react' ], '2.9.0', true );
-				wp_add_inline_script(
-					'apb-masonry',
-					'window.apbPropTypesStandIn=!window.PropTypes;if(window.apbPropTypesStandIn){var apbNoop=function(){};apbNoop.isRequired=apbNoop;var apbOf=function(){return apbNoop;};window.PropTypes={any:apbNoop,array:apbNoop,bigint:apbNoop,bool:apbNoop,func:apbNoop,number:apbNoop,object:apbNoop,string:apbNoop,symbol:apbNoop,node:apbNoop,element:apbNoop,elementType:apbNoop,arrayOf:apbOf,instanceOf:apbOf,objectOf:apbOf,oneOf:apbOf,oneOfType:apbOf,shape:apbOf,exact:apbOf,checkPropTypes:apbNoop,resetWarningCache:apbNoop};}',
-					'before'
-				);
-				wp_add_inline_script( 'apb-masonry', 'if(window.apbPropTypesStandIn){delete window.PropTypes;}delete window.apbPropTypesStandIn;', 'after' );
-			}
-
-			/**
-			 * Renders the dashboard container for the React app.
-			 *
-			 * @return void
-			 */
-			public static function renderDashboard() {
-				?>
-				<div
-					id='apbDashboard'
-					data-info='
-					<?php
-					echo esc_attr(
-						wp_json_encode(
-							[
-								'version' => APB_VERSION,
-								'adminUrl' => admin_url(),
-								'currentUser' => [
-									'name' => wp_get_current_user()->display_name,
-								],
-								'deleteDataOnUninstall' => (bool) \APB\Options::getOptions()['delete_data_on_uninstall'],
-								'uninstallNonce' => wp_create_nonce( 'apbSaveUninstallOption' ),
-								'googleFonts' => \APB\Options::googleFonts(),
-								'googleFontsNonce' => wp_create_nonce( 'apbSaveGoogleFonts' ),
-								'viewCounter' => \APB\Options::viewCounter(),
-								'viewCounterNonce' => wp_create_nonce( 'apbSaveViewCounter' ),
-							]
-						)
-					);
-					?>
-					'
-				></div>
-				<?php
 			}
 		}
-		new APBPlugin();
+
+		/**
+		 * Registers custom block categories.
+		 *
+		 * @param array $categories The existing block categories.
+		 * @return array Modified block categories.
+		 */
+		public function blockCategories( $categories ) {
+			return array_merge(
+				[
+					[
+						'slug'	=> 'APBlock',
+						'title'	=> __( 'Advanced Post Block', 'advanced-post-block' ),
+					],
+				],
+				$categories
+			);
+		}
+
+		/**
+		 * Enqueues scripts and styles for the admin dashboard.
+		 *
+		 * @param string $hook The current admin page hook.
+		 * @return void
+		 */
+		public function adminEnqueueScripts( $hook ) {
+			if ( strpos( $hook, 'advanced-post-block' ) ) {
+				wp_enqueue_style( 'apb-admin-dashboard', APB_DIR_URL . 'build/admin/dashboard.css', [], APB_VERSION );
+
+				$asset_file = include APB_DIR_PATH . 'build/admin/dashboard.asset.php';
+				wp_enqueue_script( 'apb-admin-dashboard', APB_DIR_URL . 'build/admin/dashboard.js', array_merge( $asset_file['dependencies'], [ 'wp-util' ] ), APB_VERSION, true );
+				wp_set_script_translations( 'apb-admin-dashboard', 'advanced-post-block', APB_DIR_PATH . 'languages' );
+			}
+		}
+
+		/**
+		 * Enqueues assets for the block editor.
+		 *
+		 * @return void
+		 */
+		public function enqueueBlockEditorAssets() {
+			$google_fonts = \APB\Options::googleFonts();
+
+			wp_add_inline_script(
+				'ap-block-posts-editor-script',
+				sprintf(
+					'const apbpricingurl = %s; const apbgooglefonts = %s; const apbgooglefontsurl = %s;',
+					wp_json_encode( admin_url( 'edit.php?post_type=apb&page=advanced-post-block#/pricing' ) ),
+					wp_json_encode( $google_fonts ),
+					// While Google Fonts are off, the Typography controls link administrators to the setting.
+					wp_json_encode( ! $google_fonts && current_user_can( 'manage_options' ) ? admin_url( 'edit.php?post_type=apb&page=advanced-post-block#/settings' ) : '' )
+				),
+				'before'
+			);
+
+			wp_enqueue_script( 'apb-template-library-script', APB_DIR_URL . 'build/template-library.js', [ 'wp-api', 'wp-block-editor', 'wp-blocks', 'wp-components', 'wp-data', 'wp-dom-ready', 'wp-i18n', 'wp-util', 'react', 'react-dom' ], APB_VERSION, false );
+			wp_set_script_translations( 'apb-template-library-script', 'advanced-post-block', APB_DIR_PATH . 'languages' );
+
+			wp_enqueue_style( 'apb-template-library-style', APB_DIR_URL . 'build/template-library.css', [], APB_VERSION );
+
+			wp_add_inline_script(
+				'apb-template-library-script',
+				sprintf(
+					'const apbtemplatenonce = %s; const apbtemplateconsent = %s;',
+					wp_json_encode( wp_create_nonce( 'apb_template' ) ),
+					wp_json_encode(
+						[
+							// The library contacts the template server only after an administrator connects it.
+							'granted'	=> \APB\Templates\Templates::has_consent(),
+							'canGrant'	=> current_user_can( 'manage_options' ),
+						]
+					)
+				),
+				'before'
+			);
+		}
+
+		/**
+		 * Enqueues assets shared by the editor and frontend.
+		 *
+		 * @return void
+		 */
+		public function enqueueBlockAssets() {
+			self::registerLibraries();
+		}
+
+		/**
+		 * Registers the layout libraries. Each is its own file, loaded on the frontend only when a
+		 * block uses its layout (see render.php); the editor loads them all (see block.json).
+		 *
+		 * @return void
+		 */
+		public static function registerLibraries() {
+			if ( wp_script_is( 'apb-easy-ticker', 'registered' ) ) {
+				return;
+			}
+
+			// Ticker layout: jQuery Easy Ticker, https://github.com/vaakash/jquery-easy-ticker.
+			wp_register_script( 'apb-easy-ticker', APB_DIR_URL . 'public/js/easy-ticker.min.js', [ 'jquery' ], '3.5.0', true );
+
+			// Slider and News Ticker layouts: Swiper, https://github.com/nolimits4web/swiper.
+			wp_register_script( 'apb-swiper', APB_DIR_URL . 'public/js/swiper-bundle.min.js', [], '14.5.0', true );
+			wp_register_style( 'apb-swiper', APB_DIR_URL . 'public/css/swiper-bundle.min.css', [], '14.5.0' );
+
+			// Masonry layout: react-responsive-masonry, https://github.com/cedricdelpoux/react-responsive-masonry.
+			// Its browser build reads prop types from a global PropTypes, which WordPress doesn't load.
+			// It only uses them to describe its props, so a no-op stand-in (what prop-types itself
+			// ships for production) is set for the moment the file runs, then removed.
+			wp_register_script( 'apb-masonry', APB_DIR_URL . 'public/js/react-responsive-masonry.min.js', [ 'react' ], '2.9.0', true );
+			wp_add_inline_script(
+				'apb-masonry',
+				'window.apbPropTypesStandIn=!window.PropTypes;if(window.apbPropTypesStandIn){var apbNoop=function(){};apbNoop.isRequired=apbNoop;var apbOf=function(){return apbNoop;};window.PropTypes={any:apbNoop,array:apbNoop,bigint:apbNoop,bool:apbNoop,func:apbNoop,number:apbNoop,object:apbNoop,string:apbNoop,symbol:apbNoop,node:apbNoop,element:apbNoop,elementType:apbNoop,arrayOf:apbOf,instanceOf:apbOf,objectOf:apbOf,oneOf:apbOf,oneOfType:apbOf,shape:apbOf,exact:apbOf,checkPropTypes:apbNoop,resetWarningCache:apbNoop};}',
+				'before'
+			);
+			wp_add_inline_script( 'apb-masonry', 'if(window.apbPropTypesStandIn){delete window.PropTypes;}delete window.apbPropTypesStandIn;', 'after' );
+		}
+
+		/**
+		 * Renders the dashboard container for the React app.
+		 *
+		 * @return void
+		 */
+		public static function renderDashboard() {
+			?>
+			<div
+				id='apbDashboard'
+				data-info='
+				<?php
+				echo esc_attr(
+					wp_json_encode(
+						[
+							'version' => APB_VERSION,
+							'adminUrl' => admin_url(),
+							'currentUser' => [
+								'name' => wp_get_current_user()->display_name,
+							],
+							'deleteDataOnUninstall' => (bool) \APB\Options::getOptions()['delete_data_on_uninstall'],
+							'uninstallNonce' => wp_create_nonce( 'apbSaveUninstallOption' ),
+							'googleFonts' => \APB\Options::googleFonts(),
+							'googleFontsNonce' => wp_create_nonce( 'apbSaveGoogleFonts' ),
+							'viewCounter' => \APB\Options::viewCounter(),
+							'viewCounterNonce' => wp_create_nonce( 'apbSaveViewCounter' ),
+						]
+					)
+				);
+				?>
+				'
+			></div>
+			<?php
+		}
 	}
+	new APBPlugin();
 }

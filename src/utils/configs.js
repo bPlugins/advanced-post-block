@@ -60,16 +60,29 @@ export const sliderConfig = (attributes) => {
 	}
 }
 
+/**
+ * Gives every slide the height of the tallest one: the whole post (image and text), or its text where
+ * the text is taller, as in the overlay sub layouts. Measured again as each image loads.
+ */
 export const setSliderHeight = (id) => {
-	const heightArray = [];
-	const slideEls = document.querySelectorAll(`#${id} .swiper .swiper-slide`);
-	const textEls = document.querySelectorAll(`#${id} .swiper .swiper-slide .${prefix}Text`);
-	textEls?.forEach(textEl => {
-		heightArray.push(textEl?.clientHeight);
-	});
-	slideEls?.length && slideEls.forEach(slideEl => {
-		slideEl.querySelector('article').style.height = `${Math.max(...heightArray)}px`;
-	});
+	const articles = [...document.querySelectorAll(`#${id} .swiper .swiper-slide article`)];
+	if (!articles.length) {
+		return;
+	}
+
+	const measure = () => {
+		articles.forEach(article => { article.style.height = ''; });
+		const tallest = Math.max(...articles.map(article => Math.max(article.scrollHeight, article.querySelector(`.${prefix}Text`)?.clientHeight || 0)));
+		articles.forEach(article => { article.style.height = `${tallest}px`; });
+	};
+
+	measure();
+
+	articles.forEach(article => article.querySelectorAll('img').forEach(img => {
+		if (!img.complete) {
+			img.addEventListener('load', measure, { once: true });
+		}
+	}));
 }
 
 // The gap between items is CSS (see Style/Layouts/Ticker.js), so the ticker counts it in its height.
