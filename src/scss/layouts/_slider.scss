@@ -24,6 +24,13 @@
 			box-sizing: border-box;
 		}
 
+		// Swiper 14 draws each arrow as an SVG inside the button. An older Swiper stylesheet loaded
+		// by another plugin on the same page adds a font arrow as ::after, which shows a second arrow.
+		.swiper-button-prev::after,
+		.swiper-button-next::after {
+			content: none;
+		}
+
 		@include mix.mobile {
 			// Smaller arrows on phones. Swiper draws them as SVG icons sized by this variable.
 			--swiper-navigation-size: 30px;

@@ -212,15 +212,6 @@ class GlobalColors {
 	}
 
 	/**
-	 * The palette a new site starts with.
-	 *
-	 * @return array
-	 */
-	public static function defaults() {
-		return [ 'colors' => self::ROLES ];
-	}
-
-	/**
 	 * Whether an administrator has saved a palette.
 	 *
 	 * @return bool
@@ -325,7 +316,6 @@ class GlobalColors {
 
 		$data = [
 			'palette'   => self::get(),
-			'defaults'  => self::defaults(),
 			'isSaved'   => self::isSaved(),
 			'canEdit'   => current_user_can( 'manage_options' ),
 			'option'    => self::OPTION,

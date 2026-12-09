@@ -82,7 +82,7 @@ class GlobalColorsTest extends WP_UnitTestCase {
 		$this->assertSame( '#ff0000', $clean['colors']['primary'] );
 		$this->assertSame( APB\GlobalColors::ROLES['secondary'], $clean['colors']['secondary'] );
 
-		$this->assertSame( APB\GlobalColors::defaults(), APB\GlobalColors::sanitize( 'not an array' ) );
+		$this->assertSame( [ 'colors' => APB\GlobalColors::ROLES ], APB\GlobalColors::sanitize( 'not an array' ) );
 	}
 
 	/**
@@ -231,7 +231,7 @@ class GlobalColorsTest extends WP_UnitTestCase {
 		wp_dequeue_style( APB\GlobalColors::HANDLE );
 		wp_deregister_style( APB\GlobalColors::HANDLE );
 		wp_set_current_user( self::factory()->user->create( [ 'role' => 'administrator' ] ) );
-		$this->assertSame( 200, $this->save( APB\GlobalColors::defaults() )->get_status() );
+		$this->assertSame( 200, $this->save( [ 'colors' => APB\GlobalColors::ROLES ] )->get_status() );
 
 		$this->assertTrue( APB\GlobalColors::isSaved(), 'Saving the default palette as it is counts as saving' );
 		do_action( 'enqueue_block_assets' );
@@ -282,7 +282,7 @@ class GlobalColorsTest extends WP_UnitTestCase {
 	 * The variables are printed once, wherever blocks are.
 	 */
 	public function test_style_is_enqueued_once() {
-		APB\GlobalColors::save( APB\GlobalColors::defaults() );
+		APB\GlobalColors::save( [ 'colors' => APB\GlobalColors::ROLES ] );
 		wp_deregister_style( APB\GlobalColors::HANDLE );
 		do_action( 'enqueue_block_assets' );
 		APB\GlobalColors::enqueueStyle();

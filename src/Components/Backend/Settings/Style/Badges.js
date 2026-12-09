@@ -13,10 +13,12 @@ const Badges = ({ attributes, updateObj }) => {
 	if (!enabled) return null;
 
 	const { colors, typography = {}, padding = { top: '4px', right: '10px', bottom: '4px', left: '10px' }, radius = '50px', offset = {} } = styles || {};
+	// The empty {} default reaches the editor as [] (the block is registered in PHP); a change written into [] would be lost.
+	const typoValue = Array.isArray(typography) ? {} : typography;
 	const isAccordion = 'accordion' === layout;
 
 	return <PanelBody className='bPlPanelBody' title={__('Badges', 'advanced-post-block')} initialOpen={false}>
-		<Typography value={typography} onChange={val => updateObj('badges', val, 'styles', 'typography')} defaults={{ fontSize: { desktop: 12, tablet: 12, mobile: 12 }, fontWeight: 600 }} />
+		<Typography value={typoValue} onChange={val => updateObj('badges', val, 'styles', 'typography')} defaults={{ fontSize: { desktop: 12, tablet: 12, mobile: 12 }, fontWeight: 600 }} />
 
 		<ColorsControl className='mt20' label={__('Colors:', 'advanced-post-block')} value={colors} onChange={val => updateObj('badges', val, 'styles', 'colors')} fallbacks={defaultColors.badge} />
 

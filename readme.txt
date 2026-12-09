@@ -166,53 +166,20 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == Changelog ==
 
-= 2.6.1 - 9 Dec 2026 =
-* **Privacy:** Template Library: It no longer contacts the template server until an administrator clicks **Connect**, and an administrator can disconnect it again. Its requests no longer include your site URL, and nothing is requested when the editor loads.
-* **Privacy:** Title Typography: No Google font is loaded by default. The title uses your theme's font until you choose one.
-* **Privacy:** Admin Dashboard: The plugin's logo and preview images are bundled with the plugin, and the dashboard no longer loads a web font, so opening it contacts no other server.
-* **Improvement:** Plugin Colors: The color panel only holds what the free plugin does - the eight colors. Ready-made palettes, saved palettes, and custom colors are part of the separate Pro plugin.
-* **Improvement:** Template Library: Pro templates are listed with a link to the Pro plugin, and their content is no longer sent to the editor.
-* **Improvement:** Admin Dashboard: Removed the license screen, which belongs to the Pro plugin.
-* **Security:** Template Library: Each user now has their own favorites, so one user can no longer change another's. Existing favorites carry over.
-* **Privacy:** Google Fonts: A font chosen in the Typography settings loads from Google only after an administrator turns on **Load Google Fonts** in Help & Demos > Settings. It is off by default. If your site already uses a Google font, turn it on to keep that font.
-* **Privacy:** Demos: Each demo opens on the demo site in a new tab instead of loading in a frame inside the dashboard.
-* **Improvement:** Usage tracking opt-in: The opt-in screen opens only right after the plugin is activated on its own, not after a bulk activation or on a later visit.
-* **Improvement:** While Advanced Post Block Pro is active, the free plugin pauses itself and never deactivates Pro.
-* **Improvement:** Admin Menu: The Advanced Posts menu moved below the core content menus.
-* **Update:** Libraries: Swiper 14.5.0, react-responsive-masonry 2.9.0 and jQuery Easy Ticker 3.5.0. Each now loads only on pages that use its layout, so pages without a slider, news ticker, masonry or ticker load about 140 KB less.
-* **Security:** Shortcode: `[apb id=...]` now shows only the plugin's own shortcode posts, and only their Advanced Posts block, never the content of other posts or pages.
-* **Privacy:** Post View Count: View counting is now a setting, Count post views, and is off on new sites. Sites whose posts already have view counts keep it on.
-* **Security:** Post View Count: A view needs a token signed for that post and visitor, sent at least 3 seconds after the page asked for it. Each visitor (IP address) counts once per post and at most 50 times a day, and the site counts at most 300 views a minute, so views can no longer be inflated by scripted requests or a changed browser name. The token is fetched when the page loads, so pages served from a page cache are counted.
-* **Privacy:** Post View Count: The plugin no longer sets the `apb_post_viewed_*` cookies. With the WP Consent API (used by CookieYes, Complianz and others), views are counted only from visitors who allow statistics. The new `apb_post_view_tracking` filter switches the view counter off.
-* **Security:** Style values saved in the block (such as the slider height, pagination gap, and accordion colors and width) are checked before they reach the page's CSS.
-* **Privacy:** Usage tracking opt-in: The opt-in screen shows the plugin icon and the Freemius logo from files bundled with the plugin, so opening it contacts no other server.
-* **Update:** Usage tracking opt-in: Uses the Freemius SDK 2.13.5, the same as Advanced Post Block Pro, instead of Freemius Lite. Nothing is sent before you opt in, and activating Pro never deactivates the free plugin.
-* **Improvement:** Removed the Black Friday notice, its link on the Plugins screen, and the sale page.
-* **Improvement:** Settings of the separate Pro plugin saved on a block (accordion themes, multiple open panels and animation speed, the Overlay Content Box sub-layout, meta order and spacing, and Pro order options) no longer take effect in the free plugin. The block uses the free setting instead.
-* **Privacy:** Admin Dashboard: The tutorial video is a link that opens YouTube in a new tab. Nothing from YouTube loads in the dashboard.
-* **Security:** Posts: The older admin-ajax request for posts, used only when the REST API is blocked, now answers only the query the server signed, like the REST route. The loading placeholder shows at most 36 items.
-* **Improvement:** Admin: The shortcode list's script and styles load only on the Advanced Posts list, not on other post types' screens.
-* **Improvement:** The plugin no longer loads `wp-admin/includes/plugin.php` on the front end.
-* **Improvement:** The block no longer prints the Google Fonts links stored in its typography settings into the page; they are worked out again in the browser, and only while Google Fonts are on.
-* **Improvement:** Readme: Every external service the plugin can connect to is now documented, the description is shorter so WordPress.org shows the whole of it, and a broken license link is fixed.
-* **Improvement:** Block settings: Removed the "Go for Pro Plan" card from the bottom of the sidebar.
-* **Improvement:** Admin Dashboard: The Welcome page no longer has the Pro ads panel, and the dashboard's code carries no Pro plan switch.
-* **Fix:** Uninstall: The "Delete data on uninstall" cleanup now runs through the Freemius uninstall hook, and deleting this plugin while Advanced Post Block Pro is active keeps the posts and settings Pro uses.
-* **Improvement:** Readme: The plugin name in the readme now matches the plugin's own name.
-* **Fix:** Layout libraries: The plugin registers jQuery Easy Ticker under its own name (`apb-easy-ticker`). When another plugin had registered a script named `easyTicker`, the Slider, News Ticker and Masonry libraries were never registered.
-* **Security:** Image border: A border saved with a different value per side is checked before it reaches the page's stylesheet, so a contributor can no longer add their own CSS rules through it.
-* **Security:** Post title: The Title Tag saved on a block is limited to the tags the control offers (H1-H6, div, span and p).
-* **Security:** Template Library: Importing a template sends only the template's ID. The plugin no longer reads block markup from that request; the template is inserted from the copy the editor already has.
-* **Security:** Frontend Filter: The post IDs in the term-count query are passed to the database as prepared values.
-* **Fix:** Loading placeholder: A block whose Columns setting holds only some of the devices no longer triggers a PHP warning.
-* **Improvement:** The plugin no longer adds `targetEl` and `copyBPlAdminShortcode` to the page's global scope, and the shortcode column has no inline `onclick`.
-* **Improvement:** Template Library: A failed template count shows a general message instead of the server's error text.
-* **Improvement:** Admin Dashboard: The getting started guide lists only the layouts this plugin has.
-* **Improvement:** Smaller download: Removed two unused icon files and the English (en_US) language files, which only repeated the plugin's own text, and moved the changelog of 2.4.0 and earlier to `changelog.txt`.
-* **Improvement:** Usage tracking opt-in: Removed the "You are just one step away" notice that stayed on every admin screen until you opted in or skipped. The opt-in screen after activation and the **Opt In** link on the Plugins screen are unchanged.
-* **Improvement:** Readme: Credits Font Awesome Free for the icons it supplies, and jQuery Easy Ticker's file names its license and source.
-* **Improvement:** Frontend Filter: A block can show a category filter and a tag filter together. Turn each one on with **Filter by Categories** and **Filter by Tags**; each has its own label, "All" label, and terms.
-* **Update:** Libraries: React Router 7.18.7 and Immer 11.2.14.
+= 2.6.1 - 10 Dec 2026 =
+* **Privacy:** Nothing is loaded from other servers until you allow it. The Template Library connects only after you click **Connect**, Google Fonts are off by default, the dashboard's logo and images are bundled, and demos and the tutorial video open in a new tab.
+* **Privacy:** Counting post views is now a setting, off on new sites. It sets no cookies and follows the WP Consent API.
+* **Security:** Hardened the view counter, the `[apb]` shortcode, post requests, Template Library favorites and imports, style values, the title tag, image borders and the filter's database query.
+* **Security:** Freemius requests check the server's TLS certificate.
+* **New:** The Frontend Filter can show a category filter and a tag filter together.
+* **Improvement:** Swiper 14.5, react-responsive-masonry 2.9 and jQuery Easy Ticker 3.5 load only on pages that use them, so other pages load about 140 KB less.
+* **Improvement:** Template Library: Pro templates show a blue **Get Access** button.
+* **Improvement:** Pro features (ready-made palettes, the license screen, Pro ads and Pro block settings) are no longer part of the free plugin, and the Black Friday notice is removed.
+* **Improvement:** Usage tracking uses the Freemius SDK 2.13.5. The opt-in screen shows only right after activation, without a notice on every admin screen.
+* **Improvement:** The Advanced Posts menu sits below the core content menus, admin scripts load only where they are needed, and the download is smaller.
+* **Fix:** Slider: The arrows no longer show twice, and posts are no longer cut off.
+* **Fix:** Badge typography is saved, uninstalling keeps the data Pro uses, the loading placeholder no longer causes a PHP warning, and the layout libraries load even when another plugin registers `easyTicker`.
+* **Update:** React Router 7.18.7 and Immer 11.2.14.
 
 = 2.6.0 - 2 Dec 2026 =
 * **New:** Plugin Colors: Set eight colors in the new **Advanced Post Block Colors** panel (Primary, Secondary, On Primary, Heading, Text, Muted, Surface, and Border), and every block color you have not changed follows them. Color pickers get a **Palette** tab. Existing blocks keep their colors until you click **Save colors**.

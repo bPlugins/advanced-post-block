@@ -57,11 +57,13 @@ const CategoriesBadge = ({ attributes, setAttributes, updateObj }) => {
 	const { styles = {} } = categoryOnImage || {};
 
 	const { padding = { top: '3px', right: '8px', bottom: '3px', left: '8px' }, radius = { top: '3px', right: '3px', bottom: '3px', left: '3px' }, margin = { top: '0px', right: '0px', bottom: '10px', left: '10px' }, typography = {} } = styles || {};
+	// The empty {} default reaches the editor as [] (the block is registered in PHP); a change written into [] would be lost.
+	const typoValue = Array.isArray(typography) ? {} : typography;
 	const hasTypography = Object.keys(typography || {}).length > 0;
 
 	return <PanelBody className='bPlPanelBody' title={__('Categories Badge', 'advanced-post-block')} initialOpen={false}>
 		{/* No defaults: a reset clears the property, so it falls back to the Meta typography again. */}
-		<Typography label={<>{__('Typography:', 'advanced-post-block')} <HelpTooltip text={__('Settings left empty use the Meta typography.', 'advanced-post-block')} /></>} value={typography} onChange={val => updateObj('categoryOnImage', val, 'styles', 'typography')} />
+		<Typography label={<>{__('Typography:', 'advanced-post-block')} <HelpTooltip text={__('Settings left empty use the Meta typography.', 'advanced-post-block')} /></>} value={typoValue} onChange={val => updateObj('categoryOnImage', val, 'styles', 'typography')} />
 
 		{hasTypography && <Button className='mt10' variant='secondary' size='small' onClick={() => updateObj('categoryOnImage', {}, 'styles', 'typography')}>{__('Use Meta Typography', 'advanced-post-block')}</Button>}
 
