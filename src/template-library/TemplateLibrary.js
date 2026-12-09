@@ -29,6 +29,9 @@ const TemplateLibrary = () => {
 		ajaxActionImport='apb_template_import'
 		ajaxActionCounts='apb_template_counts'
 
+		// The import request reports the template's ID only; the template is inserted from the copy in the editor
+		sendContent={false}
+
 		nonce={nonce}
 
 		// Nothing is requested from the template server until the library is connected

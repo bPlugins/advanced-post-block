@@ -6,7 +6,6 @@ import { gutenbergTabIcon, templateTabIcon, shortcodeTabIcon, pageBuilderTabIcon
 // Bundled with the plugin, so the dashboard loads no image from another server
 import logo from '../../assets/image/icon.png';
 import thumbnail from '../../assets/image/thumbnail.png';
-import proThumbnail from '../../assets/image/thumbnail-pro.png';
 
 const slug = 'advanced-post-block';
 
@@ -29,15 +28,12 @@ export const dashboardInfo = (info) => {
 		description: __('Advanced Post Block is a powerful and flexible block plugin that allows you to display posts, display blog posts, and embed custom posts in a fully customizable and responsive layout.', 'advanced-post-block'),
 		slug,
 		version,
-		// The free plugin: the shared dashboard shows the free plan and its upgrade cards.
-		isPremium: false,
 		adminUrl,
 		currentUser,
 		displayOurPlugins: true,
 		media: {
 			logo,
 			thumbnail,
-			proThumbnail,
 			video: 'https://www.youtube.com/watch?v=milYZrqLJsE',
 			isYoutube: true
 		},
@@ -85,7 +81,7 @@ export const welcomeInfo = (adminUrl) => ({
 					{
 						num: 2,
 						title: __('Choose a Layout', 'advanced-post-block'),
-						body: __('Select the layout from - <strong>Grid</strong>, <strong>Grid 1</strong>, <strong>Masonry</strong>, <strong>Slider</strong>, <strong>Ticker</strong>, <strong>News Ticker</strong>, <strong>Accordion</strong>, <strong>Magazine 1</strong>, <strong>Magazine 2</strong>, or <strong>Timeline</strong>. Switching layouts is non-destructive; your query settings are preserved.', 'advanced-post-block')
+						body: __('Select the layout from - <strong>Grid</strong>, <strong>Masonry</strong>, <strong>Slider</strong>, <strong>Ticker</strong>, <strong>News Ticker</strong>, <strong>Accordion</strong>, <strong>Magazine 1</strong>, or <strong>Magazine 2</strong>. Switching layouts is non-destructive; your query settings are preserved.', 'advanced-post-block')
 					},
 					{
 						num: 3,

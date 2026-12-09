@@ -1,0 +1,192 @@
+name: CI
+
+# Every push (development, feature branches, main) and every pull request, not only the
+# `testing` branch:
+#   checks  the full gate set of checks.yml on what the zip ships (the committed build/,
+#           reduced by .github/actions/ship-tree to the package.json "zip" entries)
+#   js      ESLint, the unit tests in tests/js and a fresh build from src/ on Node 22 and 24,
+#           with bpl-tools checked out at the commit .bpl-tools-ref names; warns when the fresh
+#           build differs from the committed build/
+#   zip     pull requests only: the installable zip as an artifact, linked from one comment on
+#           the pull request that each push updates
+#
+# A push to a branch with an open pull request runs once, on the push; a pull request from a fork
+# runs on the pull_request event (read-only token, so no comment). `testing` has testing.yml and
+# version tags have release.yml.
+
+on:
+  push:
+    branches-ignore: [testing]
+  pull_request:
+    branches: [development, main]
+
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true   # a newer push supersedes the older run
+
+permissions:
+  contents: read
+
+env:
+  SLUG: advanced-post-block
+
+jobs:
+  checks:
+    name: Checks
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name != github.repository
+    uses: ./.github/workflows/checks.yml
+    with:
+      slug: advanced-post-block
+      main_file: plugin.php
+      plugin_check_blocking: true
+      free_build: true               # WordPress.org build: no Pro or licence code
+      debug_ignore: 'vendor/freemius/'
+      guidelines_ignore: '^vendor/freemius/'   # Freemius SDK: its hosts are described by hand under External services in readme.txt
+    secrets: inherit
+
+  # ---------------------------------------------------------------------------
+  js:
+    name: JS (Node ${{ matrix.node }})
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: ${{ env.SLUG }}
+          persist-credentials: false
+
+      - name: Which bpl-tools this build uses
+        id: tools
+        run: |
+          SHA=$(head -1 "$SLUG/.bpl-tools-ref" 2>/dev/null | tr -d '\r ')
+          if [[ ! "$SHA" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::warning file=.bpl-tools-ref::No bpl-tools commit recorded; building against bpl-tools main"; SHA=main
+          fi
+          echo "ref=$SHA" >> "$GITHUB_OUTPUT"
+
+      # babel.config.js and the source import from ../bpl-tools
+      - uses: actions/checkout@v4
+        with:
+          repository: bPlugins/bpl-tools
+          ref: ${{ steps.tools.outputs.ref }}
+          path: bpl-tools
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Install
+        run: |
+          (cd bpl-tools && if [ -f package-lock.json ]; then npm ci --legacy-peer-deps --no-audit --no-fund; else npm install --legacy-peer-deps --no-audit --no-fund; fi)
+          (cd "$SLUG" && if [ -f package-lock.json ]; then npm ci --legacy-peer-deps --no-audit --no-fund; else npm install --legacy-peer-deps --no-audit --no-fund; fi)
+
+      - name: ESLint
+        working-directory: ${{ env.SLUG }}
+        run: npm run lint
+
+      - name: Unit tests (tests/js)
+        working-directory: ${{ env.SLUG }}
+        run: |
+          if ls tests/js/*.test.js >/dev/null 2>&1; then npx wp-scripts test-unit-js tests/js --ci; else echo "::warning::No tests in tests/js"; fi
+
+      - name: Build from source
+        working-directory: ${{ env.SLUG }}
+        run: npx wp-scripts build --webpack-copy-php
+
+      # Not blocking. There is no lock file, so CI installs newer dependencies than the local build
+      # used and every bundle differs byte for byte; only a file that appears or disappears is
+      # worth a warning (a new block, entry or render.php not built and committed). The content
+      # differences go to the run summary.
+      - name: Compare with the committed build/
+        working-directory: ${{ env.SLUG }}
+        run: |
+          STATUS=$(git status --porcelain -uall -- build)
+          ADDED=$(echo "$STATUS" | grep -E '^\?\? ' | grep -vE '\.LICENSE\.txt$' | cut -c4- || true)
+          GONE=$(echo "$STATUS" | grep -E '^ D ' | cut -c4- || true)
+          EDITED=$(echo "$STATUS" | grep -cE '^ M ' || true)
+          for f in $ADDED; do echo "::warning file=$f::A fresh build makes $f, which is not committed: run npm run build and commit build/"; done
+          for f in $GONE; do echo "::warning file=$f::A fresh build no longer makes $f: remove it from build/ or check src/"; done
+          { echo "### Fresh build on Node ${{ matrix.node }}"
+            echo "- new files: $(echo "$ADDED" | grep -c . || true), missing files: $(echo "$GONE" | grep -c . || true)"
+            echo "- $EDITED committed files differ in content (expected: CI installs newer dependencies than the committed build used)"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  # ---------------------------------------------------------------------------
+  zip:
+    name: Installable zip
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: write   # the sticky comment
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: ${{ env.SLUG }}
+          persist-credentials: false
+
+      - name: Reduce to the shipping tree
+        uses: ./advanced-post-block/.github/actions/ship-tree   # literal: `uses` can't take an expression; = ./<slug>/...
+        with:
+          slug: ${{ env.SLUG }}
+
+      - name: Stage the zip contents
+        id: stage
+        run: |
+          mkdir -p ship
+          rsync -a --exclude='.git' --exclude='.github' --exclude='.gitignore' --exclude='.gitattributes' --exclude='.DS_Store' \
+            --exclude='tests' --exclude='phpcs.xml.dist' "$SLUG/" "ship/$SLUG/"
+          missing=""
+          for f in plugin.php readme.txt; do [ -f "ship/$SLUG/$f" ] || missing="$missing $f"; done
+          ls "ship/$SLUG"/build/*.js >/dev/null 2>&1 || missing="$missing build/*.js"
+          [ -z "$missing" ] || { echo "::error::The zip would miss:$missing"; exit 1; }
+          VERSION=$(grep -m1 -iE '^\s*\*?\s*Version:' "ship/$SLUG/plugin.php" | sed -E 's/.*Version:\s*//' | tr -d '\r ')
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "name=$SLUG-$VERSION-pr${{ github.event.number }}-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+          echo "files=$(find "ship/$SLUG" -type f | wc -l | tr -d ' ')" >> "$GITHUB_OUTPUT"
+          echo "size=$(du -sh "ship/$SLUG" | cut -f1)" >> "$GITHUB_OUTPUT"
+
+      # The artifact download is a zip with <slug>/ at its root: Plugins → Add New → Upload takes it as is.
+      - name: Upload
+        id: upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.stage.outputs.name }}
+          path: ship
+          retention-days: 14
+
+      - name: Comment on the pull request
+        if: github.event.pull_request.head.repo.full_name == github.repository
+        uses: actions/github-script@v7
+        env:
+          URL: ${{ steps.upload.outputs.artifact-url }}
+          NAME: ${{ steps.stage.outputs.name }}
+          VERSION: ${{ steps.stage.outputs.version }}
+          FILES: ${{ steps.stage.outputs.files }}
+          SIZE: ${{ steps.stage.outputs.size }}
+        with:
+          script: |
+            const marker = '<!-- ci-zip -->';
+            const { URL, NAME, VERSION, FILES, SIZE } = process.env;
+            const body = [
+              marker,
+              `**Installable zip:** [${NAME}.zip](${URL}) (version ${VERSION}, ${FILES} files, ${SIZE})`,
+              '',
+              `Built from ${context.sha.slice(0, 7)}, the shipping files only. Download it, then Plugins → Add New → Upload Plugin. It is kept for 14 days; each push updates this comment.`,
+            ].join('\n');
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number, per_page: 100 });
+            const mine = comments.find(c => c.user.type === 'Bot' && c.body.includes(marker));
+            if (mine) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: mine.id, body });
+            } else {
+              await github.rest.issues.createComment({ owner, repo, issue_number, body });
+            }

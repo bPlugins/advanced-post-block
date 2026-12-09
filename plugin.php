@@ -107,7 +107,7 @@ if ( function_exists( 'apb_fs' ) || apb_is_pro_active() ) {
 				register_block_type( __DIR__ . '/build' );
 
 				// Core registers the block.json script translations without a path, which
-				// only resolves against WP_LANG_DIR - point them at the bundled JSON files.
+				// only resolves against WP_LANG_DIR - point them at the plugin's languages folder too.
 				wp_set_script_translations( 'ap-block-posts-editor-script', 'advanced-post-block', APB_DIR_PATH . 'languages' );
 				wp_set_script_translations( 'ap-block-posts-view-script', 'advanced-post-block', APB_DIR_PATH . 'languages' );
 
@@ -230,12 +230,12 @@ if ( function_exists( 'apb_fs' ) || apb_is_pro_active() ) {
 			 * @return void
 			 */
 			public static function registerLibraries() {
-				if ( wp_script_is( 'easyTicker', 'registered' ) ) {
+				if ( wp_script_is( 'apb-easy-ticker', 'registered' ) ) {
 					return;
 				}
 
 				// Ticker layout: jQuery Easy Ticker, https://github.com/vaakash/jquery-easy-ticker.
-				wp_register_script( 'easyTicker', APB_DIR_URL . 'public/js/easy-ticker.min.js', [ 'jquery' ], '3.5.0', true );
+				wp_register_script( 'apb-easy-ticker', APB_DIR_URL . 'public/js/easy-ticker.min.js', [ 'jquery' ], '3.5.0', true );
 
 				// Slider and News Ticker layouts: Swiper, https://github.com/nolimits4web/swiper.
 				wp_register_script( 'apb-swiper', APB_DIR_URL . 'public/js/swiper-bundle.min.js', [], '14.5.0', true );

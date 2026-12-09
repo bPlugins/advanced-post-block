@@ -324,4 +324,27 @@ class QueryTest extends WP_UnitTestCase {
 		);
 		$this->assertSame( 3, preg_match_all( '/<article class=["\']apbPost["\']/', $html ), 'The ticker always shows three' );
 	}
+
+	/**
+	 * A block saved with only some of the devices in Columns keeps the defaults for the rest.
+	 */
+	public function test_placeholder_with_partial_columns() {
+		$html = Posts::loadingPlaceholder(
+			[
+				'layout'  => 'grid',
+				'columns' => [ 'desktop' => 4 ],
+			],
+			'apb'
+		);
+		$this->assertStringContainsString( 'columns-4 columns-tablet-2 columns-mobile-1', $html );
+
+		$html = Posts::loadingPlaceholder(
+			[
+				'layout'  => 'grid',
+				'columns' => 'three',
+			],
+			'apb'
+		);
+		$this->assertStringContainsString( 'columns-3 columns-tablet-2 columns-mobile-1', $html );
+	}
 }

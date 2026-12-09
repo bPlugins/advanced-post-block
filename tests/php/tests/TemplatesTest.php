@@ -212,4 +212,21 @@ class TemplatesTest extends WP_Ajax_UnitTestCase {
 		$this->assertSame( [ 5, 7, 0 ], get_user_meta( $first, APB\Templates\Templates::FAVORITES_META, true )['patterns'] );
 		$this->assertSame( [ 9 ], get_user_meta( get_current_user_id(), APB\Templates\Templates::FAVORITES_META, true )['patterns'] );
 	}
+
+	/**
+	 * An import only reports the template's ID: markup posted with it is never read or sent back.
+	 */
+	public function test_import_does_not_echo_posted_markup() {
+		$answer = $this->call(
+			'apb_template_import',
+			[
+				'id'               => 1,
+				'original_content' => '<script>alert(1)</script>',
+			]
+		);
+
+		$this->assertTrue( $answer['success'] );
+		$this->assertArrayNotHasKey( 'data', $answer );
+		$this->assertStringNotContainsString( 'script', $this->_last_response );
+	}
 }

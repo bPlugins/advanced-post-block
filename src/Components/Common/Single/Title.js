@@ -7,7 +7,10 @@ const Title = ({ post, attributes }) => {
 	const { link, title: postTitle } = post;
 
 	const { isTitle, isTitleLink, isLinkNewTab, title = {} } = attributes;
-	const { tag: Tag = 'h3', limit: titleLimit = {} } = title || {};
+	const { tag = 'h3', limit: titleLimit = {} } = title || {};
+
+	// The tag is a saved block setting: only the tags the Title Tag control offers are rendered
+	const Tag = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'div', 'span', 'p'].includes(tag) ? tag : 'h3';
 
 	const truncatedTitle = truncate(postTitle, titleLimit);
 

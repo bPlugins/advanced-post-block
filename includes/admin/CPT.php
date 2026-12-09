@@ -197,7 +197,7 @@ class CPT {
 	public function manageAPBPostsCustomColumns( $column_name, $post_ID ) {
 		if ( 'shortcode' === $column_name ) {
 			echo '<div class="bPlAdminShortcode" id="bPlAdminShortcode-' . esc_attr( $post_ID ) . '">
-				<input value="[apb id=' . esc_attr( $post_ID ) . ']" onclick="copyBPlAdminShortcode(\'' . esc_attr( $post_ID ) . '\')">
+				<input value="[apb id=' . esc_attr( $post_ID ) . ']" readonly>
 				<span class="tooltip">' . esc_html__( 'Copy To Clipboard', 'advanced-post-block' ) . '</span>
 			</div>';
 		}

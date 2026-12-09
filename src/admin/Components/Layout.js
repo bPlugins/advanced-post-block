@@ -1,7 +1,7 @@
 import { __ } from '@wordpress/i18n';
 import { Outlet, Link, useLocation } from 'react-router-dom';
 
-import Header from '../../../../bpl-tools/Admin/Header';
+import Header from '../../../../bpl-tools/Admin/Header/Free';
 
 const navigation = [
 	{ name: __('Welcome', 'advanced-post-block'), href: '/welcome' },

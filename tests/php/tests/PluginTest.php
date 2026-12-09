@@ -55,4 +55,27 @@ class PluginTest extends WP_UnitTestCase {
 		$this->assertStringContainsString( 'page=advanced-post-block', $links['help-and-demos'] );
 		$this->assertSame( [], apply_filters( 'plugin_action_links', [], 'other/other.php' ), 'Only this plugin gets the link' );
 	}
+
+	/**
+	 * The layout libraries are registered under the plugin's own names, also when another plugin
+	 * registered a script named "easyTicker" (the name this plugin used before 2.6.1).
+	 */
+	public function test_libraries_register_beside_another_easy_ticker() {
+		foreach ( [ 'apb-easy-ticker', 'apb-swiper', 'apb-masonry' ] as $handle ) {
+			wp_deregister_script( $handle );
+		}
+		wp_deregister_style( 'apb-swiper' );
+		wp_register_script( 'easyTicker', 'https://example.org/other-plugin/easy-ticker.js', [], '3.2.1', true );
+
+		APBPlugin::registerLibraries();
+
+		foreach ( [ 'apb-easy-ticker', 'apb-swiper', 'apb-masonry' ] as $handle ) {
+			$this->assertTrue( wp_script_is( $handle, 'registered' ), $handle );
+		}
+		$this->assertTrue( wp_style_is( 'apb-swiper', 'registered' ) );
+		$this->assertStringContainsString( 'other-plugin', wp_scripts()->registered['easyTicker']->src, "The other plugin's script is left alone" );
+		$this->assertStringContainsString( 'apb-easy-ticker', file_get_contents( APB_DIR_PATH . 'build/block.json' ) );
+
+		wp_deregister_script( 'easyTicker' );
+	}
 }

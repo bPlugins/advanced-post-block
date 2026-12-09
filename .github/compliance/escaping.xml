@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<!--
+	Escaping and translation calls in EVERY shipped PHP file, run with ignore-annotations so no
+	phpcs:ignore comment can hide an unescaped echo. Plugin Check and phpcs.xml.dist skip vendor/ and
+	allow annotations; WordPress.org reviewers read everything.
+	Used by the lint job in .github/workflows/checks.yml.
+-->
+<ruleset name="Shipped PHP: escaping and i18n">
+	<arg name="extensions" value="php"/>
+	<arg value="s"/>
+
+	<rule ref="WordPress.Security.EscapeOutput">
+		<properties>
+			<!-- Core functions that return escaped markup -->
+			<property name="customAutoEscapedFunctions" type="array">
+				<element value="get_block_wrapper_attributes"/>
+			</property>
+		</properties>
+	</rule>
+
+	<rule ref="WordPress.WP.I18n"/>
+</ruleset>

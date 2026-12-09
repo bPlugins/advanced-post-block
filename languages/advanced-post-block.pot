@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-08T11:08:39+00:00\n"
+"POT-Creation-Date: 2026-12-09T03:27:29+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: advanced-post-block\n"
@@ -1496,14 +1496,14 @@ msgid "Nothing is counted"
 msgstr ""
 
 #: build/index.js:1
-#: includes/admin/CPT.php:201
 #: build/admin/post.js:1
-msgid "Copy To Clipboard"
+msgid "Copied Successfully!"
 msgstr ""
 
 #: build/index.js:1
+#: includes/admin/CPT.php:201
 #: build/admin/post.js:1
-msgid "Copied Successfully!"
+msgid "Copy To Clipboard"
 msgstr ""
 
 #: build/index.js:1
@@ -1887,6 +1887,11 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:1
+msgid "Start Now"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
 msgid "Default"
 msgstr ""
 
@@ -1903,11 +1908,6 @@ msgstr ""
 #: build/index.js:1
 #: build/admin/dashboard.js:1
 msgid "Magazine 1"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Start Now"
 msgstr ""
 
 #: build/index.js:1
@@ -1947,6 +1947,21 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:1
+msgid "News Ticker"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
+msgid "Accordion"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
+msgid "Magazine 2"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
 msgid "Post Section (Design 2)"
 msgstr ""
 
@@ -1958,6 +1973,11 @@ msgstr ""
 #: build/index.js:1
 #: build/admin/dashboard.js:1
 msgid "Post Section (Design 4)"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
+msgid "Layouts"
 msgstr ""
 
 #: build/index.js:1
@@ -1977,27 +1997,7 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:1
-msgid "News Ticker"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Accordion"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Magazine 2"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
 msgid "All shortcode posts (apb post type)"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Layouts"
 msgstr ""
 
 #: build/index.js:1
@@ -2032,7 +2032,7 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:1
-msgid "Select the layout from - <strong>Grid</strong>, <strong>Grid 1</strong>, <strong>Masonry</strong>, <strong>Slider</strong>, <strong>Ticker</strong>, <strong>News Ticker</strong>, <strong>Accordion</strong>, <strong>Magazine 1</strong>, <strong>Magazine 2</strong>, or <strong>Timeline</strong>. Switching layouts is non-destructive; your query settings are preserved."
+msgid "Select the layout from - <strong>Grid</strong>, <strong>Masonry</strong>, <strong>Slider</strong>, <strong>Ticker</strong>, <strong>News Ticker</strong>, <strong>Accordion</strong>, <strong>Magazine 1</strong>, or <strong>Magazine 2</strong>. Switching layouts is non-destructive; your query settings are preserved."
 msgstr ""
 
 #: build/index.js:1
@@ -3162,22 +3162,7 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:1
-msgid "Upgrade to Pro"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
 msgid "Plugin active"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Pro Plan"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Free Plan"
 msgstr ""
 
 #. %s: Plugin name.
@@ -3204,23 +3189,14 @@ msgstr ""
 msgid "Watch quick start · 2 min"
 msgstr ""
 
-#. %s: Plugin name.
 #: build/index.js:1
 #: build/admin/dashboard.js:1
-#, js-format
-msgid "Go %s Pro & Unlock Everything!"
+msgid "Free Plan"
 msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:1
-msgid "View Pricing Plan"
-msgstr ""
-
-#. %s: Plugin name.
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-#, js-format
-msgid "%s Pro features"
+msgid "Upgrade to Pro"
 msgstr ""
 
 #. %s: Background control name, e.g. Background.
@@ -3921,34 +3897,6 @@ msgid "Discard"
 msgstr ""
 
 #: build/index.js:1
-msgid "Stuck!! Get Support"
-msgstr ""
-
-#: build/index.js:1
-msgid "If you are facing any issues, please contact us."
-msgstr ""
-
-#: build/index.js:1
-msgid "Get Support"
-msgstr ""
-
-#: build/index.js:1
-msgid "Recommended"
-msgstr ""
-
-#: build/index.js:1
-msgid "Go for Pro Plan"
-msgstr ""
-
-#: build/index.js:1
-msgid "Remove barriers and unlock premium features."
-msgstr ""
-
-#: build/index.js:1
-msgid "Get Pro Access"
-msgstr ""
-
-#: build/index.js:1
 msgid "Copy the shortcode and use it anywhere."
 msgstr ""
 
@@ -4362,10 +4310,10 @@ msgstr ""
 #: includes/Rest.php:99
 #: includes/Templates/Templates.php:55
 #: includes/Templates/Templates.php:123
-#: includes/Templates/Templates.php:175
-#: includes/Templates/Templates.php:200
-#: includes/Templates/Templates.php:313
-#: includes/Templates/Templates.php:362
+#: includes/Templates/Templates.php:176
+#: includes/Templates/Templates.php:201
+#: includes/Templates/Templates.php:314
+#: includes/Templates/Templates.php:363
 msgid "Invalid Request"
 msgstr ""
 
@@ -4376,7 +4324,7 @@ msgstr ""
 
 #: includes/Options.php:67
 #: includes/Options.php:102
-#: includes/Options.php:162
+#: includes/Options.php:161
 msgid "Permission denied."
 msgstr ""
 
@@ -4396,32 +4344,36 @@ msgstr ""
 msgid "Google Fonts are off. Nothing is loaded from Google."
 msgstr ""
 
-#: includes/Options.php:173
+#: includes/Options.php:172
 msgid "Post views are counted."
 msgstr ""
 
-#: includes/Options.php:174
+#: includes/Options.php:173
 msgid "Post views are not counted. Existing counts are kept."
 msgstr ""
 
-#: includes/Posts.php:389
+#: includes/Posts.php:393
 msgid "Loading posts…"
 msgstr ""
 
 #: includes/Templates/Templates.php:59
 #: includes/Templates/Templates.php:127
-#: includes/Templates/Templates.php:179
-#: includes/Templates/Templates.php:204
-#: includes/Templates/Templates.php:317
-#: includes/Templates/Templates.php:366
+#: includes/Templates/Templates.php:180
+#: includes/Templates/Templates.php:205
+#: includes/Templates/Templates.php:318
+#: includes/Templates/Templates.php:367
 msgid "Insufficient Permissions"
 msgstr ""
 
-#: includes/Templates/Templates.php:224
+#: includes/Templates/Templates.php:225
 msgid "Failed to fetch templates"
 msgstr ""
 
-#: includes/Templates/Templates.php:392
+#: includes/Templates/Templates.php:284
+msgid "Could not count the templates."
+msgstr ""
+
+#: includes/Templates/Templates.php:393
 msgid "The Template Library is not connected."
 msgstr ""
 

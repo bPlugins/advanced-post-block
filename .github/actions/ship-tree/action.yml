@@ -1,0 +1,32 @@
+name: Reduce to the shipping tree
+description: >
+  Turns a source checkout (development, a feature branch, a pull request) into what the zip ships:
+  only the top-level entries package.json "zip" lists, plus the CI files (.github, tests,
+  phpcs.xml.dist) the checks need. On the `testing` branch, which already holds only that, it
+  changes nothing.
+
+inputs:
+  slug:
+    description: Plugin folder in the workspace
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Keep only what ships
+      shell: bash
+      working-directory: ${{ inputs.slug }}
+      run: |
+        if [ ! -f package.json ]; then echo "No package.json: already a shipping tree."; exit 0; fi
+        SHIP=$(python3 -c '
+        import json
+        words = json.load(open("package.json")).get("scripts", {}).get("zip", "").split("&&")[0].split()
+        words = [w for w in words[1:] if not w.startswith("-")]
+        print(" ".join(words[1:]) if words and words[0].endswith(".zip") else "")')
+        if [ -z "$SHIP" ]; then echo "::warning::package.json has no \"zip\" script, so the whole checkout is checked"; exit 0; fi
+        KEEP=" $SHIP .github tests phpcs.xml.dist .git "
+        for entry in * .[!.]*; do
+          [ -e "$entry" ] || continue
+          case "$KEEP" in *" $entry "*) ;; *) echo "  not shipped: $entry"; rm -rf -- "$entry" ;; esac
+        done
+        echo "Shipping tree: $SHIP"

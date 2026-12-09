@@ -5,7 +5,8 @@ name: Release → WordPress.org
 #   1. re-runs every gate on the tagged tree (checks.yml)
 #   2. verifies tag = Version header = readme Stable tag
 #   3. refuses if tags/1.0.9 already exists on WordPress.org
-#   4. packs advanced-post-block-1.0.9.zip and publishes a GitHub Release
+#   4. packs advanced-post-block-1.0.9.zip and publishes a GitHub Release, its notes taken from
+#      the 1.0.9 entry under == Changelog == in readme.txt
 #   5. commits the tree to WordPress.org SVN (trunk + tags/1.0.9)
 #
 # Secrets: SVN_USERNAME, SVN_PASSWORD (a committer on the wordpress.org plugin)
@@ -88,12 +89,35 @@ jobs:
           echo "dir=dist/$SLUG" >> "$GITHUB_OUTPUT"
           { echo "### Shipping $SLUG $VERSION"; echo '```'; unzip -l "$ZIP" | tail -n +4; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
+      # The changelog entry for this version, from readme.txt; GitHub's commit list follows it.
+      - name: Release notes from the readme changelog
+        id: notes
+        working-directory: ${{ env.SLUG }}
+        env:
+          VERSION: ${{ steps.ver.outputs.version }}
+        run: |
+          python3 - <<'PY'
+          import os, re
+          version = os.environ["VERSION"]
+          text = open("readme.txt", encoding="utf-8").read().replace("\r", "")
+          log = re.split(r"^==\s*Changelog\s*==\s*$", text, flags=re.M | re.I)
+          log = re.split(r"^==[^=].*==\s*$", log[1], flags=re.M)[0] if len(log) > 1 else ""
+          entries = re.split(r"^=\s*(.+?)\s*=\s*$", log, flags=re.M)
+          body = next((entries[i + 1].strip() for i in range(1, len(entries), 2) if re.match(re.escape(version) + r"\b", entries[i])), "")
+          if not body:
+              print(f"::warning file=readme.txt::No changelog entry for {version}; the release lists commits only")
+          open(os.path.join(os.environ["RUNNER_TEMP"], "notes.md"), "w").write(body + "\n")
+          print(body)
+          PY
+          echo "path=$RUNNER_TEMP/notes.md" >> "$GITHUB_OUTPUT"
+
       - name: GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           name: ${{ env.SLUG }} ${{ steps.ver.outputs.version }}
           files: ${{ steps.dist.outputs.zip }}
-          generate_release_notes: true
+          body_path: ${{ steps.notes.outputs.path }}
+          generate_release_notes: true   # appended after the changelog entry
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 

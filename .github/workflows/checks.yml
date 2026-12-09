@@ -5,13 +5,17 @@ name: Checks
 # what ships, so what it tests is what users get. `tests/` rides along on the
 # testing branch and is stripped from the release zip.
 #
-# Called by testing.yml and release.yml. Never triggers on its own.
+# Called by testing.yml (the testing branch), release.yml (tags) and ci.yml (every other push and
+# pull request, after .github/actions/ship-tree reduces the checkout to what the zip ships, with
+# the committed build/). Never triggers on its own.
 #
 # Gates (all blocking):
-#   lint          php -l on every PHP file, PHP 7.4 and 8.3
-#   lint          phpcs.xml.dist: WordPress coding standards + PHPCompatibilityWP (7.4+)
+#   lint          php -l on every PHP file, on every PHP version from readme.txt "Requires PHP" to 8.5
+#   lint          phpcs.xml.dist: WordPress coding standards + PHPCompatibilityWP (from Requires PHP)
+#   lint          escaping + i18n in EVERY shipped PHP file (vendor/ too), phpcs:ignore not honoured
 #   lint          Version: header = APB_VERSION define = readme Stable tag
-#   plugin-check  WordPress.org's official Plugin Check (errors only)
+#   plugin-check  WordPress.org's official Plugin Check, strict: experimental checks, low-severity
+#                 errors and warnings included, and any warning fails (free builds)
 #   wpcli         WP-CLI smoke: install WP, activate, fire hooks, render the posts block,
 #                 replay its signed REST request (and a tampered one), deactivate/re-activate;
 #                 fail on ANY PHP error in debug.log
@@ -22,7 +26,10 @@ name: Checks
 #                 described under "External services" in readme.txt (6, 7, 9), no broken readme links (12),
 #                 header and readme agree (1, 12, 15), forbidden PHP, guards, remote/timestamped
 #                 enqueues, updaters (8, 11), zip contents, bundled core/non-GPL libraries, blocks (1, 4, 13)
-#   e2e           tests/e2e: Playwright in the block editor and on the front end, every screen
+#   coexistence   free + Pro side by side, in both load orders: free stays idle, nothing fatal
+#   e2e           tests/e2e on PHP 7.4 and 8.3 with WP_DEBUG_DISPLAY on: a clean install activated
+#                 from wp-admin (no output, no PHP notice or JS error, no missing file), the block
+#                 editor and the front end, every screen
 #                 of the plugin with no outside request before consent (6, 7, 9), and its manners
 #                 on core screens: no stray assets or sticky notices, no bulk-activation redirect,
 #                 no front-end credit (10, 11)
@@ -67,26 +74,73 @@ on:
         required: false
         default: '^$'
         type: string
+      free_repo:
+        description: Pro builds only. Public repository of the free plugin; its `testing` branch is installed beside Pro
+        required: false
+        default: ''
+        type: string
+      sniff_ignore:
+        description: phpcs --ignore patterns for the all-files escaping sniff (third-party SDKs with their own review)
+        required: false
+        default: '*/vendor/freemius/*'
+        type: string
 
 permissions:
   contents: read   # cs2pr annotations only need the job log; no checks: write needed
 
 jobs:
   # ---------------------------------------------------------------------------
-  lint:
-    name: PHP lint + coding standards (PHP ${{ matrix.php }})
+  # Every PHP version from readme.txt "Requires PHP" up to the newest one listed here.
+  php-versions:
+    name: PHP versions from readme.txt
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-    strategy:
-      fail-fast: false
-      matrix:
-        php: ['7.4', '8.3']
+    timeout-minutes: 5
+    outputs:
+      min: ${{ steps.read.outputs.min }}
+      matrix: ${{ steps.read.outputs.matrix }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ inputs.ref }}
           path: ${{ inputs.slug }}
           persist-credentials: false
+          sparse-checkout: readme.txt
+          sparse-checkout-cone-mode: false
+
+      - id: read
+        working-directory: ${{ inputs.slug }}
+        run: |
+          min=$(grep -m1 -iE '^Requires PHP:' readme.txt | sed -E 's/.*:[[:space:]]*([0-9]+\.[0-9]+).*/\1/')
+          [ -n "$min" ] || { echo "::error file=readme.txt::'Requires PHP' not found"; exit 1; }
+          all="7.4 8.0 8.1 8.2 8.3 8.4 8.5"
+          matrix=$(for v in $all; do printf '%s\n%s\n' "$min" "$v" | sort -V -C && echo "$v"; done | jq -Rnc '[inputs]')
+          echo "min=$min" >> "$GITHUB_OUTPUT"
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+          echo "Requires PHP $min -> $matrix"
+
+  # ---------------------------------------------------------------------------
+  lint:
+    name: PHP lint + coding standards (PHP ${{ matrix.php }})
+    needs: php-versions
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ${{ fromJSON(needs.php-versions.outputs.matrix) }}
+    env:
+      MIN_PHP: ${{ needs.php-versions.outputs.min }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+          path: ${{ inputs.slug }}
+          persist-credentials: false
+
+      - name: Reduce to the shipping tree
+        uses: ./advanced-post-block/.github/actions/ship-tree   # literal: `uses` can't take an expression; = ./<slug>/...
+        with:
+          slug: ${{ inputs.slug }}
 
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
@@ -96,7 +150,7 @@ jobs:
           tools: composer:v2, cs2pr
 
       - name: Version header = _VERSION define = readme Stable tag
-        if: matrix.php == '7.4'
+        if: matrix.php == needs.php-versions.outputs.min
         working-directory: ${{ inputs.slug }}
         run: |
           HEADER=$(grep -m1 -iE '^\s*\*?\s*Version:' "${{ inputs.main_file }}" | sed -E 's/.*Version:\s*//' | tr -d '\r ')
@@ -118,7 +172,7 @@ jobs:
           echo "php -l clean on PHP ${{ matrix.php }}"
 
       - name: Install PHPCS standards
-        if: matrix.php == '7.4'
+        if: matrix.php == needs.php-versions.outputs.min
         run: |
           composer global config --no-interaction allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
           composer global require --no-interaction --no-progress \
@@ -127,15 +181,31 @@ jobs:
             dealerdirect/phpcodesniffer-composer-installer:^1
           echo "$(composer global config bin-dir --absolute --quiet)" >> "$GITHUB_PATH"
 
-      # phpcs.xml.dist = WordPress standard minus the house style, plus PHPCompatibilityWP 7.4-.
+      # phpcs.xml.dist = WordPress standard minus the house style, plus PHPCompatibilityWP from readme.txt's Requires PHP.
       # ignore_warnings_on_exit: phpcs exits 1 on warnings alone, which pipefail would turn into a failure.
-      - name: Coding standards + PHP 7.4 compatibility (phpcs.xml.dist)
-        if: matrix.php == '7.4'
+      - name: Coding standards + PHP ${{ needs.php-versions.outputs.min }} compatibility (phpcs.xml.dist)
+        if: matrix.php == needs.php-versions.outputs.min
         working-directory: ${{ inputs.slug }}
         run: |
           set -o pipefail
-          phpcs -q --runtime-set ignore_warnings_on_exit 1 --report=checkstyle | cs2pr --graceful-warnings
+          phpcs -q --runtime-set ignore_warnings_on_exit 1 --runtime-set testVersion "$MIN_PHP-" --report=checkstyle | cs2pr --graceful-warnings
           echo "phpcs clean"
+
+      # Plugin Check and phpcs.xml.dist skip vendor/ and honour phpcs:ignore; WordPress.org reviewers read every
+      # file. So: every shipped PHP file escapes its output and translates with the plugin's text domain, with no
+      # annotation able to hide an echo. Third-party SDKs with their own review (sniff_ignore) are left out.
+      - name: Escaping + translation calls in every shipped PHP file (no phpcs:ignore)
+        if: ${{ matrix.php == needs.php-versions.outputs.min && !cancelled() }}
+        working-directory: ${{ inputs.slug }}
+        env:
+          SNIFF_IGNORE: ${{ inputs.sniff_ignore }}
+        run: |
+          set -o pipefail
+          phpcs -q --ignore-annotations --standard=.github/compliance/escaping.xml \
+            --runtime-set text_domain "${{ inputs.slug }}" \
+            --ignore="*/node_modules/*,*/tests/*,*/.github/*,$SNIFF_IGNORE" \
+            --report=checkstyle . | cs2pr
+          echo "Every shipped PHP file escapes its output"
 
   # ---------------------------------------------------------------------------
   plugin-check:
@@ -149,13 +219,22 @@ jobs:
           path: ${{ inputs.slug }}
           persist-credentials: false
 
+      - name: Reduce to the shipping tree
+        uses: ./advanced-post-block/.github/actions/ship-tree   # literal: `uses` can't take an expression; = ./<slug>/...
+        with:
+          slug: ${{ inputs.slug }}
+
       - name: Run Plugin Check
         uses: WordPress/plugin-check-action@v1
         continue-on-error: ${{ !inputs.plugin_check_blocking }}
         with:
           build-dir: ./${{ inputs.slug }}
           slug: ${{ inputs.slug }}
-          ignore-warnings: true          # .org review blocks on errors; warnings are advisory
+          # Every check at every severity, and a warning fails too (3D Viewer's setting): what a reviewer reads
+          include-experimental: true
+          include-low-severity-errors: true
+          include-low-severity-warnings: true
+          strict: true
           exclude-directories: node_modules,tests
           exclude-files: phpcs.xml.dist   # CI-only; release.yml strips it from the zip
 
@@ -177,6 +256,11 @@ jobs:
           ref: ${{ inputs.ref }}
           path: ${{ inputs.slug }}
           persist-credentials: false
+
+      - name: Reduce to the shipping tree
+        uses: ./advanced-post-block/.github/actions/ship-tree   # literal: `uses` can't take an expression; = ./<slug>/...
+        with:
+          slug: ${{ inputs.slug }}
 
       - name: Start WordPress (wp-env, PHP ${{ matrix.php }})
         uses: ./advanced-post-block/.github/actions/wp-env   # literal: `uses` can't take an expression; = ./<slug>/...
@@ -265,6 +349,69 @@ jobs:
           retention-days: 7
 
   # ---------------------------------------------------------------------------
+  # Free and Pro side by side, in both load orders (3D Viewer's coexistence test): see tests/ci/coexist.sh.
+  coexistence:
+    name: Free + Pro side by side
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      SLUG: ${{ inputs.slug }}
+      MAIN_FILE: ${{ inputs.main_file }}
+      FREE_BUILD: ${{ inputs.free_build }}
+      WP_ENV: npx -y @wordpress/env@10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+          path: ${{ inputs.slug }}
+          persist-credentials: false
+
+      - name: Reduce to the shipping tree
+        uses: ./advanced-post-block/.github/actions/ship-tree   # literal: `uses` can't take an expression; = ./<slug>/...
+        with:
+          slug: ${{ inputs.slug }}
+
+      # Free: a stub stands in for Pro (a private repo). Pro: the free plugin's latest tested build.
+      - name: Put the other plugin beside this one
+        env:
+          FREE_REPO: ${{ inputs.free_repo }}
+        run: |
+          mkdir -p other
+          if [ "$FREE_BUILD" = true ]; then
+            mkdir -p "other/$SLUG-pro" && cp "$SLUG/tests/ci/pro-stub/plugin.php" "other/$SLUG-pro/$MAIN_FILE"
+            echo "OTHER=$SLUG-pro" >> "$GITHUB_ENV"; echo "SELF=$SLUG" >> "$GITHUB_ENV"
+          else
+            [ -n "$FREE_REPO" ] || { echo "::error::Pro builds need the free_repo input"; exit 1; }
+            git clone -q --depth 1 --branch testing "https://github.com/$FREE_REPO.git" "other/$SLUG"
+            rm -rf "other/$SLUG/.git" "other/$SLUG/.github" "other/$SLUG/tests"
+            echo "free: $(grep -m1 -iE 'Version:' "other/$SLUG/$MAIN_FILE")"
+            echo "OTHER=$SLUG" >> "$GITHUB_ENV"; echo "SELF=$SLUG-pro" >> "$GITHUB_ENV"
+          fi
+
+      - name: Start WordPress (wp-env, PHP 7.4)
+        uses: ./advanced-post-block/.github/actions/wp-env   # literal: `uses` can't take an expression; = ./<slug>/...
+        with:
+          php: '7.4'
+          slug: ${{ inputs.slug }}
+          folder: ${{ env.SELF }}
+          mappings: '"wp-content/plugins/${{ env.OTHER }}": "./other/${{ env.OTHER }}"'
+
+      - name: Both active in both load orders, then free alone
+        run: |
+          BLOCK=$(python3 -c 'import json,glob; print(next(json.load(open(f))["name"] for f in sorted(glob.glob("'"$SLUG"'/build/**/block.json", recursive=True))))')
+          echo "block: $BLOCK"
+          BLOCK="$BLOCK" bash "$SLUG/tests/ci/coexist.sh"
+
+      - name: Upload debug log
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coexistence-debug-log
+          path: coexist-debug.log
+          if-no-files-found: ignore
+          retention-days: 7
+
+  # ---------------------------------------------------------------------------
   phpunit:
     name: PHPUnit (PHP ${{ matrix.php }})
     runs-on: ubuntu-latest
@@ -282,6 +429,11 @@ jobs:
           ref: ${{ inputs.ref }}
           path: ${{ inputs.slug }}
           persist-credentials: false
+
+      - name: Reduce to the shipping tree
+        uses: ./advanced-post-block/.github/actions/ship-tree   # literal: `uses` can't take an expression; = ./<slug>/...
+        with:
+          slug: ${{ inputs.slug }}
 
       # PHPUnit + the Yoast polyfills are installed on the runner (same PHP as the
       # container) into tests/php/vendor, which the plugin mount carries into wp-env.
@@ -369,6 +521,11 @@ jobs:
           path: ${{ inputs.slug }}
           persist-credentials: false
 
+      - name: Reduce to the shipping tree
+        uses: ./advanced-post-block/.github/actions/ship-tree   # literal: `uses` can't take an expression; = ./<slug>/...
+        with:
+          slug: ${{ inputs.slug }}
+
       - name: No Pro or licence code in the free build (guideline 5)
         if: ${{ inputs.free_build && !cancelled() }}
         run: python3 .github/compliance/guidelines.py trialware --ignore "$IGNORE"
@@ -393,11 +550,23 @@ jobs:
         if: ${{ !cancelled() }}
         run: python3 .github/compliance/guidelines.py package --ignore "$IGNORE" $FREE
 
+      - name: Text domains, and .pot/.po/.json up to date with the code
+        if: ${{ !cancelled() }}
+        run: python3 .github/compliance/guidelines.py i18n --ignore "$IGNORE" $FREE
+
+      - name: Freemius SDK set up as WordPress.org and the SDK expect
+        if: ${{ !cancelled() }}
+        run: python3 .github/compliance/guidelines.py freemius --main "$MAIN_FILE" $FREE
+
   # ---------------------------------------------------------------------------
   e2e:
-    name: Playwright e2e (PHP 8.3)
+    name: Playwright e2e (PHP ${{ matrix.php }})
     runs-on: ubuntu-24.04   # ubuntu-latest is 26.04, which Playwright's --with-deps doesn't support yet
-    timeout-minutes: 30
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['7.4', '8.3']   # the declared minimum and the version most sites run
     env:
       SLUG: ${{ inputs.slug }}
       WP_ENV: npx -y @wordpress/env@10
@@ -408,12 +577,18 @@ jobs:
           path: ${{ inputs.slug }}
           persist-credentials: false
 
-      - name: Start WordPress (wp-env, PHP 8.3)
+      - name: Reduce to the shipping tree
+        uses: ./advanced-post-block/.github/actions/ship-tree   # literal: `uses` can't take an expression; = ./<slug>/...
+        with:
+          slug: ${{ inputs.slug }}
+
+      - name: Start WordPress (wp-env, PHP ${{ matrix.php }})
         uses: ./advanced-post-block/.github/actions/wp-env   # literal: `uses` can't take an expression; = ./<slug>/...
         with:
-          php: '8.3'
+          php: ${{ matrix.php }}
           slug: ${{ inputs.slug }}
-          mu-plugins: ${{ inputs.slug }}/tests/e2e/mu-plugins   # records the plugin's outside requests
+          mu-plugins: ${{ inputs.slug }}/tests/e2e/mu-plugins   # records outside requests, serves debug.log
+          debug-display: 'true'   # PHP notices print into the page, where clean-install.spec.js looks for them
 
       - name: Install Playwright
         working-directory: ${{ inputs.slug }}/tests/e2e
@@ -427,6 +602,10 @@ jobs:
           CI: 'true'
           WP_BASE_URL: http://localhost:8888
           PLUGIN_SLUG: ${{ inputs.slug }}
+          PLUGIN_MAIN_FILE: ${{ inputs.main_file }}
+          PHP_VERSION: ${{ matrix.php }}
+          DEBUG_IGNORE: ${{ inputs.debug_ignore }}
+          FREE_BUILD: ${{ inputs.free_build }}
         run: npx playwright test
 
       - name: Container logs
@@ -441,7 +620,7 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: e2e-failure
+          name: e2e-failure-php${{ matrix.php }}
           path: |
             ${{ inputs.slug }}/tests/e2e/playwright-report
             ${{ inputs.slug }}/tests/e2e/test-results
