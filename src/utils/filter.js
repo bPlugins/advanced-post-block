@@ -66,16 +66,16 @@ export const fillFilter = frontendFilter => {
 };
 
 /**
- * The filter settings as they take effect: defaults filled in and one single-choice filter on
- * categories or tags. The server applies the same rules in APB\Filter::normalize().
+ * The filter settings as they take effect: defaults filled in and one single-choice pill filter for
+ * each taxonomy the filter works with. The server applies the same rules in APB\Filter::normalize().
  */
 export const getFilter = attributes => {
 	const { frontendFilter, layout } = attributes || {};
 	const filter = fillFilter(frontendFilter);
 
-	const taxonomies = filter.taxonomies
-		.filter(facet => filterTaxonomies.includes(facet.taxonomy))
-		.slice(0, 1);
+	// A taxonomy has one filter: listed twice, its first settings count.
+	const taxonomies = filter.taxonomies.filter((facet, index, all) => filterTaxonomies.includes(facet.taxonomy)
+		&& index === all.findIndex(other => other.taxonomy === facet.taxonomy));
 
 	return {
 		enabled: filter.enabled && supportsFilter(layout),

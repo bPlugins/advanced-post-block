@@ -38,7 +38,7 @@ Each layout has sub-layouts: Default, Title Meta, Left or Right Image, Overlay C
 - **Template Library:** Import ready-made layouts in one click from the editor toolbar, with search, category and Free/Pro filters, live previews, and Favorites. Connect it once to load the layouts.
 - **Query:** Posts, pages, or any custom post type; posts per page; categories, tags, and authors with AND/OR; order and offset; include or exclude posts by title or ID; exclude sticky posts.
 - **Date Range:** Any time, the last N days, weeks, months, or years, or a custom range.
-- **Frontend Filter:** Visitors filter by category or tag without a reload, with an "All" choice, result count, Clear button, and full styling.
+- **Frontend Filter:** Visitors filter by category, by tag, or by both without a reload, with an "All" choice, result count, Clear button, and full styling.
 - **Pagination:** Numbered pages, prev/next, or a Load More button, with a page limit and full styling.
 - **Element Control:** Show, hide, and drag to reorder the image, title, metadata, excerpt, and Read More.
 - **Featured Image:** Image size, fallback image, link, width, height, fit, grayscale, and hover radius.
@@ -211,6 +211,8 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * **Improvement:** Smaller download: Removed two unused icon files and the English (en_US) language files, which only repeated the plugin's own text, and moved the changelog of 2.4.0 and earlier to `changelog.txt`.
 * **Improvement:** Usage tracking opt-in: Removed the "You are just one step away" notice that stayed on every admin screen until you opted in or skipped. The opt-in screen after activation and the **Opt In** link on the Plugins screen are unchanged.
 * **Improvement:** Readme: Credits Font Awesome Free for the icons it supplies, and jQuery Easy Ticker's file names its license and source.
+* **Improvement:** Frontend Filter: A block can show a category filter and a tag filter together. Turn each one on with **Filter by Categories** and **Filter by Tags**; each has its own label, "All" label, and terms.
+* **Update:** Libraries: React Router 7.18.7 and Immer 11.2.14.
 
 = 2.6.0 - 2 Dec 2026 =
 * **New:** Plugin Colors: Set eight colors in the new **Advanced Post Block Colors** panel (Primary, Secondary, On Primary, Heading, Text, Muted, Surface, and Border), and every block color you have not changed follows them. Color pickers get a **Palette** tab. Existing blocks keep their colors until you click **Save colors**.
@@ -260,7 +262,7 @@ The changes in 2.4.0 and earlier are in `changelog.txt`, in the plugin folder.
 The JavaScript and CSS in the `build` folder are compiled. Their human-readable source ships with the plugin in the `src` folder, together with `package.json`, `webpack.config.js` and `babel.config.js`, and is also public on GitHub:
 
 * **Plugin:** [github.com/bPlugins/advanced-post-block](https://github.com/bPlugins/advanced-post-block). The `main` branch is the source of the latest release.
-* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [2.1.0](https://github.com/bPlugins/bpl-tools/tree/v2.1.0)
+* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [2.1.1](https://github.com/bPlugins/bpl-tools/tree/v2.1.1)
 * **Usage-tracking opt-in (`vendor/freemius`):** the Freemius WordPress SDK 2.13.5, [github.com/Freemius/wordpress-sdk](https://github.com/Freemius/wordpress-sdk)
 
 To build it yourself, with Node.js 18 or later:
@@ -377,8 +379,8 @@ This plugin bundles the following third-party JavaScript/PHP libraries.
 = Libraries bundled into the build =
 These are compiled into the JavaScript in `build/`. Their readable source is in `node_modules` after the build steps under Source Code.
 
-* **React Router (react-router-dom) 7.8.0:** Page navigation inside the plugin's dashboard. MIT. https://github.com/remix-run/react-router
-* **Immer 11.1.21:** Updates nested block settings in the editor controls. MIT. https://github.com/immerjs/immer
+* **React Router (react-router-dom) 7.18.7:** Page navigation inside the plugin's dashboard. MIT. https://github.com/remix-run/react-router
+* **Immer 11.2.14:** Updates nested block settings in the editor controls. MIT. https://github.com/immerjs/immer
 * **dnd kit (core 6.3.1, sortable 10.0.0, modifiers 9.0.0, utilities 3.2.2):** Drag-and-drop sorting in the editor controls. MIT. https://github.com/clauderic/dnd-kit
 
 = Font Awesome Free (icons) =

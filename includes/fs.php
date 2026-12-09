@@ -15,6 +15,11 @@ if ( ! function_exists( 'apb_fs' ) ) {
 		global $apb_fs;
 
 		if ( ! isset( $apb_fs ) ) {
+			// The SDK leaves TLS certificate checks off unless told otherwise; its requests to Freemius are verified here.
+			if ( ! defined( 'FS_SDK__SSLVERIFY' ) ) {
+				define( 'FS_SDK__SSLVERIFY', true );
+			}
+
 			require_once APB_DIR_PATH . '/vendor/freemius/start.php';
 
 			$apb_fs = fs_dynamic_init(

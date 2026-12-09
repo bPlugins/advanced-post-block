@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-09T03:27:29+00:00\n"
+"POT-Creation-Date: 2026-12-09T09:05:37+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: advanced-post-block\n"
@@ -549,8 +549,10 @@ msgstr ""
 msgid "Right"
 msgstr ""
 
+#. %s: taxonomy name, such as Categories or Tags
 #: build/index.js:1
-msgid "Filter By:"
+#, js-format
+msgid "Filter by %s"
 msgstr ""
 
 #: build/index.js:1
@@ -1662,66 +1664,6 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:1
-msgid "More Layouts: Grid 1 and Timeline layouts."
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Accordion Pro Themes: Thumbnail, Numbered FAQ, Split Panel, and Minimal Lines."
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Ticker and News Ticker options."
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Advanced Query: Presets, Custom Taxonomies, and Search."
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Frontend Filter: more taxonomies, search, sorting, author and month filters, post counts, and shareable URLs."
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Date Range: Today, This Week, This Month, and This Year, and the Last Modified date."
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Tags and Custom Taxonomies in the meta row, each with its own icon."
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Infinity Scroll with a trigger offset, spinner, and loading label."
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Meta sorting and gaps, custom meta icons, date formats, and reading time seconds."
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Image Lazy Loading, the Scale Up hover animation, and title ellipsis."
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Color Palettes: 17 ready-made palettes, My Palettes, and custom colors."
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Badges: Updated, Popular, Hot and custom badges, ribbon and sticker shapes, icons, and a color pair per badge."
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
 msgid "See All Demos"
 msgstr ""
 
@@ -1887,17 +1829,17 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:1
-msgid "Start Now"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
 msgid "Default"
 msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:1
 msgid "Title Meta"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
+msgid "Start Now"
 msgstr ""
 
 #: build/index.js:1
@@ -1947,21 +1889,6 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:1
-msgid "News Ticker"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Accordion"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Magazine 2"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
 msgid "Post Section (Design 2)"
 msgstr ""
 
@@ -1977,17 +1904,32 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:1
-msgid "Layouts"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
 msgid "Post Section (Design 5)"
 msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:1
+msgid "News Ticker"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
+msgid "Accordion"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
+msgid "Magazine 2"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
 msgid "All Posts"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
+msgid "Layouts"
 msgstr ""
 
 #: build/index.js:1
@@ -2065,7 +2007,7 @@ msgid "Templates Library"
 msgstr ""
 
 #: build/index.js:1
-#: includes/Filter.php:80
+#: includes/Filter.php:82
 #: build/admin/dashboard.js:1
 #: build/template-library.js:1
 #: build/view.js:1
@@ -2073,13 +2015,13 @@ msgid "All"
 msgstr ""
 
 #: build/index.js:1
-#: includes/Filter.php:100
+#: includes/Filter.php:99
 #: build/view.js:1
 msgid "Clear all"
 msgstr ""
 
 #: build/index.js:1
-#: includes/Filter.php:103
+#: includes/Filter.php:102
 #: build/view.js:1
 msgid "No posts found"
 msgstr ""
@@ -3901,7 +3843,6 @@ msgid "Copy the shortcode and use it anywhere."
 msgstr ""
 
 #: build/index.js:1
-#: build/template-library.js:1
 msgid "Get Pro"
 msgstr ""
 
@@ -4047,6 +3988,11 @@ msgstr ""
 #: build/index.js:1
 #: build/template-library.js:1
 msgid "Import"
+msgstr ""
+
+#: build/index.js:1
+#: build/template-library.js:1
+msgid "Get Access"
 msgstr ""
 
 #: build/index.js:1
@@ -4241,7 +4187,7 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: plugin.php
-#: plugin.php:152
+#: plugin.php:151
 msgid "Advanced Post Block"
 msgstr ""
 
@@ -4270,7 +4216,7 @@ msgid "Help & Demos - Advanced Posts"
 msgstr ""
 
 #: includes/admin/CPT.php:44
-#: plugin.php:94
+#: plugin.php:93
 msgid "Help & Demos"
 msgstr ""
 

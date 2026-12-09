@@ -1,4 +1,5 @@
-import { __ } from '@wordpress/i18n';
+import { Fragment } from 'react';
+import { __, sprintf } from '@wordpress/i18n';
 import { useSelect } from '@wordpress/data';
 import { PanelBody, SelectControl, TextControl, ToggleControl } from '@wordpress/components';
 
@@ -25,15 +26,12 @@ const FrontendFilter = ({ attributes, setAttributes }) => {
 		return (all || []).filter(tax => filterTaxonomies.includes(tax.slug) && tax.types.includes(postType));
 	}, [postType]);
 
-	// The block offers one taxonomy filter: the first one on Categories or Tags.
-	const facetIndex = taxonomies.findIndex(facet => filterTaxonomies.includes(facet.taxonomy));
-	const facet = -1 < facetIndex ? taxonomies[facetIndex] : { ...taxonomyFacetDefaults, taxonomy: postTaxonomies[0]?.slug || 'category' };
-	const taxonomy = postTaxonomies.find(tax => tax.slug === facet.taxonomy);
+	// Each taxonomy has its own filter, switched on and set up on its own. They show in the order they were added.
+	const toggleFacet = (slug, isOn) => update(isOn ?
+		[...taxonomies, { ...taxonomyFacetDefaults, taxonomy: slug }] :
+		taxonomies.filter(facet => facet.taxonomy !== slug), 'taxonomies');
 
-	const updateFacet = values => {
-		const next = { ...facet, ...values };
-		update(-1 < facetIndex ? taxonomies.map((f, i) => i === facetIndex ? next : f) : [next, ...taxonomies], 'taxonomies');
-	};
+	const updateFacet = (index, values) => update(taxonomies.map((facet, i) => i === index ? { ...facet, ...values } : facet), 'taxonomies');
 
 	if (!supportsFilter(layout)) {
 		return <PanelBody className='bPlPanelBody' title={__('Frontend Filter', 'advanced-post-block')} initialOpen={false}>
@@ -55,30 +53,37 @@ const FrontendFilter = ({ attributes, setAttributes }) => {
 				{ label: __('Right', 'advanced-post-block'), value: 'right' }
 			]} />
 
-			{postTaxonomies.length ? <>
-				<SelectControl
-					className='mt20'
-					label={__('Filter By:', 'advanced-post-block')}
-					labelPosition='left'
-					value={facet.taxonomy}
-					onChange={val => updateFacet({ taxonomy: val, terms: [] })}
-					options={postTaxonomies.map(tax => ({ label: tax.name, value: tax.slug }))}
-				/>
+			{postTaxonomies.length ? postTaxonomies.map(tax => {
+				const index = taxonomies.findIndex(facet => facet.taxonomy === tax.slug);
+				const facet = taxonomies[index];
 
-				<TextControl className='mt20' label={<>{__('Label:', 'advanced-post-block')} <HelpTooltip text={__('Shown before the choices. Leave empty to hide it.', 'advanced-post-block')} /></>} value={facet.label} onChange={val => updateFacet({ label: val })} />
+				// translators: %s: taxonomy name, such as Categories or Tags
+				const toggleLabel = sprintf(__('Filter by %s', 'advanced-post-block'), tax.name);
 
-				<TextControl className='mt20' label={__('"All" Label:', 'advanced-post-block')} value={facet.allLabel} onChange={val => updateFacet({ allLabel: val })} />
+				return <Fragment key={tax.slug}>
+					<ToggleControl
+						className='mt20'
+						label={toggleLabel}
+						checked={Boolean(facet)}
+						onChange={val => toggleFacet(tax.slug, val)}
+					/>
 
-				<ToggleControl className='mt20' label={<>{__('Hide Empty Terms', 'advanced-post-block')} <HelpTooltip text={__('Leave out terms that have no posts in this block\'s query.', 'advanced-post-block')} /></>} checked={facet.hideEmpty} onChange={val => updateFacet({ hideEmpty: val })} />
+					{facet && <>
+						<TextControl className='mt10' label={<>{__('Label:', 'advanced-post-block')} <HelpTooltip text={__('Shown before the choices. Leave empty to hide it.', 'advanced-post-block')} /></>} value={facet.label} onChange={val => updateFacet(index, { label: val })} />
 
-				{taxonomy && <AsyncTokenField
-					key={facet.taxonomy}
-					label={<>{__('Only These Terms:', 'advanced-post-block')} <HelpTooltip text={__('Leave empty to offer every term.', 'advanced-post-block')} /></>}
-					value={facet.terms || []}
-					onChange={ids => updateFacet({ terms: ids })}
-					apiPath={`/wp/v2/${taxonomy.rest_base || taxonomy.slug}`}
-				/>}
-			</> : <Notice status='warning'>{__('The filter works with Categories or Tags, and the selected post type uses neither.', 'advanced-post-block')}</Notice>}
+						<TextControl className='mt20' label={__('"All" Label:', 'advanced-post-block')} value={facet.allLabel} onChange={val => updateFacet(index, { allLabel: val })} />
+
+						<ToggleControl className='mt20' label={<>{__('Hide Empty Terms', 'advanced-post-block')} <HelpTooltip text={__('Leave out terms that have no posts in this block\'s query.', 'advanced-post-block')} /></>} checked={facet.hideEmpty} onChange={val => updateFacet(index, { hideEmpty: val })} />
+
+						<AsyncTokenField
+							label={<>{__('Only These Terms:', 'advanced-post-block')} <HelpTooltip text={__('Leave empty to offer every term.', 'advanced-post-block')} /></>}
+							value={facet.terms || []}
+							onChange={ids => updateFacet(index, { terms: ids })}
+							apiPath={`/wp/v2/${tax.rest_base || tax.slug}`}
+						/>
+					</>}
+				</Fragment>;
+			}) : <Notice status='warning'>{__('The filter works with Categories or Tags, and the selected post type uses neither.', 'advanced-post-block')}</Notice>}
 
 			<ToggleControl className='mt20' label={__('Show Result Count', 'advanced-post-block')} checked={resultCount.enabled} onChange={val => update(val, 'resultCount', 'enabled')} />
 
