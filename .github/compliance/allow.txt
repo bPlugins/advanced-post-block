@@ -1,0 +1,5 @@
+# Errors a person reviewed and accepted, because the checklist allows an exception.
+# One per line:  file | text from the error message | why it is allowed
+# Every entry is printed on each run, so exemptions stay visible. Keep this list short.
+includes/Tracker.php | apb_post_view_token → issueToken() is missing a nonce check | issues the nonce itself, so page-cached pages can count views; incrementView() verifies it with a signed token and a rate limit
+includes/admin/CPT.php | a post type locked to its template | the apb post type only stores one Advanced Posts block for the [apb] shortcode; other content never goes there

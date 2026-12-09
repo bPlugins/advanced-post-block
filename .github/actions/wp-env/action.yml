@@ -16,6 +16,20 @@ inputs:
     description: Optional folder in the workspace mounted as wp-content/mu-plugins (test helpers)
     required: false
     default: ''
+  debug-display:
+    description: WP_DEBUG_DISPLAY, so PHP notices print into the page (the clean-install test looks for them)
+    required: false
+    default: 'false'
+  folder:
+    description: >
+      Mount the plugin as wp-content/plugins/<folder>, NOT activated, instead of the default (active, as
+      <slug>). The coexistence test uses it to place a plugin under its real folder name.
+    required: false
+    default: ''
+  mappings:
+    description: Extra wp-env mappings for test fixtures, as JSON members such as "wp-content/plugins/x" mapped to "./x"
+    required: false
+    default: ''
 
 runs:
   using: composite
@@ -32,16 +46,26 @@ runs:
         PHP_VERSION: ${{ inputs.php }}
         SLUG: ${{ inputs.slug }}
         MU_PLUGINS: ${{ inputs.mu-plugins }}
+        DEBUG_DISPLAY: ${{ inputs.debug-display }}
+        FOLDER: ${{ inputs.folder }}
+        EXTRA: ${{ inputs.mappings }}
       run: |
+        MAP=()
+        [ -n "$MU_PLUGINS" ] && MAP+=("\"wp-content/mu-plugins\": \"./$MU_PLUGINS\"")
+        PLUGINS="\"./$SLUG\""
+        if [ -n "$FOLDER" ]; then MAP+=("\"wp-content/plugins/$FOLDER\": \"./$SLUG\""); PLUGINS=''; fi
+        [ -n "$EXTRA" ] && MAP+=("$EXTRA")
         MAPPINGS=''
-        [ -n "$MU_PLUGINS" ] && MAPPINGS=", \"mappings\": { \"wp-content/mu-plugins\": \"./$MU_PLUGINS\" }"
+        [ ${#MAP[@]} -gt 0 ] && MAPPINGS=", \"mappings\": { $(IFS=,; echo "${MAP[*]}") }"
+        [ "$DEBUG_DISPLAY" = true ] || DEBUG_DISPLAY=false
         cat > .wp-env.json <<EOF
         {
           "phpVersion": "$PHP_VERSION",
-          "plugins": [ "./$SLUG" ],
-          "config": { "WP_DEBUG": true, "WP_DEBUG_LOG": true, "WP_DEBUG_DISPLAY": false, "SCRIPT_DEBUG": false }$MAPPINGS
+          "plugins": [ $PLUGINS ],
+          "config": { "WP_DEBUG": true, "WP_DEBUG_LOG": true, "WP_DEBUG_DISPLAY": $DEBUG_DISPLAY, "SCRIPT_DEBUG": false }$MAPPINGS
         }
         EOF
+        python3 -m json.tool .wp-env.json > /dev/null || { echo "::error::invalid .wp-env.json"; cat .wp-env.json; exit 1; }
         cat .wp-env.json
 
     # Anonymous Docker Hub pulls from shared runner IPs get rate-limited and time out. Route them

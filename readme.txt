@@ -1,4 +1,4 @@
-=== Advanced Post Block – Display Your Posts Exactly How You Want ===
+=== Advanced Post Block ===
 Contributors: bplugins, abuhayat, charlescormier, farazi1, freemius
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: block, post grid, post slider, post filter, post list
@@ -166,7 +166,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == Changelog ==
 
-= 2.6.1 - 5 Dec 2026 =
+= 2.6.1 - 9 Dec 2026 =
 * **Privacy:** Template Library: It no longer contacts the template server until an administrator clicks **Connect**, and an administrator can disconnect it again. Its requests no longer include your site URL, and nothing is requested when the editor loads.
 * **Privacy:** Title Typography: No Google font is loaded by default. The title uses your theme's font until you choose one.
 * **Privacy:** Admin Dashboard: The plugin's logo and preview images are bundled with the plugin, and the dashboard no longer loads a web font, so opening it contacts no other server.
@@ -195,6 +195,21 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * **Improvement:** The plugin no longer loads `wp-admin/includes/plugin.php` on the front end.
 * **Improvement:** The block no longer prints the Google Fonts links stored in its typography settings into the page; they are worked out again in the browser, and only while Google Fonts are on.
 * **Improvement:** Readme: Every external service the plugin can connect to is now documented, the description is shorter so WordPress.org shows the whole of it, and a broken license link is fixed.
+* **Improvement:** Block settings: Removed the "Go for Pro Plan" card from the bottom of the sidebar.
+* **Improvement:** Admin Dashboard: The Welcome page no longer has the Pro ads panel, and the dashboard's code carries no Pro plan switch.
+* **Fix:** Uninstall: The "Delete data on uninstall" cleanup now runs through the Freemius uninstall hook, and deleting this plugin while Advanced Post Block Pro is active keeps the posts and settings Pro uses.
+* **Improvement:** Readme: The plugin name in the readme now matches the plugin's own name.
+* **Fix:** Layout libraries: The plugin registers jQuery Easy Ticker under its own name (`apb-easy-ticker`). When another plugin had registered a script named `easyTicker`, the Slider, News Ticker and Masonry libraries were never registered.
+* **Security:** Image border: A border saved with a different value per side is checked before it reaches the page's stylesheet, so a contributor can no longer add their own CSS rules through it.
+* **Security:** Post title: The Title Tag saved on a block is limited to the tags the control offers (H1-H6, div, span and p).
+* **Security:** Template Library: Importing a template sends only the template's ID. The plugin no longer reads block markup from that request; the template is inserted from the copy the editor already has.
+* **Security:** Frontend Filter: The post IDs in the term-count query are passed to the database as prepared values.
+* **Fix:** Loading placeholder: A block whose Columns setting holds only some of the devices no longer triggers a PHP warning.
+* **Improvement:** The plugin no longer adds `targetEl` and `copyBPlAdminShortcode` to the page's global scope, and the shortcode column has no inline `onclick`.
+* **Improvement:** Template Library: A failed template count shows a general message instead of the server's error text.
+* **Improvement:** Admin Dashboard: The getting started guide lists only the layouts this plugin has.
+* **Improvement:** Smaller download: Removed two unused icon files and the English (en_US) language files, which only repeated the plugin's own text, and moved the changelog of 2.4.0 and earlier to `changelog.txt`.
+* **Improvement:** Readme: Credits Font Awesome Free for the icons it supplies, and jQuery Easy Ticker's file names its license and source.
 
 = 2.6.0 - 2 Dec 2026 =
 * **New:** Plugin Colors: Set eight colors in the new **Advanced Post Block Colors** panel (Primary, Secondary, On Primary, Heading, Text, Muted, Surface, and Border), and every block color you have not changed follows them. Color pickers get a **Palette** tab. Existing blocks keep their colors until you click **Save colors**.
@@ -235,374 +250,8 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * **New:** Category Badge Spacing: Padding and border radius controls for the on-image category badge.
 * **New:** Image Grayscale: Apply a grayscale filter to the feature image, on normal state and on hover.
 
-= 2.4.0 - 18 Aug 2026 =
-* **New:** Magazine 1 Layout: The hero-plus-sidebar magazine layout is now free - pair a large featured post with a scrollable list of secondary posts, with its own sidebar list layout and responsive hero min-height.
-* **New:** Overlay Half Content Sub Layout: Text sits over the bottom half of the image behind a soft gradient.
-* **New:** Load More / Pagination: Numbered pagination and prev/next navigation - with custom labels, alignment, colors, active/hover colors, padding, spacing, and back-to-top on page change.
-* **New:** Query Controls: Select **Pages** as a post source, filter posts by tags, skip posts with Post Offset, and target exact posts with Include Posts and Exclude Posts.
-* **New:** Element Sorting: Drag and drop to reorder the title, meta data, and excerpt inside each post.
-* **New:** Feature Image Size: Pick any registered image size (thumbnail, medium, large, full) for faster pages.
-* **New:** Fallback Image: Set a default image shown when a post has no featured image.
-* **New:** Title Limit: Trim titles by word or character count.
-* **New:** Meta Separator: Add a custom character between meta data items.
-* **New:** Image Hover Radius: Animate the feature image corner radius on hover.
-
-= 2.3.0 - 30 Jul 2026 =
-* **New:** Accordion Layout: Added a new collapsible Accordion layout to display posts as expandable panels - great for FAQs, docs, and long-form lists. Includes **Classic** and **Card Stack** themes, single open mode, expand-icon controls, and full styling.
-
-= 2.2.2 - 22 Jul 2026 =
-* **New:** Template Library: Browse and import professionally designed post layouts with one click using the new **Template Library** button in the editor toolbar - complete with search, filters, and live preview.
-
-= 2.2.1 - 25 Jun 2026 =
-* **Update:** Admin Dashboard: Improved UI with better feature organization.
-
-= 2.2.0 - 06 May 2026 =
-* **New:** Advanced Title Customization: Choose specific SEO title tags, align text perfectly, and set custom hover colors for a professional look.
-* **New:** Enhanced Image Controls: Set custom dimensions, adjust borders, radius, and shadows, and add smooth hover animations for better image presentation.
-* **New:** Refined Metadata & Badges: Position categories above content, set custom hover colors, and adjust category badge margins.
-* **New:** Interactive Container Design: Shadow effects, hover borders, and background hover support for article blocks and content areas.
-* **New:** Engaging "Read More" Buttons: Sleek arrow icons and smooth hover animations to guide your visitors.
-* **New:** Dynamic Excerpts: Custom hover color support for post excerpts to match your brand's style.
-
-= 2.1.0 - 07 Apr 2026 =
-* **New:** News Ticker Layout: Added a new professional news ticker layout (Free).
-* **New:** News Ticker Options: Enhanced News Ticker with direction, speed, and animation controls (Pro).
-* **New:** Magazine Layouts: Introduced Magazine 1 and Magazine 2 layouts for editorial-style post displays (Pro).
-* **New:** Magazine Min Height: Added a responsive minimum height setting for the magazine hero post (Pro).
-
-= 2.0.8 - 14 Mar 2026 =
-* **New:** List - Left Even Odd Sub-Layout: Added a new alternating left-aligned list layout for visually distinct even/odd post rows.
-* **New:** List - Right Even Odd Sub-Layout: Added a new alternating right-aligned list layout for visually distinct even/odd post rows.
-* **Fix:** Fixed the issue of posts not loading in the frontend.
-
-= 2.0.7 - 12 Mar 2026 =
-* **New:** Query Preset: Introduced a query preset option to select from predefined query configurations, making it easier to set up common post queries.
-* **New:** Taxonomy Relation: Added a new setting to select the relation (AND/OR) between different taxonomy filters, providing more advanced control over the post query.
-* **New:** Search Query: Introduced a search field in the block settings to filter posts by a specific search term, allowing for more precise content display.
-* **New:** Author Filter: Added the ability to filter posts by specific authors, allowing for more personalized content curation.
-* **New:** Exclude Sticky Posts: Introduced an option to exclude sticky posts from the query, providing better control over post visibility.
-* **New:** Post View Tracking: Introduced post view tracking to display posts by popularity.
-* **Update:** AJAX Post Fetching: Implemented AJAX-based post fetching in the editor/backend for a more reliable and faster loading experience.
-* **Fix:** Security Hardening: Enhanced security by restricting license access, improving XSS protection, and enforcing strict type casting for query parameters.
-
-= 2.0.6 - 28 Feb 2026 =
-* **New:** Added a Layout Selector for new blocks to improve the initial setup experience.
-* **New:** Added helpful descriptions and tooltips to various complex settings in the block sidebar.
-* **Fix:** Critical performance issue resolved in the editor by refactoring data-fetching logic to significantly reduce store calls and prevent infinite loops.
-* **Update:** Optimized data retrieval for authors, taxonomies, and comments to improve overall editor responsiveness.
-* **Fix:** Improved fallback Grid layout display to ensure blocks render correctly even if initial configuration is missing.
-
-= 2.0.5 - 22 Feb 2026 =
-* **Add:** ShortCode feature for free users - Easy shortcode support for displaying posts anywhere on your site.
-* **Update:** Admin Dashboard - Improved UI with better navigation and clearer feature organization.
-* **Fix:** Critical performance improvements and bug fixes.
-
-= 2.0.4 - 22 Jan 2026 =
-* **New:** Infinite Scroll - Auto-load posts as users scroll down.
-* **New:** Navigation Pagination - Add next/previous buttons for manual browsing.
-* **New:** Load More Button - On-demand post loading with a clickable button.
-
-= 2.0.3 - 11 Dec 2025 =
-* **Update:** Remove unwanted data from posts query
-
-= 2.0.2 - 03 Dec 2025 =
-* **Fix:** Fix offset query issue
-* **Update:** Add more options in Order by Query.
-
-= 2.0.1 - 01 Sep 2025 =
-* **Update:** Custom Post type label
-* **Update:** Add additional class for pagination page numbers
-
-= 2.0.0 - 20 Aug 2025 =
-* Fix Post Type Issues
-* Update SDK
-* Change UI
-* Admin Dashboard
-
-= 1.16.1 - 3 Jul 2025 =
-* Fix Pagination issue
-
-= 1.16.0 - 18 Jun 2025 =
-* Update Upgrade Page
-* Fix other users premium unlock issue
-* Update SDK
-
-= 1.15.4 - 28 Jan 2025 =
-* Update SDK.
-
-= 1.15.3 - 27 Jan 2025 =
-* Update SDK.
-
-= 1.15.2 - 19 Dec 2024 =
-* Only load essential content or excerpt.
-
-= 1.15.1 - 14 Dec 2024 =
-* Current Post Exclude option for every condition.
-
-= 1.15.0 - 30 Nov 2024 =
-* Fix Pagination issue
-
-= 1.14.9 - 2 Nov 2024 =
-* Fix ShortCode Issue
-
-= 1.14.8 - 29 Oct 2024 =
-* Update SDK
-
-= 1.14.7 - 19 Oct 2024 =
-* Fix excerpt long word issue.
-
-= 1.14.6 - 12 Sep 2024 =
-* Update SDK
-
-= 1.14.4 - 20 Aug 2024 =
-* Remove new lines from the content.
-
-= 1.14.3 - 18 Aug 2024 =
-* Trim Words for the content.
-
-= 1.14.2 - 17 Aug 2024 =
-* Remove Script tag from the content.
-
-= 1.14.1 - 13 Aug 2024 =
-* Update Initial Posts render
-
-= 1.14.0 - 12 Jun 2024 =
-* Add Loading Placeholder
-
-= 1.13.9 - 8 Jun 2024 =
-* Fix the shortcode issue.
-
-= 1.13.8 - 28 May 2024 =
-* Fix bad Ajax request issue.
-
-= 1.13.7 - 22 May 2024 =
-* Display posts issue fixed.
-
-= 1.13.6 - 16 May 2024 =
-* Remove Ajax requests for posts.
-
-= 1.13.5 - 5 May 2024 =
-* set post status to publish
-
-= 1.13.4 - 27 Apr 2024 =
-* sanitized field
-
-= 1.13.3 - 27 Apr 2024 =
-* Update SDK
-
-= 1.13.2 - 23 Apr 2024 =
-* Remove Password filter query for security issues.
-
-= 1.13.1 - 23 Mar 2024 =
-* Add user filter on password filter query
-
-= 1.13.0 - 9 Mar 2024 =
-* Regular Update
-
-= 1.12.9 - 5 Feb 2024 =
-* Add Password Filter Query
-* Fix nonce validation issue
-
-= 1.12.8 - 25 Jan 2024 =
-* Fix issues.
-
-= 1.12.7 - 25 Jan 2024 =
-* Add filter for excerpt or content.
-* Option to show all excerpts or content.
-
-= 1.12.6 - 18 Jan 2024 =
-* Update FS SDK.
-* General improvements and optimizations.
-
-= 1.12.5 - 5 Dec 2023 =
-* Fix issues.
-
-= 1.12.4 - 4 Dec 2023 =
-* Remove Promo
-
-= 1.12.3 - 28 Nov 2023 =
-* Fix issues.
-
-= 1.12.2 - 19 Nov 2023 =
-* Improvements
-
-= 1.12.1 - 13 Nov 2023 =
-* Update Library
-
-= 1.12.0 - 31 Oct 2023 =
-* Show Any Taxonomies on Meta Area
-* Display Pages
-
-= 1.11.4 - 02 Oct 2023 =
-* Fix the Slider issue
-
-= 1.11.3 - 23 Sep 2023 =
-* Update SDK.
-
-= 1.11.2 =
-* Fix masonry layout
-
-= 1.11.1 =
-* Fix translation for the date.
-
-= 1.11.0 =
-* Add option to sort title and meta elements.
-
-= 1.10.9 =
-* before and after pseudo-elements effect.
-
-= 1.10.8 =
-* Add option to include or exclude posts
-
-= 1.10.7 =
-* Add option to exclude current post
-
-= 1.10.6 =
-* Add filter update system
-
-= 1.10.5 =
-* Fix the Pagination issue
-
-= 1.10.4 =
-* Add image alt from feature image
-
-= 1.10.3 =
-* Improve Accessibility.
-
-= 1.10.2 =
-* Option for adding ellipsis after the excerpt.
-
-= 1.10.1 =
-* Fix- multiple image tags appear
-
-= 1.10.0 =
-* Add content/text height option
-* Add read more position option
-
-= 1.9.9 =
-* Fix target el is not dom el
-
-= 1.9.8 =
-* Fix the thumbnail issue
-
-= 1.9.7 =
-* Title h2 to h3
-
-= 1.8.5 =
-* Fixed for FSE
-
-= 1.8.4 =
-* Performance improvements
-
-= 1.8.3 =
-* Fix excerpt difference
-
-= 1.8.2 =
-* Fix side image layout
-
-= 1.8.1 =
-* Dynamic excerpt link
-* Reduce CSS assets load
-
-= 1.8.0 =
-* Remove custom excerpt
-
-= 1.7.9 =
-* Default font family removed.
-
-= 1.7.8 =
-* Pro feature lists added.
-
-= 1.7.7 =
-* Fix free-pro activation conflict.
-
-= 1.7.6 =
-* Fix the issue.
-
-= 1.7.5 =
-* Fix post ID error.
-
-= 1.7.4 =
-* Fix for the reusable block.
-
-= 1.7.3 =
-* Fix encountered error.
-
-= 1.7.2 =
-* Add translate feature
-
-= 1.7.1 =
-* Feature image URL fix for the generated image
-
-= 1.7.0 =
-* Performance Improvements
-
-= 1.6.9 =
-* PHP code reduce
-* Special char render fix
-
-= 1.6.8 =
-* Fix Categories Select Option
-
-= 1.6.7 =
-* Set thumbnail image size.
-* Side image vertical in the mobile device.
-
-= 1.6.6 =
-* New settings for taxonomy selection.
-
-= 1.6.5 =
-* Regular update
-
-= 1.6.4 =
-* Fix ticker post-preview issue
-
-= 1.6.3 =
-* Set permalink as permalink settings
-
-= 1.6.2 =
-* Gradient Picker fixing
-
-= 1.6.1 =
-* Fix author issue.
-
-= 1.6.0 =
-* Add ticker post layout.
-* Performance upgrade.
-
-= 1.4.2 =
-* Fix the hover color in meta elements on the image.
-
-= 1.4.1 =
-* Add color options for meta elements on the image.
-
-= 1.4.1 =
-* Performance Upgrade.
-
-= 1.3.3 =
-* Post excerpt content fix.
-
-= 1.3.2 =
-* Categories limit extended.
-* Update style.
-
-= 1.3.1 =
-* Post types limit extended.
-
-= 1.3 =
-* Post Query fixing.
-
-= 1.2 =
-* Custom Typography with Google fonts.
-* Compatible with block directory
-* Fixing Issue.
-* UI Change.
-
-= 1.1 =
-* Compatible with PHP 5.4
-
-= 1.0 =
-* Initial Release.
+= Older versions =
+The changes in 2.4.0 and earlier are in `changelog.txt`, in the plugin folder.
 
 
 == Source Code ==
@@ -699,7 +348,7 @@ This plugin bundles the following third-party JavaScript/PHP libraries.
 * **Source:** https://github.com/vaakash/jquery-easy-ticker
 * **GitHub:** https://github.com/vaakash/jquery-easy-ticker
 * **License:** MIT – [https://github.com/vaakash/jquery-easy-ticker/blob/master/LICENSE](https://github.com/vaakash/jquery-easy-ticker/blob/master/LICENSE)
-* **Version and file:** 3.5.0, `public/js/easy-ticker.min.js` (the official build from the project's `dist` folder; readable source in its `src` folder).
+* **Version and file:** 3.5.0, `public/js/easy-ticker.min.js` (the official build from the project's `dist` folder, with the license and source link added to its first line; readable source in its `src` folder).
 * **Purpose:** Scrolls the posts in the Ticker layout. Loaded only on pages with a Ticker layout.
 
 = Swiper =
@@ -730,6 +379,13 @@ These are compiled into the JavaScript in `build/`. Their readable source is in 
 * **React Router (react-router-dom) 7.8.0:** Page navigation inside the plugin's dashboard. MIT. https://github.com/remix-run/react-router
 * **Immer 11.1.21:** Updates nested block settings in the editor controls. MIT. https://github.com/immerjs/immer
 * **dnd kit (core 6.3.1, sortable 10.0.0, modifiers 9.0.0, utilities 3.2.2):** Drag-and-drop sorting in the editor controls. MIT. https://github.com/clauderic/dnd-kit
+
+= Font Awesome Free (icons) =
+* **Source:** https://fontawesome.com/
+* **GitHub:** https://github.com/FortAwesome/Font-Awesome
+* **License:** Icons: CC BY 4.0 – https://fontawesome.com/license/free
+* **Version and files:** Font Awesome Free 7 SVG icons, compiled into the JavaScript in `build/`.
+* **Purpose:** The Read More button icons you can choose in the block, and some icons of the editor controls and the Template Library.
 
 = bpl-tools =
 * Source / GitHub: https://github.com/bPlugins/bpl-tools

@@ -4,14 +4,13 @@ import { TabPanel } from '@wordpress/components';
 
 // From their own files, not the ProControls barrel, which would bundle every Pro control's styles.
 import FrontShortCode from '../../../../../bpl-tools/ProControls/FrontShortCode/FrontShortCode';
-import AdvertiseCard from '../../../../../bpl-tools/ProControls/AdvertiseCard';
 import { tabController, updateData } from '../../../../../bpl-tools/utils/functions';
 
 import General from './General';
 import Elements from './Elements';
 import Style from './Style';
 import { generalStyleTabs } from '../../../utils/options';
-import { pricingUrl, shortCodePostType } from '../../../utils/data';
+import { shortCodePostType } from '../../../utils/data';
 
 const Settings = ({ attributes, setAttributes, taxOfPostType, currentPostType, currentPostId, imageSizes }) => {
 	const { contentAlign } = attributes;
@@ -50,9 +49,6 @@ const Settings = ({ attributes, setAttributes, taxOfPostType, currentPostType, c
 
 				{'style' === tab.name && <Style {...props} />}
 			</>}</TabPanel>
-
-
-			<AdvertiseCard planLink={pricingUrl} />
 		</InspectorControls>
 
 

@@ -347,10 +347,11 @@ class Filter {
 			return $counts;
 		}
 
-		$idList = implode( ',', $postIds );
+		// One %d per post ID, so every ID is passed to prepare() as a value.
+		$idPlaceholders = implode( ',', array_fill( 0, count( $postIds ), '%d' ) );
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $idList holds absint() values only; callers cache the result.
-		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT tr.object_id, tt.term_id FROM {$wpdb->term_relationships} AS tr INNER JOIN {$wpdb->term_taxonomy} AS tt ON tt.term_taxonomy_id = tr.term_taxonomy_id WHERE tt.taxonomy = %s AND tr.object_id IN ( {$idList} )", $taxonomy ) );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- $idPlaceholders is a list of %d only; callers cache the result.
+		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT tr.object_id, tt.term_id FROM {$wpdb->term_relationships} AS tr INNER JOIN {$wpdb->term_taxonomy} AS tt ON tt.term_taxonomy_id = tr.term_taxonomy_id WHERE tt.taxonomy = %s AND tr.object_id IN ( {$idPlaceholders} )", array_merge( [ $taxonomy ], $postIds ) ) );
 
 		$postsByTerm = [];
 		foreach ( (array) $rows as $row ) {

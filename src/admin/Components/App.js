@@ -1,6 +1,7 @@
 import { HashRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 
-import Welcome from '../../../../bpl-tools/Admin/Welcome';
+// The free variant: no plan flag and no Pro ad panel in this bundle (WordPress.org guideline 5)
+import Welcome from '../../../../bpl-tools/Admin/Welcome/Free';
 import Demos from '../../../../bpl-tools/Admin/Demos';
 import Pricing from '../../../../bpl-tools/Admin/Pricing';
 import FeatureCompare from '../../../../bpl-tools/Admin/FeatureCompare';

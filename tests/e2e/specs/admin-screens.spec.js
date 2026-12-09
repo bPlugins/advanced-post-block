@@ -85,14 +85,24 @@ test.describe('Behaves on screens that are not its own', () => {
 	test('keeps its scripts and styles off the core screens', async ({ page }) => {
 		const loaded = ownAssets(page);
 		const found = [];
+		const sdk = new Set();
 		for (const [name, url] of CORE_SCREENS) {
 			loaded.length = 0;
 			await page.goto(url);
 			await page.waitForLoadState('load');
 			await page.waitForTimeout(1000);
+			// The Freemius SDK is reviewed on its own terms (3D Viewer treats it the same way): its shared
+			// notice and deactivation-survey styles load where its notices can appear. Listed, not failed.
+			for (const a of loaded.filter(a => a.url.includes(`/plugins/${SLUG}/vendor/freemius/`))) {
+				sdk.add(`${name}: ${a.url.replace(/\?.*$/, '')}`);
+			}
+			const own = loaded.filter(a => !a.url.includes(`/plugins/${SLUG}/vendor/freemius/`));
 			// A deactivation survey on the Plugins screen needs its script; nothing else belongs there.
-			const unexpected = 'Plugins' === name ? loaded.filter(a => 'stylesheet' === a.type && !/feedback|deactivat|survey|opt-?in/i.test(a.url)) : [...loaded];
+			const unexpected = 'Plugins' === name ? own.filter(a => 'stylesheet' === a.type && !/feedback|deactivat|survey|opt-?in/i.test(a.url)) : own;
 			found.push(...unexpected.map(a => `${name}: ${a.url}`));
+		}
+		if (sdk.size) {
+			test.info().annotations.push({ type: 'note', description: `Freemius SDK assets on core screens: ${[...sdk].join(', ')}` });
 		}
 		expect(found, 'enqueue admin assets only on the plugin\'s own screens (check the hook suffix)').toEqual([]);
 	});
@@ -112,7 +122,9 @@ test.describe('Behaves on screens that are not its own', () => {
 					continue;
 				}
 				const text = (await notice.innerText()).replace(/\s+/g, ' ').slice(0, 80);
-				const dismiss = notice.locator('.notice-dismiss, [data-dismiss], a, button').filter({ hasText: /dismiss|close|no,? thanks|not now|skip|hide|later|×/i }).or(notice.locator('.notice-dismiss')).first();
+				// Core's .notice-dismiss, Freemius' .fs-close, or a link or button that says so
+				const dismiss = notice.locator('.notice-dismiss, .fs-close, [data-dismiss], [class*="dismiss"]')
+					.or(notice.locator('a, button').filter({ hasText: /dismiss|close|no,? thanks|not now|skip|hide|later|×/i })).first();
 				if (!(await dismiss.count())) {
 					problems.push(`${name}: "${text}" cannot be dismissed`);
 					continue;

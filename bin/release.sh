@@ -13,7 +13,7 @@
 # Run from `development` with a clean tree.
 set -euo pipefail
 
-SHIP=(babel.config.js build includes languages public src vendor index.php package.json plugin.php readme.txt uninstall.php webpack.config.js)   # keep in sync with package.json "zip"
+SHIP=(babel.config.js build includes languages public src vendor changelog.txt index.php package.json plugin.php readme.txt webpack.config.js)   # keep in sync with package.json "zip"
 SRC_BRANCH=development
 TEST_BRANCH=testing
 MAIN_BRANCH=main

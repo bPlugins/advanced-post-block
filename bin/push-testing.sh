@@ -9,7 +9,7 @@
 # Run from `development` with a clean tree, after `npm run bundle`.
 set -euo pipefail
 
-SHIP=(babel.config.js build includes languages public src vendor index.php package.json plugin.php readme.txt uninstall.php webpack.config.js)   # keep in sync with package.json "zip"
+SHIP=(babel.config.js build includes languages public src vendor changelog.txt index.php package.json plugin.php readme.txt webpack.config.js)   # keep in sync with package.json "zip"
 CI=(.github tests phpcs.xml.dist)                             # workflows + tests ride along; release.yml strips them from the zip
 SRC_BRANCH=development
 DST_BRANCH=testing

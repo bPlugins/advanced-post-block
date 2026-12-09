@@ -1,0 +1,54 @@
+<?php
+/**
+ * Deletes the plugin's data when the plugin is deleted, if the administrator turned on
+ * "Delete data on uninstall".
+ *
+ * It runs on the Freemius SDK's after_uninstall action, from the uninstall hook the SDK registers
+ * when the plugin is deactivated. A root uninstall.php would make WordPress skip that hook. The SDK
+ * skips it while Advanced Post Block Pro is active, so deleting this plugin then keeps the data Pro
+ * uses.
+ *
+ * @package APB
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Deletes the apb posts, the view counts, the options and the Template Library favorites.
+ *
+ * @return void
+ */
+function apb_uninstall_cleanup() {
+	$apbOptions		= get_option( 'apb_options', [] );
+	$isDeleteData	= isset( $apbOptions['delete_data_on_uninstall'] ) ? $apbOptions['delete_data_on_uninstall'] : false;
+
+	if ( ! $isDeleteData ) {
+		return;
+	}
+
+	// 1. Delete all 'apb' posts and their meta/revisions. Every status, since `any` skips trash.
+	$apb_post_ids = get_posts(
+		[
+			'post_type'			=> 'apb',
+			'posts_per_page'	=> -1,
+			'fields'			=> 'ids',
+			'post_status'		=> array_keys( get_post_stati() ),
+		]
+	);
+
+	if ( ! empty( $apb_post_ids ) ) {
+		foreach ( $apb_post_ids as $apbPostId ) {
+			wp_delete_post( $apbPostId, true ); // Force delete (bypass trash).
+		}
+	}
+
+	// 2. Delete post view tracking meta from every post - the helper clears the meta cache too.
+	delete_post_meta_by_key( 'apb_post_views_count' );
+
+	// 3. Delete plugin options.
+	delete_option( 'apb_options' ); // Includes the color palette and the Template Library setting.
+	delete_option( 'apbFavoritesTemplates' ); // Template Library favorites.
+	delete_metadata( 'user', 0, 'apb_favorite_templates', '', true ); // Each user's Template Library favorites.
+}

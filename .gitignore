@@ -1,5 +1,6 @@
 node_modules
 *.zip
+languages/*-js.pot
 tests/php/vendor
 tests/php/junit.xml
 tests/php/.phpunit.result.cache

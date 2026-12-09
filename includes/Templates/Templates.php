@@ -164,7 +164,8 @@ class Templates {
 	}
 
 	/**
-	 * Returns a template's markup for insertion.
+	 * Reports a template import, for the download count. The editor inserts the template from
+	 * the copy it already holds, so no markup is read from the request or sent back.
 	 *
 	 * @return void
 	 */
@@ -181,10 +182,10 @@ class Templates {
 
 		$pattern_id = absint( wp_unslash( $_POST['id'] ?? 0 ) );
 
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- serialized block markup: kses strips HTML comments, which are the block delimiters, so sanitizing here would break every template. Gated by the nonce and capability checks above.
-		$data = wp_unslash( $_POST['original_content'] ?? '' );
+		// The editor already holds the template's markup and inserts it from there, so this request
+		// carries only the template's ID, for the download count.
 		$this->track_event( 'download', $pattern_id );
-		wp_send_json_success( $data );
+		wp_send_json_success();
 	}
 
 	/**
@@ -246,11 +247,11 @@ class Templates {
 			];
 
 			foreach ( $body->patterns as $template ) {
-				$isPro = isset( $template->category ) && is_array( $template->category ) && in_array( 'pro', $template->category, true );
+				$inProCategory = isset( $template->category ) && is_array( $template->category ) && in_array( 'pro', $template->category, true );
 
 				// Count in all
 				++$counts['all'];
-				if ( $isPro ) {
+				if ( $inProCategory ) {
 					++$counts['pro'];
 				} else {
 					++$counts['free'];
@@ -268,7 +269,7 @@ class Templates {
 								];
 							}
 							++$counts['categories'][ $cat ]['total'];
-							if ( $isPro ) {
+							if ( $inProCategory ) {
 								++$counts['categories'][ $cat ]['pro'];
 							} else {
 								++$counts['categories'][ $cat ]['free'];
@@ -280,7 +281,7 @@ class Templates {
 
 			wp_send_json_success( $counts );
 		} catch ( \Throwable $th ) {
-			wp_send_json_error( $th->getMessage() );
+			wp_send_json_error( __( 'Could not count the templates.', 'advanced-post-block' ) );
 		}
 	}
 	/**

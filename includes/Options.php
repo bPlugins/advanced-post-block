@@ -139,7 +139,6 @@ class Options {
 				'fields'                 => 'ids',
 				'posts_per_page'         => 1,
 				'no_found_rows'          => true,
-				'suppress_filters'       => true,
 				'update_post_meta_cache' => false,
 				'update_post_term_cache' => false,
 			]

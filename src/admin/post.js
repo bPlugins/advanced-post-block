@@ -1,13 +1,20 @@
 import './post.scss';
 
-window.copyBPlAdminShortcode = id => {
-	var input = document.querySelector('#bPlAdminShortcode-' + id + ' input');
-	var tooltip = document.querySelector('#bPlAdminShortcode-' + id + ' .tooltip');
+// The shortcode column of the list table: a click on the field copies the shortcode
+document.addEventListener('click', e => {
+	const input = e.target.closest ? e.target.closest('.bPlAdminShortcode input') : null;
+	if (!input) return;
+
+	const tooltip = input.parentElement.querySelector('.tooltip');
+
 	input.select();
 	input.setSelectionRange(0, 30);
 	document.execCommand('copy');
-	tooltip.innerHTML = wp.i18n.__('Copied Successfully!', 'advanced-post-block');
-	setTimeout(() => {
-		tooltip.innerHTML = wp.i18n.__('Copy To Clipboard', 'advanced-post-block');
-	}, 1500);
-}
+
+	if (tooltip) {
+		tooltip.textContent = wp.i18n.__('Copied Successfully!', 'advanced-post-block');
+		setTimeout(() => {
+			tooltip.textContent = wp.i18n.__('Copy To Clipboard', 'advanced-post-block');
+		}, 1500);
+	}
+});

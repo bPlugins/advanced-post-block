@@ -1,6 +1,5 @@
 const scrollTo = (targetEl) => {
 	if (!targetEl) return;
-	window.targetEl = targetEl;
 
 	const btn = targetEl.querySelector('h2 button');
 

@@ -1,4 +1,6 @@
-# Plugin Check: paths that are not in the release zip (see "zip" in package.json).
+# Plugin Check: paths in this folder that are not in the release zip (see "zip" in package.json).
+# The zip does ship src/, package.json, webpack.config.js and babel.config.js: they are the
+# readable source of build/, so they are not listed here.
 # One path per line from the plugin folder; a trailing slash marks a folder.
 
 # Folders
@@ -6,19 +8,15 @@
 .github/
 bin/
 node_modules/
-src/
 tests/
 
 # Files
 .DS_Store
 .eslintrc.js
 .gitignore
-babel.config.js
 gulpfile.mjs
-package.json
 package-lock.json
 phpcs.xml.dist
 readme.md
 RELEASE.md
-webpack.config.js
 *.zip

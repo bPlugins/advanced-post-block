@@ -43,6 +43,18 @@ if ( ! function_exists( 'apb_fs' ) ) {
 			// Neither plugin deactivates another: while Pro is active this one stays idle, and the
 			// administrator decides which plugin to keep.
 			$apb_fs->add_filter( 'deactivate_on_activation', '__return_false' );
+
+			// Data cleanup on delete (see includes/Uninstall.php).
+			require_once APB_DIR_PATH . 'includes/Uninstall.php';
+			$apb_fs->add_action( 'after_uninstall', 'apb_uninstall_cleanup' );
+
+			// The SDK's own pricing page is off ('pricing' => false): its links open the plugin's Pricing tab.
+			$apb_fs->add_filter(
+				'pricing_url',
+				static function () {
+					return admin_url( 'edit.php?post_type=apb&page=advanced-post-block#/pricing' );
+				}
+			);
 		}
 
 		return $apb_fs;

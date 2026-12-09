@@ -1,0 +1,6 @@
+# Regression guards: one line per fixed bug, so the fix stays fixed (3D Viewer's source-check pattern).
+#   path | must|never | regex (Python, multiline) | what came back
+# "must": the fix's code has to stay in the file. "never": the bug's code must not return.
+build/block.json | never | "fontFamily"\s*:\s*"Roboto" | the title font defaults to Roboto again, which loads Google Fonts on every page with the block (removed 2026-12-05)
+plugin.php | never | define\(\s*'APB_VERSION'[^;]*\btime\s*\( | APB_VERSION is time() again, so assets reload on every request (guideline 11)
+includes/admin/CPT.php | never | ['"]menu_position['"]\s*=>\s*14\b | the Advanced Posts menu is back at position 14, next to the core menus

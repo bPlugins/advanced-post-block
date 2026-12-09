@@ -74,9 +74,9 @@ class Posts {
 				'posts_per_page'	=> $isPostsPerPageAll ? -1 : (int) $postsPerPage,
 				'orderby'			=> $postsOrderBy,
 				'order'				=> $postsOrder,
-				'tax_query'			=> count( $termsQuery ) > 1 ? $termsQuery : [],
+				'tax_query'			=> count( $termsQuery ) > 1 ? $termsQuery : [], // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- The categories and tags chosen in the block; filtering by them is what the block does.
 				'offset'			=> $isPostsPerPageAll ? 0 : (int) $postsOffset,
-				'post__not_in'		=> array_unique( $post__not_in ),
+				'post__not_in'		=> array_unique( $post__not_in ), // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_post__not_in -- The posts excluded in the block; dropping them after the query would break the page count.
 				'has_password'		=> false,
 				'post_status'		=> 'publish',
 			],
@@ -264,10 +264,10 @@ class Posts {
 	}
 
 	/**
-	 * Generates a skeleton article HTML for loading state.
+	 * Prints a skeleton article for the loading state.
 	 *
 	 * @param string $prefix CSS class prefix.
-	 * @return string Skeleton article HTML.
+	 * @return void
 	 */
 	public static function skeletonArticle( $prefix ) {
 		$articleEl = "<article class='" . $prefix . "Post' aria-hidden='true'>
@@ -293,7 +293,7 @@ class Posts {
 			</div>
 		</article>";
 
-		return wp_kses(
+		echo wp_kses(
 			$articleEl,
 			[
 				'article' => [
@@ -307,10 +307,10 @@ class Posts {
 	}
 
 	/**
-	 * Generates a skeleton accordion item HTML for loading state.
+	 * Prints a skeleton accordion item for the loading state.
 	 *
 	 * @param string $prefix CSS class prefix.
-	 * @return string Skeleton accordion item HTML.
+	 * @return void
 	 */
 	public static function skeletonAccordionItem( $prefix ) {
 		$itemEl = "<div class='" . $prefix . 'AccordionItem ' . $prefix . "Post' aria-hidden='true'>
@@ -324,7 +324,7 @@ class Posts {
 			</div>
 		</div>";
 
-		return wp_kses(
+		echo wp_kses(
 			$itemEl,
 			[
 				'div' => [
@@ -361,11 +361,15 @@ class Posts {
 		$postCount = min( 36, (int) $countQuery->post_count );
 
 		$layout = $attributes['layout'] ?? '';
-		$columns = $attributes['columns'] ?? [
-			'desktop' => 3,
-			'tablet' => 2,
-			'mobile' => 1,
-		];
+		// A block saved with only some of the devices keeps the defaults for the rest.
+		$columns = array_merge(
+			[
+				'desktop' => 3,
+				'tablet' => 2,
+				'mobile' => 1,
+			],
+			is_array( $attributes['columns'] ?? null ) ? $attributes['columns'] : []
+		);
 		$sliderHeight = Functions::cssLength( $attributes['sliderHeight'] ?? '350px', '350px' );
 		$sliderIsPage = $attributes['sliderIsPage'] ?? true;
 		$sliderIsPrevNext = $attributes['sliderIsPrevNext'] ?? true;
@@ -398,8 +402,7 @@ class Posts {
 						<div class='<?php echo esc_attr( $prefix ); ?>Magazine1Posts'>
 							<?php
 							foreach ( range( 1, max( 1, $postCount ) ) as $item ) {
-								// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- self::skeletonArticle is properly escaped
-								echo self::skeletonArticle( $prefix );
+								self::skeletonArticle( $prefix );
 							}
 							?>
 						</div>
@@ -410,8 +413,7 @@ class Posts {
 						<div class='<?php echo esc_attr( $prefix ); ?>Magazine2Posts'>
 							<?php
 							foreach ( range( 1, max( 1, $postCount ) ) as $item ) {
-								// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- self::skeletonArticle is properly escaped
-								echo self::skeletonArticle( $prefix );
+								self::skeletonArticle( $prefix );
 							}
 							?>
 						</div>
@@ -420,14 +422,13 @@ class Posts {
 					case 'slider':
 						?>
 						<style>
-							<?php echo wp_strip_all_tags( $sliderStyles ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- CSS inside <style>: tags stripped, esc_html() would break selectors. ?>
+							<?php echo esc_html( $sliderStyles ); // An id, a class and a length from Functions::cssLength(): nothing esc_html() changes. ?>
 						</style>
 						<div class='<?php echo esc_attr( $prefix ); ?>SliderSkeleton'>
 							<div class='swiper-wrapper'>
 								<?php
 								foreach ( range( 1, 2 ) as $item ) {
-									// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- self::skeletonArticle is properly escaped
-									echo self::skeletonArticle( $prefix );
+									self::skeletonArticle( $prefix );
 								}
 								?>
 							</div>
@@ -446,8 +447,7 @@ class Posts {
 						<div class='<?php echo esc_attr( $prefix ); ?>TickerPosts'>
 							<?php
 							foreach ( range( 1, $tickerVisible ) as $item ) {
-								// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- self::skeletonArticle is properly escaped
-								echo self::skeletonArticle( $prefix );
+								self::skeletonArticle( $prefix );
 							}
 							?>
 						</div>
@@ -472,8 +472,7 @@ class Posts {
 						<div class='<?php echo esc_attr( $prefix ); ?>AccordionPosts theme-<?php echo esc_attr( $accordionTheme ); ?>' style="<?php echo esc_attr( $accordionMaxWidth ? "max-width: $accordionMaxWidth;" : '' ); ?>">
 							<?php
 							foreach ( range( 1, max( 1, $postCount ) ) as $item ) {
-								// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- self::skeletonAccordionItem is properly escaped
-								echo self::skeletonAccordionItem( $prefix );
+								self::skeletonAccordionItem( $prefix );
 							}
 							?>
 						</div>
@@ -484,8 +483,7 @@ class Posts {
 						<div class='<?php echo esc_attr( $gridClass ); ?>'>
 							<?php
 							foreach ( range( 1, max( 1, $postCount ) ) as $item ) {
-								// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- self::skeletonArticle is properly escaped
-								echo self::skeletonArticle( $prefix );
+								self::skeletonArticle( $prefix );
 							}
 							?>
 						</div>
