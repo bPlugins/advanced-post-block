@@ -313,7 +313,7 @@ class QueryTest extends WP_UnitTestCase {
 			],
 			'apb'
 		);
-		$this->assertSame( 3, preg_match_all( '/<article class=["\']apbPost["\']/', $html ) );
+		$this->assertSame( 3, preg_match_all( '/<article\b[^>]*\bclass=["\']apbPost["\']/', $html ) );
 
 		$html = Posts::loadingPlaceholder(
 			[
@@ -322,7 +322,7 @@ class QueryTest extends WP_UnitTestCase {
 			],
 			'apb'
 		);
-		$this->assertSame( 3, preg_match_all( '/<article class=["\']apbPost["\']/', $html ), 'The ticker always shows three' );
+		$this->assertSame( 3, preg_match_all( '/<article\b[^>]*\bclass=["\']apbPost["\']/', $html ), 'The ticker always shows three' );
 	}
 
 	/**

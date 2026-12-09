@@ -209,6 +209,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * **Improvement:** Template Library: A failed template count shows a general message instead of the server's error text.
 * **Improvement:** Admin Dashboard: The getting started guide lists only the layouts this plugin has.
 * **Improvement:** Smaller download: Removed two unused icon files and the English (en_US) language files, which only repeated the plugin's own text, and moved the changelog of 2.4.0 and earlier to `changelog.txt`.
+* **Improvement:** Usage tracking opt-in: Removed the "You are just one step away" notice that stayed on every admin screen until you opted in or skipped. The opt-in screen after activation and the **Opt In** link on the Plugins screen are unchanged.
 * **Improvement:** Readme: Credits Font Awesome Free for the icons it supplies, and jQuery Easy Ticker's file names its license and source.
 
 = 2.6.0 - 2 Dec 2026 =

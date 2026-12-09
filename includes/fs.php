@@ -48,6 +48,22 @@ if ( ! function_exists( 'apb_fs' ) ) {
 			require_once APB_DIR_PATH . 'includes/Uninstall.php';
 			$apb_fs->add_action( 'after_uninstall', 'apb_uninstall_cleanup' );
 
+			// Until the administrator opts in or skips, the SDK prints "You are just one step away -
+			// Complete ... Activation Now" on every admin screen, with no way to dismiss it. The opt-in
+			// screen after activation and the "Opt In" link on the Plugins screen stay; the nag doesn't.
+			$apb_fs->add_filter(
+				'show_admin_notice',
+				static function ( $show, $notice ) {
+					if ( is_array( $notice ) && 'update-nag' === ( $notice['type'] ?? '' ) && empty( $notice['sticky'] ) && empty( $notice['title'] ) ) {
+						return false;
+					}
+
+					return $show;
+				},
+				10,
+				2
+			);
+
 			// The SDK's own pricing page is off ('pricing' => false): its links open the plugin's Pricing tab.
 			$apb_fs->add_filter(
 				'pricing_url',
