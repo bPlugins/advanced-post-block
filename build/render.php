@@ -46,7 +46,7 @@ $attributes['frontendFilter'] = is_array( $apbFilterStyles ) ? array_merge( $apb
 APBPlugin::registerLibraries();
 
 if ( 'ticker' === $layout ) {
-	wp_enqueue_script( 'easyTicker' );
+	wp_enqueue_script( 'apb-easy-ticker' );
 }
 
 if ( 'slider' === $layout || 'newsTicker' === $layout ) {
