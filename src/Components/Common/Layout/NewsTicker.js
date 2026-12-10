@@ -4,22 +4,26 @@ import { __ } from '@wordpress/i18n';
 import SwiperBox, { SwiperSlide } from './SwiperBox';
 import Title from '../Single/Title';
 import { prefix } from '../../../utils/data';
+import { freeNewsTicker } from '../../../utils/configs';
 
+// Theme 1, vertical and sliding; the label, Up/Down, speed and pause on hover come from the block.
 const NewsTicker = ({ posts, attributes, id }) => {
 	const prevRef = useRef(null);
 	const nextRef = useRef(null);
+
+	const { label, direction, speed, pauseOnHover } = freeNewsTicker(attributes.newsTicker);
 
 	const containerClass = `${prefix}NewsTicker theme1 type-vertical`;
 
 	const prevClass = `${prefix}NewsTickerPrev-${id}`;
 	const nextClass = `${prefix}NewsTickerNext-${id}`;
 
-	return <div className={containerClass} id={id} style={{ '--nt-speed': `3000ms`, '--nt-direction': 'up' }}>
+	return <div className={containerClass} id={id} style={{ '--nt-speed': `${speed}ms` }}>
 		<div className='newsTickerLabel'>
-			<span>{__('Trending Now', 'advanced-post-block')}</span>
+			<span>{label}</span>
 		</div>
 
-		<div className={`newsTickerPostsWrapper pause-on-hover`}>
+		<div className={`newsTickerPostsWrapper ${pauseOnHover ? 'pause-on-hover' : ''}`}>
 			<div style={{ position: 'relative', width: '100%' }}>
 				<div style={{ visibility: 'hidden', pointerEvents: 'none', opacity: 0 }} aria-hidden="true">
 					<article className='apbPost'>
@@ -34,9 +38,10 @@ const NewsTicker = ({ posts, attributes, id }) => {
 						slidesPerView: 1,
 						loop: true,
 						autoplay: {
-							delay: 3000,
+							delay: speed,
 							disableOnInteraction: false,
-							pauseOnMouseEnter: true
+							pauseOnMouseEnter: pauseOnHover,
+							reverseDirection: 'down' === direction
 						},
 						effect: 'slide',
 						speed: 400,

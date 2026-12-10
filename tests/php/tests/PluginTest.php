@@ -58,7 +58,7 @@ class PluginTest extends WP_UnitTestCase {
 
 	/**
 	 * The layout libraries are registered under the plugin's own names, also when another plugin
-	 * registered a script named "easyTicker" (the name this plugin used before 2.6.1).
+	 * registered a script named "easyTicker" (the name this plugin used before 2.7.0).
 	 */
 	public function test_libraries_register_beside_another_easy_ticker() {
 		foreach ( [ 'apb-easy-ticker', 'apb-swiper', 'apb-masonry' ] as $handle ) {

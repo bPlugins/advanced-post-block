@@ -89,7 +89,7 @@ const Layout = ({ attributes, setAttributes, device }) => {
 			<Label className='mt20'>
 				{isMagazine1
 					? __('Sidebar List Layout:', 'advanced-post-block')
-					: <>{__('Magazine Grid Layout:', 'advanced-post-block')} <Badge size='regular' /></>
+					: <>{__('Magazine Grid Layout:', 'advanced-post-block')} <Badge size='regular' label={__('NEW', 'advanced-post-block')} /></>
 				}
 				<HelpTooltip text={__('Select a sub-layout for the secondary items.', 'advanced-post-block')} />
 			</Label>

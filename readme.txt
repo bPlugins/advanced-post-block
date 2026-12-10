@@ -5,7 +5,7 @@ Tags: block, post grid, post slider, post filter, post list
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.6.1
+Stable tag: 2.7.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.txt
 
@@ -43,11 +43,13 @@ Each layout has sub-layouts: Default, Title Meta, Left or Right Image, Overlay C
 - **Element Control:** Show, hide, and drag to reorder the image, title, metadata, excerpt, and Read More.
 - **Featured Image:** Image size, fallback image, link, width, height, fit, grayscale, and hover radius.
 - **Title and Excerpt:** Tag, link, word or character limit, typography, colors, and spacing.
-- **Metadata:** Author (with link), date or "time ago", categories, reading time, comments, and view count, with a separator and its own colors.
+- **Metadata:** Author (with link), date or "time ago", categories, tags, reading time, comments, and view count, with a separator and its own colors.
 - **Post Badges:** **Featured** on sticky posts and **New** on recent posts, with your own labels and styles.
 - **Read More:** Label, icon, typography, colors, borders, shadow, and hover animation.
 - **Plugin Colors:** Set eight colors once in the **Advanced Post Block Colors** panel and every block follows them.
 - **Slider Options:** Loop, touch, autoplay, speed, effect, pagination, and arrows.
+- **Ticker Options:** Up or down, slow, medium, or fast, how many posts show at once, and pause on hover.
+- **News Ticker Options:** Your own label, up or down, how long each post stays, and pause on hover.
 - **Container Design:** Backgrounds, borders, shadows, and padding for posts and content.
 - **Shortcode:** Show any saved block with `[apb id="..."]`.
 - **Responsive:** Separate settings for desktop, tablet, and mobile.
@@ -59,10 +61,10 @@ Each layout has sub-layouts: Default, Title Meta, Left or Right Image, Overlay C
 - **Layouts:** **Grid 1** and **Timeline**, plus the **List Left/Right Even-Odd** and **Overlay Content Box** sub-layouts.
 - **Templates:** Pro layouts in the Template Library.
 - **Accordion:** Four more themes, multiple open panels, and more icons and animations.
-- **Ticker and News Ticker:** Direction, speed, interval, height, visible posts, label, theme, and animation.
-- **Query:** Presets (Popular, Random, Related, and more), custom taxonomies, search, more order options, and excluding the current post.
+- **Ticker and News Ticker:** An exact speed, the interval, and a fixed height for the ticker; Theme 2, Horizontal, Marquee, and Typewriter types, and fade animations for the news ticker.
+- **Query:** Presets (Popular, Related, and more), custom taxonomies, search, more order options, and excluding the current post.
 - **Frontend Filter:** Any taxonomy as pills, dropdowns, or checkboxes, search, sort, author, and month filters, a sidebar, and shareable filter URLs.
-- **More:** Infinite scroll, lazy loading, SEO plugin excerpts, custom meta icons and date formats, taxonomy terms in the meta row, ready-made and saved color palettes, more badges, and the `apb_query` filter.
+- **More:** Infinite scroll, lazy loading, SEO plugin excerpts, custom meta icons and date formats, custom taxonomy terms in the meta row, ready-made and saved color palettes, more badges, and the `apb_query` filter.
 
 ### How to Use
 
@@ -166,11 +168,14 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == Changelog ==
 
-= 2.6.1 - 10 Dec 2026 =
+= 2.7.0 - 10 Dec 2026 =
 * **Privacy:** Nothing is loaded from other servers until you allow it. The Template Library connects only after you click **Connect**, Google Fonts are off by default, the dashboard's logo and images are bundled, demos and the tutorial video open in a new tab, and the Pricing and Feature Comparison pages use plan data bundled with the plugin.
 * **Privacy:** Counting post views is now a setting, off on new sites. It sets no cookies and follows the WP Consent API.
 * **Security:** Hardened the view counter, the `[apb]` shortcode, post requests, Template Library favorites and imports, style values, the title tag, image borders and the filter's database query.
 * **Security:** Freemius requests check the server's TLS certificate.
+* **New:** Ticker Options: Choose the direction, a slow, medium, or fast speed, how many posts show at once, and pause on hover.
+* **New:** News Ticker Options: Set your own label, up or down, how long each post stays, and pause on hover.
+* **New:** Meta Data: Show the post's tags in the meta row.
 * **New:** The Frontend Filter can show a category filter and a tag filter together.
 * **Improvement:** Swiper 14.5, react-responsive-masonry 2.9 and jQuery Easy Ticker 3.5 load only on pages that use them, so other pages load about 140 KB less.
 * **Improvement:** Template Library: Pro templates show a blue **Get Access** button.
@@ -179,7 +184,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * **Improvement:** The Advanced Posts menu sits below the core content menus, admin scripts load only where they are needed, and the download is smaller.
 * **Improvement:** Our Plugins: The list and icons are bundled with the plugin, so the page loads nothing from WordPress.org, and the cards open WordPress's own install and Plugins screens. The plugin no longer installs or activates other plugins itself.
 * **Fix:** Slider: The arrows no longer show twice, and posts are no longer cut off.
-* **Fix:** Badge typography is saved, uninstalling keeps the data Pro uses, the loading placeholder no longer causes a PHP warning, and the layout libraries load even when another plugin registers `easyTicker`.
+* **Fix:** Badge typography is saved, uninstalling keeps the data Pro uses (even while Pro is inactive), the loading placeholder no longer causes a PHP warning, and the layout libraries load even when another plugin registers `easyTicker`.
 * **Update:** React Router 7.18.7 and Immer 11.2.14.
 
 = 2.6.0 - 2 Dec 2026 =
@@ -191,7 +196,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * **New:** Pagination: **Limit Number of Pages** caps how many pages visitors can go through.
 * **New:** Category Badge Typography: Give the category badge its own typography. Until you do, it uses the meta typography.
 * **Improvement:** Include Posts and Exclude Posts: Search posts by title or pick them from a list. Chosen posts show their titles, and typing IDs still works.
-* **Improvement:** Exclude Current Post now works in the editor preview too.
+* **Improvement:** Exclude Current Post (Pro) now works in the editor preview too.
 * **Fix:** Clicking a post link in the editor preview a second time no longer crashes the editor.
 
 = 2.5.3 - 17 Nov 2026 =
@@ -229,8 +234,8 @@ The changes in 2.4.0 and earlier are in `changelog.txt`, in the plugin folder.
 
 The JavaScript and CSS in the `build` folder are compiled. Their human-readable source ships with the plugin in the `src` folder, together with `package.json`, `webpack.config.js` and `babel.config.js`, and is also public on GitHub:
 
-* **Plugin:** [github.com/bPlugins/advanced-post-block](https://github.com/bPlugins/advanced-post-block). The `main` branch is the source of the latest release.
-* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [2.3.0](https://github.com/bPlugins/bpl-tools/tree/v2.3.0)
+* **Plugin:** [github.com/bPlugins/advanced-post-block](https://github.com/bPlugins/advanced-post-block). Each release is tagged with its version number, so this version's source is the [2.7.0](https://github.com/bPlugins/advanced-post-block/tree/2.7.0) tag.
+* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [2.3.1](https://github.com/bPlugins/bpl-tools/tree/v2.3.1)
 * **Usage-tracking opt-in (`vendor/freemius`):** the Freemius WordPress SDK 2.13.5, [github.com/Freemius/wordpress-sdk](https://github.com/Freemius/wordpress-sdk)
 
 To build it yourself, with Node.js 18 or later:

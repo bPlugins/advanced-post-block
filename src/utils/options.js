@@ -56,7 +56,7 @@ export const categoriesPosition = [
 	{ label: __('Above Content', 'advanced-post-block'), value: 'aboveContent' }
 ];
 
-// Infinity Scroll and the Load More button are premium-only, so they aren't offered here.
+// Infinite Scroll is a Premium type, so it isn't offered here.
 export const loadMoreTypes = [
 	{ label: __('None', 'advanced-post-block'), value: '' },
 	{ label: __('Pagination', 'advanced-post-block'), value: 'pagination' },
@@ -68,6 +68,17 @@ export const effects = [
 	{ label: __('Slide', 'advanced-post-block'), value: 'slide' },
 	{ label: __('Fade', 'advanced-post-block'), value: 'fade' },
 	{ label: __('Creative', 'advanced-post-block'), value: 'creative' }
+];
+
+export const tickerDirections = [
+	{ label: __('Up', 'advanced-post-block'), value: 'up' },
+	{ label: __('Down', 'advanced-post-block'), value: 'down' }
+];
+
+export const tickerSpeeds = [
+	{ label: __('Slow', 'advanced-post-block'), value: 'slow' },
+	{ label: __('Medium', 'advanced-post-block'), value: 'medium' },
+	{ label: __('Fast', 'advanced-post-block'), value: 'fast' }
 ];
 
 export const postsOrdersBy = [

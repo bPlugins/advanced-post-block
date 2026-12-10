@@ -35,7 +35,7 @@ const MetaData = (props) => {
 
 				<ColorControl label={__('Icon Hover Color:', 'advanced-post-block')} value={iconHoverColor} onChange={val => updateObj('meta', val, 'styles', 'iconHoverColor')} defaultColor='' />
 
-				<ColorControl label={<>{__('Separator Color:', 'advanced-post-block')} <Badge size='regular' /></>} value={separatorColor} onChange={val => updateObj('meta', val, 'styles', 'separatorColor')} defaultColor='' />
+				<ColorControl label={<>{__('Separator Color:', 'advanced-post-block')} <Badge size='regular' label={__('NEW', 'advanced-post-block')} /></>} value={separatorColor} onChange={val => updateObj('meta', val, 'styles', 'separatorColor')} defaultColor='' />
 			</>}
 		</>}</TabPanel>
 
@@ -69,9 +69,9 @@ const CategoriesBadge = ({ attributes, setAttributes, updateObj }) => {
 
 		<ColorsControl className='mt20' label={__('Colors:', 'advanced-post-block')} value={metaColorsOnImage} onChange={val => setAttributes({ metaColorsOnImage: val })} fallbacks={defaultColors.metaOnImage} />
 
-		<BoxControl className='mt20' label={<>{__('Padding:', 'advanced-post-block')} <Badge size='regular' /></>} values={padding} onChange={val => updateObj('categoryOnImage', val, 'styles', 'padding')} />
+		<BoxControl className='mt20' label={<>{__('Padding:', 'advanced-post-block')} <Badge size='regular' label={__('NEW', 'advanced-post-block')} /></>} values={padding} onChange={val => updateObj('categoryOnImage', val, 'styles', 'padding')} />
 
-		<BoxControl className='mt20' label={<>{__('Border Radius:', 'advanced-post-block')} <Badge size='regular' /></>} values={radius} onChange={val => updateObj('categoryOnImage', val, 'styles', 'radius')} />
+		<BoxControl className='mt20' label={<>{__('Border Radius:', 'advanced-post-block')} <Badge size='regular' label={__('NEW', 'advanced-post-block')} /></>} values={radius} onChange={val => updateObj('categoryOnImage', val, 'styles', 'radius')} />
 
 		<BoxControl className='mt20' label={__('Margin', 'advanced-post-block')} values={margin} onChange={val => updateObj('categoryOnImage', val, 'styles', 'margin')} />
 	</PanelBody>

@@ -373,7 +373,8 @@ class Posts {
 		$sliderHeight = Functions::cssLength( $attributes['sliderHeight'] ?? '350px', '350px' );
 		$sliderIsPage = $attributes['sliderIsPage'] ?? true;
 		$sliderIsPrevNext = $attributes['sliderIsPrevNext'] ?? true;
-		$tickerVisible = 3; // The ticker shows three posts at a time.
+		$tickerVisible = min( 12, max( 1, absint( $attributes['tickerVisible'] ?? 3 ) ) ); // The control's range.
+		$newsTicker = is_array( $attributes['newsTicker'] ?? null ) ? $attributes['newsTicker'] : [];
 		$accordion = $attributes['accordion'] ?? [];
 		// The free themes; a Premium theme saved on the block shows Classic.
 		$accordionTheme = in_array( $accordion['theme'] ?? '', [ 'classic', 'card-stack' ], true ) ? $accordion['theme'] : 'classic';
@@ -454,8 +455,8 @@ class Posts {
 						<?php
 						break;
 					case 'newsTicker':
-						$label = __( 'Trending Now', 'advanced-post-block' );
-						$theme = 'theme1';
+						$label = ! empty( $newsTicker['label'] ) && is_string( $newsTicker['label'] ) ? $newsTicker['label'] : __( 'Trending Now', 'advanced-post-block' );
+						$theme = 'theme1'; // Theme 2 is a Premium setting.
 						?>
 						<div class='<?php echo esc_attr( $prefix ); ?>NewsTicker <?php echo esc_attr( $theme ); ?> newsTickerSkeleton'>
 							<div class='newsTickerLabel'>

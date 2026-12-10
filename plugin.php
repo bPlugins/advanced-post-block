@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Advanced Post Block
  * Description: Enhance your WordPress posts with customizable layouts, responsive design, and feature-rich elements.
- * Version: 2.6.1
+ * Version: 2.7.0
  * Author: bPlugins
  * Author URI: https://bplugins.com
  * Plugin URI: https://bplugins.com/products/advanced-post-block/
@@ -39,7 +39,7 @@ if ( function_exists( 'apb_fs' ) || $apb_pro_is_active() ) {
 		}
 	);
 } else {
-	define( 'APB_VERSION', '2.6.1' );
+	define( 'APB_VERSION', '2.7.0' );
 	define( 'APB_DIR_URL', plugin_dir_url( __FILE__ ) );
 	define( 'APB_DIR_PATH', plugin_dir_path( __FILE__ ) );
 	define( 'APB_OPTIONS_KEY', 'apb_options' );

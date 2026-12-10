@@ -35,9 +35,9 @@ const General = ({ attributes, setAttributes, updateObj, device, postTypes, allT
 
 		{isSlider && <SliderOptions {...props} />}
 
-		{isTicker && <TickerOptions />}
+		{isTicker && <TickerOptions {...props} />}
 
-		{isNewsTicker && <NewsTickerOptions />}
+		{isNewsTicker && <NewsTickerOptions {...props} />}
 
 		{isAccordion && <AccordionOptions {...props} />}
 	</>

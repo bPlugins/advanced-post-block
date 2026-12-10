@@ -6,7 +6,7 @@ import { tickerConfig } from '../../../utils/configs';
 import { prefix } from '../../../utils/data';
 
 const Ticker = ({ posts, attributes }) => {
-	const { subLayout, rowGap } = attributes;
+	const { subLayout, rowGap, tickerDirection, tickerSpeed, tickerVisible, tickerIsMousePause } = attributes;
 
 	const tickerRef = useRef(null);
 	const tickerWrapperRef = useRef(null);
@@ -21,7 +21,7 @@ const Ticker = ({ posts, attributes }) => {
 
 			$(cloned).easyTicker(tickerConfig(attributes));
 		}
-	}, [posts, subLayout, rowGap]);
+	}, [posts, subLayout, rowGap, tickerDirection, tickerSpeed, tickerVisible, tickerIsMousePause]);
 
 	return <>
 		<div className={`${prefix}TickerWrapper`} ref={tickerWrapperRef}></div>

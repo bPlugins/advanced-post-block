@@ -1,8 +1,7 @@
-import { __ } from '@wordpress/i18n';
-
 import { isValidCSS } from '../../../../bpl-tools/utils/getCSS';
 
 import { prefix } from '../../utils/data';
+import { freeNewsTicker, freeTicker } from '../../utils/configs';
 
 const SkeletonArticle = () => <article className={`${prefix}Post`}>
 	<span className={`${prefix}LoadingItem ${prefix}Thumb`}></span>
@@ -39,7 +38,9 @@ const SkeletonAccordionItem = () => <div className={`${prefix}AccordionItem ${pr
 </div>
 
 const LoadingSkeleton = ({ attributes }) => {
-	const { layout, columns, isPostsPerPageAll, postsPerPage, sliderHeight, sliderIsPage, sliderIsPrevNext, accordion } = attributes;
+	const { layout, columns, isPostsPerPageAll, postsPerPage, sliderHeight, sliderIsPage, sliderIsPrevNext, accordion, newsTicker } = attributes;
+	const { visible: tickerVisible } = freeTicker(attributes);
+	const { label: newsTickerLabel } = freeNewsTicker(newsTicker);
 	const { theme: savedAccordionTheme = 'classic', maxWidth = { desktop: '' } } = accordion || {};
 	// The free themes; a Premium theme saved on the block shows Classic.
 	const accordionTheme = ['classic', 'card-stack'].includes(savedAccordionTheme) ? savedAccordionTheme : 'classic';
@@ -70,11 +71,11 @@ const LoadingSkeleton = ({ attributes }) => {
 			</div>
 		</> :
 			layout === 'ticker' ?
-				<div className={`${prefix}TickerPosts`}>{renderSkeletons(Math.max(1, 2))}</div> :
+				<div className={`${prefix}TickerPosts`}>{renderSkeletons(tickerVisible)}</div> :
 				layout === 'newsTicker' ?
 					<div className={`${prefix}NewsTicker theme1 newsTickerSkeleton`}>
 						<div className='newsTickerLabel'>
-							<span>{__('Trending Now', 'advanced-post-block')}</span>
+							<span>{newsTickerLabel}</span>
 						</div>
 						<div className='newsTickerPostsWrapper'>
 							<span className={`${prefix}LoadingItem newsTickerSkeletonBar`}></span>

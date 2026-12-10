@@ -1,3 +1,5 @@
+import { __ } from '@wordpress/i18n';
+
 import { prefix } from './data';
 
 export const masonryConfig = (container, attributes) => {
@@ -85,15 +87,43 @@ export const setSliderHeight = (id) => {
 	}));
 }
 
-// The gap between items is CSS (see Style/Layouts/Ticker.js), so the ticker counts it in its height.
-export const tickerConfig = () => {
+/**
+ * The free ticker settings: direction, a speed word, how many posts show and pause on hover. An exact
+ * speed in milliseconds, the interval and a fixed height are Premium settings, so a value the Premium
+ * version saved on the block falls back to the default here.
+ */
+export const freeTicker = (attributes) => {
+	const { tickerDirection, tickerSpeed, tickerVisible, tickerIsMousePause } = attributes;
+
 	return {
-		direction: 'up',
+		direction: ['up', 'down'].includes(tickerDirection) ? tickerDirection : 'up',
+		speed: ['slow', 'medium', 'fast'].includes(tickerSpeed) ? tickerSpeed : 'slow',
+		visible: Math.min(12, Math.max(1, parseInt(tickerVisible, 10) || 3)),
+		mousePause: false !== tickerIsMousePause
+	};
+}
+
+// The gap between items is CSS (see Style/Layouts/Ticker.js), so the ticker counts it in its height.
+export const tickerConfig = (attributes) => {
+	return {
 		easing: 'swing',
-		speed: 'slow',
 		interval: 2000,
 		height: 'auto',
-		visible: 3,
-		mousePause: true
+		...freeTicker(attributes)
 	}
+}
+
+/**
+ * The free news ticker settings: label, speed, Up/Down and pause on hover. Theme 2, the other types and
+ * the fade animations are Premium settings, so the ticker stays Theme 1, vertical, sliding.
+ */
+export const freeNewsTicker = (newsTicker) => {
+	const { label, direction, speed, pauseOnHover } = newsTicker || {};
+
+	return {
+		label: 'string' === typeof label && label ? label : __('Trending Now', 'advanced-post-block'),
+		direction: 'down' === direction ? 'down' : 'up',
+		speed: Math.min(20000, Math.max(500, parseInt(speed, 10) || 3000)),
+		pauseOnHover: false !== pauseOnHover
+	};
 }

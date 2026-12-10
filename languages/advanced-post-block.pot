@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Advanced Post Block 2.6.1\n"
+"Project-Id-Version: Advanced Post Block 2.7.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/advanced-post-block\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-10T04:31:48+00:00\n"
+"POT-Creation-Date: 2026-12-10T09:08:29+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: advanced-post-block\n"
@@ -213,6 +213,10 @@ msgid "Image lazy loading is available in the Premium version."
 msgstr ""
 
 #: build/index.js:1
+msgid "Custom view count icon is available in the Premium version."
+msgstr ""
+
+#: build/index.js:1
 msgid "Meta item gaps and drag-and-drop meta sorting are available in the Premium version."
 msgstr ""
 
@@ -298,11 +302,11 @@ msgid "Taxonomies"
 msgstr ""
 
 #: build/index.js:1
-msgid "Taxonomy Filter"
+msgid "Show Tags"
 msgstr ""
 
 #: build/index.js:1
-msgid "Tags and custom taxonomies with custom icons are available in the Premium version."
+msgid "Custom taxonomies, a custom icon for each, and meta sorting are available in the Premium version."
 msgstr ""
 
 #: build/index.js:1
@@ -350,15 +354,15 @@ msgid "Custom comment icon is available in the Premium version."
 msgstr ""
 
 #: build/index.js:1
+msgid "NEW"
+msgstr ""
+
+#: build/index.js:1
 msgid "View Count"
 msgstr ""
 
 #: build/index.js:1
 msgid "Show View Count"
-msgstr ""
-
-#: build/index.js:1
-msgid "Custom view count icon is available in the Premium version."
 msgstr ""
 
 #: build/index.js:1
@@ -948,7 +952,29 @@ msgid "News Ticker Options"
 msgstr ""
 
 #: build/index.js:1
-msgid "News ticker themes, types, directions, animations and custom configuration are available in the Premium version."
+#: includes/Posts.php:458
+#: build/view.js:1
+msgid "Trending Now"
+msgstr ""
+
+#: build/index.js:1
+msgid "Direction:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Speed (ms):"
+msgstr ""
+
+#: build/index.js:1
+msgid "How long each post stays before the next one comes in."
+msgstr ""
+
+#: build/index.js:1
+msgid "Pause on Hover"
+msgstr ""
+
+#: build/index.js:1
+msgid "Theme 2, Horizontal, Marquee and Typewriter types, and fade animations are available in the Premium version."
 msgstr ""
 
 #: build/index.js:1
@@ -1024,7 +1050,19 @@ msgid "Ticker Options"
 msgstr ""
 
 #: build/index.js:1
-msgid "Ticker speed, direction, and animation style controls are available in the Premium version."
+msgid "Choose the direction for the ticker animation."
+msgstr ""
+
+#: build/index.js:1
+msgid "Speed:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Posts Visible:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Exact speed in milliseconds, the interval between moves, and a fixed height are available in the Premium version."
 msgstr ""
 
 #: build/index.js:1
@@ -1192,7 +1230,7 @@ msgid "Hover"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Active"
 msgstr ""
 
@@ -1355,12 +1393,6 @@ msgid "Filter posts"
 msgstr ""
 
 #: build/index.js:1
-#: includes/Posts.php:457
-#: build/view.js:1
-msgid "Trending Now"
-msgstr ""
-
-#: build/index.js:1
 #: build/view.js:1
 msgid "Previous"
 msgstr ""
@@ -1403,97 +1435,107 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
+msgid "See what Advanced Post Block Pro adds to the free plugin."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "Want the Pro features?"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
 msgid "Failed to save setting."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "When this is on, a font chosen in the Typography settings of an Advanced Post Block loads from Google Fonts, in the editor and on your site. The browser of each visitor then requests the font from Google, which receives their IP address. When it is off, nothing is requested from Google and the chosen font shows only if your theme or the visitor's device has it."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Load Google Fonts"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Google Fonts are ON"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Google Fonts are OFF"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Chosen fonts load from Google"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Nothing is loaded from Google"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Saving…"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Feature Comparison"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Settings"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Welcome"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Demos"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Pricing"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "When this is on, a view is added to a post each time a visitor opens it, once per visitor per day. Blocks can show the count in their meta row. The plugin sets no cookie: a returning visitor is recognised by a one-way hash of their IP address, kept on your server for one day. With a consent tool that supports the WP Consent API, only visitors who allow statistics are counted. When it is off, nothing is counted and existing counts are kept."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Count post views"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "View counting is ON"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "View counting is OFF"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Views of single posts are counted"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Nothing is counted"
 msgstr ""
 
@@ -1509,491 +1551,491 @@ msgid "Copy To Clipboard"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 #: build/template-library.js:1
 msgid "Template Library"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Open the Template Library"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "In the block editor, click the <strong>Template Library</strong> button in the top toolbar (next to the block inserter) to open the templates modal."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Open Editor"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Browse & Filter Templates"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Switch between the <strong>Patterns</strong> and <strong>Favorites</strong> tabs, then narrow the gallery by access (<strong>All</strong>, <strong>Free</strong>, <strong>Pro</strong>), by category (Grid, List, Magazine, Masonry, Overlay), or search templates by name."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Preview & Save Favorites"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Click the <strong>eye</strong> icon on a template to open its live demo in a new tab, or the <strong>heart</strong> icon to save it - favorites stay one click away under the <strong>Favorites</strong> tab."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Import & Customize"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Hit <strong>+ Import</strong> and the template is inserted right into your content as editable blocks - then tweak the query, elements, and styles as usual. Pro templates show <strong>Get Pro</strong>: they are part of the Pro plugin."
+#: build/admin/dashboard.js:2
+msgid "Hit <strong>+ Import</strong> and the template is inserted right into your content as editable blocks - then tweak the query, elements, and styles as usual. Pro templates show <strong>Get Access</strong>: they are part of the Pro plugin."
 msgstr ""
 
 #: build/index.js:1
 #: includes/admin/CPT.php:81
 #: includes/admin/CPT.php:185
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "ShortCode"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Open ShortCode Generator"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Go to <strong>Advanced Posts &rsaquo; ShortCode Generator</strong> in your WordPress admin and click <strong>Add New ShortCode</strong>."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Configure the Block"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "In the block editor, use the sidebar to choose your layout, set the Posts Query filters (post type, categories, tags, order), and adjust Elements and Style settings."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Publish & Copy the Shortcode"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Publish the post. Return to the ShortCode Generator list - the shortcode <code>[apb id=POST_ID]</code> is shown in the list table. Click it to copy to clipboard."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Paste Anywhere"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Paste the copied shortcode (e.g. <code>[apb id=123]</code>) into any post, page, widget area, or block using the <strong>Shortcode</strong> block."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Page Builder"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Create a ShortCode"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Go to <strong>Advanced Posts &rsaquo; ShortCode Generator</strong>, click <strong>Add New ShortCode</strong>, configure your layout and query, then publish. Note the shortcode from the list table."
 msgstr ""
 
 #: build/index.js:1
 #: includes/admin/CPT.php:82
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "ShortCode Generator"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Add a Shortcode Widget"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Add the Page Builder <strong>Shortcode</strong> widget to your page and insert to the page."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Enter & Preview"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Type <code>[apb id=YOUR_ID]</code> into the widget's Shortcode field (replace <em>YOUR_ID</em> with your actual post ID) and click <strong>Preview</strong> to see the posts rendered live."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Showcase Posts with Grid, List, Card Layouts and Filters"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Advanced Post Block is a powerful and flexible block plugin that allows you to display posts, display blog posts, and embed custom posts in a fully customizable and responsive layout."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "View More Changelogs"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "See All Demos"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Grid"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Retro Print Teal"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Strata Daily"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Willow Journal"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Sable Folio"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Solstice Review"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Slate Ledger"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Lumen Review"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Vellum Folio"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Meridian Ledger"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Meridian Journal Gallery"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Slate Stand Gallery"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Slate Edition"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Meridian Edition"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Vellum Ledger"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Obsidian Review"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Obsidian Journal"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Obsidian Press"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Meridian Daily"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Aurora Daily"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Vista Daily"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Compact Cyber Neon"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Compact Neo Brutal"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Compact Elite Clean"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Minimal Cyber Neon"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Minimal Neo Brutal"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Minimal Elite Clean"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Grid 1"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Basalt Press"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Lumen Folio"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Masonry"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Vista Dispatch"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Default"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Title Meta"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Start Now"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Slider"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Magazine 1"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Mica Gazette"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Quartz Stand"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Ticker"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Side Image"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Overlay"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Post Section"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Post Section (Design 1)"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Post Section (Design 2)"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Post Section (Design 3)"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Post Section (Design 4)"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Post Section (Design 5)"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "News Ticker"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Accordion"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Magazine 2"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "All Posts"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Layouts"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Buy Now ➜"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "All shortcode posts (apb post type)"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Post view tracking data"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Advanced Post Block Colors: the color palette"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Plugin settings and Template Library favorites"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Add the APB Block"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Open the block editor on any post or page. Click the <strong>+</strong> icon in the top-left corner or type <strong>/Advanced Posts</strong> to find and insert the Advanced Posts block."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Choose a Layout"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Select the layout from - <strong>Grid</strong>, <strong>Masonry</strong>, <strong>Slider</strong>, <strong>Ticker</strong>, <strong>News Ticker</strong>, <strong>Accordion</strong>, <strong>Magazine 1</strong>, or <strong>Magazine 2</strong>. Switching layouts is non-destructive; your query settings are preserved."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Configure the Posts Query"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "In the <strong>Posts Query</strong> panel, filter by categories, tags, or authors, skip posts with <strong>Post Offset</strong>, target exact posts with <strong>Include/Exclude Posts</strong>, and control the number and order of posts. Then pick a <strong>Load More / Pagination</strong> type to split long lists across pages."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Style Elements & Publish"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Use the <strong>Elements</strong> tab to toggle and reorder post content (image, title, meta, excerpt, read more), then the <strong>Style</strong> tab to set colors, typography, borders, and hover effects. Publish when ready."
 msgstr ""
 
@@ -2008,7 +2050,7 @@ msgstr ""
 
 #: build/index.js:1
 #: includes/Filter.php:82
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 #: build/template-library.js:1
 #: build/view.js:1
 msgid "All"
@@ -2084,6 +2126,14 @@ msgid "%d year ago"
 msgid_plural "%d years ago"
 msgstr[0] ""
 msgstr[1] ""
+
+#: build/index.js:1
+msgid "Contain"
+msgstr ""
+
+#: build/index.js:1
+msgid "Justify"
+msgstr ""
 
 #: build/index.js:1
 msgid "Start"
@@ -2230,6 +2280,26 @@ msgid "Creative"
 msgstr ""
 
 #: build/index.js:1
+msgid "Up"
+msgstr ""
+
+#: build/index.js:1
+msgid "Down"
+msgstr ""
+
+#: build/index.js:1
+msgid "Slow"
+msgstr ""
+
+#: build/index.js:1
+msgid "Medium"
+msgstr ""
+
+#: build/index.js:1
+msgid "Fast"
+msgstr ""
+
+#: build/index.js:1
 msgid "Last Modified"
 msgstr ""
 
@@ -2250,14 +2320,6 @@ msgid "Cover"
 msgstr ""
 
 #: build/index.js:1
-msgid "Contain"
-msgstr ""
-
-#: build/index.js:1
-msgid "Justify"
-msgstr ""
-
-#: build/index.js:1
 msgid "Arrow Up Right From Square"
 msgstr ""
 
@@ -2267,7 +2329,7 @@ msgstr ""
 
 #. 1: Number of demos, 2: Demo category name.
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 #, js-format
 msgid "<strong>%1$d</strong> demo in %2$s"
 msgid_plural "<strong>%1$d</strong> demos in %2$s"
@@ -2276,7 +2338,7 @@ msgstr[1] ""
 
 #. %d: Number of demos. <search /> is replaced with the search term.
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 #, js-format
 msgid "<strong>%d</strong> demo matching \"<search />\""
 msgid_plural "<strong>%d</strong> demos matching \"<search />\""
@@ -2285,7 +2347,7 @@ msgstr[1] ""
 
 #. %d: Number of demos.
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 #, js-format
 msgid "<strong>%d</strong> demo"
 msgid_plural "<strong>%d</strong> demos"
@@ -2293,50 +2355,50 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Live Demos"
 msgstr ""
 
 #. %s: Plugin name.
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 #, js-format
 msgid "See the %s in action"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Browse ready-made demos - click any card to open the live demo in a new tab."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Search demos…"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Clear search"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "No demos found"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Try a different search or category."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Open demo"
 msgstr ""
 
 #. 1: Number of demos, 2: Demo category name. <search /> is replaced with the search term.
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 #, js-format
 msgid "<strong>%1$d</strong> demo in %2$s matching \"<search />\""
 msgid_plural "<strong>%1$d</strong> demos in %2$s matching \"<search />\""
@@ -2344,18 +2406,18 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Get Pro now →"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "See exactly what unlocks when you upgrade."
+#: build/admin/dashboard.js:2
+msgid "See what Pro adds to the free plugin."
 msgstr ""
 
 #. %d: Number of Pro-only features.
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 #, js-format
 msgid "<strong>%d</strong> feature is exclusive to Pro."
 msgid_plural "<strong>%d</strong> features are exclusive to Pro."
@@ -2364,256 +2426,251 @@ msgstr[1] ""
 
 #. %d: Annual savings percentage.
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 #, js-format
 msgid "Save %d%%"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Free forever — all the essentials to get started."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Everything in Free, plus advanced features and priority support."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "forever"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "You Already Have It"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Get Pro →"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Feature breakdown"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Filter features…"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Clear filter"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Feature"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 #: build/template-library.js:1
 msgid "Free"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 #: build/template-library.js:1
 msgid "Pro"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "No features match your search."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Pro only"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Included"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Not included"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Monthly"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "/mo · billed monthly"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Yearly"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "/yr · billed yearly"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Lifetime"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "one-time"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Compare"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Free vs Pro at a glance"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Ready to unlock everything?"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Upgrade to Pro and get every feature, future updates, and priority support — backed by a 14 days money-back guarantee."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Plugin from bPlugins"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Toggle navigation"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Our Plugins"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Upgrade Pro"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Lottie Player lets you embed any type of LottieFiles animations into WordPress Gutenberg blocks. Enhances your website with dynamic motion graphics."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "bBlocks enhances the Gutenberg editor with over 60 custom blocks for layout, content, and design, turning it into a powerful WordPress page builder."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "WooCommerce 3D product viewer and 3D model viewer with free AR. Rotate, zoom, place in room. GLB, glTF, OBJ, STL. Block, Elementor, shortcode."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Responsive HTML5 video player for WordPress. Embed MP4, WebM, OGG, YouTube & Vimeo with shortcodes or blocks – customizable, fast, SEO-friendly."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Embed PDF files in WordPress with a responsive PDF viewer, flipbook, shortcode and Gutenberg block, plus print, download and view analytics."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Advanced Post Block lets you add dynamic post grids, lists, sliders, and tickers. Filter content by category, tag, author, or custom post type."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Maximize your WordPress site's potential with our versatile HTML5 Audio Player plugin. Seamlessly play .mp3, .wav, .ogg, and more audio files."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Advance Custom HTML lets you write and display HTML, CSS, PHP, and other code snippets on WordPress with live preview and syntax highlighting."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Embed PDF, Word, Excel & PowerPoint in WordPress. PDF viewer, 3D flipbook and document library with Gutenberg block & Elementor widget."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Create responsive image and content carousels in Gutenberg. Captions, autoplay, effects, navigation – build elegant sliders with no code."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Responsive sliders from images, posts, WooCommerce, videos, feeds or blocks — 50+ templates and AI styling. Block editor & shortcode."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Made by bPlugins"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Discover more plugins from our team"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Hand-crafted WordPress plugins built with the same care and quality. Each one opens on WordPress's own install screen."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Search plugins…"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Sort by"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Popular"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Top Rated"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "A–Z"
 msgstr ""
 
 #. %d: Number of plugins. <search /> is replaced with the search term.
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 #, js-format
 msgid "<strong>%d</strong> plugin matching \"<search />\""
 msgid_plural "<strong>%d</strong> plugins matching \"<search />\""
@@ -2622,7 +2679,7 @@ msgstr[1] ""
 
 #. %d: Number of plugins.
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 #, js-format
 msgid "<strong>%d</strong> plugin"
 msgid_plural "<strong>%d</strong> plugins"
@@ -2630,162 +2687,162 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "No plugins match"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Try a different keyword."
 msgstr ""
 
 #. %s: Plugin rating, e.g. 4.5.
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 #, js-format
 msgid "%s out of 5"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Activate in Plugins"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "View & Install"
 msgstr ""
 
 #. %s: Number of active installations, e.g. 20k.
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 #, js-format
 msgid "%s+ active installs"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Pick the plan that fits your project"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Same powerful features on every plan — just choose how many sites you need. Upgrade or downgrade any time."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Same on every plan"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Everything you get, on every license"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Every feature is available on every license tier. The only difference is how many sites you can activate the plugin on."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "14 days money back"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Risk-free purchase"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Lifetime updates"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Plugins updates"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "On every plan"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Priority support"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Get help when you need it"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Secure checkout"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Powered by Freemius"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Can I upgrade my plan later?"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Yes - you can upgrade any time from your account. We prorate the difference automatically."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Will I receive updates if I purchase a lifetime license?"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Yes, a lifetime license holds lifetime updates and never expires, ensuring you always have access to the latest features and bug fixes without recurring fees."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "What happens after my license expires?"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "The plugin keeps working forever. You only lose access to premium features, updates and premium support unless you renew."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Do you offer refunds?"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Absolutely. Every plan is backed by a 14 days no-questions-asked money-back guarantee."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Unlimited Sites"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Single Site"
 msgstr ""
 
 #. %d: Number of sites.
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 #, js-format
 msgid "%d Site"
 msgid_plural "%d Sites"
@@ -2793,378 +2850,378 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "For agencies & enterprise"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "For solo creators"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "For freelancers"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Most Popular"
 msgstr ""
 
 #. %s: Price per site.
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 #, js-format
 msgid "≈ $%s per site"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Use on every site you build."
 msgstr ""
 
 #. %s: Monthly equivalent price.
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 #, js-format
 msgid "Billed yearly · $%s/mo"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "One-time payment, pay once forever."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Billed monthly, cancel anytime."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "No plans available right now."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Frequently asked questions"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "/mo"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "/yr"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Danger Zone"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Delete plugin data on uninstall"
 msgstr ""
 
 #. %s: Plugin name.
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 #, js-format
 msgid "When enabled, every piece of %s data is wiped from your database the moment the plugin is uninstalled."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "What will be permanently deleted:"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "This action cannot be undone. Deactivating the plugin alone is non-destructive — your data is only deleted when you also click \"Delete\" on the plugins screen."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Toggle data deletion on uninstall"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Deletion is ON"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Deletion is OFF"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Data will be removed on uninstall"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Data will be preserved on uninstall"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Dismiss"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Enable data deletion on uninstall?"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 #: build/template-library.js:1
 msgid "Close"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Switching this on means that the next time this plugin is uninstalled, all data, configurations, and settings will be permanently removed from your database."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "There is no recovery once data is deleted. Make sure you have a recent backup."
 msgstr ""
 
 #. Keep <code>DELETE</code> untranslated, the user has to type that exact word.
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Type <code>DELETE</code> to confirm"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Cancel"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Enable deletion"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "All plugin posts and custom post types"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Plugin settings and options"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Layout configuration and meta data"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Taxonomy terms and associations"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "All tracking and analytics data"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Manage plugin preferences"
 msgstr ""
 
 #. %s: Plugin name.
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 #, js-format
 msgid "Control how %s behaves on your site. Destructive options live in their own clearly-marked zone."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Data deletion is enabled"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Your data is protected"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "All plugin data will be permanently removed if the plugin is uninstalled."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Even if you deactivate or uninstall the plugin, your settings and data stay intact."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Release Notes(Changelog)..."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Watch Tutorial"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Getting Started"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Pick how you'd like to start with the plugin - the steps below adapt to your workflow."
 msgstr ""
 
 #. %s: Getting started tab label.
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 #, js-format
 msgid "Read the %s Documentation"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Read the Full Documentation"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Browse guides, settings reference, and examples for every feature."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Read Documentation →"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Watch Tutorial (opens in a new tab)"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Need any Assistance?"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Our Expert Support Team is always ready to help you out promptly."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Contact Support"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Join Our Community"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Get tutorials, plugin updates, feature announcements, and support from other WordPress users."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Join Now →"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Request a Feature"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Have an idea that would make this plugin even better? Let us know, we love hearing from you."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Submit Request →"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Loving This Plugin? ⭐"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "We're a small team pouring our heart into this plugin, your honest review keeps us going and helps others discover it. It only takes 30 seconds."
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Leave a Review"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Read Documentation"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "View Demos"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Plugin active"
 msgstr ""
 
 #. %s: Plugin name.
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 #, js-format
 msgid "Welcome to %s"
 msgstr ""
 
 #. %s: Current user's first name.
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 #, js-format
 msgid "Hi <strong>%s</strong>,"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Watch the quick start video (opens in a new tab)"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Watch quick start · 2 min"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Free Plan"
 msgstr ""
 
 #: build/index.js:1
-#: build/admin/dashboard.js:1
+#: build/admin/dashboard.js:2
 msgid "Upgrade to Pro"
 msgstr ""
 
@@ -3870,10 +3927,6 @@ msgid "Copy the shortcode and use it anywhere."
 msgstr ""
 
 #: build/index.js:1
-msgid "Get Pro"
-msgstr ""
-
-#: build/index.js:1
 #: build/template-library.js:1
 msgid "Plugin name and version"
 msgstr ""
@@ -4325,7 +4378,7 @@ msgstr ""
 msgid "Post views are not counted. Existing counts are kept."
 msgstr ""
 
-#: includes/Posts.php:393
+#: includes/Posts.php:394
 msgid "Loading posts…"
 msgstr ""
 
