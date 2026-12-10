@@ -181,7 +181,7 @@ export const welcomeInfo = (adminUrl) => ({
 			version: '2.6.1 - 10 Dec 2026',
 			type: 'security',
 			list: [
-				'<strong>Privacy:</strong> Nothing is loaded from other servers until you allow it. The Template Library connects only after you click <strong>Connect</strong>, Google Fonts are off by default, the dashboard\'s logo and images are bundled, and demos and the tutorial video open in a new tab.',
+				'<strong>Privacy:</strong> Nothing is loaded from other servers until you allow it. The Template Library connects only after you click <strong>Connect</strong>, Google Fonts are off by default, the dashboard\'s logo and images are bundled, demos and the tutorial video open in a new tab, and the Pricing and Feature Comparison pages use plan data bundled with the plugin.',
 				'<strong>Privacy:</strong> Counting post views is now a setting, off on new sites. It sets no cookies and follows the WP Consent API.',
 				'<strong>Security:</strong> Hardened the view counter, the <code>[apb]</code> shortcode, post requests, Template Library favorites and imports, style values, the title tag, image borders and the filter\'s database query.',
 				'<strong>Security:</strong> Freemius requests check the server\'s TLS certificate.',
@@ -191,6 +191,7 @@ export const welcomeInfo = (adminUrl) => ({
 				'<strong>Improvement:</strong> Pro features (ready-made palettes, the license screen, Pro ads and Pro block settings) are no longer part of the free plugin, and the Black Friday notice is removed.',
 				'<strong>Improvement:</strong> Usage tracking uses the Freemius SDK 2.13.5. The opt-in screen shows only right after activation, without a notice on every admin screen.',
 				'<strong>Improvement:</strong> The Advanced Posts menu sits below the core content menus, admin scripts load only where they are needed, and the download is smaller.',
+				'<strong>Improvement:</strong> Our Plugins: The cards open WordPress\'s own install and Plugins screens. The plugin no longer installs or activates other plugins itself.',
 				'<strong>Fix:</strong> Slider: The arrows no longer show twice, and posts are no longer cut off.',
 				'<strong>Fix:</strong> Badge typography is saved, uninstalling keeps the data Pro uses, the loading placeholder no longer causes a PHP warning, and the layout libraries load even when another plugin registers <code>easyTicker</code>.',
 				'<strong>Update:</strong> React Router 7.18.7 and Immer 11.2.14.'
@@ -689,3 +690,86 @@ export const settingsInfo = {
 		__('Plugin settings and Template Library favorites', 'advanced-post-block')
 	]
 }
+
+/**
+ * Advanced Post Block's plans, prices and features for the Pricing and Feature Comparison pages.
+ * Bundled with the plugin (copied from bPlugins' product data for product 14262 on 10 Dec 2026), so those
+ * pages request nothing from another server. Update it here when the plans or prices change; the checkout
+ * always shows the current price.
+ */
+export const productInfo = {
+	id: 14262,
+	plans: [
+		{
+			id: 23855,
+			name: 'free',
+			title: 'Free',
+			description: null,
+			features: [
+				{ title: 'Grid, Masonry, Slider, Ticker, News Ticker layouts' },
+				{ title: 'Accordion with Classic & Card Stack themes' },
+				{ title: 'Magazine 1 & Magazine 2 hero layouts' },
+				{ title: 'Overlay & Left/Right Image sub-layouts' },
+				{ title: 'Template Library with one-click import' },
+				{ title: 'Show posts, pages & custom post types' },
+				{ title: 'Filter posts by category, tag & author' },
+				{ title: 'Post Offset, Include/Exclude & sticky' },
+				{ title: 'Pagination, Prev/Next & Load More button' },
+				{ title: 'Drag & drop title, meta, excerpt order' },
+				{ title: 'Image size, fallback, fitting & grayscale' },
+				{ title: 'Author link, time ago, reading time & views' },
+				{ title: 'Title limits & category badge styling' },
+				{ title: 'Typography, colors, borders & shortcodes' },
+				{ title: 'Responsive columns for every device' },
+				{ title: 'Shortcode support for any page builder' }
+			]
+		},
+		{
+			id: 23856,
+			name: 'pro',
+			title: 'Pro',
+			description: null,
+			pricing: [
+				{ licenses: 1, monthly: 4.99, annual: 47.88, lifetime: 149.99 },
+				{ licenses: 3, monthly: 8.99, annual: 83.88, lifetime: 259.99 },
+				{ licenses: 5, monthly: 12.99, annual: 119.88, lifetime: 359.99 },
+				{ licenses: null, monthly: 33.99, annual: 323.88, lifetime: 979.99 }
+			],
+			features: [
+				{ title: 'Grid, Masonry, Slider, Ticker, News Ticker layouts' },
+				{ title: 'Accordion with Classic & Card Stack themes' },
+				{ title: 'Magazine 1 & Magazine 2 hero layouts' },
+				{ title: 'Grid 1 and Timeline premium layouts' },
+				{ title: 'Four extra accordion themes & animations' },
+				{ title: 'Full Ticker & News Ticker option panels' },
+				{ title: 'Overlay & Left/Right Image sub-layouts' },
+				{ title: 'Even-Odd & Overlay Content Box sub-layouts' },
+				{ title: 'Template Library with one-click import' },
+				{ title: 'Full Pro catalog in the Template Library' },
+				{ title: 'Show posts, pages & custom post types' },
+				{ title: 'Query Presets: Popular, Random, Sticky, Related' },
+				{ title: 'Filter posts by category, tag & author' },
+				{ title: 'Custom taxonomy & search query filters' },
+				{ title: 'Post Offset, Include/Exclude & sticky' },
+				{ title: 'Exclude the current post from any query' },
+				{ title: 'Pagination, Prev/Next & Load More button' },
+				{ title: 'Infinite Scroll with offset & spinner' },
+				{ title: 'Drag & drop title, meta, excerpt order' },
+				{ title: 'Image size, fallback, fitting & grayscale' },
+				{ title: 'Lazy loading & Scale Up hover animation' },
+				{ title: 'Author link, time ago, reading time & views' },
+				{ title: 'Title limits & category badge styling' },
+				{ title: 'Title/excerpt ellipsis & SEO excerpts' },
+				{ title: 'Typography, colors, borders & shortcodes' },
+				{ title: 'Meta gap, sorting, icons & date formats' },
+				{ title: 'Reading time seconds & taxonomy terms' },
+				{ title: 'Category badge Top Left & Right positions' },
+				{ title: '14 Read More icons with pulse animation' },
+				{ title: 'Full Ticker & News Ticker option panels' },
+				{ title: 'Responsive columns for every device' },
+				{ title: 'Shortcode support for any page builder' },
+				{ title: 'The apb_query filter for developers' }
+			]
+		}
+	]
+};

@@ -20,9 +20,8 @@ const CPT = 'apb';
 const PREFIX = 'APB outside requests';
 
 // Dashboard screens that load data from a server as soon as they open. The key is the end of the URL.
+// Pricing and Feature Comparison are not here: their plan data is bundled (productInfo in data.js).
 const SCREEN_HOSTS = {
-	'#/pricing': ['api.bplugins.com'],
-	'#/feature-comparison': ['api.bplugins.com'],
 	'#/our-plugins': ['api.wordpress.org', 'ps.w.org']
 };
 
