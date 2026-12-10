@@ -177,7 +177,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * **Improvement:** Pro features (ready-made palettes, the license screen, Pro ads and Pro block settings) are no longer part of the free plugin, and the Black Friday notice is removed.
 * **Improvement:** Usage tracking uses the Freemius SDK 2.13.5. The opt-in screen shows only right after activation, without a notice on every admin screen.
 * **Improvement:** The Advanced Posts menu sits below the core content menus, admin scripts load only where they are needed, and the download is smaller.
-* **Improvement:** Our Plugins: The cards open WordPress's own install and Plugins screens. The plugin no longer installs or activates other plugins itself.
+* **Improvement:** Our Plugins: The list and icons are bundled with the plugin, so the page loads nothing from WordPress.org, and the cards open WordPress's own install and Plugins screens. The plugin no longer installs or activates other plugins itself.
 * **Fix:** Slider: The arrows no longer show twice, and posts are no longer cut off.
 * **Fix:** Badge typography is saved, uninstalling keeps the data Pro uses, the loading placeholder no longer causes a PHP warning, and the layout libraries load even when another plugin registers `easyTicker`.
 * **Update:** React Router 7.18.7 and Immer 11.2.14.
@@ -230,7 +230,7 @@ The changes in 2.4.0 and earlier are in `changelog.txt`, in the plugin folder.
 The JavaScript and CSS in the `build` folder are compiled. Their human-readable source ships with the plugin in the `src` folder, together with `package.json`, `webpack.config.js` and `babel.config.js`, and is also public on GitHub:
 
 * **Plugin:** [github.com/bPlugins/advanced-post-block](https://github.com/bPlugins/advanced-post-block). The `main` branch is the source of the latest release.
-* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [2.2.0](https://github.com/bPlugins/bpl-tools/tree/v2.2.0)
+* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [2.3.0](https://github.com/bPlugins/bpl-tools/tree/v2.3.0)
 * **Usage-tracking opt-in (`vendor/freemius`):** the Freemius WordPress SDK 2.13.5, [github.com/Freemius/wordpress-sdk](https://github.com/Freemius/wordpress-sdk)
 
 To build it yourself, with Node.js 18 or later:
@@ -296,14 +296,6 @@ The plugin's dashboard links to a tutorial video on YouTube. Nothing is embedded
 * **Terms of service:** https://www.youtube.com/t/terms
 * **Privacy policy:** https://policies.google.com/privacy
 
-= Our Plugins page: WordPress.org Plugin Directory (api.wordpress.org and ps.w.org) =
-The **Our Plugins** page of the plugin's dashboard lists the other bPlugins plugins with their icons, version, rating and download count, loaded from the public WordPress.org Plugin Directory API. Its buttons open WordPress's own plugin install screen or your Plugins screen; the plugin itself installs and activates nothing.
-
-* **When:** Only when an administrator opens the Our Plugins page. No other screen, and nothing on your site's front end, makes this request.
-* **Data sent:** A search for the plugins by the author "bplugins" (`api.wordpress.org/plugins/info/1.2/?action=query_plugins`), with no cookies. The administrator's browser makes the request and then loads the plugin icons from ps.w.org, so WordPress.org receives their IP address, browser details, and your site's address as the origin of the request. Nothing else about your site or its users is sent.
-* **Terms of service:** https://wordpress.org/about/domains/
-* **Privacy policy:** https://wordpress.org/about/privacy/
-
 == Third-Party Libraries ==
 
 This plugin bundles the following third-party JavaScript/PHP libraries.
@@ -355,4 +347,4 @@ These are compiled into the JavaScript in `build/`. Their readable source is in 
 * Source / GitHub: https://github.com/bPlugins/bpl-tools
 * License: GPL-2.0-or-later – https://www.gnu.org/licenses/gpl-2.0.html
 * Purpose: Shared utility library providing admin dashboard components and common Gutenberg editor controls.
-* External Services: Its dashboard pages link to the Freemius checkout, the demo site and YouTube, which open only when you click them, and the Our Plugins page lists bPlugins' plugins from the WordPress.org plugin directory. The linked services are described under External services above.
+* External Services: Its dashboard pages link to the Freemius checkout, the demo site and YouTube, which open only when you click them. The Our Plugins page uses a list of bPlugins' plugins bundled with the plugin. The linked services are described under External services above.
