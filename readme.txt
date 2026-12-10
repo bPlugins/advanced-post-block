@@ -227,12 +227,12 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * **New:** Image Grayscale: Apply a grayscale filter to the feature image, on normal state and on hover.
 
 = Older versions =
-The changes in 2.4.0 and earlier are in `changelog.txt`, in the plugin folder.
+The changes in 2.4.0 and earlier are in [changelog.txt](https://github.com/bPlugins/advanced-post-block/blob/main/changelog.txt) on GitHub.
 
 
 == Source Code ==
 
-The JavaScript and CSS in the `build` folder are compiled. Their human-readable source is in the `src` folder. The complete source, with the build tools (`package.json`, `webpack.config.js` and `babel.config.js`), is public on GitHub:
+The JavaScript and CSS in the `build` folder are compiled. Their human-readable source (the `src` folder) and the build tools (`package.json`, `webpack.config.js` and `babel.config.js`) are public on GitHub:
 
 * **Plugin source code:** [https://github.com/bPlugins/advanced-post-block](https://github.com/bPlugins/advanced-post-block)
 * **Source of each release:** every release from 2.7.0 on has a [tag](https://github.com/bPlugins/advanced-post-block/tags) named after its version number. The tag that matches the Stable tag above holds the exact source of this version.

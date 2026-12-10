@@ -13,8 +13,8 @@
 # Run from `development` with a clean tree.
 set -euo pipefail
 
-SHIP=(build includes languages public src vendor changelog.txt index.php plugin.php readme.txt)   # keep in sync with package.json "zip"
-SOURCE=(babel.config.js package.json webpack.config.js)   # build tools: on testing and in the release tag (public source), never in the zip
+SHIP=(build includes languages public vendor index.php plugin.php readme.txt)   # keep in sync with package.json "zip"
+SOURCE=(src babel.config.js package.json webpack.config.js changelog.txt)   # source, build tools, old changelog: on testing and in the release tag (public), never in the zip
 SRC_BRANCH=development
 TEST_BRANCH=testing
 MAIN_BRANCH=main
