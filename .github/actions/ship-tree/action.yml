@@ -2,8 +2,8 @@ name: Reduce to the shipping tree
 description: >
   Turns a source checkout (development, a feature branch, a pull request) into what the zip ships:
   only the top-level entries package.json "zip" lists, plus the CI files (.github, tests,
-  phpcs.xml.dist) the checks need. On the `testing` branch, which already holds only that, it
-  changes nothing.
+  phpcs.xml.dist) the checks need. On the `testing` branch it only takes away the build tools
+  (package.json, webpack.config.js, babel.config.js), which ride along there as public source.
 
 inputs:
   slug:

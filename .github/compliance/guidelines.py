@@ -31,7 +31,7 @@ code       PHP the review team rejects: eval/exec, sessions, ini_set, HEREDOC, w
 package    The zip holds no dev files, no copy of a library WordPress ships (jQuery, React, Lodash...),
            no non-GPL library (GSAP, Highcharts, Fancybox 4/5, Font Awesome Pro) or SweetAlert2 that
            phones home, every block.json uses apiVersion 3 and an own namespace, uninstall.php checks
-           WP_UNINSTALL_PLUGIN; free builds ship the source and build files of build/ (guideline 4).
+           WP_UNINSTALL_PLUGIN; free builds ship the source of build/ or link its public repo (guideline 4).
            Every file the PHP loads by a literal path, and every file a block.json names, ships.
 i18n       Every translation call in src/ and in the built bundles uses the plugin's text domain as a
            literal; the .pot holds every string the code has, and the .po/.json files hold no string

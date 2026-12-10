@@ -232,15 +232,16 @@ The changes in 2.4.0 and earlier are in `changelog.txt`, in the plugin folder.
 
 == Source Code ==
 
-The JavaScript and CSS in the `build` folder are compiled. Their human-readable source ships with the plugin in the `src` folder, together with `package.json`, `webpack.config.js` and `babel.config.js`, and is also public on GitHub:
+The JavaScript and CSS in the `build` folder are compiled. Their human-readable source is in the `src` folder. The complete source, with the build tools (`package.json`, `webpack.config.js` and `babel.config.js`), is public on GitHub:
 
-* **Plugin:** [github.com/bPlugins/advanced-post-block](https://github.com/bPlugins/advanced-post-block). Releases from 2.7.0 on are [tagged](https://github.com/bPlugins/advanced-post-block/tags) with their version number, so this version's source is the tag that matches the Stable tag above.
+* **Plugin source code:** [https://github.com/bPlugins/advanced-post-block](https://github.com/bPlugins/advanced-post-block)
+* **Source of each release:** every release from 2.7.0 on has a [tag](https://github.com/bPlugins/advanced-post-block/tags) named after its version number. The tag that matches the Stable tag above holds the exact source of this version.
 * **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [2.3.1](https://github.com/bPlugins/bpl-tools/tree/v2.3.1)
 * **Usage-tracking opt-in (`vendor/freemius`):** the Freemius WordPress SDK 2.13.5, [github.com/Freemius/wordpress-sdk](https://github.com/Freemius/wordpress-sdk)
 
 To build it yourself, with Node.js 18 or later:
 
-1. Put the `advanced-post-block` and `bpl-tools` folders side by side in the same parent folder.
+1. Download or clone both repositories above, at the tag of this version for the plugin and the named version for `bpl-tools`, and put the `advanced-post-block` and `bpl-tools` folders side by side in the same parent folder.
 2. In `bpl-tools`, run `npm install --legacy-peer-deps`.
 3. In `advanced-post-block`, run `npm install`, then `npm run build`.
 4. The compiled files are written to `build`.
