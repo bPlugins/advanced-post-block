@@ -191,7 +191,7 @@ export const welcomeInfo = (adminUrl) => ({
 				'<strong>Improvement:</strong> Pro features (ready-made palettes, the license screen, Pro ads and Pro block settings) are no longer part of the free plugin, and the Black Friday notice is removed.',
 				'<strong>Improvement:</strong> Usage tracking uses the Freemius SDK 2.13.5. The opt-in screen shows only right after activation, without a notice on every admin screen.',
 				'<strong>Improvement:</strong> The Advanced Posts menu sits below the core content menus, admin scripts load only where they are needed, and the download is smaller.',
-				'<strong>Improvement:</strong> Our Plugins: The cards open WordPress\'s own install and Plugins screens. The plugin no longer installs or activates other plugins itself.',
+				'<strong>Improvement:</strong> Our Plugins: The list and icons are bundled with the plugin, so the page loads nothing from WordPress.org, and the cards open WordPress\'s own install and Plugins screens. The plugin no longer installs or activates other plugins itself.',
 				'<strong>Fix:</strong> Slider: The arrows no longer show twice, and posts are no longer cut off.',
 				'<strong>Fix:</strong> Badge typography is saved, uninstalling keeps the data Pro uses, the loading placeholder no longer causes a PHP warning, and the layout libraries load even when another plugin registers <code>easyTicker</code>.',
 				'<strong>Update:</strong> React Router 7.18.7 and Immer 11.2.14.'

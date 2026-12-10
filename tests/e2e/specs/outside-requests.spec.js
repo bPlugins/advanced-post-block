@@ -20,10 +20,9 @@ const CPT = 'apb';
 const PREFIX = 'APB outside requests';
 
 // Dashboard screens that load data from a server as soon as they open. The key is the end of the URL.
-// Pricing and Feature Comparison are not here: their plan data is bundled (productInfo in data.js).
-const SCREEN_HOSTS = {
-	'#/our-plugins': ['api.wordpress.org', 'ps.w.org']
-};
+// None: Pricing and Feature Comparison use bundled plan data (productInfo in data.js), and Our Plugins
+// a bundled list with bundled icons (bpl-tools Admin/OurPlugins/data.js).
+const SCREEN_HOSTS = {};
 
 // WordPress itself loads these in wp-admin (avatars, emoji fallback); they are not the plugin's doing.
 const isCoreHost = host => 's.w.org' === host || 'gravatar.com' === host || host.endsWith('.gravatar.com');
