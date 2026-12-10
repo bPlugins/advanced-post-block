@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-09T14:00:36+00:00\n"
+"POT-Creation-Date: 2026-12-10T02:29:30+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: advanced-post-block\n"
@@ -2345,26 +2345,6 @@ msgstr[1] ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:1
-msgid "Compare"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Free vs Pro at a glance"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Ready to unlock everything?"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Upgrade to Pro and get every feature, future updates, and priority support — backed by a 14 days money-back guarantee."
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
 msgid "Get Pro now →"
 msgstr ""
 
@@ -2498,7 +2478,22 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:1
-msgid "Loading feature comparison…"
+msgid "Compare"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
+msgid "Free vs Pro at a glance"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
+msgid "Ready to unlock everything?"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
+msgid "Upgrade to Pro and get every feature, future updates, and priority support — backed by a 14 days money-back guarantee."
 msgstr ""
 
 #: build/index.js:1
@@ -2523,36 +2518,6 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:1
-msgid "Activated"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Activate"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Activating…"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Installing…"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Failed"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
-msgid "Install & Activate"
-msgstr ""
-
-#: build/index.js:1
-#: build/admin/dashboard.js:1
 msgid "Fetching plugins from the WordPress directory…"
 msgstr ""
 
@@ -2568,7 +2533,7 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:1
-msgid "Hand-crafted WordPress plugins built with the same care and quality. Install any of them with a single click."
+msgid "Hand-crafted WordPress plugins built with the same care and quality. Each one opens on WordPress's own install screen."
 msgstr ""
 
 #: build/index.js:1
@@ -2633,7 +2598,12 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:1
-msgid "Loading the latest pricing…"
+msgid "Activate in Plugins"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:1
+msgid "View & Install"
 msgstr ""
 
 #: build/index.js:1

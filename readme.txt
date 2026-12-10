@@ -167,7 +167,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 == Changelog ==
 
 = 2.6.1 - 10 Dec 2026 =
-* **Privacy:** Nothing is loaded from other servers until you allow it. The Template Library connects only after you click **Connect**, Google Fonts are off by default, the dashboard's logo and images are bundled, and demos and the tutorial video open in a new tab.
+* **Privacy:** Nothing is loaded from other servers until you allow it. The Template Library connects only after you click **Connect**, Google Fonts are off by default, the dashboard's logo and images are bundled, demos and the tutorial video open in a new tab, and the Pricing and Feature Comparison pages use plan data bundled with the plugin.
 * **Privacy:** Counting post views is now a setting, off on new sites. It sets no cookies and follows the WP Consent API.
 * **Security:** Hardened the view counter, the `[apb]` shortcode, post requests, Template Library favorites and imports, style values, the title tag, image borders and the filter's database query.
 * **Security:** Freemius requests check the server's TLS certificate.
@@ -177,6 +177,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * **Improvement:** Pro features (ready-made palettes, the license screen, Pro ads and Pro block settings) are no longer part of the free plugin, and the Black Friday notice is removed.
 * **Improvement:** Usage tracking uses the Freemius SDK 2.13.5. The opt-in screen shows only right after activation, without a notice on every admin screen.
 * **Improvement:** The Advanced Posts menu sits below the core content menus, admin scripts load only where they are needed, and the download is smaller.
+* **Improvement:** Our Plugins: The cards open WordPress's own install and Plugins screens. The plugin no longer installs or activates other plugins itself.
 * **Fix:** Slider: The arrows no longer show twice, and posts are no longer cut off.
 * **Fix:** Badge typography is saved, uninstalling keeps the data Pro uses, the loading placeholder no longer causes a PHP warning, and the layout libraries load even when another plugin registers `easyTicker`.
 * **Update:** React Router 7.18.7 and Immer 11.2.14.
@@ -229,7 +230,7 @@ The changes in 2.4.0 and earlier are in `changelog.txt`, in the plugin folder.
 The JavaScript and CSS in the `build` folder are compiled. Their human-readable source ships with the plugin in the `src` folder, together with `package.json`, `webpack.config.js` and `babel.config.js`, and is also public on GitHub:
 
 * **Plugin:** [github.com/bPlugins/advanced-post-block](https://github.com/bPlugins/advanced-post-block). The `main` branch is the source of the latest release.
-* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [2.1.1](https://github.com/bPlugins/bpl-tools/tree/v2.1.1)
+* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [2.2.0](https://github.com/bPlugins/bpl-tools/tree/v2.2.0)
 * **Usage-tracking opt-in (`vendor/freemius`):** the Freemius WordPress SDK 2.13.5, [github.com/Freemius/wordpress-sdk](https://github.com/Freemius/wordpress-sdk)
 
 To build it yourself, with Node.js 18 or later:
@@ -270,14 +271,6 @@ Off by default. Fonts load from Google only after an administrator turns on **Lo
 * **Data sent:** The browser of the person viewing the page requests the font from Google, which receives the font name, their IP address, and their browser details.
 * **Terms of service:** https://developers.google.com/fonts/terms
 * **Privacy policy:** https://policies.google.com/privacy
-
-= bPlugins product API (api.bplugins.com) =
-Loads the current plans and prices of Advanced Post Block Pro for the plugin's own **Pricing** and **Feature Comparison** pages.
-
-* **When:** Only when an administrator opens one of those pages.
-* **Data sent:** The product ID. The request is made by your browser, so the server also receives your IP address and the address of your site as the origin of the request.
-* **Terms of service:** https://bplugins.com/terms-of-service/
-* **Privacy policy:** https://bplugins.com/privacy-policy/
 
 = Freemius checkout (checkout.freemius.com) =
 Processes the purchase when you buy the Pro plugin. The buy buttons on the **Pricing** and **Feature Comparison** pages open the checkout in a new browser tab. The plugin loads no Freemius script for this.
@@ -361,4 +354,4 @@ These are compiled into the JavaScript in `build/`. Their readable source is in 
 * Source / GitHub: https://github.com/bPlugins/bpl-tools
 * License: GPL-2.0-or-later – https://www.gnu.org/licenses/gpl-2.0.html
 * Purpose: Shared utility library providing admin dashboard components and common Gutenberg editor controls.
-* External Services: Its dashboard pages connect to bPlugins, Freemius, and WordPress.org, and link to YouTube. Each one is described under External services above.
+* External Services: Its dashboard pages link to the Freemius checkout, the demo site and YouTube, which open only when you click them, and the Our Plugins page lists bPlugins' plugins from the WordPress.org plugin directory. The linked services are described under External services above.
