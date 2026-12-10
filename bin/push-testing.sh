@@ -9,7 +9,8 @@
 # Run from `development` with a clean tree, after `npm run bundle`.
 set -euo pipefail
 
-SHIP=(babel.config.js build includes languages public src vendor changelog.txt index.php package.json plugin.php readme.txt webpack.config.js)   # keep in sync with package.json "zip"
+SHIP=(build includes languages public src vendor changelog.txt index.php plugin.php readme.txt)   # keep in sync with package.json "zip"
+SOURCE=(babel.config.js package.json webpack.config.js)   # build tools: on testing and in the release tag (public source), never in the zip
 CI=(.github tests phpcs.xml.dist)                             # workflows + tests ride along; release.yml strips them from the zip
 SRC_BRANCH=development
 DST_BRANCH=testing
@@ -31,7 +32,7 @@ STABLE=$(grep -m1 -iE '^[[:space:]]*Stable tag:' readme.txt | sed -E 's/.*Stable
 CONST=$(grep -m1 -E "define\( *'[A-Z_]+_VERSION'" "$MAIN_FILE" | grep -oE "'[0-9]+\.[0-9]+\.[0-9]+'" | tr -d "'")   # cache-busts the assets
 [ -z "$CONST" ] || [ "$CONST" = "$VERSION" ] || { echo "✖ $MAIN_FILE _VERSION define ($CONST) ≠ Version header ($VERSION) — update the define too"; exit 1; }
 [ -f build/index.asset.php ] || { echo "✖ build/ is missing or stale — run: npm run bundle"; exit 1; }
-for p in "${SHIP[@]}"; do [ -e "$p" ] || { echo "✖ Shipping path missing: $p"; exit 1; }; done
+for p in "${SHIP[@]}" "${SOURCE[@]}"; do [ -e "$p" ] || { echo "✖ Shipping path missing: $p"; exit 1; }; done
 
 # build/ must come from a released bpl-tools version, so it can be rebuilt from the public
 # source (recorded by `npm run ship` in .bpl-tools-ref and readme.txt)
@@ -59,7 +60,7 @@ fi
 # (git archive, not cp: untracked or ignored files in the working folder never
 # reach testing, so the tested tree is exactly HEAD)
 find "$WT" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
-git archive --format=tar HEAD -- "${SHIP[@]}" "${CI[@]}" | tar -x -C "$WT"
+git archive --format=tar HEAD -- "${SHIP[@]}" "${SOURCE[@]}" "${CI[@]}" | tar -x -C "$WT"
 printf 'node_modules\n*.zip\n.DS_Store\n' > "$WT/.gitignore"   # stripped again from the release zip
 # GitHub's "Source code" downloads of a release tag leave these out. Written here, not on
 # development: the git archive above obeys export-ignore and would drop the CI files.

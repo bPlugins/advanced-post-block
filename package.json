@@ -16,7 +16,7 @@
 		"i18n-pot": "node ../bpl-tools/i18n/normalize-js-pot.js advanced-post-block && wp i18n make-pot . languages/advanced-post-block.pot --exclude=\"src\" --merge=languages/advanced-post-block-js.pot && rm languages/advanced-post-block-js.pot",
 		"i18n": "npm run i18n-pot",
 		"plugin-zip": "wp-scripts plugin-zip",
-		"zip": "zip -r advanced-post-block.zip babel.config.js build includes languages public src vendor changelog.txt index.php package.json plugin.php readme.txt webpack.config.js",
+		"zip": "zip -r advanced-post-block.zip build includes languages public src vendor changelog.txt index.php plugin.php readme.txt",
 		"copy-zip": "bash bin/copy-zip.sh",
 		"bundle": "gulp clean && npm run clean:cache && npm run lint && npm run build && npm run i18n && find . -name '.DS_Store' -delete && npm run zip && npm run copy-zip",
 		"push:testing": "bash bin/push-testing.sh",

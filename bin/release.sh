@@ -13,7 +13,8 @@
 # Run from `development` with a clean tree.
 set -euo pipefail
 
-SHIP=(babel.config.js build includes languages public src vendor changelog.txt index.php package.json plugin.php readme.txt webpack.config.js)   # keep in sync with package.json "zip"
+SHIP=(build includes languages public src vendor changelog.txt index.php plugin.php readme.txt)   # keep in sync with package.json "zip"
+SOURCE=(babel.config.js package.json webpack.config.js)   # build tools: on testing and in the release tag (public source), never in the zip
 SRC_BRANCH=development
 TEST_BRANCH=testing
 MAIN_BRANCH=main
@@ -44,9 +45,9 @@ if [ "$(git rev-parse HEAD)" != "$(git rev-parse "origin/$SRC_BRANCH")" ]; then
 fi
 
 # ---- 1. testing must contain exactly these shipping files ----------------------
-if ! git diff --quiet "origin/$TEST_BRANCH" HEAD -- "${SHIP[@]}"; then
+if ! git diff --quiet "origin/$TEST_BRANCH" HEAD -- "${SHIP[@]}" "${SOURCE[@]}"; then
 	echo "✖ origin/$TEST_BRANCH is out of date with development's shipping files:"
-	git diff --stat "origin/$TEST_BRANCH" HEAD -- "${SHIP[@]}" | tail -n 15
+	git diff --stat "origin/$TEST_BRANCH" HEAD -- "${SHIP[@]}" "${SOURCE[@]}" | tail -n 15
 	echo "  Run: npm run push:testing  (then wait for green)"; exit 1
 fi
 test_sha=$(git rev-parse "origin/$TEST_BRANCH")
