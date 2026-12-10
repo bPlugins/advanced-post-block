@@ -296,11 +296,12 @@ The plugin's dashboard links to a tutorial video on YouTube. Nothing is embedded
 * **Terms of service:** https://www.youtube.com/t/terms
 * **Privacy policy:** https://policies.google.com/privacy
 
-= WordPress.org (api.wordpress.org and ps.w.org) =
-The **Our Plugins** page of the plugin's dashboard lists the other bPlugins plugins from the WordPress.org Plugin Directory, with their icons.
+= Our Plugins page: WordPress.org Plugin Directory (api.wordpress.org and ps.w.org) =
+The **Our Plugins** page of the plugin's dashboard lists the other bPlugins plugins with their icons, version, rating and download count, loaded from the public WordPress.org Plugin Directory API. Its buttons open WordPress's own plugin install screen or your Plugins screen; the plugin itself installs and activates nothing.
 
-* **When:** Only when you open that page.
-* **Data sent:** A request for the plugins by the author "bplugins". Your browser makes it, so WordPress.org receives your IP address and browser details.
+* **When:** Only when an administrator opens the Our Plugins page. No other screen, and nothing on your site's front end, makes this request.
+* **Data sent:** A search for the plugins by the author "bplugins" (`api.wordpress.org/plugins/info/1.2/?action=query_plugins`), with no cookies. The administrator's browser makes the request and then loads the plugin icons from ps.w.org, so WordPress.org receives their IP address, browser details, and your site's address as the origin of the request. Nothing else about your site or its users is sent.
+* **Terms of service:** https://wordpress.org/about/domains/
 * **Privacy policy:** https://wordpress.org/about/privacy/
 
 == Third-Party Libraries ==
