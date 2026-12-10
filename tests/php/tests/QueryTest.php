@@ -322,7 +322,47 @@ class QueryTest extends WP_UnitTestCase {
 			],
 			'apb'
 		);
-		$this->assertSame( 3, preg_match_all( '/<article\b[^>]*\bclass=["\']apbPost["\']/', $html ), 'The ticker always shows three' );
+		$this->assertSame( 12, preg_match_all( '/<article\b[^>]*\bclass=["\']apbPost["\']/', $html ), 'Posts Visible stops at the control\'s 12' );
+
+		$html = Posts::loadingPlaceholder(
+			[
+				'layout'        => 'ticker',
+				'tickerVisible' => 2,
+			],
+			'apb'
+		);
+		$this->assertSame( 2, preg_match_all( '/<article\b[^>]*\bclass=["\']apbPost["\']/', $html ), 'The ticker shows the chosen number of posts' );
+
+		$html = Posts::loadingPlaceholder( [ 'layout' => 'ticker' ], 'apb' );
+		$this->assertSame( 3, preg_match_all( '/<article\b[^>]*\bclass=["\']apbPost["\']/', $html ), 'Three posts by default' );
+	}
+
+	/**
+	 * The news ticker placeholder shows the block's own label, escaped, and stays on Theme 1, which is
+	 * the only free theme.
+	 */
+	public function test_news_ticker_placeholder_label() {
+		$html = Posts::loadingPlaceholder(
+			[
+				'layout'     => 'newsTicker',
+				'newsTicker' => [
+					'label' => 'Breaking <b>Now</b>',
+					'theme' => 'theme2',
+				],
+			],
+			'apb'
+		);
+		$this->assertStringContainsString( 'Breaking &lt;b&gt;Now&lt;/b&gt;', $html );
+		$this->assertStringContainsString( 'apbNewsTicker theme1', $html );
+
+		$html = Posts::loadingPlaceholder(
+			[
+				'layout'     => 'newsTicker',
+				'newsTicker' => [ 'label' => '' ],
+			],
+			'apb'
+		);
+		$this->assertStringContainsString( 'Trending Now', $html );
 	}
 
 	/**

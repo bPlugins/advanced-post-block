@@ -56,7 +56,7 @@ const Pagination = ({ attributes, setAttributes, updateObj }) => {
 		</>}
 
 
-		{'button' === loadMoreType && <TextControl className='mt20' label={<>{__('Button Label', 'advanced-post-block')} <Badge size='regular' /></>} value={btnLabel} onChange={val => updateObj('loadMore', val, 'button', 'label')} />}
+		{'button' === loadMoreType && <TextControl className='mt20' label={<>{__('Button Label', 'advanced-post-block')} <Badge size='regular' label={__('NEW', 'advanced-post-block')} /></>} value={btnLabel} onChange={val => updateObj('loadMore', val, 'button', 'label')} />}
 
 
 		<ColorsControl label={__('Colors', 'advanced-post-block')} value={paginationColors} onChange={val => setAttributes({ paginationColors: val })} fallbacks={defaultColors.pagination} />

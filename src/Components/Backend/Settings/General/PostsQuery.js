@@ -76,7 +76,7 @@ const PostsQuery = ({ attributes, setAttributes, postTypes }) => {
 		<PostTokenField className='mt20' label={<>{__('Exclude Posts:', 'advanced-post-block')} <HelpTooltip text={__('Never show these posts.', 'advanced-post-block')} /></>} value={postsExclude} onChange={val => setAttributes({ postsExclude: val })} postType={postType} />
 		<Notice>{__('Search by title or choose from the list. Post IDs work too, Ex: `23,45,16`', 'advanced-post-block')}</Notice>
 
-		<ToggleControl className='mt20' label={<>{__('Exclude Sticky Posts', 'advanced-post-block')} <Badge size='regular' /> <HelpTooltip text={__('Completely remove sticky posts from the results.', 'advanced-post-block')} /></>} checked={isExcludeSticky} onChange={val => setAttributes({ isExcludeSticky: val })} />
+		<ToggleControl className='mt20' label={<>{__('Exclude Sticky Posts', 'advanced-post-block')} <Badge size='regular' label={__('NEW', 'advanced-post-block')} /> <HelpTooltip text={__('Completely remove sticky posts from the results.', 'advanced-post-block')} /></>} checked={isExcludeSticky} onChange={val => setAttributes({ isExcludeSticky: val })} />
 
 		<Notice status='premium' isIcon={true}>{__('Query presets, custom taxonomy filtering, search queries, advanced sorting, excluding the current post, this day/week/month/year date ranges, and filtering by last modified date are available in the Premium version.', 'advanced-post-block')}</Notice>
 	</PanelBody>

@@ -34,18 +34,18 @@ Versions 2.5.0 and later are in readme.txt.
 = 2.1.0 - 07 Apr 2026 =
 * **New:** News Ticker Layout: Added a new professional news ticker layout (Free).
 * **New:** News Ticker Options: Enhanced News Ticker with direction, speed, and animation controls (Pro).
-* **New:** Magazine Layouts: Introduced Magazine 1 and Magazine 2 layouts for editorial-style post displays (Pro).
-* **New:** Magazine Min Height: Added a responsive minimum height setting for the magazine hero post (Pro).
+* **New:** Magazine Layouts: Introduced Magazine 1 and Magazine 2 layouts for editorial-style post displays (Pro at the time; free since 2.4.0).
+* **New:** Magazine Min Height: Added a responsive minimum height setting for the magazine hero post (Pro at the time; free since 2.4.0).
 
 = 2.0.8 - 14 Mar 2026 =
-* **New:** List - Left Even Odd Sub-Layout: Added a new alternating left-aligned list layout for visually distinct even/odd post rows.
-* **New:** List - Right Even Odd Sub-Layout: Added a new alternating right-aligned list layout for visually distinct even/odd post rows.
+* **New:** List - Left Even Odd Sub-Layout: Added a new alternating left-aligned list layout for visually distinct even/odd post rows (Pro).
+* **New:** List - Right Even Odd Sub-Layout: Added a new alternating right-aligned list layout for visually distinct even/odd post rows (Pro).
 * **Fix:** Fixed the issue of posts not loading in the frontend.
 
 = 2.0.7 - 12 Mar 2026 =
-* **New:** Query Preset: Introduced a query preset option to select from predefined query configurations, making it easier to set up common post queries.
+* **New:** Query Preset: Introduced a query preset option to select from predefined query configurations, making it easier to set up common post queries (Pro).
 * **New:** Taxonomy Relation: Added a new setting to select the relation (AND/OR) between different taxonomy filters, providing more advanced control over the post query.
-* **New:** Search Query: Introduced a search field in the block settings to filter posts by a specific search term, allowing for more precise content display.
+* **New:** Search Query: Introduced a search field in the block settings to filter posts by a specific search term, allowing for more precise content display (Pro).
 * **New:** Author Filter: Added the ability to filter posts by specific authors, allowing for more personalized content curation.
 * **New:** Exclude Sticky Posts: Introduced an option to exclude sticky posts from the query, providing better control over post visibility.
 * **New:** Post View Tracking: Introduced post view tracking to display posts by popularity.
@@ -65,7 +65,7 @@ Versions 2.5.0 and later are in readme.txt.
 * **Fix:** Critical performance improvements and bug fixes.
 
 = 2.0.4 - 22 Jan 2026 =
-* **New:** Infinite Scroll - Auto-load posts as users scroll down.
+* **New:** Infinite Scroll - Auto-load posts as users scroll down (Pro).
 * **New:** Navigation Pagination - Add next/previous buttons for manual browsing.
 * **New:** Load More Button - On-demand post loading with a clickable button.
 
@@ -91,7 +91,7 @@ Versions 2.5.0 and later are in readme.txt.
 
 = 1.16.0 - 18 Jun 2025 =
 * Update Upgrade Page
-* Fix other users premium unlock issue
+* Fix a license issue for other users (Pro)
 * Update SDK
 
 = 1.15.4 - 28 Jan 2025 =

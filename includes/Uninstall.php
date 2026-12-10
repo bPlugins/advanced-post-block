@@ -5,8 +5,8 @@
  *
  * It runs on the Freemius SDK's after_uninstall action, from the uninstall hook the SDK registers
  * when the plugin is deactivated. A root uninstall.php would make WordPress skip that hook. The SDK
- * skips it while Advanced Post Block Pro is active, so deleting this plugin then keeps the data Pro
- * uses.
+ * skips it while Advanced Post Block Pro is active, and the cleanup itself returns while Pro is
+ * installed but inactive, so deleting this plugin keeps the data Pro uses.
  *
  * @package APB
  */
@@ -26,6 +26,19 @@ function apb_uninstall_cleanup() {
 
 	if ( ! $isDeleteData ) {
 		return;
+	}
+
+	// Advanced Post Block Pro uses the same posts, options and view counts. The SDK skips this cleanup
+	// only while Pro is active, so keep the data while Pro is installed but inactive too. Pro shares
+	// this plugin's text domain.
+	if ( ! function_exists( 'get_plugins' ) ) {
+		require_once ABSPATH . 'wp-admin/includes/plugin.php';
+	}
+	$thisPlugin = plugin_basename( dirname( __DIR__ ) . '/plugin.php' );
+	foreach ( get_plugins() as $pluginFile => $pluginData ) {
+		if ( $pluginFile !== $thisPlugin && 'advanced-post-block' === ( $pluginData['TextDomain'] ?? '' ) ) {
+			return;
+		}
 	}
 
 	// 1. Delete all 'apb' posts and their meta/revisions. Every status, since `any` skips trash.

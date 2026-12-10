@@ -3,17 +3,18 @@ import { Fragment } from 'react';
 import PostMetaAuthor from './MetaAuthor';
 import PostMetaDate from './MetaDate';
 import PostMetaCategory from './MetaCategory';
+import MetaTags from './MetaTags';
 import PostMetaReadTime from './MetaReadTime';
 import PostMetaComment from './MetaComment';
 import PostMetaViewCount from './MetaViewCount';
 import { prefix } from '../../../utils/data';
 
 const Meta = ({ post, attributes }) => {
-	const { isMeta, isMetaAuthor, isMetaDate, isMetaCategory, metaCategoryIn, isMetaReadTime, isMetaComment, meta = {} } = attributes;
+	const { isMeta, isMetaAuthor, isMetaDate, isMetaCategory, metaCategoryIn, metaTaxonomies, isMetaReadTime, isMetaComment, meta = {} } = attributes;
 	const { separator = '' } = meta;
 
 	// The standard order and gap; sorting the items and changing the gap are Premium settings.
-	const sorting = ['author', 'date', 'category', 'readTime', 'comment', 'viewCount'];
+	const sorting = ['author', 'date', 'category', 'readTime', 'comment', 'viewCount', 'taxonomy'];
 	const gap = '10px';
 
 	const componentMap = (separatorEl) => ({
@@ -22,7 +23,8 @@ const Meta = ({ post, attributes }) => {
 		category: <PostMetaCategory {...{ post, attributes, separatorEl }} />,
 		readTime: <PostMetaReadTime {...{ post, attributes, separatorEl }} />,
 		comment: <PostMetaComment {...{ post, attributes, separatorEl }} />,
-		viewCount: <PostMetaViewCount {...{ post, attributes, separatorEl }} />
+		viewCount: <PostMetaViewCount {...{ post, attributes, separatorEl }} />,
+		taxonomy: <MetaTags {...{ post, attributes, separatorEl }} />
 	});
 
 	// Only the items switched on, in the standard order.
@@ -33,6 +35,8 @@ const Meta = ({ post, attributes }) => {
 		if (key === 'readTime') return isMetaReadTime;
 		if (key === 'comment') return isMetaComment;
 		if (key === 'viewCount') return meta.viewCount?.isVisible;
+		// Tags only; the other taxonomies are Premium.
+		if (key === 'taxonomy') return metaTaxonomies?.selected?.includes('post_tag') && !!post?.taxonomies?.post_tag;
 
 		return false;
 	});

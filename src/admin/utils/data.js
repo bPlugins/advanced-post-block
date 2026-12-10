@@ -119,7 +119,7 @@ export const welcomeInfo = (adminUrl) => ({
 					{
 						num: 4,
 						title: __('Import & Customize', 'advanced-post-block'),
-						body: __('Hit <strong>+ Import</strong> and the template is inserted right into your content as editable blocks - then tweak the query, elements, and styles as usual. Pro templates show <strong>Get Pro</strong>: they are part of the Pro plugin.', 'advanced-post-block')
+						body: __('Hit <strong>+ Import</strong> and the template is inserted right into your content as editable blocks - then tweak the query, elements, and styles as usual. Pro templates show <strong>Get Access</strong>: they are part of the Pro plugin.', 'advanced-post-block')
 					}
 				]
 			},
@@ -178,13 +178,16 @@ export const welcomeInfo = (adminUrl) => ({
 	},
 	changelogs: [
 		{
-			version: '2.6.1 - 10 Dec 2026',
+			version: '2.7.0 - 10 Dec 2026',
 			type: 'security',
 			list: [
 				'<strong>Privacy:</strong> Nothing is loaded from other servers until you allow it. The Template Library connects only after you click <strong>Connect</strong>, Google Fonts are off by default, the dashboard\'s logo and images are bundled, demos and the tutorial video open in a new tab, and the Pricing and Feature Comparison pages use plan data bundled with the plugin.',
 				'<strong>Privacy:</strong> Counting post views is now a setting, off on new sites. It sets no cookies and follows the WP Consent API.',
 				'<strong>Security:</strong> Hardened the view counter, the <code>[apb]</code> shortcode, post requests, Template Library favorites and imports, style values, the title tag, image borders and the filter\'s database query.',
 				'<strong>Security:</strong> Freemius requests check the server\'s TLS certificate.',
+				'<strong>New:</strong> Ticker Options: Choose the direction, a slow, medium, or fast speed, how many posts show at once, and pause on hover.',
+				'<strong>New:</strong> News Ticker Options: Set your own label, up or down, how long each post stays, and pause on hover.',
+				'<strong>New:</strong> Meta Data: Show the post\'s tags in the meta row.',
 				'<strong>New:</strong> The Frontend Filter can show a category filter and a tag filter together.',
 				'<strong>Improvement:</strong> Swiper 14.5, react-responsive-masonry 2.9 and jQuery Easy Ticker 3.5 load only on pages that use them, so other pages load about 140 KB less.',
 				'<strong>Improvement:</strong> Template Library: Pro templates show a blue <strong>Get Access</strong> button.',
@@ -193,7 +196,7 @@ export const welcomeInfo = (adminUrl) => ({
 				'<strong>Improvement:</strong> The Advanced Posts menu sits below the core content menus, admin scripts load only where they are needed, and the download is smaller.',
 				'<strong>Improvement:</strong> Our Plugins: The list and icons are bundled with the plugin, so the page loads nothing from WordPress.org, and the cards open WordPress\'s own install and Plugins screens. The plugin no longer installs or activates other plugins itself.',
 				'<strong>Fix:</strong> Slider: The arrows no longer show twice, and posts are no longer cut off.',
-				'<strong>Fix:</strong> Badge typography is saved, uninstalling keeps the data Pro uses, the loading placeholder no longer causes a PHP warning, and the layout libraries load even when another plugin registers <code>easyTicker</code>.',
+				'<strong>Fix:</strong> Badge typography is saved, uninstalling keeps the data Pro uses (even while Pro is inactive), the loading placeholder no longer causes a PHP warning, and the layout libraries load even when another plugin registers <code>easyTicker</code>.',
 				'<strong>Update:</strong> React Router 7.18.7 and Immer 11.2.14.'
 			]
 		},
@@ -209,7 +212,7 @@ export const welcomeInfo = (adminUrl) => ({
 				'<strong>New:</strong> Pagination: <strong>Limit Number of Pages</strong> caps how many pages visitors can go through.',
 				'<strong>New:</strong> Category Badge Typography: Give the category badge its own typography. Until you do, it uses the meta typography.',
 				'<strong>Improvement:</strong> Include Posts and Exclude Posts: Search posts by title or pick them from a list. Chosen posts show their titles, and typing IDs still works.',
-				'<strong>Improvement:</strong> Exclude Current Post now works in the editor preview too.',
+				'<strong>Improvement:</strong> Exclude Current Post (Pro) now works in the editor preview too.',
 				'<strong>Fix:</strong> Clicking a post link in the editor preview a second time no longer crashes the editor.'
 			]
 		},
@@ -295,12 +298,12 @@ export const welcomeInfo = (adminUrl) => ({
 			version: '2.2.0 - 06 May 2026',
 			type: 'new',
 			list: [
-				'<strong>New:</strong> Advanced Image Controls: Added custom width, height, lazy loading, and default placeholders. Plus, new grayscale effects, precision border/radius controls, and smooth zoom/scale hover animations.',
-				'<strong>New:</strong> Post Title Customization: Choose SEO title tags, set word or character limits with ellipsis, and customize text alignment and hover colors for a professional look.',
-				'<strong>New:</strong> Refined Metadata & Badges: Advanced controls for gaps, separators (including colors), and alignment. Added "Time Ago" formats, View Count tracking with icon selection, hover colors for meta elements, and premium styling for category badges.',
+				'<strong>New:</strong> Advanced Image Controls: Added custom width, height, lazy loading (Pro), and default placeholders. Plus, new grayscale effects, precision border/radius controls, and smooth zoom/scale hover animations (Scale Up in Pro).',
+				'<strong>New:</strong> Post Title Customization: Choose SEO title tags, set word or character limits (ellipsis in Pro), and customize text alignment and hover colors for a professional look.',
+				'<strong>New:</strong> Refined Metadata & Badges: Separators (including colors), plus gaps and alignment (Pro). Added "Time Ago" formats, View Count tracking (custom icon in Pro), hover colors for meta elements, and more category badge positions (Pro).',
 				'<strong>New:</strong> Interactive Container Design: Elevate your blocks with shadow effects, hover borders, and interactive hover shadows for containers, plus hover background support for content areas.',
 				'<strong>New:</strong> SEO-Ready Content (Pro): Pull excerpts directly from Yoast SEO, Rank Math, or AIOSEO meta descriptions. Added custom hover color support for excerpts to match your design.',
-				'<strong>New:</strong> Engaging "Read More" Buttons: Complete control over arrow icons, including gap adjustment, placement, and professional hover animations.'
+				'<strong>New:</strong> Engaging "Read More" Buttons: Arrow icons and hover animations (more icons, icon gap, placement and the pulse animation in Pro).'
 			]
 		},
 		{
@@ -309,16 +312,16 @@ export const welcomeInfo = (adminUrl) => ({
 			list: [
 				'<strong>New:</strong> News Ticker Layout: Added a new professional news ticker layout (Free).',
 				'<strong>New:</strong> News Ticker Options: Enhanced News Ticker with direction, speed, and animation controls (Pro).',
-				'<strong>New:</strong> Magazine Layouts: Introduced Magazine 1 and Magazine 2 layouts for editorial-style post displays (Pro).',
-				'<strong>New:</strong> Magazine Min Height: Added a responsive minimum height setting for the magazine hero post (Pro).'
+				'<strong>New:</strong> Magazine Layouts: Introduced Magazine 1 and Magazine 2 layouts for editorial-style post displays (Pro at the time; free since 2.4.0).',
+				'<strong>New:</strong> Magazine Min Height: Added a responsive minimum height setting for the magazine hero post (Pro at the time; free since 2.4.0).'
 			]
 		},
 		{
 			version: '2.0.8 - 14 Mar 2026',
 			type: 'new',
 			list: [
-				'<strong>New:</strong> List - Left Even Odd Sub-Layout: Added a new alternating left-aligned list layout for visually distinct even/odd post rows.',
-				'<strong>New:</strong> List - Right Even Odd Sub-Layout: Added a new alternating right-aligned list layout for visually distinct even/odd post rows.',
+				'<strong>New:</strong> List - Left Even Odd Sub-Layout: Added a new alternating left-aligned list layout for visually distinct even/odd post rows (Pro).',
+				'<strong>New:</strong> List - Right Even Odd Sub-Layout: Added a new alternating right-aligned list layout for visually distinct even/odd post rows (Pro).',
 				'<strong>Fix:</strong> Fixed the issue of posts not loading in the frontend.'
 			]
 		},
@@ -326,9 +329,9 @@ export const welcomeInfo = (adminUrl) => ({
 			version: '2.0.7 - 12 Mar 2026',
 			type: 'new',
 			list: [
-				'<strong>New:</strong> Query Preset: Introduced a query preset option to select from predefined query configurations, making it easier to set up common post queries.',
+				'<strong>New:</strong> Query Preset: Introduced a query preset option to select from predefined query configurations, making it easier to set up common post queries (Pro).',
 				'<strong>New:</strong> Taxonomy Relation: Added a new setting to select the relation (AND/OR) between different taxonomy filters, providing more advanced control over the post query.',
-				'<strong>New:</strong> Search Query: Introduced a search field in the block settings to filter posts by a specific search term, allowing for more precise content display.',
+				'<strong>New:</strong> Search Query: Introduced a search field in the block settings to filter posts by a specific search term, allowing for more precise content display (Pro).',
 				'<strong>New:</strong> Author Filter: Added the ability to filter posts by specific authors, allowing for more personalized content curation.',
 				'<strong>New:</strong> Exclude Sticky Posts: Introduced an option to exclude sticky posts from the query, providing better control over post visibility.',
 				'<strong>New:</strong> Post View Tracking: Introduced post view tracking to display posts by popularity.',
@@ -360,7 +363,7 @@ export const welcomeInfo = (adminUrl) => ({
 			version: '2.0.4 - 22 Jan 2026',
 			type: 'new',
 			list: [
-				'<strong>New:</strong> Infinite Scroll - Auto-load posts as users scroll down.',
+				'<strong>New:</strong> Infinite Scroll - Auto-load posts as users scroll down (Pro).',
 				'<strong>New:</strong> Navigation Pagination - Add next/previous buttons for manual browsing.',
 				'<strong>New:</strong> Load More Button - On-demand post loading with a clickable button.'
 			]
@@ -410,7 +413,7 @@ export const welcomeInfo = (adminUrl) => ({
 			type: 'fix',
 			list: [
 				'<strong>Update:</strong> Upgrade Page',
-				'<strong>Fix:</strong> Other users premium unlock issue',
+				'<strong>Fix:</strong> A license issue for other users (Pro)',
 				'<strong>Update:</strong> SDK'
 			]
 		}
@@ -718,6 +721,8 @@ export const productInfo = {
 				{ title: 'Drag & drop title, meta, excerpt order' },
 				{ title: 'Image size, fallback, fitting & grayscale' },
 				{ title: 'Author link, time ago, reading time & views' },
+				{ title: 'Tags in the post meta row' },
+				{ title: 'Ticker & News Ticker direction, speed & pause' },
 				{ title: 'Title limits & category badge styling' },
 				{ title: 'Typography, colors, borders & shortcodes' },
 				{ title: 'Responsive columns for every device' },
@@ -741,13 +746,14 @@ export const productInfo = {
 				{ title: 'Magazine 1 & Magazine 2 hero layouts' },
 				{ title: 'Grid 1 and Timeline premium layouts' },
 				{ title: 'Four extra accordion themes & animations' },
-				{ title: 'Full Ticker & News Ticker option panels' },
+				{ title: 'Ticker interval, height & exact speed' },
+				{ title: 'News Ticker themes, types & fade animations' },
 				{ title: 'Overlay & Left/Right Image sub-layouts' },
 				{ title: 'Even-Odd & Overlay Content Box sub-layouts' },
 				{ title: 'Template Library with one-click import' },
 				{ title: 'Full Pro catalog in the Template Library' },
 				{ title: 'Show posts, pages & custom post types' },
-				{ title: 'Query Presets: Popular, Random, Sticky, Related' },
+				{ title: 'Query Presets: Popular, Sticky, Related' },
 				{ title: 'Filter posts by category, tag & author' },
 				{ title: 'Custom taxonomy & search query filters' },
 				{ title: 'Post Offset, Include/Exclude & sticky' },
@@ -758,14 +764,15 @@ export const productInfo = {
 				{ title: 'Image size, fallback, fitting & grayscale' },
 				{ title: 'Lazy loading & Scale Up hover animation' },
 				{ title: 'Author link, time ago, reading time & views' },
+				{ title: 'Tags in the post meta row' },
+				{ title: 'Ticker & News Ticker direction, speed & pause' },
 				{ title: 'Title limits & category badge styling' },
 				{ title: 'Title/excerpt ellipsis & SEO excerpts' },
 				{ title: 'Typography, colors, borders & shortcodes' },
 				{ title: 'Meta gap, sorting, icons & date formats' },
-				{ title: 'Reading time seconds & taxonomy terms' },
+				{ title: 'Reading time seconds & custom taxonomy terms' },
 				{ title: 'Category badge Top Left & Right positions' },
 				{ title: '14 Read More icons with pulse animation' },
-				{ title: 'Full Ticker & News Ticker option panels' },
 				{ title: 'Responsive columns for every device' },
 				{ title: 'Shortcode support for any page builder' },
 				{ title: 'The apb_query filter for developers' }
