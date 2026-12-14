@@ -4,6 +4,3 @@ languages/*-js.pot
 tests/php/vendor
 tests/php/junit.xml
 tests/php/.phpunit.result.cache
-tests/e2e/playwright
-tests/e2e/playwright-report
-tests/e2e/test-results

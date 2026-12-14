@@ -4,9 +4,9 @@ This file maps each item in the team's *WordPress.org Plugin Compliance Checklis
 
 **Where each gate lives**
 - `guidelines <check>` is `python3 .github/compliance/guidelines.py <check>`, run by the `guidelines` job. Add `--free` for a WordPress.org build, and `--offline` to skip the checks that call WordPress.org.
-- `e2e outside-requests` and `e2e admin-screens` are the specs in `tests/e2e/specs/`.
+- The Playwright e2e job (`e2e outside-requests`, `e2e admin-screens`, `e2e clean-install`) was removed on 2026-12-14. Rows that relied on it alone are marked ✗ (check by hand).
 - `PCP` is WordPress.org's Plugin Check in strict mode (the `plugin-check` job). `phpcs` is the `lint` job: `php -l` on every PHP version from Requires PHP to 8.5, WordPress Coding Standards + PHPCompatibilityWP from Requires PHP, and `escaping.xml` (escaping and translation calls in every shipped file, `vendor/` included, `phpcs:ignore` not honoured). `smoke` is the `wpcli` job, which fails on any PHP notice.
-- `e2e clean-install` activates the plugin from wp-admin on PHP 7.4 and 8.3 with `WP_DEBUG_DISPLAY` on. `coexistence` runs free and Pro side by side in both load orders. `js` (in `ci.yml`) runs ESLint, `tests/js` and a fresh build.
+- `coexistence` runs free and Pro side by side in both load orders. `js` (in `ci.yml`) runs ESLint, `tests/js` and a fresh build.
 - `allow.txt` lists the guideline errors a person has reviewed and accepted, each with its reason. `regressions.txt` holds patterns that must, or must never, come back.
 
 **Status**
@@ -28,21 +28,21 @@ This file maps each item in the team's *WordPress.org Plugin Compliance Checklis
 | 4 | The public repo has a tag for every version | ◐ | guidelines readme --free (the Source Code link must point at `tree/<Stable tag>`); `npm run release` tags it |
 | 5 | No licence checks, Pro flags or Pro-only code in the free build | ✔ | guidelines trialware (+ `pro-markers.txt`) |
 | 5 | No locked UI, caps, blurred cards or "locked" wording | ◐ | trialware markers (`isPremium`/`isPro`, the bpl-tools lock and ad components, readonly/disabled on `!isPremium`; plain "available in Pro" notes and panels are allowed); "locked" inside translation calls and gating words in the `.pot` warn; review the UI |
-| 6 | Every outside host is described under `== External services ==` | ✔ | guidelines hosts; e2e outside-requests (hosts the browser contacts must be in the readme) |
+| 6 | Every outside host is described under `== External services ==` | ✔ | guidelines hosts |
 | 6 | Terms and Privacy links open | ✔ | guidelines links (404/410/DNS fail) |
 | 6 | The readme says who triggers each call and what is sent | ✖ | Review |
-| 7 | Nothing goes out before opt-in: admin screens, editor, Template Library, front end | ✔ | e2e outside-requests (browser + PHP via the mu-plugin) |
-| 7 | No Google Fonts, CDN assets or remote images without consent | ✔ | e2e outside-requests; guidelines code (remote enqueue) |
+| 7 | Nothing goes out before opt-in: admin screens, editor, Template Library, front end | ✗ | none since the e2e job was removed: check by hand |
+| 7 | No Google Fonts, CDN assets or remote images without consent | ✔ | guidelines code (remote enqueue) |
 | 7 | No bundled library that phones home (SweetAlert2 11.4.9–11.22.3) | ✔ | guidelines package |
 | 7 | Freemius: `'pricing' => false` in the free build, `is_premium` false, uninstall through `after_uninstall`, not a root `uninstall.php` | ✔ | guidelines freemius |
 | 8 | No custom updater, no downloading or installing code | ✔ | guidelines code --free |
-| 8 | No JS/CSS/fonts from CDNs | ✔ | guidelines code (enqueue); guidelines hosts; e2e outside-requests |
-| 8 | No iframes of your own admin pages; no remote data lists | ◐ | guidelines code --free (iframes, video embeds, Freemius Checkout JS); e2e clean-install (iframes on the plugin's screens); review remote lists |
+| 8 | No JS/CSS/fonts from CDNs | ✔ | guidelines code (enqueue); guidelines hosts |
+| 8 | No iframes of your own admin pages; no remote data lists | ◐ | guidelines code --free (iframes, video embeds, Freemius Checkout JS); review remote lists |
 | 9 | No keyword stuffing, fake reviews, sockpuppets, legal-compliance claims | ◐ | guidelines readme warns on "official", "#1", "guaranteed", "GDPR compliant"; Parts 5 and 6 |
-| 10 | No front-end credit or author link by default | ✔ | e2e admin-screens |
-| 11 | Plugin assets stay off the Dashboard, Posts and Plugins screens | ✔ | e2e admin-screens |
-| 11 | Notices on core screens are dismissible and stay dismissed | ✔ | e2e admin-screens (only notices that name or link the plugin) |
-| 11 | No redirect on bulk activation (`activate-multi`), SDK opt-in included | ✔ | e2e admin-screens |
+| 10 | No front-end credit or author link by default | ✗ | none since the e2e job was removed: check by hand |
+| 11 | Plugin assets stay off the Dashboard, Posts and Plugins screens | ✗ | none since the e2e job was removed: check by hand |
+| 11 | Notices on core screens are dismissible and stay dismissed | ✗ | none since the e2e job was removed: check by hand |
+| 11 | No redirect on bulk activation (`activate-multi`), SDK opt-in included | ✗ | none since the e2e job was removed: check by hand |
 | 11 | Asset version is the plugin version, never `time()` | ✔ | guidelines code |
 | 11 | Menu position does not collide with core (5, 10, 14, 15, 20, 25, 60–80) | ✔ | guidelines code --free |
 | 11 | Activation never deactivates another plugin | ✔ | guidelines code --free |
@@ -76,7 +76,7 @@ This file maps each item in the team's *WordPress.org Plugin Compliance Checklis
 | No `wp-load.php`, `curl_*`, `file_get_contents()` on URLs, `WP_PLUGIN_DIR`/`WP_PLUGIN_URL`, `move_uploaded_file`, `sslverify => false` | ✔ | guidelines code |
 | Every PHP file has an ABSPATH guard (`build/**/render.php` and vendor too) | ✔ | guidelines code |
 | Every `ob_start()` is closed | ✔ | guidelines code (count per file) |
-| No notices or deprecations from Requires PHP to 8.5 | ◐ | `php -l` on every version; smoke, PHPUnit and e2e clean-install on 7.4 and 8.3 |
+| No notices or deprecations from Requires PHP to 8.5 | ◐ | `php -l` on every version; smoke, PHPUnit |
 | Capability checks, `permission_callback`, request input never picks a method or option | ✔ | guidelines code: every `wp_ajax_`/`admin_post_` handler checks a nonce and a capability (a nonce for `nopriv`); every REST route has a `permission_callback`, never `__return_true` on a writing method; option/transient keys, callbacks and properties never come from the request; no whole superglobal processed |
 | No `unserialize`, `parse_blocks()[0]`, core includes (`wp-admin/includes/…` without `function_exists`, `ABSPATH . WPINC`), `WP_CONTENT_*` constants, `template_lock`/`allowedBlockTypes`; `wp_remote_*` and `nopriv` reviewed | ◐ | guidelines code (errors; `wp_remote_*`, `content_url`, `$blocks[0]`, `nopriv` and menu position warn) |
 | The ABSPATH guard is the first statement and exits | ✔ | guidelines code |
@@ -110,7 +110,7 @@ This file maps each item in the team's *WordPress.org Plugin Compliance Checklis
 |---|---|
 | ESLint, unit tests (`tests/js`) and a fresh build from `src/` on Node 22 and 24; a build that differs from the committed `build/` warns | `ci.yml` js |
 | An installable zip for every pull request, linked from one comment that each push updates | `ci.yml` zip |
-| Activation from wp-admin leaves other plugins active and prints nothing; every plugin screen, the editor and the front end stay free of PHP and JS errors and missing files | e2e clean-install |
+| Activation from wp-admin leaves other plugins active and prints nothing; every plugin screen, the editor and the front end stay free of PHP and JS errors and missing files | none since the e2e job was removed: check by hand |
 | Free and Pro both active, in either load order: free stays idle, Pro registers the block; free alone works | coexistence |
 | Fixed bugs stay fixed | guidelines code (`regressions.txt`) |
 

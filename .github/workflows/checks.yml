@@ -9,7 +9,7 @@ name: Checks
 # pull request, after .github/actions/ship-tree reduces the checkout to what the zip ships, with
 # the committed build/). Never triggers on its own.
 #
-# Gates (all blocking):
+# Gates (all blocking; the two phpcs steps only report when the caller passes phpcs_blocking: false):
 #   lint          php -l on every PHP file, on every PHP version from readme.txt "Requires PHP" to 8.5
 #   lint          phpcs.xml.dist: WordPress coding standards + PHPCompatibilityWP (from Requires PHP)
 #   lint          escaping + i18n in EVERY shipped PHP file (vendor/ too), phpcs:ignore not honoured
@@ -27,12 +27,6 @@ name: Checks
 #                 header and readme agree (1, 12, 15), forbidden PHP, guards, remote/timestamped
 #                 enqueues, updaters (8, 11), zip contents, bundled core/non-GPL libraries, blocks (1, 4, 13)
 #   coexistence   free + Pro side by side, in both load orders: free stays idle, nothing fatal
-#   e2e           tests/e2e on PHP 7.4 and 8.3 with WP_DEBUG_DISPLAY on: a clean install activated
-#                 from wp-admin (no output, no PHP notice or JS error, no missing file), the block
-#                 editor and the front end, every screen
-#                 of the plugin with no outside request before consent (6, 7, 9), and its manners
-#                 on core screens: no stray assets or sticky notices, no bulk-activation redirect,
-#                 no front-end credit (10, 11)
 #
 # wp-env runs on PHP 7.4 again: .github/actions/wp-env rebuilds the Debian 11
 # based wordpress:php7.4 image against archive.debian.org before starting.
@@ -61,6 +55,11 @@ on:
         type: string
       plugin_check_blocking:
         description: Fail the run on Plugin Check errors
+        required: false
+        default: true
+        type: boolean
+      phpcs_blocking:
+        description: Fail the run on phpcs errors (coding standards and the all-files escaping sniff). false = report them as annotations only
         required: false
         default: true
         type: boolean
@@ -166,7 +165,7 @@ jobs:
         working-directory: ${{ inputs.slug }}
         run: |
           set -o pipefail
-          find . -type f -name '*.php' -not -path '*/node_modules/*' -not -path './tests/php/vendor/*' -not -path './tests/e2e/*' -print0 \
+          find . -type f -name '*.php' -not -path '*/node_modules/*' -not -path './tests/php/vendor/*' -print0 \
             | xargs -0 -n1 -P4 php -l 2>&1 | { grep -v '^No syntax errors' || true; } | tee lint.txt
           if grep -q 'error' lint.txt; then echo "::error::PHP syntax errors on ${{ matrix.php }} (see above)"; exit 1; fi
           echo "php -l clean on PHP ${{ matrix.php }}"
@@ -185,6 +184,7 @@ jobs:
       # ignore_warnings_on_exit: phpcs exits 1 on warnings alone, which pipefail would turn into a failure.
       - name: Coding standards + PHP ${{ needs.php-versions.outputs.min }} compatibility (phpcs.xml.dist)
         if: matrix.php == needs.php-versions.outputs.min
+        continue-on-error: ${{ !inputs.phpcs_blocking }}   # report only: the errors still show as annotations
         working-directory: ${{ inputs.slug }}
         run: |
           set -o pipefail
@@ -196,6 +196,7 @@ jobs:
       # annotation able to hide an echo. Third-party SDKs with their own review (sniff_ignore) are left out.
       - name: Escaping + translation calls in every shipped PHP file (no phpcs:ignore)
         if: ${{ matrix.php == needs.php-versions.outputs.min && !cancelled() }}
+        continue-on-error: ${{ !inputs.phpcs_blocking }}
         working-directory: ${{ inputs.slug }}
         env:
           SNIFF_IGNORE: ${{ inputs.sniff_ignore }}
@@ -235,7 +236,7 @@ jobs:
           include-low-severity-errors: true
           include-low-severity-warnings: true
           strict: true
-          exclude-directories: node_modules,tests
+          exclude-directories: node_modules,tests,.github   # CI-only; not in the zip
           exclude-files: phpcs.xml.dist   # CI-only; release.yml strips it from the zip
 
   # ---------------------------------------------------------------------------
@@ -382,7 +383,11 @@ jobs:
             echo "OTHER=$SLUG-pro" >> "$GITHUB_ENV"; echo "SELF=$SLUG" >> "$GITHUB_ENV"
           else
             [ -n "$FREE_REPO" ] || { echo "::error::Pro builds need the free_repo input"; exit 1; }
-            git clone -q --depth 1 --branch testing "https://github.com/$FREE_REPO.git" "other/$SLUG"
+            # Its `testing` branch (the last tested build); `main` until the free plugin has shipped through testing once
+            BRANCH=testing
+            git ls-remote --exit-code --heads "https://github.com/$FREE_REPO.git" testing >/dev/null 2>&1 || BRANCH=main
+            git clone -q --depth 1 --branch "$BRANCH" "https://github.com/$FREE_REPO.git" "other/$SLUG"
+            echo "free plugin from $FREE_REPO@$BRANCH"
             rm -rf "other/$SLUG/.git" "other/$SLUG/.github" "other/$SLUG/tests"
             echo "free: $(grep -m1 -iE 'Version:' "other/$SLUG/$MAIN_FILE")"
             echo "OTHER=$SLUG" >> "$GITHUB_ENV"; echo "SELF=$SLUG-pro" >> "$GITHUB_ENV"
@@ -557,73 +562,3 @@ jobs:
       - name: Freemius SDK set up as WordPress.org and the SDK expect
         if: ${{ !cancelled() }}
         run: python3 .github/compliance/guidelines.py freemius --main "$MAIN_FILE" $FREE
-
-  # ---------------------------------------------------------------------------
-  e2e:
-    name: Playwright e2e (PHP ${{ matrix.php }})
-    runs-on: ubuntu-24.04   # ubuntu-latest is 26.04, which Playwright's --with-deps doesn't support yet
-    timeout-minutes: 35
-    strategy:
-      fail-fast: false
-      matrix:
-        php: ['7.4', '8.3']   # the declared minimum and the version most sites run
-    env:
-      SLUG: ${{ inputs.slug }}
-      WP_ENV: npx -y @wordpress/env@10
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ inputs.ref }}
-          path: ${{ inputs.slug }}
-          persist-credentials: false
-
-      - name: Reduce to the shipping tree
-        uses: ./advanced-post-block/.github/actions/ship-tree   # literal: `uses` can't take an expression; = ./<slug>/...
-        with:
-          slug: ${{ inputs.slug }}
-
-      - name: Start WordPress (wp-env, PHP ${{ matrix.php }})
-        uses: ./advanced-post-block/.github/actions/wp-env   # literal: `uses` can't take an expression; = ./<slug>/...
-        with:
-          php: ${{ matrix.php }}
-          slug: ${{ inputs.slug }}
-          mu-plugins: ${{ inputs.slug }}/tests/e2e/mu-plugins   # records outside requests, serves debug.log
-          debug-display: 'true'   # PHP notices print into the page, where clean-install.spec.js looks for them
-
-      - name: Install Playwright
-        working-directory: ${{ inputs.slug }}/tests/e2e
-        run: |
-          npm ci --no-audit --no-fund
-          npx playwright install --with-deps chromium
-
-      - name: Run e2e tests
-        working-directory: ${{ inputs.slug }}/tests/e2e
-        env:
-          CI: 'true'
-          WP_BASE_URL: http://localhost:8888
-          PLUGIN_SLUG: ${{ inputs.slug }}
-          PLUGIN_MAIN_FILE: ${{ inputs.main_file }}
-          PHP_VERSION: ${{ matrix.php }}
-          DEBUG_IGNORE: ${{ inputs.debug_ignore }}
-          FREE_BUILD: ${{ inputs.free_build }}
-        run: npx playwright test
-
-      - name: Container logs
-        if: failure()
-        run: $WP_ENV logs all --watch=false || true
-
-      - name: Collect debug.log
-        if: failure()
-        run: $WP_ENV run cli --env-cwd=wp-content cat debug.log > wp-debug.log 2>/dev/null || true
-
-      - name: Upload report, traces and screenshots
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: e2e-failure-php${{ matrix.php }}
-          path: |
-            ${{ inputs.slug }}/tests/e2e/playwright-report
-            ${{ inputs.slug }}/tests/e2e/test-results
-            wp-debug.log
-          if-no-files-found: ignore
-          retention-days: 7

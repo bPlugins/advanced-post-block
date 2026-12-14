@@ -3,8 +3,7 @@
 # "== External services ==" in readme.txt. Read by guidelines.py hosts.
 #
 # Only add a host here when nothing requests it: no fetch, no wp_remote_*, no <script>, <img>,
-# <iframe> or CSS url() that loads on its own. tests/e2e/specs/outside-requests.spec.js loads every
-# screen in a browser and fails if one of these is requested after all.
+# <iframe> or CSS url() that loads on its own.
 # `*.example.com` covers example.com and its subdomains.
 
 www.gnu.org           # License URI in the plugin header and the readme
