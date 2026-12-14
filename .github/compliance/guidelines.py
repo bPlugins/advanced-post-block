@@ -16,8 +16,7 @@ trialware  The free build must not hold Pro code that waits for a licence, a fla
            code has (.github/compliance/pro-markers.txt). "Available in Pro" notices are fine.
 hosts      Every outside host the shipped code mentions must be described under
            "== External services ==" in readme.txt, or be listed in .github/compliance/hosts.txt
-           as a link or a string that is never requested. tests/e2e/specs/outside-requests.spec.js
-           checks the "never requested" part in a browser.
+           as a link or a string that is never requested (that part is not checked in a browser).
 links      Every URL in readme.txt and in the main file's header must resolve. 404 and 410 fail,
            and so does a host that does not exist; other answers (403, 429, 5xx, timeouts) only warn,
            since sites refuse bots for their own reasons.
