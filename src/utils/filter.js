@@ -120,10 +120,10 @@ export const cleanSelection = (selection, filter) => {
 // The attributes that shape the query and the post data. The server holds the same list in
 // APB\Posts::queryAttr().
 export const getQueryAttr = attributes => {
-	const { postType, taxonomyRelation = 'AND', selectedCategories = [], selectedTags = [], postsAuthors = [], isPostsPerPageAll, postsPerPage, postsOrderBy, postsOrder, postsOffset = 0, postsInclude = [], postsExclude = [], isExcludeSticky, dateQuery = {}, currentPostId, fImgSize = 'full', isExcerptFromContent = false, excerptLength = 25, excerpt = {} } = attributes;
+	const { postType, taxonomyRelation = 'AND', selectedCategories = [], selectedTags = [], postsAuthors = [], isPostsPerPageAll, postsPerPage, postsOrderBy, postsOrder, postsOffset = 0, postsInclude = [], postsExclude = [], isExcludeSticky, dateQuery = {}, fImgSize = 'full', isExcerptFromContent = false, excerptLength = 25, excerpt = {} } = attributes;
 	const { from = 'excerpt' } = excerpt || {};
 
 	const excerptFrom = (isExcerptFromContent || 'content' === from) ? 'content' : 'excerpt';
 
-	return { postType, taxonomyRelation, selectedCategories, selectedTags, postsAuthors, isPostsPerPageAll, postsPerPage, postsOrderBy, postsOrder, postsOffset, postsInclude, postsExclude, isExcludeSticky, dateQuery, currentPostId, fImgSize, excerptFrom, excerptLength };
+	return { postType, taxonomyRelation, selectedCategories, selectedTags, postsAuthors, isPostsPerPageAll, postsPerPage, postsOrderBy, postsOrder, postsOffset, postsInclude, postsExclude, isExcludeSticky, dateQuery, fImgSize, excerptFrom, excerptLength };
 };

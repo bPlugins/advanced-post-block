@@ -43,7 +43,7 @@ const MetaData = ({ attributes, setAttributes, taxOfPostType, updateObj }) => {
 
 				{isMetaDate && <ToggleControl className='mt10' label={<>{__('Date as Time Ago', 'advanced-post-block')} <Badge size='regular' label={__('NEW', 'advanced-post-block')} /></>} checked={date.timeAgo} onChange={val => updateObj('meta', val, 'date', 'timeAgo')} />}
 
-				<Notice status='premium' isIcon={true}>{__('Preset and custom date formats and date icons are available in the Premium version.', 'advanced-post-block')}</Notice>
+				<Notice status='premium' isIcon={true}>{__('Preset and custom date formats and a custom date icon are available in the Premium version.', 'advanced-post-block')}</Notice>
 			</PanelBody>
 
 			{'post' === postType && <PanelBody className='bPlPanelBody' title={__('Category', 'advanced-post-block')} initialOpen={false}>

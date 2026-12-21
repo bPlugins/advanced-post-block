@@ -12,10 +12,11 @@ import { enableGlobalColors } from '../../bpl-tools/GlobalColors';
 enableGlobalColors({ prefix: 'apb', title: __('Advanced Post Block Colors', 'advanced-post-block'), icon: pluginIcon, upgradeUrl: pricingUrl });
 
 // Update Block Category Icon
-updateCategory('APBlock', { icon: postsIcon(20) });
+updateCategory('APBlock', { icon: postsIcon(20, '#146EF5') }); // Core doesn't colour category icons.
 
 registerBlockType(metadata, {
-	icon: postsIcon(),
+	// Core colours the icon from foreground in the inserter and List View: no global CSS needed.
+	icon: { src: postsIcon(), foreground: '#146EF5' },
 
 	// Build in Functions
 	edit: Edit,

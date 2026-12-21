@@ -30,7 +30,6 @@ class Posts {
 		$postsOrderBy = in_array( $queryAttr['postsOrderBy'] ?? '', [ 'none', 'author', 'title', 'date', 'modified', 'rand' ], true ) ? $queryAttr['postsOrderBy'] : 'date';
 		$postsOrder = 'asc' === strtolower( (string) ( $queryAttr['postsOrder'] ?? '' ) ) ? 'asc' : 'desc';
 		$postsOffset = absint( $queryAttr['postsOffset'] ?? 0 );
-		$currentPostId = absint( $queryAttr['currentPostId'] ?? 0 );
 		$isExcludeSticky = rest_sanitize_boolean( $queryAttr['isExcludeSticky'] ?? false );
 
 		if ( ! post_type_exists( $postType ) || ! is_post_type_viewable( $postType ) ) {
@@ -230,7 +229,7 @@ class Posts {
 	public static function queryAttr( $attributes ) {
 		$attributes = is_array( $attributes ) ? $attributes : [];
 
-		$keys = [ 'postType', 'taxonomyRelation', 'selectedCategories', 'selectedTags', 'postsAuthors', 'isPostsPerPageAll', 'postsPerPage', 'postsOrderBy', 'postsOrder', 'postsOffset', 'postsInclude', 'postsExclude', 'isExcludeSticky', 'dateQuery', 'currentPostId', 'fImgSize', 'excerptLength' ];
+		$keys = [ 'postType', 'taxonomyRelation', 'selectedCategories', 'selectedTags', 'postsAuthors', 'isPostsPerPageAll', 'postsPerPage', 'postsOrderBy', 'postsOrder', 'postsOffset', 'postsInclude', 'postsExclude', 'isExcludeSticky', 'dateQuery', 'fImgSize', 'excerptLength' ];
 
 		$queryAttr = array_intersect_key( $attributes, array_flip( $keys ) );
 
@@ -480,19 +479,19 @@ class Posts {
 						$label = ! empty( $newsTicker['label'] ) && is_string( $newsTicker['label'] ) ? $newsTicker['label'] : __( 'Trending Now', 'advanced-post-block' );
 						$theme = 'theme1'; // Theme 2 is a Premium setting.
 						?>
-						<div class='<?php echo esc_attr( $prefix ); ?>NewsTicker <?php echo esc_attr( $theme ); ?> newsTickerSkeleton'>
-							<div class='newsTickerLabel'>
+						<div class='<?php echo esc_attr( $prefix ); ?>NewsTicker <?php echo esc_attr( $prefix . ucfirst( $theme ) ); ?> <?php echo esc_attr( $theme ); ?> <?php echo esc_attr( $prefix ); ?>NewsTickerSkeleton newsTickerSkeleton'>
+							<div class='<?php echo esc_attr( $prefix ); ?>NewsTickerLabel newsTickerLabel'>
 								<span><?php echo esc_html( $label ); ?></span>
 							</div>
-							<div class='newsTickerPostsWrapper'>
-								<span class='<?php echo esc_attr( $prefix ); ?>LoadingItem newsTickerSkeletonBar'></span>
+							<div class='<?php echo esc_attr( $prefix ); ?>NewsTickerPostsWrapper newsTickerPostsWrapper'>
+								<span class='<?php echo esc_attr( $prefix ); ?>LoadingItem <?php echo esc_attr( $prefix ); ?>NewsTickerSkeletonBar newsTickerSkeletonBar'></span>
 							</div>
 						</div>
 						<?php
 						break;
 					case 'accordion':
 						?>
-						<div class='<?php echo esc_attr( $prefix ); ?>AccordionPosts theme-<?php echo esc_attr( $accordionTheme ); ?>' style="<?php echo esc_attr( $accordionMaxWidth ? "max-width: $accordionMaxWidth;" : '' ); ?>">
+						<div class='<?php echo esc_attr( $prefix ); ?>AccordionPosts <?php echo esc_attr( $prefix ); ?>Theme<?php echo esc_attr( 'card-stack' === $accordionTheme ? 'CardStack' : 'Classic' ); ?> theme-<?php echo esc_attr( $accordionTheme ); ?>' style="<?php echo esc_attr( $accordionMaxWidth ? "max-width: $accordionMaxWidth;" : '' ); ?>">
 							<?php
 							foreach ( range( 1, max( 1, $postCount ) ) as $item ) {
 								self::skeletonAccordionItem( $prefix );

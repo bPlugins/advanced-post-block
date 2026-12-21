@@ -4,6 +4,7 @@ const BorderBoxControl = BBControl || __experimentalBorderBoxControl;
 
 import { Badge, BoxControl, ShadowControl, Notice } from '../../../../../../bpl-tools/Components';
 import { normalHoverTabs } from '../../../../../../bpl-tools/utils/options';
+import { safeBorder } from '../../SafeColorsControl';
 
 const FeatureImage = ({ attributes, updateObj }) => {
 	const { subLayout, image = {} } = attributes;
@@ -17,7 +18,7 @@ const FeatureImage = ({ attributes, updateObj }) => {
 				<ToggleControl className='mt10' label={<>{__('Grayscale', 'advanced-post-block')} <Badge size='regular' label={__('NEW', 'advanced-post-block')} /></>} checked={grayScale} onChange={val => updateObj('image', val, 'styles', 'grayScale')} />
 
 				{!subLayout.includes('overlay') && <>
-					<BorderBoxControl className='mt20' label={__('Border', 'advanced-post-block')} value={border} onChange={val => updateObj('image', val, 'styles', 'border')} />
+					<BorderBoxControl className='mt20' label={__('Border', 'advanced-post-block')} value={safeBorder(border)} onChange={val => updateObj('image', val, 'styles', 'border')} />
 
 					<BoxControl className='mt10' label={__('Radius', 'advanced-post-block')} values={radius} onChange={val => updateObj('image', val, 'styles', 'radius')} />
 

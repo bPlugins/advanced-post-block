@@ -41,7 +41,7 @@ const Accordion = ({ attributes, mainSl, prefix }) => {
 			${maxWidth?.desktop && isValidCSS('max-width', maxWidth.desktop) ? `${isValidCSS('max-width', maxWidth.desktop)} margin-inline: auto;` : ''}
 		}
 
-		${itemSl}.is-open {
+		${itemSl}.${prefix}IsOpen {
 			${getBorderCSS(withBorderColor(hoverBorder))}
 			${isValidCSS('box-shadow', getMultiShadowCSS(hoverShadow))}
 		}
@@ -53,7 +53,7 @@ const Accordion = ({ attributes, mainSl, prefix }) => {
 
 		${hovHeaderBG ? `
 		${itemSl}:hover .${prefix}AccordionTrigger,
-		${itemSl}.is-open .${prefix}AccordionTrigger {
+		${itemSl}.${prefix}IsOpen .${prefix}AccordionTrigger {
 			${isValidCSS('background', hovHeaderBG)}
 		}` : ''}
 

@@ -12,7 +12,7 @@ export const pluginIcon = <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5
 	<path fill='#71deff' d='m133.6 202.7c0-9.5-0.4-19.2 1-28.5 2.4-16.5 17.2-28.5 33.9-28.8 15.2-0.2 30.3-0.2 45.4 0 18.2 0.3 33.7 14.5 34.5 32.5 0.8 16.7 0.8 33.5 0 50.1-0.7 17.2-14.9 31.4-32.1 32.2-16.7 0.7-33.5 0.7-50.2 0-18-0.9-32.1-16.4-32.5-34.5-0.1-7.7 0-15.3 0-23-0.3 0 0.3 0 0 0z' />
 </svg>;
 
-export const postsIcon = (size = 24) => <svg xmlns='http://www.w3.org/2000/svg' className='bPlBlockIcon' width={size} height={size} viewBox='0 0 512 512'>
+export const postsIcon = (size = 24, fill) => <svg xmlns='http://www.w3.org/2000/svg' className='apbBlockIcon' width={size} height={size} viewBox='0 0 512 512' fill={fill}>
 	<path d='m294.416 447.644 56.28-62.302-47.401-27.367-25.815 79.891c-3.315 10.257 9.71 17.777 16.936 9.778z' />
 	<path d='m496.995 77.21c-14.349-8.284-32.696-3.368-40.981 10.981l-15 25.981 51.962 30 15-25.981c8.284-14.349 3.368-32.696-10.981-40.981z' />
 	<path d='m301.995 246.396h160v60h-160z' transform='matrix(.5 -.866 .866 .5 -48.368 469.016)' />

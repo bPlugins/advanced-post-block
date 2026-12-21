@@ -71,16 +71,16 @@ const LoadingSkeleton = ({ attributes }) => {
 			layout === 'ticker' ?
 				<div className={`${prefix}TickerPosts`}>{renderSkeletons(tickerVisible)}</div> :
 				layout === 'newsTicker' ?
-					<div className={`${prefix}NewsTicker theme1 newsTickerSkeleton`}>
-						<div className='newsTickerLabel'>
+					<div className={`${prefix}NewsTicker ${prefix}Theme1 theme1 ${prefix}NewsTickerSkeleton newsTickerSkeleton`}>
+						<div className={`${prefix}NewsTickerLabel newsTickerLabel`}>
 							<span>{newsTickerLabel}</span>
 						</div>
-						<div className='newsTickerPostsWrapper'>
-							<span className={`${prefix}LoadingItem newsTickerSkeletonBar`}></span>
+						<div className={`${prefix}NewsTickerPostsWrapper newsTickerPostsWrapper`}>
+							<span className={`${prefix}LoadingItem ${prefix}NewsTickerSkeletonBar newsTickerSkeletonBar`}></span>
 						</div>
 					</div> :
 					layout === 'accordion' ?
-						<div className={`${prefix}AccordionPosts theme-${accordionTheme}`} style={maxWidth?.desktop ? { maxWidth: maxWidth.desktop } : undefined}>
+						<div className={`${prefix}AccordionPosts ${prefix}Theme${'card-stack' === accordionTheme ? 'CardStack' : 'Classic'} theme-${accordionTheme}`} style={maxWidth?.desktop ? { maxWidth: maxWidth.desktop } : undefined}>
 							{Array.from({ length: Math.max(1, numPosts) }).map((_, index) => <SkeletonAccordionItem key={index} />)}
 						</div> :
 						<div className={`${prefix}GridPosts`} style={columnsStyle(columns)}>{renderSkeletons(Math.max(1, numPosts))}</div>

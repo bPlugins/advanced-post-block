@@ -26,7 +26,7 @@ $apbFilterStyles = $attributes['frontendFilter']['styles'] ?? null;
 $apbFilter = APB\Filter::normalize( $attributes['frontendFilter'] ?? [], $apbPostType );
 $apbFilter['enabled'] = $apbFilter['enabled'] && APB\Filter::supportsLayout( $layout );
 
-$apbQueryAttr = APB\Posts::queryAttr( array_merge( $attributes ?? [], [ 'currentPostId' => get_the_ID() ] ) );
+$apbQueryAttr = APB\Posts::queryAttr( $attributes ?? [] );
 $apbQuery = APB\Filter::pack(
 	[
 		'query' => $apbQueryAttr,
@@ -37,7 +37,7 @@ $apbRequest = [
 	'url'		=> APB\Rest::url(),
 	'query'		=> $apbQuery,
 	'sig'		=> APB\Filter::sign( $apbQuery ),
-	'facets'	=> $apbFilter['enabled'] ? APB\Filter::facets( $apbQueryAttr, $apbFilter ) : null,
+	'facets'	=> $apbFilter['enabled'] ? APB\Filter::facets( $apbQueryAttr, $apbFilter, ! wp_is_serving_rest_request() ) : null, // The block renderer route takes request attributes: never cache those.
 ];
 
 $attributes['frontendFilter'] = is_array( $apbFilterStyles ) ? array_merge( $apbFilter, [ 'styles' => $apbFilterStyles ] ) : $apbFilter;
@@ -83,7 +83,7 @@ $skeletonAllowedTags = [
 	<?php echo get_block_wrapper_attributes( [ 'class' => "align$align" ] ); ?>
 	id='<?php echo esc_attr( $apbId ); ?>'
 	data-nonce='<?php echo esc_attr( wp_json_encode( wp_create_nonce( 'wp_rest' ) ) ); ?>'
-	data-attributes='<?php echo esc_attr( wp_json_encode( array_merge( APB\Functions::withoutFontLinks( $attributes ?? [] ), [ 'currentPostId' => get_the_ID() ] ), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) ); ?>'
+	data-attributes='<?php echo esc_attr( wp_json_encode( APB\Functions::withoutFontLinks( $attributes ?? [] ), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) ); ?>'
 	data-request='<?php echo esc_attr( wp_json_encode( $apbRequest, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) ); ?>'
 >
 	<?php echo wp_kses( APB\Posts::loadingPlaceholder( $attributes ?? [], 'apb' ), $skeletonAllowedTags ); ?>

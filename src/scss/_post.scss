@@ -144,7 +144,7 @@
 		height: inherit;
 		display: flex;
 
-		&.grid {
+		&.#{vars.$prefix}Grid {
 			display: grid;
 
 			&::before,
@@ -153,11 +153,11 @@
 			}
 		}
 
-		&.leftImage {
+		&.#{vars.$prefix}LeftImage {
 			grid-template-columns: 1fr 1.3fr;
 		}
 
-		&.rightImage {
+		&.#{vars.$prefix}RightImage {
 			grid-template-columns: 1.3fr 1fr;
 		}
 
@@ -171,7 +171,7 @@
 			height: auto !important;
 			align-self: stretch !important;
 
-			&.rightImage .#{vars.$prefix}Thumb {
+			&.#{vars.$prefix}RightImage .#{vars.$prefix}Thumb {
 				margin-top: auto;
 			}
 

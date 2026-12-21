@@ -2,7 +2,7 @@
 @use '../mixins' as mix;
 
 .wp-block-ap-block-posts {
-	.fillContentHeight {
+	.#{vars.$prefix}FillContentHeight {
 		&.#{vars.$prefix}Default {
 			display: flex;
 			flex-direction: column;

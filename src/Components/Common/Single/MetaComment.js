@@ -8,7 +8,7 @@ const MetaComment = ({ post, attributes, separatorEl }) => {
 
 	return (isMetaComment && 'open' === commentStatus) ? <>
 		{separatorEl}
-		<span className='metaItem'>
+		<span className='apbMetaItem metaItem'>
 			<MetaImage item='comment' />
 
 			<a href={`${link}/#comments`} target='_blank' rel='noreferrer' aria-label={sprintf( /* translators: %s: Post title. */ __('Comments of %s', 'advanced-post-block'), title)}>{commentCount}</a>

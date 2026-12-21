@@ -2999,7 +2999,7 @@ msgid "Date as Time Ago"
 msgstr ""
 
 #: build/index.js:1
-msgid "Preset and custom date formats and date icons are available in the Premium version."
+msgid "Preset and custom date formats and a custom date icon are available in the Premium version."
 msgstr ""
 
 #: build/index.js:1

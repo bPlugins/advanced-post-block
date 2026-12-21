@@ -13,7 +13,7 @@ const PostMetaDate = ({ post, attributes, separatorEl }) => {
 
 	return (isMetaDate && postDate) ? <>
 		{separatorEl}
-		<span className='metaItem'>
+		<span className='apbMetaItem metaItem'>
 			<MetaImage item='date' />
 
 			<span>{displayDate}</span>

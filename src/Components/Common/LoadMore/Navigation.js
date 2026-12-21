@@ -14,16 +14,16 @@ const Navigation = ({ id, currentPage, totalPages, prevLabel, nextLabel, setPage
 		}
 	};
 
-	return <ul className={`${prefix}LoadMore loadMoreNavigation`}>
+	return <ul className={`${prefix}LoadMore ${prefix}LoadMoreNavigation loadMoreNavigation`}>
 		<li
-			className={`loadMoreBtn ${currentPage === 1 ? 'active disabled' : ''}`}
+			className={`${prefix}LoadMoreBtn loadMoreBtn ${currentPage === 1 ? `${prefix}Active active ${prefix}Disabled disabled` : ''}`}
 			onClick={() => currentPage === 1 ? null : handlePageChange(currentPage - 1)}
 		>
 			{prevLabel}
 		</li>
 
 		<li
-			className={`loadMoreBtn ${currentPage === totalPages ? 'active disabled' : ''}`}
+			className={`${prefix}LoadMoreBtn loadMoreBtn ${currentPage === totalPages ? `${prefix}Active active ${prefix}Disabled disabled` : ''}`}
 			onClick={() => currentPage === totalPages ? null : handlePageChange(currentPage + 1)}
 		>
 			{nextLabel}

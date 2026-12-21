@@ -140,14 +140,38 @@ module.exports = {
 					/^\.bPlCustomPopover/,
 					/^\.bPlMediaArea\b/,
 					/^\.bPlPanelBody \.flex[1-6]$/,
-					/\.help \.rateUs\b/
+					/\.help \.rateUs\b/,
+					// bpl-tools' block icon colour (global, !important); APB's icon sets its foreground instead
+					/svg\.bPlBlockIcon\b/,
+					// Classes no APB component renders
+					/\.(bPlAutoTab|bPlColorPopover|bPlMediaPlaceholder|bPlUrlInput|bplItemTitle)(?![\w-])/,
+					/\.helpItem(?![\w-])/,
+					/\.bPlTabPanel\.mini(?![\w-])/,
+					// Spacing utility sizes APB doesn't use
+					/^\.(gap0|gap3|gap10|gap15|gap20|gap35|mt0|mt3|mt30|mt35|mb0|mb3|mb10|mb15|mb30|mb35|ml\d+|mr\d+)$/
 				],
-				// The spacing utilities apply only inside the block's settings panels and popovers.
-				scope: [{ match: /^\.(gap|mt|mb|ml|mr)\d+$/, prefix: ':where(.bPlPanelBody, .bPlDropdownPopover, .bPlInspectorInfo) ' }]
+				scope: [
+					// The spacing utilities apply only inside the block's settings panels and popovers.
+					{ match: /^\.(gap|mt|mb|ml|mr)\d+$/, prefix: ':where(.bPlPanelBody, .bPlDropdownPopover, .bPlInspectorInfo) ' },
+					// The sortable list lives in the block inspector only.
+					{ match: /^\.bplSortableListItem\b/, prefix: ':where(.block-editor-block-inspector) ' }
+				],
+				keyframes: { bPlDeviceControlReveal: 'apbDeviceControlReveal' }
 			},
 			'template-library.css': {
 				remove: [/\.templateProBadge\b/],
+				// The library's spinner and centring helper apply only in the library (its button and its modal).
+				scope: [{ match: /^\.bPl(Spinner|PlaceCenter)\b/, prefix: ':where(#bpl-template-library-portal, .apbTemplateLibrary) ' }],
 				keyframes: { slideUp: 'apbSlideUp' }
+			},
+			// Dashboard styles from the bpl-tools admin components
+			'admin/dashboard.css': {
+				remove: [
+					// Video modal, old dashboard layout and the fetching Pricing / Feature Comparison pages:
+					// the free dashboard links its videos and bundles its plan data.
+					/\.(bPlVideoModal\w*|closeModal|bPlDashboardContainer|bPlDashboardButtons|bPlDashboardDemosGallery|bPlDashboardPricingLoading|bPlDashboardFeatureCompareLoading)(?![\w-])/,
+					/\.(pricingMultiPlanFeatures|pricingFeatureCheck|pricingLicense\w*|pricingLoadingSpinner|fcSpinner)(?![\w-])/
+				]
 			}
 		}),
 		...(hasESLintConfig ? [new ESLintPlugin()] : [])

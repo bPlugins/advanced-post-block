@@ -30,6 +30,27 @@ export const safeColors = value => {
 }
 
 /**
+ * The border a core BorderBoxControl shows: its colour, or each side's colour, goes through
+ * sanitizeCSSValue(). BorderBoxControl paints the colour as a swatch background, so a saved
+ * url(…) or image-set(…) would load as soon as the panel opens. Width and style are kept.
+ *
+ * @param {Object} border { color, style, width } or { top, right, bottom, left } of those.
+ * @returns {Object}
+ */
+export const safeBorder = border => {
+	if (!border || 'object' !== typeof border) {
+		return border;
+	}
+
+	const side = value => value && 'object' === typeof value && undefined !== value.color && null !== value.color ? { ...value, color: sanitizeCSSValue(value.color) } : value;
+	const sides = ['top', 'right', 'bottom', 'left'];
+
+	return sides.some(key => undefined !== border[key]) ?
+		Object.fromEntries(Object.entries(border).map(([key, value]) => [key, sides.includes(key) ? side(value) : value])) :
+		side(border);
+}
+
+/**
  * ColorsControl from bpl-tools, with the value it shows cleaned by safeColors().
  * Takes the same props. ColorsControl changes one property per pick and sends it as picked,
  * so what the user picks is stored unchanged.

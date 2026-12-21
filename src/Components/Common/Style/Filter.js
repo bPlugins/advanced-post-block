@@ -51,10 +51,10 @@ const Filter = ({ attributes, mainSl, prefix }) => {
 			${isValidCSS('padding', getSpaceCSS(item.padding))}
 			${getBorderCSS(withBorderColor(item.border))}
 		}
-		${itemSl}:hover:not(:disabled):not(.active){
+		${itemSl}:hover:not(:disabled):not(.${prefix}Active){
 			${getColorsCSS(colors.hover)}
 		}
-		${itemSl}.active{
+		${itemSl}.${prefix}Active{
 			${getColorsCSS(colors.active)}
 			${isValidCSS('border-color', colors.activeBorder)}
 		}
