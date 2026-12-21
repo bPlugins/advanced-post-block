@@ -44,7 +44,7 @@
 		flex-wrap: wrap;
 		gap: 5px;
 
-		&.aboveContent {
+		&.#{vars.$prefix}AboveContent {
 			position: relative;
 		}
 
@@ -115,22 +115,8 @@
 		.#{vars.$prefix}CatsBadge {
 			position: absolute;
 
-			&.topLeft {
-				top: 0;
-				left: 0;
-			}
-
-			&.topRight {
-				top: 0;
-				right: 0;
-			}
-
-			&.bottomRight {
-				bottom: 0;
-				right: 0;
-			}
-
-			&.bottomLeft {
+			// Free always prints the bottom left position (MetaCategoryBadge.js).
+			&.#{vars.$prefix}BottomLeft {
 				bottom: 0;
 				left: 0;
 			}

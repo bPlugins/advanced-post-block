@@ -44,7 +44,7 @@ const Base = ({ attributes, postSl, newsTickerSl, contentFlexAlign, prefix }) =>
 			${getBackgroundCSS(hoverContentBG)}
 		}
 
-		${postSl} .${prefix}Text .${prefix}CatsBadge.aboveContent{
+		${postSl} .${prefix}Text .${prefix}CatsBadge.${prefix}AboveContent{
 			${isValidCSS('justify-content', contentFlexAlign)}
 		}
 	`;

@@ -65,7 +65,7 @@ const Accordion = ({ attributes, mainSl, prefix }) => {
 			${isValidCSS('color', indicator)}
 		}
 
-		${indicatorSl}.upIcon {
+		${indicatorSl}.${prefix}UpIcon {
 			${isValidCSS('color', indicatorActive)}
 		}
 	`;

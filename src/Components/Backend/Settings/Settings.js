@@ -50,7 +50,8 @@ export default withSelect((select, { attributes }) => {
 	const { postType } = attributes;
 
 	const { getTaxonomies } = select('core');
-	const { getDeviceType, getCurrentPostId, getCurrentPostType } = select('core/editor');
+	// The Widgets screen has no post editor store: no device preview and no current post there.
+	const editor = select('core/editor');
 	const { getSettings } = select('core/block-editor');
 
 	const taxonomies = getTaxonomies({ per_page: -1 });
@@ -58,11 +59,11 @@ export default withSelect((select, { attributes }) => {
 		?.map(({ name, slug, rest_base }) => ({ name, slug, rest_base }));
 
 	return {
-		device: getDeviceType()?.toLowerCase(),
+		device: editor?.getDeviceType?.()?.toLowerCase() || 'desktop',
 
-		currentPostId: getCurrentPostId(),
+		currentPostId: editor?.getCurrentPostId?.(),
 
-		currentPostType: getCurrentPostType(),
+		currentPostType: editor?.getCurrentPostType?.(),
 
 		taxOfPostType,
 

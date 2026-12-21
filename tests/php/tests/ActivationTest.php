@@ -148,6 +148,22 @@ class ActivationTest extends WP_UnitTestCase {
 	}
 
 	/**
+	 * A site that ran 2.7.0 has no first-activation mark, but the SDK knows its answer: reactivating
+	 * it after the upgrade sends no one to the opt-in or Help & Demos screen.
+	 */
+	public function test_reactivation_after_2_7_0_upgrade_does_not_redirect() {
+		apb_fs()->skip_connection();
+		$options = get_option( APB_OPTIONS_KEY, [] );
+		unset( $options[ \APB\OptIn::FIRST_ACTIVATION ] );
+		update_option( APB_OPTIONS_KEY, $options );
+
+		$this->activate();
+
+		$this->assertFalse( apb_fs()->apply_filters( 'redirect_on_activation', true ) );
+		$this->assertTrue( apb_fs()->is_anonymous(), 'The skip stays' );
+	}
+
+	/**
 	 * A bulk activation from the Plugins screen spends the first activation without a redirect.
 	 */
 	public function test_bulk_activation_does_not_redirect() {

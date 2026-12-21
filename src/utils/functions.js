@@ -39,7 +39,7 @@ export const strLength = (str) => str ? str.split(' ').length : 0;
 
 export const wordCount = content => content ? (content?.replace(/(<([^>]+)>)/gi, '').split(/\s+/) || []).length : 0;
 
-export const renderHTML = raw => <span dangerouslySetInnerHTML={{ __html: sanitizeHTML(raw) }} />;
+export const renderHTML = raw => <span dangerouslySetInnerHTML={{ __html: sanitizeHTML(raw, { style: false }) }} />;
 
 export const filterObject = (obj, callback) => Object.fromEntries(Object.entries(obj).filter(([key, val]) => callback(key, val)));
 

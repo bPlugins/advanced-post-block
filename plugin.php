@@ -273,7 +273,10 @@ if ( function_exists( 'apb_fs' ) || $apb_pro_is_active() ) {
 							'googleFontsNonce' => wp_create_nonce( 'apbSaveGoogleFonts' ),
 							'viewCounter' => \APB\Options::viewCounter(),
 							'viewCounterNonce' => wp_create_nonce( 'apbSaveViewCounter' ),
-						]
+						],
+						// Escaped quotes and ampersands: esc_attr() keeps existing entities, so an entity in the
+						// display name would otherwise end the JSON string after the browser decodes it.
+						JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT
 					)
 				);
 				?>

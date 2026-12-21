@@ -1,45 +1,5 @@
 @use 'variables' as vars;
 
-// Inner Content
-.#{vars.$prefix}InnerContent {
-	h1 {
-		font-size: 18px !important;
-	}
-
-	h2 {
-		font-size: 17px !important;
-	}
-
-	h3 {
-		font-size: 16px !important;
-	}
-
-	h4 {
-		font-size: 15px !important;
-	}
-
-	h5 {
-		font-size: 14px !important;
-	}
-
-	h6 {
-		font-size: 14px !important;
-	}
-
-	p,
-	span,
-	div,
-	a,
-	button,
-	mark {
-		font-size: 15px !important;
-	}
-
-	* {
-		font-family: inherit !important;
-	}
-}
-
 .wp-block-ap-block-posts {
 	* {
 		box-sizing: border-box;

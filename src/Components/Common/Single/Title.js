@@ -17,9 +17,9 @@ const Title = ({ post, attributes }) => {
 	return isTitle ? <>
 		{isTitleLink ?
 			<Tag className={`${prefix}Title`}>
-				<a href={link} target={isLinkNewTab ? '_blank' : '_self'} rel='noreferrer' dangerouslySetInnerHTML={{ __html: sanitizeHTML(truncatedTitle) }} aria-label={postTitle} />
+				<a href={link} target={isLinkNewTab ? '_blank' : '_self'} rel='noreferrer' dangerouslySetInnerHTML={{ __html: sanitizeHTML(truncatedTitle, { style: false }) }} aria-label={postTitle} />
 			</Tag> :
-			<Tag className={`${prefix}Title`} dangerouslySetInnerHTML={{ __html: sanitizeHTML(truncatedTitle) }} />}
+			<Tag className={`${prefix}Title`} dangerouslySetInnerHTML={{ __html: sanitizeHTML(truncatedTitle, { style: false }) }} />}
 	</> : null;
 };
 export default Title;
