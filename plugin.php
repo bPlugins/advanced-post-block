@@ -17,19 +17,9 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; }
 
-if ( ! function_exists( 'apb_uninstall_fallback' ) ) {
-	/**
-	 * Uninstall callback for a plugin that was deactivated without an administrator (WP-CLI or a
-	 * script). The Freemius SDK registers its own uninstall hook only when an administrator
-	 * deactivates the plugin; this one runs the same cleanup and contacts no one.
-	 *
-	 * @return void
-	 */
-	function apb_uninstall_fallback() {
-		require_once __DIR__ . '/includes/Uninstall.php';
-		apb_uninstall_cleanup();
-	}
-}
+// The data cleanup, and the uninstall callback includes/fs.php registers after a WP-CLI deactivation.
+// Loaded before anything else so the callback exists whenever WordPress loads this file to uninstall.
+require_once __DIR__ . '/includes/Uninstall.php';
 
 /*
  * Advanced Post Block Pro contains everything this plugin does. While Pro is active this plugin
