@@ -65,3 +65,14 @@ function apb_uninstall_cleanup() {
 	delete_option( 'apbFavoritesTemplates' ); // Template Library favorites.
 	delete_metadata( 'user', 0, 'apb_favorite_templates', '', true ); // Each user's Template Library favorites.
 }
+
+/**
+ * Uninstall callback for a plugin that was deactivated without an administrator (WP-CLI or a
+ * script). The Freemius SDK registers its own uninstall hook only when an administrator
+ * deactivates the plugin; this one runs the same cleanup and contacts no one.
+ *
+ * @return void
+ */
+function apb_uninstall_fallback() {
+	apb_uninstall_cleanup();
+}
