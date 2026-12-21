@@ -118,6 +118,42 @@ class Filter {
 	}
 
 	/**
+	 * Packs a block's query for the browser as JSON that sanitize_text_field() leaves as it is:
+	 * ASCII only, no <, >, %, quotes in values or spaces (all written as \uXXXX escapes), so the
+	 * string still matches its signature once the request is sanitized.
+	 *
+	 * @param array $data [ 'query' => array, 'filter' => array ].
+	 * @return string
+	 */
+	public static function pack( $data ) {
+		$json = (string) wp_json_encode( $data, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT );
+
+		// Spaces and % only occur inside JSON strings, where their escapes mean the same.
+		return str_replace( [ ' ', '%' ], [ '\\u0020', '\\u0025' ], $json );
+	}
+
+	/**
+	 * Reads a query made by pack() and cleans its query attributes.
+	 *
+	 * @param string $packed The signed string, already checked with verify().
+	 * @return array|null [ 'query' => clean array, 'filter' => raw array for normalize() ], or null.
+	 */
+	public static function unpack( $packed ) {
+		$payload = is_string( $packed ) ? json_decode( $packed, true ) : null;
+
+		if ( ! is_array( $payload ) ) {
+			return null;
+		}
+
+		$query = isset( $payload['query'] ) && is_array( $payload['query'] ) ? Functions::sanitize_array( $payload['query'] ) : [];
+
+		return [
+			'query' => $query,
+			'filter' => isset( $payload['filter'] ) && is_array( $payload['filter'] ) ? $payload['filter'] : [],
+		];
+	}
+
+	/**
 	 * Signs a string with the site's own secret. Unlike a nonce the result never expires,
 	 * so a cached page keeps working.
 	 *

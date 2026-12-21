@@ -27,7 +27,7 @@ $apbFilter = APB\Filter::normalize( $attributes['frontendFilter'] ?? [], $apbPos
 $apbFilter['enabled'] = $apbFilter['enabled'] && APB\Filter::supportsLayout( $layout );
 
 $apbQueryAttr = APB\Posts::queryAttr( array_merge( $attributes ?? [], [ 'currentPostId' => get_the_ID() ] ) );
-$apbQuery = wp_json_encode(
+$apbQuery = APB\Filter::pack(
 	[
 		'query' => $apbQueryAttr,
 		'filter' => $apbFilter,
@@ -59,7 +59,6 @@ if ( 'masonry' === $layout ) {
 }
 
 $skeletonAllowedTags = [
-	'style'		=> [],
 	'div'		=> [
 		'class' => [],
 		'id' => [],
@@ -71,6 +70,7 @@ $skeletonAllowedTags = [
 	'article'	=> [
 		'class' => [],
 		'aria-hidden' => [],
+		'style' => [],
 	],
 	'span'		=> [
 		'class' => [],

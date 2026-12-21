@@ -100,4 +100,34 @@ class FilterTest extends WP_UnitTestCase {
 		$this->assertNull( $resolve( 'no-such-term' ) );
 		$this->assertNull( $resolve( 'other' ), 'an existing term the filter does not offer' );
 	}
+
+	/**
+	 * A packed query survives sanitize_text_field() unchanged, so it still matches its signature,
+	 * and unpacking it cleans the query attributes.
+	 */
+	public function test_packed_query_survives_sanitizing() {
+		$data = [
+			'query'  => [
+				'postType'         => 'post',
+				'postsPerPage'     => '4',
+				'taxonomyRelation' => '<b>OR</b>',
+			],
+			'filter' => [
+				'enabled'  => true,
+				'allLabel' => "50%20 off  <b>now</b> & 'all' \"é\"\n",
+			],
+		];
+
+		$packed = Filter::pack( $data );
+		$this->assertSame( $packed, sanitize_text_field( $packed ) );
+		$this->assertTrue( Filter::verify( sanitize_text_field( $packed ), Filter::sign( $packed ) ) );
+
+		$unpacked = Filter::unpack( $packed );
+		$this->assertSame( $data['filter'], $unpacked['filter'], 'Filter settings come back exactly; normalize() cleans them' );
+		$this->assertSame( 4, $unpacked['query']['postsPerPage'] );
+		$this->assertSame( 'OR', $unpacked['query']['taxonomyRelation'], 'Query attributes are sanitized' );
+
+		$this->assertNull( Filter::unpack( 'not json' ) );
+		$this->assertSame( 'post', Filter::unpack( wp_json_encode( $data ) )['query']['postType'], 'Plain JSON from pages cached before 2.7.1 is still read' );
+	}
 }

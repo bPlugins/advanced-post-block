@@ -38,7 +38,8 @@ class CssValuesTest extends WP_UnitTestCase {
 		);
 
 		$this->assertStringNotContainsString( 'display:none', $slider );
-		$this->assertStringContainsString( 'min-height: 350px;', $slider );
+		$this->assertSame( 2, substr_count( $slider, 'style="min-height:350px"' ), 'Each skeleton article carries the height' );
+		$this->assertStringNotContainsString( '<style', $slider, 'The height sits on each skeleton article, not in a <style> tag' );
 
 		$accordion = APB\Posts::loadingPlaceholder(
 			[

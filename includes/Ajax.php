@@ -34,16 +34,15 @@ class Ajax {
 			wp_send_json_error( __( 'Invalid Request', 'advanced-post-block' ) );
 		}
 
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- checked against its signature below, then decoded.
-		$query = isset( $_POST['q'] ) ? wp_unslash( $_POST['q'] ) : '';
+		$query = isset( $_POST['q'] ) ? sanitize_text_field( wp_unslash( $_POST['q'] ) ) : '';
 		$sig = isset( $_POST['sig'] ) ? sanitize_text_field( wp_unslash( $_POST['sig'] ) ) : '';
 
 		if ( ! Filter::verify( $query, $sig ) ) {
 			wp_send_json_error( __( 'Invalid Request', 'advanced-post-block' ) );
 		}
 
-		$payload = json_decode( $query, true );
-		$queryAttr = isset( $payload['query'] ) && is_array( $payload['query'] ) ? $payload['query'] : [];
+		$payload = Filter::unpack( $query );
+		$queryAttr = $payload ? $payload['query'] : [];
 
 		$postType = $queryAttr['postType'] ?? 'post';
 		if ( ! is_string( $postType ) || ! is_post_type_viewable( $postType ) ) {
