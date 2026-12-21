@@ -185,6 +185,7 @@ export const welcomeInfo = (adminUrl) => ({
 				'<strong>Fix:</strong> Sites updating from 2.6.0 keep their opt-in answer, and the old usage-tracking options are removed.',
 				'<strong>Fix:</strong> <strong>Excerpt From: Content</strong> leaves out shortcodes and dynamic blocks, so text kept for members stays private.',
 				'<strong>Fix:</strong> Deleting the plugin after a WP-CLI deactivation now runs the <strong>Delete data on uninstall</strong> cleanup.',
+				'<strong>Fix:</strong> The Our Plugins tab works on WordPress 6.5.',
 				'<strong>Security:</strong> The query sent back by Load More, pagination and the filter is sanitized, colour swatches (the Feature Image border too) ignore saved values that would load a file, and post lists and filter terms are cached only for real terms and front-end pages. The slider placeholder no longer prints a style tag.',
 				'<strong>Improvement:</strong> Grid columns use the block\'s own CSS variables, front-end class names start with apb (the old names stay for one release), and the block no longer adds CSS that changes the editor or other blocks.',
 				'<strong>Improvement:</strong> The front end no longer loads wp-components or wp-api: Load More has its own spinner.',

@@ -158,7 +158,7 @@ if ( function_exists( 'apb_fs' ) || $apb_pro_is_active() ) {
 				wp_enqueue_style( 'apb-admin-dashboard', APB_DIR_URL . 'build/admin/dashboard.css', [], APB_VERSION );
 
 				$asset_file = include APB_DIR_PATH . 'build/admin/dashboard.asset.php';
-				wp_enqueue_script( 'apb-admin-dashboard', APB_DIR_URL . 'build/admin/dashboard.js', array_merge( $asset_file['dependencies'], [ 'wp-util' ] ), APB_VERSION, true );
+				wp_enqueue_script( 'apb-admin-dashboard', APB_DIR_URL . 'build/admin/dashboard.js', array_merge( $asset_file['dependencies'], [ 'wp-util', 'wp-core-data' ] ), APB_VERSION, true ); // wp-core-data: Our Plugins reads the installed plugins from the core store.
 				wp_set_script_translations( 'apb-admin-dashboard', 'advanced-post-block', APB_DIR_PATH . 'languages' );
 			}
 		}
