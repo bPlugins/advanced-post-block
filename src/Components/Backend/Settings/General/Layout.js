@@ -55,9 +55,9 @@ const Layout = ({ attributes, setAttributes, device }) => {
 			isTextIcon={true}
 		/>
 
-		{isSlider && <div className='mt10 mb5'>{createInterpolateElement(__('Configure the <span>Slider Options</span>.', 'advanced-post-block'), { span: <span className='link' onClick={() => scrollTo(document.querySelector('.bPlPanelBody.apbSliderOptions'))} /> })}</div>}
-		{isTicker && <div className='mt10 mb5'>{createInterpolateElement(__('Configure the <span>Ticker Options</span>.', 'advanced-post-block'), { span: <span className='link' onClick={() => scrollTo(document.querySelector('.bPlPanelBody.apbTickerOptions'))} /> })}</div>}
-		{isNewsTicker && <div className='mt10 mb5'>{createInterpolateElement(__('Configure the <span>News Ticker Options</span>.', 'advanced-post-block'), { span: <span className='link' onClick={() => scrollTo(document.querySelector('.bPlPanelBody.apbNewsTickerOptions'))} /> })}</div>}
+		{isSlider && <div className='mt10 mb5'>{createInterpolateElement(__('Configure the <span>Slider Options</span>.', 'advanced-post-block'), { span: <span className='apbLink' onClick={() => scrollTo(document.querySelector('.bPlPanelBody.apbSliderOptions'))} /> })}</div>}
+		{isTicker && <div className='mt10 mb5'>{createInterpolateElement(__('Configure the <span>Ticker Options</span>.', 'advanced-post-block'), { span: <span className='apbLink' onClick={() => scrollTo(document.querySelector('.bPlPanelBody.apbTickerOptions'))} /> })}</div>}
+		{isNewsTicker && <div className='mt10 mb5'>{createInterpolateElement(__('Configure the <span>News Ticker Options</span>.', 'advanced-post-block'), { span: <span className='apbLink' onClick={() => scrollTo(document.querySelector('.bPlPanelBody.apbNewsTickerOptions'))} /> })}</div>}
 
 		{!isNewsTicker && !isAccordion && <>
 			<SelectControl

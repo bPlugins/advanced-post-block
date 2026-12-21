@@ -24,8 +24,19 @@
 		}
 	}
 
+	// The column counts come from the block's Columns setting, set on this element as custom
+	// properties (src/utils/columns.js, Posts::loadingPlaceholder()).
 	.#{vars.$prefix}GridPosts {
 		display: grid;
+		grid-template-columns: repeat(var(--apb-columns, 3), 1fr);
+
+		@include mix.tablet {
+			grid-template-columns: repeat(var(--apb-columns-tablet, 2), 1fr);
+		}
+
+		@include mix.mobile {
+			grid-template-columns: repeat(var(--apb-columns-mobile, 1), 1fr);
+		}
 
 		&::before,
 		&::after {

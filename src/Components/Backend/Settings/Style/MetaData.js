@@ -1,7 +1,8 @@
 import { __ } from '@wordpress/i18n';
 import { TabPanel, PanelBody, Button } from '@wordpress/components';
 
-import { Badge, BoxControl, ColorControl, ColorsControl, HelpTooltip, Notice, Typography } from '../../../../../../bpl-tools/Components';
+import { Badge, BoxControl, ColorControl, HelpTooltip, Notice, Typography } from '../../../../../../bpl-tools/Components';
+import SafeColorsControl from '../../SafeColorsControl';
 import { SpaceControl } from '../../../../../../bpl-tools/Components/Deprecated';
 
 import { normalHoverTabs } from '../../../../../../bpl-tools/utils/options';
@@ -67,7 +68,7 @@ const CategoriesBadge = ({ attributes, setAttributes, updateObj }) => {
 
 		{hasTypography && <Button className='mt10' variant='secondary' size='small' onClick={() => updateObj('categoryOnImage', {}, 'styles', 'typography')}>{__('Use Meta Typography', 'advanced-post-block')}</Button>}
 
-		<ColorsControl className='mt20' label={__('Colors:', 'advanced-post-block')} value={metaColorsOnImage} onChange={val => setAttributes({ metaColorsOnImage: val })} fallbacks={defaultColors.metaOnImage} />
+		<SafeColorsControl className='mt20' label={__('Colors:', 'advanced-post-block')} value={metaColorsOnImage} onChange={val => setAttributes({ metaColorsOnImage: val })} fallbacks={defaultColors.metaOnImage} />
 
 		<BoxControl className='mt20' label={<>{__('Padding:', 'advanced-post-block')} <Badge size='regular' label={__('NEW', 'advanced-post-block')} /></>} values={padding} onChange={val => updateObj('categoryOnImage', val, 'styles', 'padding')} />
 

@@ -1,6 +1,6 @@
 <?php
 /**
- * Activation and admin: never deactivating another plugin, no tracking before opt-in, the menu position.
+ * Activation and admin: never deactivating another plugin, no tracking before opt-in, the opt-in redirect, skip and notice, the 2.6.0 carry-over, the menu position.
  *
  * @package APB
  */
@@ -17,6 +17,39 @@ class ActivationTest extends WP_UnitTestCase {
 		parent::set_up();
 
 		wp_set_current_user( self::factory()->user->create( [ 'role' => 'administrator' ] ) );
+	}
+
+	/**
+	 * The SDK keeps its state in memory as well as in the database, which the test rolls back: a
+	 * skip made by a test is undone here.
+	 */
+	public function tear_down() {
+		$this->forgetOptInAnswer();
+		unset( $_REQUEST['action'] );
+
+		parent::tear_down();
+	}
+
+	/**
+	 * Puts the SDK back to "neither opted in nor skipped".
+	 */
+	private function forgetOptInAnswer() {
+		$reset = new ReflectionMethod( apb_fs(), 'reset_anonymous_mode' );
+		$reset->setAccessible( true );
+		$reset->invoke( apb_fs(), false );
+	}
+
+	/**
+	 * Runs the plugin's activation hook. The SDK hooks its own handler only in wp-admin; it is
+	 * added here as wp-admin adds it, at priority 10.
+	 */
+	private function activate() {
+		$hook = 'activate_' . plugin_basename( APB_DIR_PATH . 'plugin.php' );
+		if ( ! has_action( $hook, [ apb_fs(), '_activate_plugin_event_hook' ] ) ) {
+			add_action( $hook, [ apb_fs(), '_activate_plugin_event_hook' ] );
+		}
+
+		do_action( $hook );
 	}
 
 	/**
@@ -100,5 +133,168 @@ class ActivationTest extends WP_UnitTestCase {
 		$this->assertTrue( apb_fs()->apply_filters( 'show_admin_notice', true, array_merge( $nag, [ 'title' => 'Heads up' ] ) ), 'A titled notice stays' );
 		$this->assertTrue( apb_fs()->apply_filters( 'show_admin_notice', true, array_merge( $nag, [ 'sticky' => true ] ) ), 'A sticky notice has its own close button' );
 		$this->assertTrue( apb_fs()->apply_filters( 'show_admin_notice', true, array_merge( $nag, [ 'type' => 'success' ] ) ) );
+	}
+
+	/**
+	 * The SDK would send the administrator to the opt-in screen after every activation. Only the
+	 * plugin's first activation on the site does.
+	 */
+	public function test_redirects_to_opt_in_only_after_first_activation() {
+		$this->activate();
+		$this->assertTrue( apb_fs()->apply_filters( 'redirect_on_activation', true ), 'First activation' );
+
+		$this->activate();
+		$this->assertFalse( apb_fs()->apply_filters( 'redirect_on_activation', true ), 'Next activation' );
+	}
+
+	/**
+	 * A bulk activation from the Plugins screen spends the first activation without a redirect.
+	 */
+	public function test_bulk_activation_does_not_redirect() {
+		$_REQUEST['action'] = 'activate-selected';
+		$this->activate();
+
+		$this->assertFalse( apb_fs()->apply_filters( 'redirect_on_activation', true ) );
+	}
+
+	/**
+	 * The SDK forgets a skip when the same version is activated again; the plugin skips again.
+	 */
+	public function test_skip_survives_reactivation() {
+		$hook = 'activate_' . plugin_basename( APB_DIR_PATH . 'plugin.php' );
+
+		apb_fs()->skip_connection();
+		remove_action( $hook, [ \APB\OptIn::class, 'afterActivation' ], 20 );
+		$this->activate();
+		add_action( $hook, [ \APB\OptIn::class, 'afterActivation' ], 20 );
+		$this->assertFalse( apb_fs()->is_anonymous(), 'The SDK alone forgets the skip' );
+
+		apb_fs()->skip_connection();
+		$this->activate();
+		$this->assertTrue( apb_fs()->is_anonymous(), 'The skip stays' );
+
+		$this->forgetOptInAnswer();
+		$this->activate();
+		$this->assertFalse( apb_fs()->is_anonymous(), 'No skip without one' );
+	}
+
+	/**
+	 * The SDK's sticky "We made a few tweaks to the plugin, Opt in to make ... better!" notice shows
+	 * only on the plugin's own screens and the Plugins screen. Its other notices stay.
+	 */
+	public function test_opt_in_notice_only_on_own_screens() {
+		global $pagenow;
+		$notice = [
+			'id'     => 'connect_account',
+			'type'   => 'update-nag',
+			'sticky' => true,
+			'title'  => '',
+		];
+
+		$pagenow = 'index.php'; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+		set_current_screen( 'dashboard' );
+		$this->assertFalse( apb_fs()->apply_filters( 'show_admin_notice', true, $notice ), 'Dashboard' );
+		$this->assertTrue( apb_fs()->apply_filters( 'show_admin_notice', true, array_merge( $notice, [ 'id' => 'activation_pending' ] ) ), 'Other sticky notices stay' );
+
+		$pagenow = 'edit.php'; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+		set_current_screen( 'edit-apb' );
+		$this->assertTrue( apb_fs()->apply_filters( 'show_admin_notice', true, $notice ), 'The plugin\'s screens' );
+
+		$pagenow = 'plugins.php'; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+		set_current_screen( 'plugins' );
+		$this->assertTrue( apb_fs()->apply_filters( 'show_admin_notice', true, $notice ), 'Plugins screen' );
+
+		set_current_screen( 'front' );
+	}
+
+	/**
+	 * A site that skipped the opt-in in 2.6.0 (freemius-lite) stays skipped, and only this plugin's
+	 * freemius-lite data is removed.
+	 */
+	public function test_carries_over_freemius_lite_skip() {
+		update_option(
+			'fs_lite_accounts',
+			[
+				'plugin_data' => [
+					'advanced-post-block' => [ 'is_anonymous' => [ 'is' => true ] ],
+					'button-block'        => [ 'is_site_tracking_allowed' => false ],
+				],
+				'sites'       => [],
+			],
+			false
+		);
+		update_option( 'advanced-post-block-redirect', true );
+		update_option( 'fs_lite_unique_id', 'abc' );
+
+		\APB\OptIn::migrateFromLite();
+
+		$this->assertTrue( apb_fs()->is_anonymous() );
+		$this->assertSame( [ 'button-block' ], array_keys( get_option( 'fs_lite_accounts' )['plugin_data'] ) );
+		$this->assertFalse( get_option( 'advanced-post-block-redirect' ) );
+		$this->assertSame( 'abc', get_option( 'fs_lite_unique_id' ), 'Another plugin still uses it' );
+		$this->assertFalse( apb_fs()->apply_filters( 'redirect_on_activation', true ), 'freemius-lite already showed its opt-in' );
+
+		$this->forgetOptInAnswer();
+		\APB\OptIn::migrateFromLite();
+		$this->assertFalse( apb_fs()->is_anonymous(), 'Runs once' );
+	}
+
+	/**
+	 * A site that opted in with freemius-lite is not skipped; with no other plugin left in
+	 * freemius-lite's data, its options go.
+	 */
+	public function test_freemius_lite_opt_in_is_not_skipped() {
+		update_option(
+			'fs_lite_accounts',
+			[
+				'plugin_data' => [ 'advanced-post-block' => [ 'is_site_tracking_allowed' => true ] ],
+				'sites'       => [
+					'advanced-post-block' => (object) [
+						'public_key' => 'pk_test',
+						'secret_key' => 'sk_test',
+					],
+				],
+			],
+			false
+		);
+		update_option( 'fs_lite_unique_id', 'abc' );
+
+		\APB\OptIn::migrateFromLite();
+
+		$this->assertFalse( apb_fs()->is_anonymous() );
+		$this->assertFalse( get_option( 'fs_lite_accounts' ) );
+		$this->assertFalse( get_option( 'fs_lite_unique_id' ) );
+	}
+
+	/**
+	 * A new install has nothing to carry over: the shared freemius-lite data stays as it is.
+	 */
+	public function test_new_install_keeps_shared_freemius_lite_data() {
+		$accounts = [ 'plugin_data' => [ 'button-block' => [ 'is_site_tracking_allowed' => false ] ] ];
+		update_option( 'fs_lite_accounts', $accounts, false );
+
+		\APB\OptIn::migrateFromLite();
+
+		$this->assertFalse( apb_fs()->is_anonymous() );
+		$this->assertSame( $accounts, get_option( 'fs_lite_accounts' ) );
+	}
+
+	/**
+	 * Deactivated without an administrator (WP-CLI), the SDK registers no uninstall hook, so the
+	 * plugin registers its own; it never replaces the SDK's.
+	 */
+	public function test_uninstall_fallback_after_deactivation_without_an_admin() {
+		$basename = plugin_basename( APB_DIR_PATH . 'plugin.php' );
+		wp_set_current_user( 0 );
+
+		update_option( 'uninstall_plugins', [] );
+		do_action( 'deactivate_' . $basename, false );
+		$this->assertSame( 'apb_uninstall_fallback', get_option( 'uninstall_plugins' )[ $basename ] ?? null );
+		$this->assertTrue( function_exists( 'apb_uninstall_fallback' ) );
+
+		$sdk = [ 'Freemius', '_uninstall_plugin_hook' ];
+		update_option( 'uninstall_plugins', [ $basename => $sdk ] );
+		do_action( 'deactivate_' . $basename, false );
+		$this->assertSame( $sdk, get_option( 'uninstall_plugins' )[ $basename ] );
 	}
 }

@@ -91,7 +91,7 @@ export const welcomeInfo = (adminUrl) => ({
 					{
 						num: 4,
 						title: __('Style Elements & Publish', 'advanced-post-block'),
-						body: __('Use the <strong>Elements</strong> tab to toggle and reorder post content (image, title, meta, excerpt, read more), then the <strong>Style</strong> tab to set colors, typography, borders, and hover effects. Publish when ready.', 'advanced-post-block')
+						body: __('Use the <strong>Elements</strong> tab to show or hide the image, title, meta, excerpt and Read More and to reorder the title, meta and excerpt, then the <strong>Style</strong> tab to set colors, typography, borders, and hover effects. Publish when ready.', 'advanced-post-block')
 					}
 				]
 			},
@@ -177,6 +177,23 @@ export const welcomeInfo = (adminUrl) => ({
 		]
 	},
 	changelogs: [
+		{
+			version: '2.7.1 - 21 Dec 2026',
+			type: 'fix',
+			list: [
+				'<strong>Fix:</strong> The opt-in screen opens only after the first activation, a skipped opt-in stays skipped, and its notice shows only on the Plugins screen and this plugin\'s pages.',
+				'<strong>Fix:</strong> Sites updating from 2.6.0 keep their opt-in answer, and the old usage-tracking options are removed.',
+				'<strong>Fix:</strong> <strong>Excerpt From: Content</strong> leaves out shortcodes and dynamic blocks, so text kept for members stays private.',
+				'<strong>Fix:</strong> Deleting the plugin after a WP-CLI deactivation now runs the <strong>Delete data on uninstall</strong> cleanup.',
+				'<strong>Security:</strong> Colour swatches ignore saved values that would load a file, and post lists are cached only for real terms and pages.',
+				'<strong>Improvement:</strong> Grid columns use the block\'s own CSS variables, and the block no longer adds CSS that changes the editor or other blocks.',
+				'<strong>Improvement:</strong> The front end no longer loads wp-components or wp-api: Load More has its own spinner.',
+				'<strong>Improvement:</strong> Editors, authors and contributors are sent to the public pricing page instead of the admin-only Pricing tab.',
+				'<strong>Removed:</strong> The "Pro is active" notice, and unused CSS and translation strings.',
+				'<strong>Update:</strong> React Router 7.18.8, Immer 11.2.15 and react-responsive-masonry 2.9.1.',
+				'<strong>Readme:</strong> Corrected feature descriptions, and the opt-in\'s marketing emails are described.'
+			]
+		},
 		{
 			version: '2.7.0 - 10 Dec 2026',
 			type: 'security',
@@ -311,7 +328,7 @@ export const welcomeInfo = (adminUrl) => ({
 			type: 'new',
 			list: [
 				'<strong>New:</strong> News Ticker Layout: Added a new professional news ticker layout (Free).',
-				'<strong>New:</strong> News Ticker Options: Enhanced News Ticker with direction, speed, and animation controls (Pro).',
+				'<strong>New:</strong> News Ticker Options: Enhanced News Ticker with direction and speed (free since 2.7.0) and animation controls (Pro).',
 				'<strong>New:</strong> Magazine Layouts: Introduced Magazine 1 and Magazine 2 layouts for editorial-style post displays (Pro at the time; free since 2.4.0).',
 				'<strong>New:</strong> Magazine Min Height: Added a responsive minimum height setting for the magazine hero post (Pro at the time; free since 2.4.0).'
 			]
@@ -769,7 +786,7 @@ export const productInfo = {
 				{ title: 'Title limits & category badge styling' },
 				{ title: 'Title/excerpt ellipsis & SEO excerpts' },
 				{ title: 'Typography, colors, borders & shortcodes' },
-				{ title: 'Meta gap, sorting, icons & date formats' },
+				{ title: 'Meta gap & sorting, custom icons & date formats' },
 				{ title: 'Reading time seconds & custom taxonomy terms' },
 				{ title: 'Category badge Top Left & Right positions' },
 				{ title: '14 Read More icons with pulse animation' },

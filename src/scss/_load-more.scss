@@ -55,12 +55,19 @@
 					align-items: center;
 					justify-content: center;
 
-					svg {
+					.apbSpinner {
 						color: vars.$primary;
-						margin: 0 !important;
+						margin: 0;
+						animation: apbSpin 0.8s linear infinite;
 					}
 				}
 			}
 		}
+	}
+}
+
+@keyframes apbSpin {
+	to {
+		transform: rotate(360deg);
 	}
 }

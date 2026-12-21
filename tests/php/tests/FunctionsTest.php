@@ -94,4 +94,27 @@ class FunctionsTest extends WP_UnitTestCase {
 		// The dates the New badge is decided from.
 		$this->assertSame( $sticky->post_date_gmt, $arranged[0]['dateGMT'] );
 	}
+
+	/**
+	 * Excerpt From = Content leaves out shortcodes and dynamic blocks, like core's excerpts, so text a
+	 * shortcode keeps for members never shows in the list.
+	 */
+	public function test_content_excerpt_leaves_out_shortcodes_and_blocks() {
+		add_shortcode( 'apb_test_members', static function ( $atts, $content = '' ) { return $content; } );
+		$post = self::factory()->post->create_and_get(
+			[
+				'post_content' => "<!-- wp:paragraph --><p>Public intro.</p><!-- /wp:paragraph -->\n[apb_test_members]Members secret[/apb_test_members]\n<!-- wp:latest-posts /-->",
+				'post_excerpt' => 'Manual [apb_test_members]Hidden[/apb_test_members] excerpt',
+			]
+		);
+
+		$content = Functions::arrangedPosts( [ $post ], 'post', 'full', 'content', -1 )[0]['content'];
+		$this->assertStringContainsString( 'Public intro.', $content );
+		$this->assertStringNotContainsString( 'Members secret', $content );
+
+		$excerpt = Functions::arrangedPosts( [ $post ], 'post', 'full', 'excerpt', -1 )[0]['excerpt'];
+		$this->assertStringNotContainsString( 'Hidden', $excerpt );
+
+		remove_shortcode( 'apb_test_members' );
+	}
 }

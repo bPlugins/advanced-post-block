@@ -380,10 +380,13 @@ class Posts {
 		$accordionTheme = in_array( $accordion['theme'] ?? '', [ 'classic', 'card-stack' ], true ) ? $accordion['theme'] : 'classic';
 		$accordionMaxWidth = Functions::cssLength( $accordion['maxWidth']['desktop'] ?? '' );
 
-		$colD = $columns['desktop'];
-		$colT = $columns['tablet'];
-		$colM = $columns['mobile'];
-		$gridClass = $prefix . "GridPosts columns-$colD columns-tablet-$colT columns-mobile-$colM";
+		// The grid reads its column counts from these custom properties, as in src/utils/columns.js.
+		$gridStyle = sprintf(
+			'--apb-columns:%d;--apb-columns-tablet:%d;--apb-columns-mobile:%d',
+			absint( $columns['desktop'] ) ? absint( $columns['desktop'] ) : 3,
+			absint( $columns['tablet'] ) ? absint( $columns['tablet'] ) : 2,
+			absint( $columns['mobile'] ) ? absint( $columns['mobile'] ) : 1
+		);
 
 		$placeholderId = wp_unique_id( $prefix . 'LoadingPlaceholder-' );
 
@@ -481,7 +484,7 @@ class Posts {
 						break;
 					default:
 						?>
-						<div class='<?php echo esc_attr( $gridClass ); ?>'>
+						<div class='<?php echo esc_attr( $prefix ); ?>GridPosts' style='<?php echo esc_attr( $gridStyle ); ?>'>
 							<?php
 							foreach ( range( 1, max( 1, $postCount ) ) as $item ) {
 								self::skeletonArticle( $prefix );

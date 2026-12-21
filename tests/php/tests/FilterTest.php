@@ -71,4 +71,33 @@ class FilterTest extends WP_UnitTestCase {
 		$this->assertEqualSets( [ $both, $onlyNews ], $ids( [ 'category' => 'news' ] ) );
 		$this->assertEqualSets( [ $both, $onlyTips ], $ids( [ 'post_tag' => 'tips' ] ) );
 	}
+
+	/**
+	 * A pick resolves to the IDs of existing terms the filter allows; anything else resolves to null.
+	 */
+	public function test_resolve_picks_to_allowed_term_ids() {
+		$news = self::factory()->category->create( [ 'slug' => 'news' ] );
+		self::factory()->category->create( [ 'slug' => 'other' ] );
+
+		$filter = Filter::normalize(
+			[
+				'enabled'    => true,
+				'taxonomies' => [
+					[
+						'taxonomy' => 'category',
+						'terms'    => [ $news ],
+					],
+				],
+			]
+		);
+
+		$resolve = function ( $slug ) use ( $filter ) {
+			return Filter::resolve( Filter::selection( [ 'tax' => [ 'category' => $slug ] ], $filter ), $filter );
+		};
+
+		$this->assertSame( [ 'category' => [ $news ] ], $resolve( 'news' ) );
+		$this->assertSame( [], $resolve( '' ), 'no pick' );
+		$this->assertNull( $resolve( 'no-such-term' ) );
+		$this->assertNull( $resolve( 'other' ), 'an existing term the filter does not offer' );
+	}
 }

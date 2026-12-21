@@ -4,16 +4,17 @@ import NewsTicker from './Layout/NewsTicker';
 import Accordion from './Layout/Accordion';
 
 import { prefix } from '../../utils/data';
+import { columnsStyle } from '../../utils/columns';
 
 const DisplayPosts = ({ posts, attributes, id, Slider, Ticker }) => {
 	const { layout, columns } = attributes;
-	const { desktop = 3, tablet = 2, mobile = 1 } = columns;
+	const gridStyle = columnsStyle(columns);
 
 	const PostsLoop = () => posts.map((post, index) => <SubLayout key={post.id} {...{ post, attributes, index }} />)
 
 	switch (layout) {
 		case 'grid':
-			return <div className={`${prefix}GridPosts columns-${desktop} columns-tablet-${tablet} columns-mobile-${mobile}`}>
+			return <div className={`${prefix}GridPosts`} style={gridStyle}>
 				<PostsLoop />
 			</div>;
 
@@ -30,7 +31,7 @@ const DisplayPosts = ({ posts, attributes, id, Slider, Ticker }) => {
 		case 'magazine2':
 			return <div className={`${prefix}Magazine2Posts`}>
 				{posts[0] && <SubLayout key={posts[0].id} {...{ post: posts[0], attributes, index: 0 }} />}
-				{posts.length > 1 && <div className={`${prefix}GridPosts columns-${desktop} columns-tablet-${tablet} columns-mobile-${mobile}`}>
+				{posts.length > 1 && <div className={`${prefix}GridPosts`} style={gridStyle}>
 					{posts.slice(1).map((post, index) => <SubLayout key={post.id} {...{ post, attributes: { ...attributes, subLayout: attributes.magazine?.subLayout || 'default' }, index: index + 1 }} />)}
 				</div>}
 			</div>;
@@ -51,7 +52,7 @@ const DisplayPosts = ({ posts, attributes, id, Slider, Ticker }) => {
 			return <Accordion posts={posts} attributes={attributes} id={id} />;
 
 		default:
-			return <div className={`${prefix}GridPosts columns-${desktop} columns-tablet-${tablet} columns-mobile-${mobile}`}>
+			return <div className={`${prefix}GridPosts`} style={gridStyle}>
 				<PostsLoop />
 			</div>;
 	}

@@ -1,7 +1,8 @@
 import { __ } from '@wordpress/i18n';
 import { PanelBody, SelectControl, TextControl, ToggleControl, RangeControl, __experimentalUnitControl as UnitControl, __experimentalNumberControl as NumberControl } from '@wordpress/components';
 
-import { Badge, BtnGroup, ColorsControl, HelpTooltip, Notice } from '../../../../../../bpl-tools/Components';
+import { Badge, BtnGroup, HelpTooltip, Notice } from '../../../../../../bpl-tools/Components';
+import SafeColorsControl from '../../SafeColorsControl';
 import { SpaceControl } from '../../../../../../bpl-tools/Components/Deprecated';
 import { pxUnit, emUnit } from '../../../../../../bpl-tools/utils/options';
 
@@ -59,9 +60,9 @@ const Pagination = ({ attributes, setAttributes, updateObj }) => {
 		{'button' === loadMoreType && <TextControl className='mt20' label={<>{__('Button Label', 'advanced-post-block')} <Badge size='regular' label={__('NEW', 'advanced-post-block')} /></>} value={btnLabel} onChange={val => updateObj('loadMore', val, 'button', 'label')} />}
 
 
-		<ColorsControl label={__('Colors', 'advanced-post-block')} value={paginationColors} onChange={val => setAttributes({ paginationColors: val })} fallbacks={defaultColors.pagination} />
+		<SafeColorsControl label={__('Colors', 'advanced-post-block')} value={paginationColors} onChange={val => setAttributes({ paginationColors: val })} fallbacks={defaultColors.pagination} />
 
-		<ColorsControl label={__('Active/Hover Colors', 'advanced-post-block')} value={paginationHovColors} onChange={val => setAttributes({ paginationHovColors: val })} fallbacks={defaultColors.paginationHover} />
+		<SafeColorsControl label={__('Active/Hover Colors', 'advanced-post-block')} value={paginationHovColors} onChange={val => setAttributes({ paginationHovColors: val })} fallbacks={defaultColors.paginationHover} />
 
 		<SpaceControl className='mt20' label={__('Padding:', 'advanced-post-block')} value={paginationPadding} onChange={val => setAttributes({ paginationPadding: val })} defaults={{ vertical: '8px', horizontal: '15px' }} />
 

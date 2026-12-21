@@ -53,13 +53,43 @@ if ( ! function_exists( 'apb_fs' ) ) {
 			require_once APB_DIR_PATH . 'includes/Uninstall.php';
 			$apb_fs->add_action( 'after_uninstall', 'apb_uninstall_cleanup' );
 
-			// Until the administrator opts in or skips, the SDK prints "You are just one step away -
-			// Complete ... Activation Now" on every admin screen, with no way to dismiss it. The opt-in
-			// screen after activation and the "Opt In" link on the Plugins screen stay; the nag doesn't.
+			// Deactivated without an administrator (WP-CLI or a script), the SDK registers no uninstall
+			// hook, and deleting the plugin would skip the cleanup. Register our own in that case; the SDK
+			// replaces it the next time an administrator activates or deactivates the plugin.
+			add_action(
+				'deactivate_' . plugin_basename( APB_DIR_PATH . 'plugin.php' ),
+				static function () {
+					$uninstallable = (array) get_option( 'uninstall_plugins' );
+					if ( empty( $uninstallable[ plugin_basename( APB_DIR_PATH . 'plugin.php' ) ] ) ) {
+						register_uninstall_hook( APB_DIR_PATH . 'plugin.php', 'apb_uninstall_fallback' );
+					}
+				},
+				20
+			);
+
+			// Redirect to the opt-in only after the first activation, keep a skip, and carry over the
+			// answer given to freemius-lite in 2.6.0 (see includes/OptIn.php).
+			require_once APB_DIR_PATH . 'includes/OptIn.php';
+			\APB\OptIn::init( $apb_fs );
+
 			$apb_fs->add_filter(
 				'show_admin_notice',
 				static function ( $show, $notice ) {
-					if ( is_array( $notice ) && 'update-nag' === ( $notice['type'] ?? '' ) && empty( $notice['sticky'] ) && empty( $notice['title'] ) ) {
+					if ( ! is_array( $notice ) ) {
+						return $show;
+					}
+
+					// Until the administrator opts in or skips, the SDK prints "You are just one step away -
+					// Complete ... Activation Now" on every admin screen, with no way to dismiss it. The opt-in
+					// screen after activation and the "Opt In" link on the Plugins screen stay; the nag doesn't.
+					if ( 'update-nag' === ( $notice['type'] ?? '' ) && empty( $notice['sticky'] ) && empty( $notice['title'] ) ) {
+						return false;
+					}
+
+					// On an update, the SDK's sticky "We made a few tweaks to the plugin, Opt in to make
+					// "Advanced Post Block" better!" (id connect_account) also sits on every admin screen. It
+					// shows only on the plugin's own screens and the Plugins screen.
+					if ( 'connect_account' === ( $notice['id'] ?? '' ) && ! \APB\OptIn::isOwnScreen() ) {
 						return false;
 					}
 

@@ -39,7 +39,7 @@ const MyMasonry = ({ posts, attributes }) => {
 		{Masonry ?
 			// Sequential: posts go into the columns in turn, so they read left to right and never move
 			// after the page loads (2.9's height-based mode re-sorts them as images finish loading).
-			<Masonry sequential columnsCount={columnsCount} style={{ gap: `${columnGap}px` }} itemStyle={{ gap: `${rowGap}px` }}>
+			<Masonry sequential columnsCount={columnsCount} gutter={`${columnGap}px`} itemStyle={{ gap: `${rowGap}px` }}>
 				{posts.map(post => <SubLayout key={post.id} {...{ post, attributes }} />)}
 			</Masonry> :
 			posts.map(post => <SubLayout key={post.id} {...{ post, attributes }} />)}

@@ -2,6 +2,7 @@ import { isValidCSS } from '../../../../bpl-tools/utils/getCSS';
 
 import { prefix } from '../../utils/data';
 import { freeNewsTicker, freeTicker } from '../../utils/configs';
+import { columnsStyle } from '../../utils/columns';
 
 const SkeletonArticle = () => <article className={`${prefix}Post`}>
 	<span className={`${prefix}LoadingItem ${prefix}Thumb`}></span>
@@ -46,9 +47,6 @@ const LoadingSkeleton = ({ attributes }) => {
 	const accordionTheme = ['classic', 'card-stack'].includes(savedAccordionTheme) ? savedAccordionTheme : 'classic';
 
 	const colD = columns?.desktop || 3;
-	const colT = columns?.tablet || 2;
-	const colM = columns?.mobile || 1;
-	const gridClass = `${prefix}GridPosts columns-${colD} columns-tablet-${colT} columns-mobile-${colM}`;
 
 	const numPosts = isPostsPerPageAll ? 6 : (Number(postsPerPage) || 6);
 
@@ -85,7 +83,7 @@ const LoadingSkeleton = ({ attributes }) => {
 						<div className={`${prefix}AccordionPosts theme-${accordionTheme}`} style={maxWidth?.desktop ? { maxWidth: maxWidth.desktop } : undefined}>
 							{Array.from({ length: Math.max(1, numPosts) }).map((_, index) => <SkeletonAccordionItem key={index} />)}
 						</div> :
-						<div className={gridClass}>{renderSkeletons(Math.max(1, numPosts))}</div>
+						<div className={`${prefix}GridPosts`} style={columnsStyle(columns)}>{renderSkeletons(Math.max(1, numPosts))}</div>
 		}
 	</div>
 };

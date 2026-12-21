@@ -35,16 +35,6 @@
 			height: 1em;
 			object-fit: contain;
 		}
-
-		.dashicons {
-			width: auto;
-			height: auto;
-			font-size: inherit;
-		}
-
-		.dashicons-admin-comments {
-			transform: translate(0, 2.5px);
-		}
 	}
 
 	.#{vars.$prefix}CatsBadge {

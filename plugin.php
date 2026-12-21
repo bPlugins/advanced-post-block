@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Advanced Post Block
  * Description: Enhance your WordPress posts with customizable layouts, responsive design, and feature-rich elements.
- * Version: 2.7.0
+ * Version: 2.7.1
  * Author: bPlugins
  * Author URI: https://bplugins.com
  * Plugin URI: https://bplugins.com/products/advanced-post-block/
@@ -17,6 +17,20 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; }
 
+if ( ! function_exists( 'apb_uninstall_fallback' ) ) {
+	/**
+	 * Uninstall callback for a plugin that was deactivated without an administrator (WP-CLI or a
+	 * script). The Freemius SDK registers its own uninstall hook only when an administrator
+	 * deactivates the plugin; this one runs the same cleanup and contacts no one.
+	 *
+	 * @return void
+	 */
+	function apb_uninstall_fallback() {
+		require_once __DIR__ . '/includes/Uninstall.php';
+		apb_uninstall_cleanup();
+	}
+}
+
 /*
  * Advanced Post Block Pro contains everything this plugin does. While Pro is active this plugin
  * stays idle, so the block and its settings are never loaded twice. It never deactivates Pro, or
@@ -25,21 +39,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 $apb_pro_is_active = require __DIR__ . '/includes/pro-active.php';
 
 if ( function_exists( 'apb_fs' ) || $apb_pro_is_active() ) {
-	add_action(
-		'admin_notices',
-		static function () {
-			global $pagenow;
-			if ( 'plugins.php' !== $pagenow || ! current_user_can( 'activate_plugins' ) ) {
-				return;
-			}
-			printf(
-				'<div class="notice notice-info"><p>%s</p></div>',
-				esc_html__( 'Advanced Post Block Pro is active, so the free Advanced Post Block plugin is paused. Pro includes everything it does, so you can deactivate the free plugin.', 'advanced-post-block' )
-			);
-		}
-	);
+	return; // Pro is active: this plugin stays idle and shows no notice.
 } else {
-	define( 'APB_VERSION', '2.7.0' );
+	define( 'APB_VERSION', '2.7.1' );
 	define( 'APB_DIR_URL', plugin_dir_url( __FILE__ ) );
 	define( 'APB_DIR_PATH', plugin_dir_path( __FILE__ ) );
 	define( 'APB_OPTIONS_KEY', 'apb_options' );
@@ -183,7 +185,8 @@ if ( function_exists( 'apb_fs' ) || $apb_pro_is_active() ) {
 				'ap-block-posts-editor-script',
 				sprintf(
 					'const apbpricingurl = %s; const apbgooglefonts = %s; const apbgooglefontsurl = %s;',
-					wp_json_encode( admin_url( 'edit.php?post_type=apb&page=advanced-post-block#/pricing' ) ),
+					// The Pricing tab is for administrators only: other roles get the public pricing page.
+					wp_json_encode( current_user_can( 'manage_options' ) ? admin_url( 'edit.php?post_type=apb&page=advanced-post-block#/pricing' ) : 'https://bplugins.com/products/advanced-post-block/pricing/' ),
 					wp_json_encode( $google_fonts ),
 					// While Google Fonts are off, the Typography controls link administrators to the setting.
 					wp_json_encode( ! $google_fonts && current_user_can( 'manage_options' ) ? admin_url( 'edit.php?post_type=apb&page=advanced-post-block#/settings' ) : '' )
@@ -191,7 +194,9 @@ if ( function_exists( 'apb_fs' ) || $apb_pro_is_active() ) {
 				'before'
 			);
 
-			wp_enqueue_script( 'apb-template-library-script', APB_DIR_URL . 'build/template-library.js', [ 'wp-api', 'wp-block-editor', 'wp-blocks', 'wp-components', 'wp-data', 'wp-dom-ready', 'wp-i18n', 'wp-util', 'react', 'react-dom' ], APB_VERSION, false );
+			// The build lists the packages the library imports; wp-util adds wp.ajax, which it calls as a global.
+			$template_asset = include APB_DIR_PATH . 'build/template-library.asset.php';
+			wp_enqueue_script( 'apb-template-library-script', APB_DIR_URL . 'build/template-library.js', array_merge( $template_asset['dependencies'], [ 'wp-util' ] ), $template_asset['version'], false );
 			wp_set_script_translations( 'apb-template-library-script', 'advanced-post-block', APB_DIR_PATH . 'languages' );
 
 			wp_enqueue_style( 'apb-template-library-style', APB_DIR_URL . 'build/template-library.css', [], APB_VERSION );
@@ -244,7 +249,7 @@ if ( function_exists( 'apb_fs' ) || $apb_pro_is_active() ) {
 			// Its browser build reads prop types from a global PropTypes, which WordPress doesn't load.
 			// It only uses them to describe its props, so a no-op stand-in (what prop-types itself
 			// ships for production) is set for the moment the file runs, then removed.
-			wp_register_script( 'apb-masonry', APB_DIR_URL . 'public/js/react-responsive-masonry.min.js', [ 'react' ], '2.9.0', true );
+			wp_register_script( 'apb-masonry', APB_DIR_URL . 'public/js/react-responsive-masonry.min.js', [ 'react' ], '2.9.1', true );
 			wp_add_inline_script(
 				'apb-masonry',
 				'window.apbPropTypesStandIn=!window.PropTypes;if(window.apbPropTypesStandIn){var apbNoop=function(){};apbNoop.isRequired=apbNoop;var apbOf=function(){return apbNoop;};window.PropTypes={any:apbNoop,array:apbNoop,bigint:apbNoop,bool:apbNoop,func:apbNoop,number:apbNoop,object:apbNoop,string:apbNoop,symbol:apbNoop,node:apbNoop,element:apbNoop,elementType:apbNoop,arrayOf:apbOf,instanceOf:apbOf,objectOf:apbOf,oneOf:apbOf,oneOfType:apbOf,shape:apbOf,exact:apbOf,checkPropTypes:apbNoop,resetWarningCache:apbNoop};}',

@@ -160,6 +160,106 @@ class RestTest extends WP_Test_REST_TestCase {
 	}
 
 	/**
+	 * How many entries the route has stored in its cache group so far.
+	 *
+	 * @return int
+	 */
+	private function cachedEntries() {
+		global $wp_object_cache;
+
+		$cache = isset( $wp_object_cache->cache[ Filter::CACHE_GROUP ] ) ? $wp_object_cache->cache[ Filter::CACHE_GROUP ] : [];
+
+		return count( $cache );
+	}
+
+	/**
+	 * Only pages the query has are cached; a page past the last one is answered but not stored.
+	 */
+	public function test_pages_past_the_last_are_not_cached() {
+		$q = $this->payload();
+
+		$this->get(
+			[
+				'q'    => $q,
+				'sig'  => Filter::sign( $q ),
+				'page' => 3,
+			]
+		);
+		$this->assertSame( 1, $this->cachedEntries(), 'page 3 of 5 posts at 2 a page exists' );
+
+		$response = $this->get(
+			[
+				'q'    => $q,
+				'sig'  => Filter::sign( $q ),
+				'page' => 999999,
+			]
+		);
+		$this->assertSame( 200, $response->get_status() );
+		$this->assertSame( [], $response->get_data()['posts'] );
+		$this->assertSame( 1, $this->cachedEntries(), 'a page past the last is not stored' );
+	}
+
+	/**
+	 * Unsaved editor attributes are never cached.
+	 */
+	public function test_editor_requests_are_not_cached() {
+		wp_set_current_user( self::factory()->user->create( [ 'role' => 'editor' ] ) );
+
+		$response = $this->get( [ 'attrs' => $this->payload( [ 'postsPerPage' => 3 ] ) ] );
+		$this->assertCount( 3, $response->get_data()['posts'] );
+		$this->assertSame( 0, $this->cachedEntries() );
+	}
+
+	/**
+	 * A filter pick is cached under the term it names; picks that name no allowed term are not cached.
+	 */
+	public function test_filter_picks_are_cached_by_term() {
+		$news = self::factory()->category->create( [ 'slug' => 'news' ] );
+		self::factory()->post->create(
+			[
+				'post_status'   => 'publish',
+				'post_category' => [ $news ],
+			]
+		);
+
+		$q = wp_json_encode(
+			[
+				'query'  => [
+					'postType'     => 'post',
+					'postsPerPage' => 2,
+				],
+				'filter' => [
+					'enabled'    => true,
+					'taxonomies' => [ [ 'taxonomy' => 'category' ] ],
+				],
+			]
+		);
+		$pick = function ( $slug ) use ( $q ) {
+			return $this->get(
+				[
+					'q'   => $q,
+					'sig' => Filter::sign( $q ),
+					'tax' => [ 'category' => $slug ],
+				]
+			);
+		};
+
+		$this->assertSame( 1, $pick( 'news' )->get_data()['totalPosts'] );
+		$this->assertSame( 1, $this->cachedEntries() );
+
+		// The same term picked again (the slug's first value counts) reuses the entry.
+		$this->assertSame( 1, $pick( 'news,anything' )->get_data()['totalPosts'] );
+		$this->assertSame( 1, $this->cachedEntries() );
+
+		foreach ( [ 'no-such-term', 'random-' . wp_generate_password( 8, false ) ] as $slug ) {
+			$data = $pick( $slug )->get_data();
+			$this->assertSame( 0, $data['totalPosts'], 'a pick that matches nothing returns nothing' );
+			$this->assertSame( [], $data['posts'] );
+		}
+		$this->assertSame( 1, $this->cachedEntries(), 'unknown picks are not stored' );
+	}
+
+	/**
 	 * Broken JSON and post types visitors cannot see are rejected.
 	 */
 	public function test_invalid_payloads() {
