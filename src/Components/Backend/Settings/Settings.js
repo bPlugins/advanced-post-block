@@ -15,17 +15,6 @@ import { shortCodePostType } from '../../../utils/data';
 const Settings = ({ attributes, setAttributes, taxOfPostType, currentPostType, currentPostId, imageSizes }) => {
 	const { contentAlign } = attributes;
 
-	// Set max excerpt length
-	// const [maxExcerptLength, setMaxExcerptLength] = useState(50);
-	// useEffect(() => {
-	// 	const allMaxExcerptLength = [];
-	// 	posts?.map(post => {
-	// 		allMaxExcerptLength.push(post?.excerpt?.replace(/(<p class='?"?read-more'?"?(.*?)<\/p>)/g, '').trim().split(' ').length);
-
-	// 		setMaxExcerptLength(Math.max(...allMaxExcerptLength));
-	// 	});
-	// }, [posts]);
-
 	const updateObj = (key, val, ...props) => {
 		setAttributes({ [key]: updateData(attributes[key], val, ...props) });
 	}

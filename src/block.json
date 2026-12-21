@@ -4,7 +4,7 @@
 	"name": "ap-block/posts",
 	"title": "Advanced Posts",
 	"description": "Elevate Your Posts Display with Advanced Layouts",
-	"version": "2.7.0",
+	"version": "2.7.1",
 	"category": "APBlock",
 	"keywords": [
 		"show posts",
@@ -877,8 +877,6 @@
 	},
 	"editorScript": [
 		"file:./index.js",
-		"wp-api-request",
-		"wp-api",
 		"apb-easy-ticker",
 		"apb-swiper",
 		"apb-masonry"
@@ -891,7 +889,6 @@
 	"render": "file:./render.php",
 	"viewScript": [
 		"file:./view.js",
-		"wp-api",
 		"wp-util"
 	]
 }

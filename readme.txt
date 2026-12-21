@@ -5,7 +5,7 @@ Tags: block, post grid, post slider, post filter, post list
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.7.0
+Stable tag: 2.7.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.txt
 
@@ -31,7 +31,7 @@ https://youtube.com/watch?v=pVgYL0n-oD4
 - **Magazine 1:** A large hero post beside a scrollable list.
 - **Magazine 2:** A full-width hero post above a grid.
 
-Each layout has sub-layouts: Default, Title Meta, Left or Right Image, Overlay Content, Overlay Content Hover, Overlay Box, and Overlay Half Content.
+Grid, Masonry, and Slider have the sub-layouts Default, Title Meta, Left or Right Image, Overlay Content, Overlay Content Hover, Overlay Box, and Overlay Half Content. Ticker has all of them except Overlay Half Content. In Magazine 1 and Magazine 2 the hero post can use any of them except Left or Right Image; Magazine 1 lists the other posts with a left or right image, and Magazine 2 can show them in any sub-layout. News Ticker and Accordion have no sub-layouts.
 
 ### Key Features
 
@@ -40,9 +40,9 @@ Each layout has sub-layouts: Default, Title Meta, Left or Right Image, Overlay C
 - **Date Range:** Any time, the last N days, weeks, months, or years, or a custom range.
 - **Frontend Filter:** Visitors filter by category, by tag, or by both without a reload, with an "All" choice, result count, Clear button, and full styling.
 - **Pagination:** Numbered pages, prev/next, or a Load More button, with a page limit and full styling.
-- **Element Control:** Show, hide, and drag to reorder the image, title, metadata, excerpt, and Read More.
+- **Element Control:** Show and hide the image, title, metadata, excerpt, and Read More, and drag to reorder the title, metadata, and excerpt.
 - **Featured Image:** Image size, fallback image, link, width, height, fit, grayscale, and hover radius.
-- **Title and Excerpt:** Tag, link, word or character limit, typography, colors, and spacing.
+- **Title and Excerpt:** Title tag, link, and word or character limit; excerpt source and word length; typography, colors, and spacing.
 - **Metadata:** Author (with link), date or "time ago", categories, tags, reading time, comments, and view count, with a separator and its own colors.
 - **Post Badges:** **Featured** on sticky posts and **New** on recent posts, with your own labels and styles.
 - **Read More:** Label, icon, typography, colors, borders, shadow, and hover animation.
@@ -137,11 +137,11 @@ Yes! You can set different columns for different devices.
 
 = Does this plugin have pagination? =
 
-Yes! This plugin has pagination, prev/next navigation and a Load More button to fetch more posts, but not for the slider and ticker layouts. Infinite scroll is available in the Premium version.
+Yes! This plugin has pagination, prev/next navigation and a Load More button to fetch more posts, but not for the Slider, Ticker and News Ticker layouts, or when Posts per page is set to show all posts. Infinite scroll is available in the Premium version.
 
-= Can I visible or hide post elements? =
+= Can I show or hide post elements? =
 
-Yes! you can every element, you can show or hide the title, feature image, meta-data, excerpt, read more button, etc.
+Yes! You can show or hide the title, featured image, metadata, excerpt, Read More button, and more.
 
 = Can I change the styles of the post elements? =
 
@@ -167,6 +167,19 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 
 == Changelog ==
+
+= 2.7.1 - 21 Dec 2026 =
+* **Fix:** The opt-in screen opens only after the first activation, a skipped opt-in stays skipped, and its notice shows only on the Plugins screen and this plugin's pages.
+* **Fix:** Sites updating from 2.6.0 keep their opt-in answer, and the old usage-tracking options are removed.
+* **Fix:** **Excerpt From: Content** leaves out shortcodes and dynamic blocks, so text kept for members stays private.
+* **Fix:** Deleting the plugin after a WP-CLI deactivation now runs the **Delete data on uninstall** cleanup.
+* **Security:** Colour swatches ignore saved values that would load a file, and post lists are cached only for real terms and pages.
+* **Improvement:** Grid columns use the block's own CSS variables, and the block no longer adds CSS that changes the editor or other blocks.
+* **Improvement:** The front end no longer loads wp-components or wp-api: Load More has its own spinner.
+* **Improvement:** Editors, authors and contributors are sent to the public pricing page instead of the admin-only Pricing tab.
+* **Removed:** The "Pro is active" notice, and unused CSS and translation strings.
+* **Update:** React Router 7.18.8, Immer 11.2.15 and react-responsive-masonry 2.9.1.
+* **Readme:** Corrected feature descriptions, and the opt-in's marketing emails are described.
 
 = 2.7.0 - 10 Dec 2026 =
 * **Privacy:** Nothing is loaded from other servers until you allow it. The Template Library connects only after you click **Connect**, Google Fonts are off by default, the dashboard's logo and images are bundled, demos and the tutorial video open in a new tab, and the Pricing and Feature Comparison pages use plan data bundled with the plugin.
@@ -267,6 +280,7 @@ Optional and off by default. The plugin uses the Freemius SDK, which bPlugins se
 
 * **When:** Only after you click **Allow & Continue** on the opt-in screen. Your browser then sends the opt-in to wp.freemius.com, and from then on the plugin tells api.freemius.com when it is activated, deactivated, updated or uninstalled, and syncs the site data once a day. If you skipped the opt-in, deactivating the plugin sends nothing unless you fill in the deactivation feedback form and untick **Anonymous feedback**.
 * **Data sent:** Your WordPress user's first and last name and email address; the site's homepage URL and title, language, and WordPress and PHP versions; the plugin and SDK versions and whether the plugin is active; and, unless you turn it off on the opt-in screen, the names, slugs and versions of your plugins and themes.
+* **Emails:** The opt-in screen also offers email from bPlugins: security and feature updates, educational content, and occasional offers. Clicking **Allow & Continue** agrees to these emails unless you switch off the optional **Newsletter** permission listed on that screen. You can unsubscribe from any email, or opt out of usage tracking from the plugin's Account page. Clicking **Skip** sends nothing and signs you up for nothing.
 * **Terms of service:** https://freemius.com/terms/
 * **Privacy policy:** https://freemius.com/privacy/
 
@@ -324,7 +338,7 @@ This plugin bundles the following third-party JavaScript/PHP libraries.
 * **Source:** https://github.com/cedricdelpoux/react-responsive-masonry
 * **GitHub:** https://github.com/cedricdelpoux/react-responsive-masonry
 * **License:** MIT – [https://github.com/cedricdelpoux/react-responsive-masonry/blob/master/LICENCE.md](https://github.com/cedricdelpoux/react-responsive-masonry/blob/master/LICENCE.md)
-* **Version and file:** 2.9.0, `public/js/react-responsive-masonry.min.js` (the official browser build from the package's `umd` folder, which also ships the readable `react-responsive-masonry.js`).
+* **Version and file:** 2.9.1, `public/js/react-responsive-masonry.min.js` (the official browser build from the package's `umd` folder, unchanged, which also ships the readable `react-responsive-masonry.js`; the 2.9.1 package left the file's banner comment at v2.9.0).
 * **Purpose:** Arranges the posts in the Masonry layout. Loaded only on pages with a Masonry layout.
 
 = Freemius SDK =
@@ -338,8 +352,8 @@ This plugin bundles the following third-party JavaScript/PHP libraries.
 = Libraries bundled into the build =
 These are compiled into the JavaScript in `build/`. Their readable source is in `node_modules` after the build steps under Source Code.
 
-* **React Router (react-router-dom) 7.18.7:** Page navigation inside the plugin's dashboard. MIT. https://github.com/remix-run/react-router
-* **Immer 11.2.14:** Updates nested block settings in the editor controls. MIT. https://github.com/immerjs/immer
+* **React Router (react-router-dom) 7.18.8:** Page navigation inside the plugin's dashboard. MIT. https://github.com/remix-run/react-router
+* **Immer 11.2.15:** Updates nested block settings in the editor controls. MIT. https://github.com/immerjs/immer
 * **dnd kit (core 6.3.1, sortable 10.0.0, modifiers 9.0.0, utilities 3.2.2):** Drag-and-drop sorting in the editor controls. MIT. https://github.com/clauderic/dnd-kit
 
 = Font Awesome Free (icons) =

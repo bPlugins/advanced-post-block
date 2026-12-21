@@ -117,9 +117,6 @@ class Functions {
 	 * @return string The filtered content.
 	 */
 	public static function applyContentFilter( $rawContent ) {
-		// remove script and style tag
-		// $rawContent = preg_replace( '/<script\b[^>]*>(.*?)<\/script>|<style\b[^>]*>(.*?)<\/style>/is', '', $rawContent );
-
 		$textAllowedHTML = [
 			'a' => [
 				'href' => [],
@@ -180,9 +177,12 @@ class Functions {
 
 			// Build excerpt based on source
 			if ( 'content' === $excerptFrom ) {
-				$contentOrExcerptArr = [ 'content' => $excerptLength > -1 ? wp_trim_words( self::applyContentFilter( $post->post_content ), $excerptLength + 5, '' ) : self::applyContentFilter( $post->post_content ) ];
+				// Like core's excerpts: shortcodes and dynamic blocks are dropped first, so text a shortcode
+				// keeps for members (or any block's server-side output) never shows in the list.
+				$content = excerpt_remove_blocks( strip_shortcodes( $post->post_content ) );
+				$contentOrExcerptArr = [ 'content' => $excerptLength > -1 ? wp_trim_words( self::applyContentFilter( $content ), $excerptLength + 5, '' ) : self::applyContentFilter( $content ) ];
 			} else {
-				$contentOrExcerptArr = [ 'excerpt' => self::applyContentFilter( $post->post_excerpt ) ];
+				$contentOrExcerptArr = [ 'excerpt' => self::applyContentFilter( strip_shortcodes( $post->post_excerpt ) ) ];
 			}
 
 			$arranged[] = array_merge(

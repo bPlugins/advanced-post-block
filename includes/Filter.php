@@ -176,6 +176,64 @@ class Filter {
 	}
 
 	/**
+	 * The IDs of the existing terms a pick names, kept to the terms the filter allows.
+	 *
+	 * @param array $facet	One taxonomy filter from normalize().
+	 * @param array $slugs	Picked term slugs.
+	 * @return int[] Sorted term IDs; empty when the pick matches no allowed term.
+	 */
+	public static function termIds( $facet, $slugs ) {
+		$termIds = get_terms(
+			[
+				'taxonomy'		=> $facet['taxonomy'],
+				'slug'			=> $slugs,
+				'fields'		=> 'ids',
+				'hide_empty'	=> false,
+			]
+		);
+		$termIds = is_wp_error( $termIds ) ? [] : array_map( 'absint', $termIds );
+
+		if ( ! empty( $facet['terms'] ) ) {
+			$termIds = array_intersect( $termIds, $facet['terms'] );
+		}
+
+		$termIds = array_values( array_unique( array_filter( $termIds ) ) );
+		sort( $termIds );
+
+		return $termIds;
+	}
+
+	/**
+	 * Turns a visitor's pick into the term IDs it stands for, so cache keys hold only values
+	 * the site itself knows and not whatever text the request sent.
+	 *
+	 * @param array $selection	Clean picks from selection().
+	 * @param array $filter		Clean filter settings.
+	 * @return array|null [ taxonomy => [ term ID ] ], or null when a pick matches no allowed term.
+	 */
+	public static function resolve( $selection, $filter ) {
+		$resolved = [];
+
+		foreach ( $filter['taxonomies'] as $facet ) {
+			$taxonomy = $facet['taxonomy'];
+
+			if ( empty( $selection['tax'][ $taxonomy ] ) ) {
+				continue;
+			}
+
+			$termIds = self::termIds( $facet, $selection['tax'][ $taxonomy ] );
+
+			if ( empty( $termIds ) ) {
+				return null;
+			}
+
+			$resolved[ $taxonomy ] = $termIds;
+		}
+
+		return $resolved;
+	}
+
+	/**
 	 * Narrows WP_Query arguments by a visitor's pick.
 	 *
 	 * @param array  $args       Arguments from Posts::arrangeQuery().
@@ -194,19 +252,7 @@ class Filter {
 				continue;
 			}
 
-			$termIds = get_terms(
-				[
-					'taxonomy'		=> $taxonomy,
-					'slug'			=> $selection['tax'][ $taxonomy ],
-					'fields'		=> 'ids',
-					'hide_empty'	=> false,
-				]
-			);
-			$termIds = is_wp_error( $termIds ) ? [] : array_map( 'absint', $termIds );
-
-			if ( ! empty( $facet['terms'] ) ) {
-				$termIds = array_values( array_intersect( $termIds, $facet['terms'] ) );
-			}
+			$termIds = self::termIds( $facet, $selection['tax'][ $taxonomy ] );
 
 			// A pick that matches no allowed term must return nothing, not everything.
 			if ( empty( $termIds ) ) {
@@ -236,11 +282,14 @@ class Filter {
 	 *
 	 * @param array $queryAttr	The block's query attributes.
 	 * @param array $filter		Clean filter settings.
+	 * @param bool  $useCache	Whether to read and write the object cache. Only pass true when the
+	 *							query and the filter come from the site (saved attributes or a signed
+	 *							query), never for attributes the editor sends unsaved.
 	 * @return array [ 'taxonomies' => [ taxonomy => [ 'name' => '', 'terms' => [] ] ] ]
 	 */
-	public static function facets( $queryAttr, $filter ) {
+	public static function facets( $queryAttr, $filter, $useCache = true ) {
 		$cacheKey = self::cacheKey( 'facets', [ $queryAttr, $filter, get_locale() ] );
-		$cached = wp_cache_get( $cacheKey, self::CACHE_GROUP );
+		$cached = $useCache ? wp_cache_get( $cacheKey, self::CACHE_GROUP ) : false;
 
 		if ( is_array( $cached ) ) {
 			return $cached;
@@ -288,7 +337,9 @@ class Filter {
 			];
 		}
 
-		wp_cache_set( $cacheKey, $facets, self::CACHE_GROUP, 5 * MINUTE_IN_SECONDS );
+		if ( $useCache ) {
+			wp_cache_set( $cacheKey, $facets, self::CACHE_GROUP, 5 * MINUTE_IN_SECONDS );
+		}
 
 		return $facets;
 	}

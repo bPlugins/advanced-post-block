@@ -1,10 +1,5 @@
 @use 'variables' as vars;
 
-// Dashicon
-.dashicons {
-	font-family: dashicons !important;
-}
-
 // Inner Content
 .#{vars.$prefix}InnerContent {
 	h1 {
@@ -49,21 +44,6 @@
 
 	* {
 		font-family: inherit !important;
-	}
-}
-
-.#{vars.$prefix}Loading {
-	color: vars.$primary;
-	font-size: 21px;
-	font-weight: bold;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	gap: 10px;
-
-	.components-spinner {
-		margin-top: 0;
-		color: vars.$primary;
 	}
 }
 

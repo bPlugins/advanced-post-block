@@ -22,7 +22,7 @@ $prefix: 'apb';
 }
 
 .bPlPanelBody {
-	.link {
+	.apbLink {
 		font-weight: 500;
 		text-decoration: none;
 		color: $primaryColor;
@@ -66,10 +66,6 @@ $prefix: 'apb';
 			border: 1px solid #E2E8F0;
 			border-radius: 8px;
 			cursor: pointer;
-
-			.proBadge {
-				display: none;
-			}
 
 			svg {
 				width: 60px;

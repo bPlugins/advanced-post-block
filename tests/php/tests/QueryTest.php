@@ -376,7 +376,7 @@ class QueryTest extends WP_UnitTestCase {
 			],
 			'apb'
 		);
-		$this->assertStringContainsString( 'columns-4 columns-tablet-2 columns-mobile-1', $html );
+		$this->assertStringContainsString( '--apb-columns:4;--apb-columns-tablet:2;--apb-columns-mobile:1', $html );
 
 		$html = Posts::loadingPlaceholder(
 			[
@@ -385,6 +385,6 @@ class QueryTest extends WP_UnitTestCase {
 			],
 			'apb'
 		);
-		$this->assertStringContainsString( 'columns-3 columns-tablet-2 columns-mobile-1', $html );
+		$this->assertStringContainsString( '--apb-columns:3;--apb-columns-tablet:2;--apb-columns-mobile:1', $html );
 	}
 }

@@ -1,7 +1,8 @@
 import { __ } from '@wordpress/i18n';
 import { PanelBody, TabPanel, __experimentalUnitControl as UnitControl } from '@wordpress/components';
 
-import { ColorsControl, ColorControl, Typography } from '../../../../../../bpl-tools/Components';
+import { ColorControl, Typography } from '../../../../../../bpl-tools/Components';
+import SafeColorsControl from '../../SafeColorsControl';
 import { BorderControl, SpaceControl } from '../../../../../../bpl-tools/Components/Deprecated';
 import { updateData } from '../../../../../../bpl-tools/utils/functions';
 import { pxUnit, emUnit } from '../../../../../../bpl-tools/utils/options';
@@ -41,15 +42,15 @@ const FilterOptions = ({ attributes, setAttributes }) => {
 
 		<TabPanel className='bPlTabPanel small' activeClass='activeTab' tabs={stateTabs}>{tab => <>
 			{'normal' === tab.name && <>
-				<ColorsControl className='mt10' label={__('Colors:', 'advanced-post-block')} value={item.colors} onChange={val => update(val, 'item', 'colors')} defaults={defaults.item.colors} fallbacks={{ color: defaultColors.filter.item }} />
+				<SafeColorsControl className='mt10' label={__('Colors:', 'advanced-post-block')} value={item.colors} onChange={val => update(val, 'item', 'colors')} defaults={defaults.item.colors} fallbacks={{ color: defaultColors.filter.item }} />
 
 				<BorderControl className='mt10' label={__('Border:', 'advanced-post-block')} value={item.border} onChange={val => update(val, 'item', 'border')} defaults={defaults.item.border} colorFallback={defaultColors.border} />
 			</>}
 
-			{'hover' === tab.name && <ColorsControl className='mt10' label={__('Hover Colors:', 'advanced-post-block')} value={item.hoverColors} onChange={val => update(val, 'item', 'hoverColors')} defaults={defaults.item.hoverColors} fallbacks={{ color: defaultColors.filter.hover }} />}
+			{'hover' === tab.name && <SafeColorsControl className='mt10' label={__('Hover Colors:', 'advanced-post-block')} value={item.hoverColors} onChange={val => update(val, 'item', 'hoverColors')} defaults={defaults.item.hoverColors} fallbacks={{ color: defaultColors.filter.hover }} />}
 
 			{'active' === tab.name && <>
-				<ColorsControl className='mt10' label={__('Active Colors:', 'advanced-post-block')} value={item.activeColors} onChange={val => update(val, 'item', 'activeColors')} fallbacks={defaultColors.filter.active} />
+				<SafeColorsControl className='mt10' label={__('Active Colors:', 'advanced-post-block')} value={item.activeColors} onChange={val => update(val, 'item', 'activeColors')} fallbacks={defaultColors.filter.active} />
 
 				<ColorControl className='mt10' label={__('Active Border Color:', 'advanced-post-block')} value={item.activeBorderColor} onChange={val => update(val, 'item', 'activeBorderColor')} fallback={defaultColors.filter.activeBorder} />
 			</>}

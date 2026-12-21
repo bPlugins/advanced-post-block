@@ -1,7 +1,8 @@
 import { __ } from '@wordpress/i18n';
 import { PanelBody, __experimentalUnitControl as UnitControl } from '@wordpress/components';
 
-import { BoxControl, ColorsControl, HelpTooltip, Notice, Typography } from '../../../../../../bpl-tools/Components';
+import { BoxControl, HelpTooltip, Notice, Typography } from '../../../../../../bpl-tools/Components';
+import SafeColorsControl from '../../SafeColorsControl';
 import { pxUnit, perUnit, emUnit, remUnit } from '../../../../../../bpl-tools/utils/options';
 
 import { defaultColors } from '../../../../utils/colors';
@@ -20,7 +21,7 @@ const Badges = ({ attributes, updateObj }) => {
 	return <PanelBody className='bPlPanelBody' title={__('Badges', 'advanced-post-block')} initialOpen={false}>
 		<Typography value={typoValue} onChange={val => updateObj('badges', val, 'styles', 'typography')} defaults={{ fontSize: { desktop: 12, tablet: 12, mobile: 12 }, fontWeight: 600 }} />
 
-		<ColorsControl className='mt20' label={__('Colors:', 'advanced-post-block')} value={colors} onChange={val => updateObj('badges', val, 'styles', 'colors')} fallbacks={defaultColors.badge} />
+		<SafeColorsControl className='mt20' label={__('Colors:', 'advanced-post-block')} value={colors} onChange={val => updateObj('badges', val, 'styles', 'colors')} fallbacks={defaultColors.badge} />
 
 		<BoxControl className='mt20' label={__('Padding:', 'advanced-post-block')} values={padding} onChange={val => updateObj('badges', val, 'styles', 'padding')} />
 

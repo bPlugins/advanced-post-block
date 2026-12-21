@@ -59,8 +59,10 @@ class CPT {
 		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
 
 		if ( 'edit.php' === $hook && $screen && $this->post_type === $screen->post_type ) {
+			$asset = include APB_DIR_PATH . 'build/admin/post.asset.php';
+
 			wp_enqueue_style( 'apb-admin-post', APB_DIR_URL . 'build/admin/post.css', [], APB_VERSION );
-			wp_enqueue_script( 'apb-admin-post', APB_DIR_URL . 'build/admin/post.js', [], APB_VERSION, true );
+			wp_enqueue_script( 'apb-admin-post', APB_DIR_URL . 'build/admin/post.js', $asset['dependencies'], $asset['version'], true );
 			wp_set_script_translations( 'apb-admin-post', 'advanced-post-block', APB_DIR_PATH . 'languages' );
 		}
 	}

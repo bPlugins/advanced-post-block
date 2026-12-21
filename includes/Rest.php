@@ -113,10 +113,14 @@ class Rest {
 		$pageNumber = max( 1, (int) $request->get_param( 'page' ) );
 		$withFacets = $filter['enabled'] && rest_sanitize_boolean( $request->get_param( 'facets' ) );
 
-		// Random order must stay random, so it is never cached.
-		$isRandom = 'rand' === ( $queryAttr['postsOrderBy'] ?? '' );
-		$cacheKey = Filter::cacheKey( 'posts', [ $queryAttr, $filter, $selection, $pageNumber, $withFacets, get_locale() ] );
-		$data = $isRandom ? false : wp_cache_get( $cacheKey, Filter::CACHE_GROUP );
+		// The cache key holds only values the site resolved itself: the signed query, the picked
+		// terms' IDs and a page that exists. Random order must stay random, unsaved editor
+		// attributes can be anything, and a pick that matches no allowed term has nothing to keep.
+		$useCache = ! $isEditor && 'rand' !== ( $queryAttr['postsOrderBy'] ?? '' );
+		$terms = $useCache ? Filter::resolve( $selection, $filter ) : null;
+		$useCache = $useCache && null !== $terms;
+		$cacheKey = $useCache ? Filter::cacheKey( 'posts', [ $queryAttr, $filter, $terms, $pageNumber, $withFacets, get_locale() ] ) : '';
+		$data = $useCache ? wp_cache_get( $cacheKey, Filter::CACHE_GROUP ) : false;
 
 		if ( ! is_array( $data ) ) {
 			$data = Posts::queryPosts(
@@ -128,15 +132,33 @@ class Rest {
 			);
 
 			if ( $withFacets ) {
-				$data['facets'] = Filter::facets( $queryAttr, $filter );
+				$data['facets'] = Filter::facets( $queryAttr, $filter, ! $isEditor );
 			}
 
-			if ( ! $isRandom ) {
+			// Pages past the query's last page are answered but never stored.
+			if ( $useCache && $pageNumber <= self::lastPage( $queryAttr, $data['totalPosts'] ) ) {
 				wp_cache_set( $cacheKey, $data, Filter::CACHE_GROUP, 5 * MINUTE_IN_SECONDS );
 			}
 		}
 
 		return rest_ensure_response( $data );
+	}
+
+	/**
+	 * The last page a query has, the way Posts::queryPosts() pages it.
+	 *
+	 * @param array $queryAttr	The block's query attributes.
+	 * @param int   $totalPosts	Posts the query matches.
+	 * @return int At least 1.
+	 */
+	public static function lastPage( $queryAttr, $totalPosts ) {
+		$postsPerPage = (int) ( $queryAttr['postsPerPage'] ?? 12 );
+
+		if ( rest_sanitize_boolean( $queryAttr['isPostsPerPageAll'] ?? false ) || $postsPerPage < 1 ) {
+			return 1;
+		}
+
+		return max( 1, (int) ceil( max( 0, (int) $totalPosts ) / $postsPerPage ) );
 	}
 }
 new Rest();
