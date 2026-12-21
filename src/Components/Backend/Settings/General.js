@@ -45,13 +45,13 @@ const General = ({ attributes, setAttributes, updateObj, device, postTypes, allT
 
 export default withSelect((select, { attributes }) => {
 	const { getPostTypes, getTaxonomies } = select('core');
-	const { getDeviceType } = select('core/editor');
+	const editor = select('core/editor'); // Not on the Widgets screen
 
 	const { postType } = attributes;
 	const taxonomies = getTaxonomies({ per_page: -1 });
 
 	return {
-		device: getDeviceType()?.toLowerCase(),
+		device: editor?.getDeviceType?.()?.toLowerCase() || 'desktop',
 
 		postTypes: getPostTypes({ per_page: -1 })?.filter(p => ![shortCodePostType, 'attachment', 'nav_menu_item'].includes(p.slug) && !p.slug.startsWith('wp_'))?.map(({ name, slug }) => ({ label: name, value: slug })),
 

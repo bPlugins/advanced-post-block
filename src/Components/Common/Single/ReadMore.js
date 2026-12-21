@@ -28,7 +28,7 @@ const ReadMore = ({ post, attributes }) => {
 
 	return isReadMore ? <div className={`${prefix}ReadMore`}>
 		<a href={link} target={isLinkNewTab ? '_blank' : '_self'} rel='noreferrer' aria-label={readMoreLabel}>
-			<span dangerouslySetInnerHTML={{ __html: sanitizeHTML(readMoreLabel) }} />
+			<span dangerouslySetInnerHTML={{ __html: sanitizeHTML(readMoreLabel, { style: false }) }} />
 			{iconEl}
 		</a>
 	</div> : null;

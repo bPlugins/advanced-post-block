@@ -181,18 +181,18 @@ export const welcomeInfo = (adminUrl) => ({
 			version: '2.7.1 - 21 Dec 2026',
 			type: 'fix',
 			list: [
-				'<strong>Fix:</strong> The opt-in screen opens only after the first activation, a skipped opt-in stays skipped, and its notice shows only on the Plugins screen and this plugin\'s pages.',
+				'<strong>Fix:</strong> The opt-in screen opens only after the first activation (not after updating from 2.7.0), a skipped opt-in stays skipped, and its notice shows only on the Plugins screen and this plugin\'s pages.',
 				'<strong>Fix:</strong> Sites updating from 2.6.0 keep their opt-in answer, and the old usage-tracking options are removed.',
 				'<strong>Fix:</strong> <strong>Excerpt From: Content</strong> leaves out shortcodes and dynamic blocks, so text kept for members stays private.',
 				'<strong>Fix:</strong> Deleting the plugin after a WP-CLI deactivation now runs the <strong>Delete data on uninstall</strong> cleanup.',
-				'<strong>Fix:</strong> The Our Plugins tab works on WordPress 6.5.',
-				'<strong>Security:</strong> The query sent back by Load More, pagination and the filter is sanitized, colour swatches (the Feature Image border too) ignore saved values that would load a file, and post lists and filter terms are cached only for real terms and front-end pages. The slider placeholder no longer prints a style tag.',
+				'<strong>Fix:</strong> The Our Plugins tab works on WordPress 6.5, the block works in the Widgets editor, Help & Demos loads for any display name, and the shortcode copy button says when copying fails.',
+				'<strong>Security:</strong> The query sent back by Load More, pagination and the filter is sanitized, colour swatches (the Feature Image border too) ignore saved values that would load a file, and post lists and filter terms are cached only for real terms and front-end pages. The slider placeholder no longer prints a style tag, and post titles, excerpts, categories, tags and the Read More label drop inline styles.',
 				'<strong>Improvement:</strong> Grid columns use the block\'s own CSS variables, front-end class names start with apb (the old names stay for one release), and the block no longer adds CSS that changes the editor or other blocks.',
 				'<strong>Improvement:</strong> The front end no longer loads wp-components or wp-api: Load More has its own spinner.',
 				'<strong>Improvement:</strong> Editors, authors and contributors are sent to the public pricing page instead of the admin-only Pricing tab.',
 				'<strong>Removed:</strong> The "Pro is active" notice, and unused CSS, translation strings and query values.',
 				'<strong>Update:</strong> React Router 7.18.8, Immer 11.2.15 and react-responsive-masonry 2.9.1.',
-				'<strong>Readme:</strong> Corrected feature descriptions and the Meta Data Premium note, and the opt-in\'s marketing emails are described.'
+				'<strong>Readme:</strong> Corrected feature descriptions and the Meta Data Premium note, and the opt-in\'s marketing emails are described. Help & Demos marks the Grid 1 demos as Pro.'
 			]
 		},
 		{
@@ -352,7 +352,7 @@ export const welcomeInfo = (adminUrl) => ({
 				'<strong>New:</strong> Search Query: Introduced a search field in the block settings to filter posts by a specific search term, allowing for more precise content display (Pro).',
 				'<strong>New:</strong> Author Filter: Added the ability to filter posts by specific authors, allowing for more personalized content curation.',
 				'<strong>New:</strong> Exclude Sticky Posts: Introduced an option to exclude sticky posts from the query, providing better control over post visibility.',
-				'<strong>New:</strong> Post View Tracking: Introduced post view tracking to display posts by popularity.',
+				'<strong>New:</strong> Post View Tracking: Introduced post view tracking to show view counts in the post meta (sorting by popularity in Pro).',
 				'<strong>Update:</strong> AJAX Post Fetching: Implemented AJAX-based post fetching in the editor/backend for a more reliable and faster loading experience.',
 				'<strong>Fix:</strong> Security Hardening: Enhanced security by restricting license access, improving XSS protection, and enforcing strict type casting for query parameters.'
 			]
@@ -572,7 +572,7 @@ export const demoInfo = {
 			]
 		},
 		{
-			title: __('Grid 1', 'advanced-post-block'),
+			title: __('Grid 1 (Pro)', 'advanced-post-block'),
 			children: [
 				{
 					title: __('Basalt Press', 'advanced-post-block'),

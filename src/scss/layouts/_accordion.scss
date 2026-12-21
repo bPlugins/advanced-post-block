@@ -63,7 +63,7 @@
 					min-width: 0;
 				}
 
-				.#{vars.$prefix}CatsBadge.aboveContent {
+				.#{vars.$prefix}CatsBadge.#{vars.$prefix}AboveContent {
 					flex-shrink: 0;
 					margin: 0 !important;
 				}

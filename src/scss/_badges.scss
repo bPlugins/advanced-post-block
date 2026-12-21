@@ -16,31 +16,31 @@
 	// What is under the badges (the image link) stays clickable.
 	pointer-events: none;
 
-	&.topLeft,
-	&.topRight,
-	&.bottomLeft,
-	&.bottomRight {
+	&.#{vars.$prefix}TopLeft,
+	&.#{vars.$prefix}TopRight,
+	&.#{vars.$prefix}BottomLeft,
+	&.#{vars.$prefix}BottomRight {
 		position: absolute;
 	}
 
-	&.topLeft,
-	&.topRight {
+	&.#{vars.$prefix}TopLeft,
+	&.#{vars.$prefix}TopRight {
 		top: var(--apb-badge-y);
 	}
 
-	&.bottomLeft,
-	&.bottomRight {
+	&.#{vars.$prefix}BottomLeft,
+	&.#{vars.$prefix}BottomRight {
 		bottom: var(--apb-badge-y);
 	}
 
-	&.topLeft,
-	&.bottomLeft {
+	&.#{vars.$prefix}TopLeft,
+	&.#{vars.$prefix}BottomLeft {
 		left: var(--apb-badge-x);
 		align-items: flex-start;
 	}
 
-	&.topRight,
-	&.bottomRight {
+	&.#{vars.$prefix}TopRight,
+	&.#{vars.$prefix}BottomRight {
 		right: var(--apb-badge-x);
 		align-items: flex-end;
 	}
@@ -51,8 +51,8 @@
 		flex-wrap: wrap;
 		align-items: center;
 
-		&.topRight,
-		&.bottomRight {
+		&.#{vars.$prefix}TopRight,
+		&.#{vars.$prefix}BottomRight {
 			justify-content: flex-end;
 		}
 	}

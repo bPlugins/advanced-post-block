@@ -29,7 +29,7 @@ const AccordionItem = ({ post, attributes, index, id, isOpen, onToggle }) => {
 	// Custom indicator icons (up shown when open, down when closed); otherwise the CSS morph.
 	// key forces a remount on toggle so the swap-in animation replays.
 	const indicator = showIcon ?
-		<span key={isOpen ? 'up' : 'down'} className={`${prefix}AccordionIndicator ${isOpen ? 'upIcon' : 'downIcon'}`} aria-hidden='true' dangerouslySetInnerHTML={{ __html: isOpen ? safeIconUp : safeIconDown }} /> :
+		<span key={isOpen ? 'up' : 'down'} className={`${prefix}AccordionIndicator ${isOpen ? `${prefix}UpIcon upIcon` : `${prefix}DownIcon downIcon`}`} aria-hidden='true' dangerouslySetInnerHTML={{ __html: isOpen ? safeIconUp : safeIconDown }} /> :
 		null;
 
 	const onKeyDown = e => {

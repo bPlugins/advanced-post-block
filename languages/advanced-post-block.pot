@@ -1350,7 +1350,7 @@ msgid "Overlay"
 msgstr ""
 
 #: build/admin/dashboard.js:2
-msgid "Grid 1"
+msgid "Grid 1 (Pro)"
 msgstr ""
 
 #: build/admin/dashboard.js:2
@@ -1428,6 +1428,10 @@ msgstr ""
 #: build/admin/post.js:1
 #: build/index.js:1
 msgid "Copied Successfully!"
+msgstr ""
+
+#: build/admin/post.js:1
+msgid "Copy failed. Press Ctrl+C (Cmd+C on a Mac) to copy."
 msgstr ""
 
 #: build/index.js:1

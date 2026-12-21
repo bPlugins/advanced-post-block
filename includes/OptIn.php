@@ -55,6 +55,14 @@ class OptIn {
 	private static $wasAnonymous = false;
 
 	/**
+	 * Whether the SDK already had an opt-in answer before this activation (skipped, opted in or
+	 * waiting for the email confirmation): the plugin ran on the site before.
+	 *
+	 * @var bool
+	 */
+	private static $wasKnown = false;
+
+	/**
 	 * Hooks into activation, the SDK's redirect and admin_init.
 	 *
 	 * @param object $fs The plugin's Freemius instance.
@@ -78,7 +86,10 @@ class OptIn {
 	 * @return void
 	 */
 	public static function beforeActivation() {
-		self::$wasAnonymous = (bool) apb_fs()->is_anonymous();
+		$fs = apb_fs();
+
+		self::$wasAnonymous = (bool) $fs->is_anonymous();
+		self::$wasKnown     = self::$wasAnonymous || $fs->is_registered() || $fs->is_pending_activation();
 	}
 
 	/**
@@ -92,10 +103,14 @@ class OptIn {
 		if ( self::$wasAnonymous && ! $fs->is_anonymous() ) {
 			$fs->skip_connection( fs_is_network_admin() );
 		}
+		$wasKnown           = self::$wasKnown;
 		self::$wasAnonymous = false;
+		self::$wasKnown     = false;
 
+		// The mark is new in 2.7.1. A site that ran 2.7.0 has none yet, but the SDK knows its answer:
+		// that activation is not the first one.
 		if ( null === self::option( self::FIRST_ACTIVATION ) ) {
-			self::setOption( self::FIRST_ACTIVATION, self::isSingleActivation() ? time() : 0 );
+			self::setOption( self::FIRST_ACTIVATION, ! $wasKnown && self::isSingleActivation() ? time() : 0 );
 		}
 	}
 

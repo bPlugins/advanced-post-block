@@ -26,7 +26,7 @@ const Badges = ({ post, attributes, location = 'image', isCopy = false, children
 	const isCorner = 'image' === location || 'card' === location;
 	const corner = BADGE_POSITIONS.includes(position) ? position : 'topLeft';
 
-	const className = classNames(`${prefix}Badges`, `${prefix}BadgesPill`, isCorner ? corner : ('inline' === location ? `${prefix}Inline inline` : `${prefix}InContent inContent`), { [`${prefix}OnCard`]: 'card' === location, onCard: 'card' === location });
+	const className = classNames(`${prefix}Badges`, `${prefix}BadgesPill`, isCorner ? `${prefix}${corner.charAt(0).toUpperCase()}${corner.slice(1)} ${corner}` : ('inline' === location ? `${prefix}Inline inline` : `${prefix}InContent inContent`), { [`${prefix}OnCard`]: 'card' === location, onCard: 'card' === location });
 	const Tag = 'inline' === location ? 'span' : 'div';
 
 	return <Tag className={className} aria-hidden={isCopy ? 'true' : undefined}>

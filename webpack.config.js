@@ -21,12 +21,13 @@ const hasESLintConfig = fs.existsSync(path.resolve(__dirname, '.eslintrc.js'));
  *              rule when none are left.
  * - scope:     [{ match: RegExp, prefix: String }]; a matching selector gets the prefix in front of it.
  * - keyframes: { oldName: 'newName' }; renames @keyframes and the animations that use them.
+ * - dropUnusedKeyframes: true removes the @keyframes no animation in the file uses (after the removals).
  */
 const CLEAN_CSS = 'APBCleanCSSPlugin';
 
 const escapeRegExp = str => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-const cleaner = ({ remove = [], scope = [], keyframes = {} }) => ({
+const cleaner = ({ remove = [], scope = [], keyframes = {}, dropUnusedKeyframes = false }) => ({
 	postcssPlugin: 'apb-clean-css',
 	Once(root) {
 		const renames = Object.entries(keyframes).map(([from, to]) => [new RegExp(`(^|[\\s,])${escapeRegExp(from)}(?=$|[\\s,])`, 'g'), to]);
@@ -71,6 +72,20 @@ const cleaner = ({ remove = [], scope = [], keyframes = {} }) => ({
 				renames.forEach(([pattern, to]) => {
 					decl.value = decl.value.replace(pattern, `$1${to}`);
 				});
+			});
+		}
+
+		// @keyframes whose rules were removed above (no animation in the file uses them).
+		if (dropUnusedKeyframes) {
+			const used = new Set();
+			root.walkDecls(/^(-webkit-)?animation(-name)?$/i, decl => {
+				decl.value.split(/[\s,]+/).forEach(token => used.add(token));
+			});
+
+			root.walkAtRules(/keyframes$/i, atRule => {
+				if (!used.has(atRule.params.trim())) {
+					atRule.remove();
+				}
 			});
 		}
 	}
@@ -147,6 +162,10 @@ module.exports = {
 					/\.(bPlAutoTab|bPlColorPopover|bPlMediaPlaceholder|bPlUrlInput|bplItemTitle)(?![\w-])/,
 					/\.helpItem(?![\w-])/,
 					/\.bPlTabPanel\.mini(?![\w-])/,
+					// Notice styles APB never uses (it shows info, warning and premium notices) and the
+					// date picker's navigation buttons (APB has no date picker)
+					/\.bPlNotice\.(success|danger)(?![\w-])/,
+					/DayPickerNavigation/,
 					// Spacing utility sizes APB doesn't use
 					/^\.(gap0|gap3|gap10|gap15|gap20|gap35|mt0|mt3|mt30|mt35|mb0|mb3|mb10|mb15|mb30|mb35|ml\d+|mr\d+)$/
 				],
@@ -170,8 +189,14 @@ module.exports = {
 					// Video modal, old dashboard layout and the fetching Pricing / Feature Comparison pages:
 					// the free dashboard links its videos and bundles its plan data.
 					/\.(bPlVideoModal\w*|closeModal|bPlDashboardContainer|bPlDashboardButtons|bPlDashboardDemosGallery|bPlDashboardPricingLoading|bPlDashboardFeatureCompareLoading)(?![\w-])/,
-					/\.(pricingMultiPlanFeatures|pricingFeatureCheck|pricingLicense\w*|pricingLoadingSpinner|fcSpinner)(?![\w-])/
-				]
+					/\.(pricingMultiPlanFeatures|pricingFeatureCheck|pricingLicense\w*|pricingLoadingSpinner|fcSpinner)(?![\w-])/,
+					// Demo toolbar actions, white / outline button variants and the 'fixing' changelog type:
+					// the dashboard renders none of them (its changelog maps 'fixing' to 'fix').
+					/\.toolbar \.actions(?![\w-])/,
+					/\.bPlButton\.variant-\w+\.(white|outline)(?![\w-])/,
+					/\.changelog\.fixing(?![\w-])/
+				],
+				dropUnusedKeyframes: true
 			}
 		}),
 		...(hasESLintConfig ? [new ESLintPlugin()] : [])

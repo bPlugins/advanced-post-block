@@ -18,6 +18,6 @@ const Excerpt = ({ post, attributes }) => {
 		value: excerptLength
 	});
 
-	return (isExcerpt && finalExcerpt) ? <div className={`${prefix}Excerpt ${prefix}InnerContent`} dangerouslySetInnerHTML={{ __html: sanitizeHTML(excerptContent) }} /> : null;
+	return (isExcerpt && finalExcerpt) ? <div className={`${prefix}Excerpt ${prefix}InnerContent`} dangerouslySetInnerHTML={{ __html: sanitizeHTML(excerptContent, { style: false }) }} /> : null;
 };
 export default Excerpt;
