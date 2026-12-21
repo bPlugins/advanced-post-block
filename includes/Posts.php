@@ -20,18 +20,18 @@ class Posts {
 	 * @return array WP_Query arguments.
 	 */
 	public static function arrangeQuery( $queryAttr ) {
-		$taxonomyRelation = $queryAttr['taxonomyRelation'] ?? 'AND';
-		$selectedCategories = $queryAttr['selectedCategories'] ?? [];
-		$selectedTags = $queryAttr['selectedTags'] ?? [];
-		$postType = $queryAttr['postType'] ?? 'post';
-		$isPostsPerPageAll = $queryAttr['isPostsPerPageAll'] ?? false;
-		$postsPerPage = $queryAttr['postsPerPage'] ?? 12;
+		$taxonomyRelation = 'OR' === ( $queryAttr['taxonomyRelation'] ?? '' ) ? 'OR' : 'AND';
+		$selectedCategories = self::termIds( $queryAttr['selectedCategories'] ?? [] );
+		$selectedTags = self::termIds( $queryAttr['selectedTags'] ?? [] );
+		$postType = is_string( $queryAttr['postType'] ?? null ) ? $queryAttr['postType'] : 'post';
+		$isPostsPerPageAll = rest_sanitize_boolean( $queryAttr['isPostsPerPageAll'] ?? false );
+		$postsPerPage = absint( $queryAttr['postsPerPage'] ?? 12 );
 		// The orders the block offers. Anything else saved on a block (Premium orders included) sorts by date.
 		$postsOrderBy = in_array( $queryAttr['postsOrderBy'] ?? '', [ 'none', 'author', 'title', 'date', 'modified', 'rand' ], true ) ? $queryAttr['postsOrderBy'] : 'date';
 		$postsOrder = 'asc' === strtolower( (string) ( $queryAttr['postsOrder'] ?? '' ) ) ? 'asc' : 'desc';
-		$postsOffset = $queryAttr['postsOffset'] ?? 0;
-		$currentPostId = $queryAttr['currentPostId'] ?? 0;
-		$isExcludeSticky = $queryAttr['isExcludeSticky'] ?? false;
+		$postsOffset = absint( $queryAttr['postsOffset'] ?? 0 );
+		$currentPostId = absint( $queryAttr['currentPostId'] ?? 0 );
+		$isExcludeSticky = rest_sanitize_boolean( $queryAttr['isExcludeSticky'] ?? false );
 
 		if ( ! post_type_exists( $postType ) || ! is_post_type_viewable( $postType ) ) {
 			$postType = 'post';
@@ -71,11 +71,11 @@ class Posts {
 		$query = array_merge(
 			[
 				'post_type'			=> $postType,
-				'posts_per_page'	=> $isPostsPerPageAll ? -1 : (int) $postsPerPage,
+				'posts_per_page'	=> $isPostsPerPageAll ? -1 : $postsPerPage,
 				'orderby'			=> $postsOrderBy,
 				'order'				=> $postsOrder,
 				'tax_query'			=> count( $termsQuery ) > 1 ? $termsQuery : [], // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- The categories and tags chosen in the block; filtering by them is what the block does.
-				'offset'			=> $isPostsPerPageAll ? 0 : (int) $postsOffset,
+				'offset'			=> $isPostsPerPageAll ? 0 : $postsOffset,
 				'post__not_in'		=> array_unique( $post__not_in ), // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_post__not_in -- The posts excluded in the block; dropping them after the query would break the page count.
 				'has_password'		=> false,
 				'post_status'		=> 'publish',
@@ -198,6 +198,29 @@ class Posts {
 	}
 
 	/**
+	 * Term IDs from a block attribute: positive integers only.
+	 *
+	 * @param mixed $ids Saved IDs.
+	 * @return int[]
+	 */
+	private static function termIds( $ids ) {
+		if ( ! is_array( $ids ) ) {
+			return [];
+		}
+
+		$ids = array_map( 'intval', array_filter( $ids, 'is_numeric' ) );
+
+		return array_values(
+			array_filter(
+				$ids,
+				function ( $id ) {
+					return $id > 0;
+				}
+			)
+		);
+	}
+
+	/**
 	 * Picks the attributes that shape the query and the post data out of a block's attributes.
 	 * This is what a block signs and sends back with every request.
 	 *
@@ -266,11 +289,13 @@ class Posts {
 	/**
 	 * Prints a skeleton article for the loading state.
 	 *
-	 * @param string $prefix CSS class prefix.
+	 * @param string $prefix	CSS class prefix.
+	 * @param string $minHeight	Optional CSS length from Functions::cssLength(), for the slider.
 	 * @return void
 	 */
-	public static function skeletonArticle( $prefix ) {
-		$articleEl = "<article class='" . $prefix . "Post' aria-hidden='true'>
+	public static function skeletonArticle( $prefix, $minHeight = '' ) {
+		$style = '' !== $minHeight ? " style='min-height:" . esc_attr( $minHeight ) . "'" : '';
+		$articleEl = "<article class='" . $prefix . "Post' aria-hidden='true'" . $style . ">
 			<span class='" . $prefix . 'LoadingItem ' . $prefix . "Thumb'></span>
 			
 			<div class='" . $prefix . "Text'>
@@ -299,6 +324,7 @@ class Posts {
 				'article' => [
 					'class' => [],
 					'aria-hidden' => [],
+					'style' => [],
 				],
 				'div' => [ 'class' => [] ],
 				'span' => [ 'class' => [] ],
@@ -390,10 +416,6 @@ class Posts {
 
 		$placeholderId = wp_unique_id( $prefix . 'LoadingPlaceholder-' );
 
-		$sliderStyles = "#$placeholderId .{$prefix}SliderSkeleton article{
-			min-height: $sliderHeight;
-		}";
-
 		$loadingLabel = esc_html__( 'Loading posts…', 'advanced-post-block' );
 
 		ob_start(); ?>
@@ -425,14 +447,11 @@ class Posts {
 						break;
 					case 'slider':
 						?>
-						<style>
-							<?php echo esc_html( $sliderStyles ); // An id, a class and a length from Functions::cssLength(): nothing esc_html() changes. ?>
-						</style>
 						<div class='<?php echo esc_attr( $prefix ); ?>SliderSkeleton'>
 							<div class='swiper-wrapper'>
 								<?php
 								foreach ( range( 1, 2 ) as $item ) {
-									self::skeletonArticle( $prefix );
+									self::skeletonArticle( $prefix, $sliderHeight );
 								}
 								?>
 							</div>

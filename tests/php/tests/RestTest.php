@@ -110,6 +110,23 @@ class RestTest extends WP_Test_REST_TestCase {
 	}
 
 	/**
+	 * The query as render.php prints it, packed for sanitize_text_field(), is answered.
+	 */
+	public function test_packed_query() {
+		$q = Filter::pack( json_decode( $this->payload(), true ) );
+
+		$response = $this->get(
+			[
+				'q'   => $q,
+				'sig' => Filter::sign( $q ),
+			]
+		);
+
+		$this->assertSame( 200, $response->get_status() );
+		$this->assertCount( 2, $response->get_data()['posts'] );
+	}
+
+	/**
 	 * A changed query, or none, is refused.
 	 */
 	public function test_unsigned_or_tampered_query_is_refused() {

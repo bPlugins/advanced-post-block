@@ -50,8 +50,14 @@ class Rest {
 				'callback'				=> [ $this, 'getPosts' ],
 				'permission_callback'	=> [ $this, 'canRead' ],
 				'args'					=> [
-					'q'			=> [ 'type' => 'string' ],
-					'sig'		=> [ 'type' => 'string' ],
+					'q'			=> [
+						'type' => 'string',
+						'sanitize_callback' => 'sanitize_text_field',
+					],
+					'sig'		=> [
+						'type' => 'string',
+						'sanitize_callback' => 'sanitize_text_field',
+					],
 					'attrs'		=> [ 'type' => 'string' ],
 					'page'		=> [
 						'type' => 'integer',
@@ -93,14 +99,14 @@ class Rest {
 	 */
 	public function getPosts( $request ) {
 		$isEditor = null !== $request->get_param( 'attrs' );
-		$payload = json_decode( (string) $request->get_param( $isEditor ? 'attrs' : 'q' ), true );
+		// Both paths clean the query attributes: Filter::unpack() runs sanitize_array() on them.
+		$payload = Filter::unpack( (string) $request->get_param( $isEditor ? 'attrs' : 'q' ) );
 
-		if ( ! is_array( $payload ) ) {
+		if ( null === $payload ) {
 			return new \WP_Error( 'apb_invalid_query', __( 'Invalid Request', 'advanced-post-block' ), [ 'status' => 400 ] );
 		}
 
-		$queryAttr = isset( $payload['query'] ) && is_array( $payload['query'] ) ? $payload['query'] : [];
-		$queryAttr = $isEditor ? Functions::sanitize_array( $queryAttr ) : $queryAttr;
+		$queryAttr = $payload['query'];
 
 		$postType = $queryAttr['postType'] ?? 'post';
 		if ( ! is_string( $postType ) || ! is_post_type_viewable( $postType ) ) {

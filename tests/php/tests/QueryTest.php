@@ -301,6 +301,30 @@ class QueryTest extends WP_UnitTestCase {
 	}
 
 	/**
+	 * Values from a block reach WP_Query only after cleaning: the relation is AND or OR, term IDs
+	 * are positive integers, and the counts are non-negative integers.
+	 */
+	public function test_query_values_are_cleaned() {
+		$args = Posts::arrangeQuery(
+			[
+				'taxonomyRelation'   => 'OR) --',
+				'selectedCategories' => [ '3', 'x', -4, '5abc', 0, 7 ],
+				'selectedTags'       => 'not a list',
+				'postsPerPage'       => '6abc',
+				'postsOffset'        => '2',
+			]
+		);
+
+		$this->assertSame( 'AND', $args['tax_query']['relation'] );
+		$this->assertSame( [ 3, 7 ], $args['tax_query'][0]['terms'] );
+		$this->assertCount( 2, $args['tax_query'], 'No tag clause from a non-list' );
+		$this->assertSame( 6, $args['posts_per_page'] );
+		$this->assertSame( 2, $args['offset'] );
+
+		$this->assertSame( 'OR', Posts::arrangeQuery( [ 'taxonomyRelation' => 'OR', 'selectedCategories' => [ 1 ] ] )['tax_query']['relation'] );
+	}
+
+	/**
 	 * The loading placeholder shows the posts of the first page, never one per post on the site.
 	 */
 	public function test_placeholder_is_bounded() {
