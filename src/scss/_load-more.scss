@@ -9,42 +9,42 @@
 		padding: 0;
 		margin: 0;
 
-		.loadMoreBtn {
+		.#{vars.$prefix}LoadMoreBtn {
 			border: none;
 			outline: 0;
 			box-shadow: none;
 			border-radius: 3px;
 			cursor: pointer;
 
-			&.active {
+			&.#{vars.$prefix}Active {
 				cursor: default;
 			}
 		}
 
-		&.loadMorePagination {
+		&.#{vars.$prefix}LoadMorePagination {
 			margin: 15px 0 0 0;
 
-			.disabled {
+			.#{vars.$prefix}Disabled {
 				display: none;
 			}
 		}
 
-		&.loadMoreNavigation {
+		&.#{vars.$prefix}LoadMoreNavigation {
 			margin: 15px 0 0 0;
 
-			.disabled {
+			.#{vars.$prefix}Disabled {
 				opacity: 0.5;
 				cursor: not-allowed;
 			}
 		}
 
-		&.loadMoreButton {
+		&.#{vars.$prefix}LoadMoreButton {
 			margin: 15px 0 0 0;
 
-			.loadMoreBtn {
+			.#{vars.$prefix}LoadMoreBtn {
 				position: relative;
 
-				.loadMoreBtnSpinner {
+				.#{vars.$prefix}LoadMoreBtnSpinner {
 					width: 100%;
 					height: 100%;
 					position: absolute;

@@ -12,10 +12,10 @@ const Meta = ({ attributes, postMetaSl, contentFlexAlign }) => {
 			${isValidCSS('justify-content', contentFlexAlign)}
 			${isValidCSS('margin', getSpaceCSS(metaMargin))}
 		}
-		${postMetaSl} .metaItem{
+		${postMetaSl} .apbMetaItem{
 			${isValidCSS('color', metaTextColor)}
 		}
-		${postMetaSl} .metaItem:hover{
+		${postMetaSl} .apbMetaItem:hover{
 			${isValidCSS('color', hoverColor)}
 		}
 		${postMetaSl} a{
@@ -24,15 +24,15 @@ const Meta = ({ attributes, postMetaSl, contentFlexAlign }) => {
 		${postMetaSl} a:hover{
 			${isValidCSS('color', linkHoverColor)}
 		}
-		${postMetaSl} .metaItem svg{
+		${postMetaSl} .apbMetaItem svg{
 			${colorCSS('fill', metaIconColor)}
 			${colorCSS('color', metaIconColor)}
 		}
-		${postMetaSl} .metaItem:hover svg{
+		${postMetaSl} .apbMetaItem:hover svg{
 			${isValidCSS('fill', iconHoverColor)}
 			${isValidCSS('color', iconHoverColor)}
 		}
-		${postMetaSl} .metaSeparator{
+		${postMetaSl} .apbMetaSeparator{
 			${isValidCSS('color', separatorColor)}
 		}
 	`;

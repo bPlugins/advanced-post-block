@@ -21,7 +21,7 @@ const Badges = ({ attributes, postSl, prefix, contentFlexAlign }) => {
 			${isValidCSS('--apb-badge-x', offset?.x)}
 			${isValidCSS('--apb-badge-y', offset?.y)}
 		}
-		${badgesSl}.inContent{
+		${badgesSl}.${prefix}InContent{
 			justify-content: ${contentFlexAlign};
 		}
 		${badgeSl}{

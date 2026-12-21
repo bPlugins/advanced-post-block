@@ -39,7 +39,7 @@ const AccordionItem = ({ post, attributes, index, id, isOpen, onToggle }) => {
 		}
 	};
 
-	return <div className={classNames(`${prefix}AccordionItem`, 'apbPost', `${prefix}Post-${post.id}`, { 'is-open': isOpen })}>
+	return <div className={classNames(`${prefix}AccordionItem`, 'apbPost', `${prefix}Post-${post.id}`, { [`${prefix}IsOpen`]: isOpen, 'is-open': isOpen })}>
 		<h3 className={`${prefix}AccordionHeader`}>
 			<div
 				role='button'
@@ -106,7 +106,7 @@ const Accordion = ({ posts, attributes, id }) => {
 
 	// Visual tokens (colors, radius, shadow, fonts) come from the Style module; the animation uses
 	// the stylesheet's default speed. Item spacing uses the shared Row Gap control (Layout panel).
-	return <div className={`${prefix}AccordionPosts theme-${theme}`}>
+	return <div className={`${prefix}AccordionPosts ${prefix}Theme${'card-stack' === theme ? 'CardStack' : 'Classic'} theme-${theme}`}>
 		{posts.map((post, index) => <AccordionItem
 			key={post.id}
 			post={post}

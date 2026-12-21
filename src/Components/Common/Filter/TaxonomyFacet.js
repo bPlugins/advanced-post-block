@@ -20,9 +20,9 @@ const TaxonomyFacet = ({ facet, data, value = [], onChange }) => {
 		<legend className={`${prefix}FilterLabel ${label ? '' : `${prefix}SrOnly`}`}>{label || name}</legend>
 
 		<div className={`${prefix}FilterPills`}>
-			{allLabel && <button type='button' className={`${prefix}FilterItem ${value.length ? '' : 'active'}`} aria-pressed={!value.length} onClick={() => onChange([])}>{allLabel}</button>}
+			{allLabel && <button type='button' className={`${prefix}FilterItem ${value.length ? '' : `${prefix}Active active`}`} aria-pressed={!value.length} onClick={() => onChange([])}>{allLabel}</button>}
 
-			{terms.map(term => <button key={term.id} type='button' className={`${prefix}FilterItem ${isActive(term.slug) ? 'active' : ''}`} aria-pressed={isActive(term.slug)} onClick={() => onChange(isActive(term.slug) ? [] : [term.slug])}>
+			{terms.map(term => <button key={term.id} type='button' className={`${prefix}FilterItem ${isActive(term.slug) ? `${prefix}Active active` : ''}`} aria-pressed={isActive(term.slug)} onClick={() => onChange(isActive(term.slug) ? [] : [term.slug])}>
 				{term.name}
 			</button>)}
 		</div>

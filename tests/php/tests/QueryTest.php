@@ -377,7 +377,10 @@ class QueryTest extends WP_UnitTestCase {
 			'apb'
 		);
 		$this->assertStringContainsString( 'Breaking &lt;b&gt;Now&lt;/b&gt;', $html );
-		$this->assertStringContainsString( 'apbNewsTicker theme1', $html );
+		$this->assertStringContainsString( 'apbNewsTicker apbTheme1 theme1', $html );
+		$this->assertStringContainsString( 'apbNewsTickerSkeleton newsTickerSkeleton', $html );
+		$this->assertStringContainsString( "class='apbNewsTickerLabel newsTickerLabel'", $html );
+		$this->assertStringContainsString( "class='apbNewsTickerPostsWrapper newsTickerPostsWrapper'", $html );
 
 		$html = Posts::loadingPlaceholder(
 			[
@@ -387,6 +390,30 @@ class QueryTest extends WP_UnitTestCase {
 			'apb'
 		);
 		$this->assertStringContainsString( 'Trending Now', $html );
+	}
+
+	/**
+	 * The accordion placeholder carries the prefixed theme class next to the old one, and a Premium
+	 * theme saved on the block shows Classic.
+	 */
+	public function test_accordion_placeholder_theme_classes() {
+		$html = Posts::loadingPlaceholder(
+			[
+				'layout'    => 'accordion',
+				'accordion' => [ 'theme' => 'card-stack' ],
+			],
+			'apb'
+		);
+		$this->assertStringContainsString( 'apbAccordionPosts apbThemeCardStack theme-card-stack', $html );
+
+		$html = Posts::loadingPlaceholder(
+			[
+				'layout'    => 'accordion',
+				'accordion' => [ 'theme' => 'premium-theme' ],
+			],
+			'apb'
+		);
+		$this->assertStringContainsString( 'apbAccordionPosts apbThemeClassic theme-classic', $html );
 	}
 
 	/**

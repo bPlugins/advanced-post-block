@@ -46,7 +46,7 @@
 	}
 
 	// An overlay card leaves only a strip free beside its text, so there the badges sit side by side.
-	&.onCard {
+	&.#{vars.$prefix}OnCard {
 		flex-direction: row;
 		flex-wrap: wrap;
 		align-items: center;
@@ -58,7 +58,7 @@
 	}
 
 	// Above the title of a card without an image.
-	&.inContent {
+	&.#{vars.$prefix}InContent {
 		flex-direction: row;
 		flex-wrap: wrap;
 		max-width: 100%;
@@ -66,7 +66,7 @@
 	}
 
 	// Beside the title (accordion).
-	&.inline {
+	&.#{vars.$prefix}Inline {
 		display: inline-flex;
 		flex-direction: row;
 		flex-shrink: 0;

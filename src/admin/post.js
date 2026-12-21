@@ -2,10 +2,10 @@ import './post.scss';
 
 // The shortcode column of the list table: a click on the field copies the shortcode
 document.addEventListener('click', e => {
-	const input = e.target.closest ? e.target.closest('.bPlAdminShortcode input') : null;
+	const input = e.target.closest ? e.target.closest('.apbAdminShortcode input') : null;
 	if (!input) return;
 
-	const tooltip = input.parentElement.querySelector('.tooltip');
+	const tooltip = input.parentElement.querySelector('.apbShortcodeTooltip');
 
 	input.select();
 	input.setSelectionRange(0, 30);

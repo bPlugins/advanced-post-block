@@ -9,6 +9,8 @@ const SubLayout = ({ post, attributes }) => {
 
 	const { id, thumbnail } = post;
 	const postClass = classNames(`${prefix}Post`, `${prefix}Post-${id}`, `${content?.height}ContentHeight`, {
+		[`${prefix}FillContentHeight`]: 'fill' === content?.height,
+		[`${prefix}HasThumbnail`]: thumbnail.url,
 		'hasThumbnail': thumbnail.url
 	});
 

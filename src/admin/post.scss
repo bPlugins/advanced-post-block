@@ -1,4 +1,4 @@
-.bPlAdminShortcode {
+.apbAdminShortcode {
 	position: relative;
 	display: inline-block;
 	margin: 0 auto;
@@ -14,7 +14,7 @@
 		border-radius: 3px;
 	}
 
-	.tooltip {
+	.apbShortcodeTooltip {
 		visibility: hidden;
 		width: 140px;
 		background-color: #555;
@@ -42,7 +42,7 @@
 		}
 	}
 
-	&:hover .tooltip {
+	&:hover .apbShortcodeTooltip {
 		visibility: visible;
 		opacity: 1;
 	}

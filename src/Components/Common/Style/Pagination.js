@@ -10,13 +10,13 @@ const Pagination = ({ attributes, loadMoreSl }) => {
 			${isValidCSS('gap', paginationSpacing)}
 			${isValidCSS('justify-content', alignment)}
 		}
-		${loadMoreSl} .loadMoreBtn{
+		${loadMoreSl} .apbLoadMoreBtn{
 			font-size: 15px;
 			${getColorsCSS(withDefaultColors(paginationColors, defaultColors.pagination))}
 			${isValidCSS('padding', getSpaceCSS(paginationPadding))}
 		}
-		${loadMoreSl} .loadMoreBtn:hover,
-		${loadMoreSl} .loadMoreBtn.active{
+		${loadMoreSl} .apbLoadMoreBtn:hover,
+		${loadMoreSl} .apbLoadMoreBtn.apbActive{
 			${getColorsCSS(withDefaultColors(paginationHovColors, defaultColors.paginationHover))}
 		}
 
@@ -24,7 +24,7 @@ const Pagination = ({ attributes, loadMoreSl }) => {
 			${loadMoreSl}{
 				${isValidCSS('gap', paginationSpacing ? `calc( ${paginationSpacing} / 2 )` : '')}
 			}
-			${loadMoreSl} .loadMoreBtn{
+			${loadMoreSl} .apbLoadMoreBtn{
 				font-size: 12px;
 				${isValidCSS('padding', getSpaceCSS(paginationPadding)?.split(' ').map(v => `calc( ${v} / 2 )`).join(' '))}
 			}

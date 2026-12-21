@@ -173,13 +173,13 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * **Fix:** Sites updating from 2.6.0 keep their opt-in answer, and the old usage-tracking options are removed.
 * **Fix:** **Excerpt From: Content** leaves out shortcodes and dynamic blocks, so text kept for members stays private.
 * **Fix:** Deleting the plugin after a WP-CLI deactivation now runs the **Delete data on uninstall** cleanup.
-* **Security:** The query sent back by Load More, pagination and the filter is sanitized, colour swatches ignore saved values that would load a file, and post lists are cached only for real terms and pages. The slider placeholder no longer prints a style tag.
-* **Improvement:** Grid columns use the block's own CSS variables, and the block no longer adds CSS that changes the editor or other blocks.
+* **Security:** The query sent back by Load More, pagination and the filter is sanitized, colour swatches (the Feature Image border too) ignore saved values that would load a file, and post lists and filter terms are cached only for real terms and front-end pages. The slider placeholder no longer prints a style tag.
+* **Improvement:** Grid columns use the block's own CSS variables, front-end class names start with apb (the old names stay for one release), and the block no longer adds CSS that changes the editor or other blocks.
 * **Improvement:** The front end no longer loads wp-components or wp-api: Load More has its own spinner.
 * **Improvement:** Editors, authors and contributors are sent to the public pricing page instead of the admin-only Pricing tab.
-* **Removed:** The "Pro is active" notice, and unused CSS and translation strings.
+* **Removed:** The "Pro is active" notice, and unused CSS, translation strings and query values.
 * **Update:** React Router 7.18.8, Immer 11.2.15 and react-responsive-masonry 2.9.1.
-* **Readme:** Corrected feature descriptions, and the opt-in's marketing emails are described.
+* **Readme:** Corrected feature descriptions and the Meta Data Premium note, and the opt-in's marketing emails are described.
 
 = 2.7.0 - 10 Dec 2026 =
 * **Privacy:** Nothing is loaded from other servers until you allow it. The Template Library connects only after you click **Connect**, Google Fonts are off by default, the dashboard's logo and images are bundled, demos and the tutorial video open in a new tab, and the Pricing and Feature Comparison pages use plan data bundled with the plugin.

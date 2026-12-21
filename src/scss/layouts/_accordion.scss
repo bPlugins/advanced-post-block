@@ -116,7 +116,7 @@
 	}
 
 	.#{vars.$prefix}AccordionItem {
-		&.is-open {
+		&.#{vars.$prefix}IsOpen {
 			.#{vars.$prefix}AccordionPanel {
 				grid-template-rows: 1fr;
 			}
@@ -125,7 +125,7 @@
 
 
 	.#{vars.$prefix}AccordionPosts {
-		&.theme-classic {
+		&.#{vars.$prefix}ThemeClassic {
 			.#{vars.$prefix}AccordionItem {
 				box-shadow: none !important;
 			}

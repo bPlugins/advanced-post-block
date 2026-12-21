@@ -103,12 +103,12 @@
 		}
 
 		// Card-like theme: separated rows with a full border
-		&.theme-card-stack {
+		&.#{vars.$prefix}ThemeCardStack {
 			gap: 15px;
 		}
 
 		// Line theme: divider rows only, no full border
-		&.theme-classic {
+		&.#{vars.$prefix}ThemeClassic {
 			.#{vars.$prefix}AccordionItem {
 				border: 0;
 				border-bottom: 1px solid vars.$loadingColor1;
@@ -209,8 +209,8 @@
 		}
 	}
 
-	.newsTickerSkeleton {
-		.newsTickerSkeletonBar {
+	.#{vars.$prefix}NewsTickerSkeleton {
+		.#{vars.$prefix}NewsTickerSkeletonBar {
 			height: 16px;
 			border-radius: 8px;
 			width: 60%;
