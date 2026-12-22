@@ -173,12 +173,12 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * **Fix:** Sites updating from 2.6.0 keep their opt-in answer.
 * **Fix:** **Excerpt From: Content** leaves out shortcodes and dynamic blocks.
 * **Fix:** **Delete data on uninstall** now also runs after a WP-CLI deactivation.
-* **Fix:** The block works in the Widgets editor, and the Our Plugins tab works on WordPress 6.5.
-* **Security:** Sanitized the Load More, pagination and filter queries, colour values, and inline styles in post content.
-* **Improvement:** Front-end class names start with apb, and the block no longer changes the editor or other blocks.
+* **Fix:** The block works in the Widgets editor, the Our Plugins tab works on WordPress 6.5, and a page number picked in Pagination no longer carries over to other pages.
+* **Security:** Sanitized the Load More, pagination and filter queries, colour values, and inline styles in post content. The Template Library leaves out templates with blocks it does not know.
+* **Improvement:** Front-end class names start with apb (the old names are still printed for now), and the block no longer changes the editor or other blocks.
 * **Improvement:** The front end no longer loads wp-components or wp-api.
 * **Removed:** The "Pro is active" notice and unused CSS.
-* **Update:** React Router 7.18.8, Immer 11.2.15 and react-responsive-masonry 2.9.1.
+* **Update:** React Router 7.18.8, Immer 11.2.16 and react-responsive-masonry 2.9.1.
 
 = 2.7.0 - 10 Dec 2026 =
 * **Privacy:** Nothing is loaded from other servers until you allow it. The Template Library connects only after you click **Connect**, Google Fonts are off by default, the dashboard's logo and images are bundled, demos and the tutorial video open in a new tab, and the Pricing and Feature Comparison pages use plan data bundled with the plugin.
@@ -352,8 +352,8 @@ This plugin bundles the following third-party JavaScript/PHP libraries.
 These are compiled into the JavaScript in `build/`. Their readable source is in `node_modules` after the build steps under Source Code.
 
 * **React Router (react-router-dom) 7.18.8:** Page navigation inside the plugin's dashboard. MIT. https://github.com/remix-run/react-router
-* **Immer 11.2.15:** Updates nested block settings in the editor controls. MIT. https://github.com/immerjs/immer
-* **dnd kit (core 6.3.1, sortable 10.0.0, modifiers 9.0.0, utilities 3.2.2):** Drag-and-drop sorting in the editor controls. MIT. https://github.com/clauderic/dnd-kit
+* **Immer 11.2.16:** Updates nested block settings in the editor controls. MIT. https://github.com/immerjs/immer
+* **dnd kit (core 6.3.1, sortable 10.0.0, utilities 3.2.2, accessibility 3.1.1):** Drag-and-drop sorting in the editor controls. MIT. https://github.com/clauderic/dnd-kit
 
 = Font Awesome Free (icons) =
 * **Source:** https://fontawesome.com/

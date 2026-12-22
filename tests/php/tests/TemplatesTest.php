@@ -38,7 +38,7 @@ class TemplatesTest extends WP_Ajax_UnitTestCase {
 	}
 
 	/**
-	 * Records a request to the template server and answers it with one free and one Pro template.
+	 * Records a request to the template server and answers it with a free, a Pro and an unsafe template.
 	 *
 	 * @param mixed  $response Short-circuit value.
 	 * @param array  $args     Request arguments.
@@ -63,7 +63,7 @@ class TemplatesTest extends WP_Ajax_UnitTestCase {
 			'filename' => null,
 			'body'     => wp_json_encode(
 				[
-					'count'    => 2,
+					'count'    => 3,
 					'patterns' => [
 						[
 							'ID'               => 1,
@@ -76,6 +76,12 @@ class TemplatesTest extends WP_Ajax_UnitTestCase {
 							'title'            => 'Pro one',
 							'category'         => [ 'pro', 'grid' ],
 							'original_content' => '<!-- wp:ap-block/posts {"layout":"timeline"} /-->',
+						],
+						[
+							'ID'               => 3,
+							'title'            => 'Unsafe one',
+							'category'         => [ 'free', 'grid' ],
+							'original_content' => '<!-- wp:group --><div class="wp-block-group"><!-- wp:html --><script>alert(1)</script><!-- /wp:html --></div><!-- /wp:group -->',
 						],
 					],
 				]
@@ -174,6 +180,7 @@ class TemplatesTest extends WP_Ajax_UnitTestCase {
 		$this->assertArrayHasKey( 'original_content', $templates[0], 'A free template can be imported' );
 		$this->assertArrayNotHasKey( 'original_content', $templates[1], 'A Pro template is only listed' );
 		$this->assertSame( 'Pro one', $templates[1]['title'] );
+		$this->assertSame( [ 1, 2 ], array_column( $templates, 'ID' ), 'A template with a Custom HTML block is left out' );
 	}
 
 	/**

@@ -185,12 +185,12 @@ export const welcomeInfo = (adminUrl) => ({
 				'<strong>Fix:</strong> Sites updating from 2.6.0 keep their opt-in answer.',
 				'<strong>Fix:</strong> <strong>Excerpt From: Content</strong> leaves out shortcodes and dynamic blocks.',
 				'<strong>Fix:</strong> <strong>Delete data on uninstall</strong> now also runs after a WP-CLI deactivation.',
-				'<strong>Fix:</strong> The block works in the Widgets editor, and the Our Plugins tab works on WordPress 6.5.',
-				'<strong>Security:</strong> Sanitized the Load More, pagination and filter queries, colour values, and inline styles in post content.',
-				'<strong>Improvement:</strong> Front-end class names start with apb, and the block no longer changes the editor or other blocks.',
+				'<strong>Fix:</strong> The block works in the Widgets editor, the Our Plugins tab works on WordPress 6.5, and a page number picked in Pagination no longer carries over to other pages.',
+				'<strong>Security:</strong> Sanitized the Load More, pagination and filter queries, colour values, and inline styles in post content. The Template Library leaves out templates with blocks it does not know.',
+				'<strong>Improvement:</strong> Front-end class names start with apb (the old names are still printed for now), and the block no longer changes the editor or other blocks.',
 				'<strong>Improvement:</strong> The front end no longer loads wp-components or wp-api.',
 				'<strong>Removed:</strong> The "Pro is active" notice and unused CSS.',
-				'<strong>Update:</strong> React Router 7.18.8, Immer 11.2.15 and react-responsive-masonry 2.9.1.'
+				'<strong>Update:</strong> React Router 7.18.8, Immer 11.2.16 and react-responsive-masonry 2.9.1.'
 			]
 		},
 		{
@@ -761,7 +761,7 @@ export const productInfo = {
 				{ title: 'Accordion with Classic & Card Stack themes' },
 				{ title: 'Magazine 1 & Magazine 2 hero layouts' },
 				{ title: 'Grid 1 and Timeline premium layouts' },
-				{ title: 'Four extra accordion themes & animations' },
+				{ title: 'Four extra accordion themes' },
 				{ title: 'Ticker interval, height & exact speed' },
 				{ title: 'News Ticker themes, types & fade animations' },
 				{ title: 'Overlay & Left/Right Image sub-layouts' },
