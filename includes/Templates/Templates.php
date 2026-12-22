@@ -490,7 +490,7 @@ class Templates {
 			$url = add_query_arg( array_map( 'rawurlencode', array_map( 'strval', $query ) ), $url );
 		}
 
-		$response = wp_remote_get( $url, self::request_args() );
+		$response = wp_safe_remote_get( $url, self::request_args() ); // The base URL can be filtered, so only public hosts.
 
 		if ( is_wp_error( $response ) || 200 !== wp_remote_retrieve_response_code( $response ) ) {
 			return null;
@@ -535,7 +535,7 @@ class Templates {
 			return;
 		}
 
-		wp_remote_post(
+		wp_safe_remote_post(
 			self::api_base() . '/wp-json/gutenberg-templates/v1/track',
 			array_merge(
 				self::request_args(),

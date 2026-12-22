@@ -168,13 +168,13 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == Changelog ==
 
-= 2.7.1 - 22 Dec 2026 =
+= 2.7.1 - 23 Dec 2026 =
 * **Fix:** The opt-in screen opens only after the first activation, and a skipped opt-in stays skipped.
 * **Fix:** Sites updating from 2.6.0 keep their opt-in answer.
 * **Fix:** **Excerpt From: Content** leaves out shortcodes and dynamic blocks.
-* **Fix:** **Delete data on uninstall** now also runs after a WP-CLI deactivation.
+* **Fix:** **Delete data on uninstall** now also runs after a WP-CLI deactivation and removes the view counter's temporary data.
 * **Fix:** The block works in the Widgets editor, the Our Plugins tab works on WordPress 6.5, and a page number picked in Pagination no longer carries over to other pages.
-* **Security:** Sanitized the Load More, pagination and filter queries, colour values, and inline styles in post content. The Template Library leaves out templates with blocks it does not know.
+* **Security:** Sanitized the Load More, pagination and filter queries, colour values, and inline styles in post content. The Template Library leaves out templates with blocks it does not know. Post data leaves out private taxonomies, the editor's post preview ignores malformed filters, and password-protected posts are counted only after the password is entered.
 * **Improvement:** Front-end class names start with apb (the old names are still printed for now), and the block no longer changes the editor or other blocks.
 * **Improvement:** The front end no longer loads wp-components or wp-api.
 * **Removed:** The "Pro is active" notice and unused CSS.

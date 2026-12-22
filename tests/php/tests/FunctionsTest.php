@@ -51,6 +51,34 @@ class FunctionsTest extends WP_UnitTestCase {
 	}
 
 	/**
+	 * A single value where a list belongs gives no IDs instead of a TypeError.
+	 */
+	public function test_filter_nan_needs_a_list() {
+		foreach ( [ 5, '5', 'x', null, true ] as $value ) {
+			$this->assertSame( [], Functions::filterNaN( $value ) );
+		}
+	}
+
+	/**
+	 * Terms of a taxonomy visitors cannot browse stay out of the post data.
+	 */
+	public function test_arranged_posts_leave_out_private_taxonomies() {
+		register_taxonomy( 'apb_secret', 'post', [ 'public' => false ] );
+		register_taxonomy( 'apb_open', 'post', [ 'public' => true ] );
+		$post = self::factory()->post->create_and_get();
+		wp_set_object_terms( $post->ID, 'Hidden term', 'apb_secret' );
+		wp_set_object_terms( $post->ID, 'Shown term', 'apb_open' );
+
+		$taxonomies = Functions::arrangedPosts( [ $post ], 'post' )[0]['taxonomies'];
+
+		unregister_taxonomy( 'apb_secret' );
+		unregister_taxonomy( 'apb_open' );
+
+		$this->assertArrayNotHasKey( 'apb_secret', $taxonomies );
+		$this->assertStringContainsString( 'Shown term', $taxonomies['apb_open'] );
+	}
+
+	/**
 	 * Scripts and event handlers go; the drawing stays.
 	 */
 	public function test_sanitize_svg() {

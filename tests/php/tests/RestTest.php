@@ -164,6 +164,28 @@ class RestTest extends WP_Test_REST_TestCase {
 	}
 
 	/**
+	 * A Contributor sending a single value where a list belongs gets posts, not a fatal error (SEC-2).
+	 */
+	public function test_editor_scalar_lists_do_not_crash() {
+		wp_set_current_user( self::factory()->user->create( [ 'role' => 'contributor' ] ) );
+
+		$response = $this->get(
+			[
+				'attrs' => $this->payload(
+					[
+						'postsInclude' => '5',
+						'postsExclude' => 7,
+						'postsAuthors' => 'x',
+					]
+				),
+			]
+		);
+
+		$this->assertSame( 200, $response->get_status() );
+		$this->assertSame( 5, $response->get_data()['totalPosts'], 'The bad values are ignored' );
+	}
+
+	/**
 	 * Booleans from the editor's JSON keep their meaning.
 	 */
 	public function test_editor_booleans() {
