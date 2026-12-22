@@ -178,15 +178,15 @@ export const welcomeInfo = (adminUrl) => ({
 	},
 	changelogs: [
 		{
-			version: '2.7.1 - 22 Dec 2026',
+			version: '2.7.1 - 23 Dec 2026',
 			type: 'fix',
 			list: [
 				'<strong>Fix:</strong> The opt-in screen opens only after the first activation, and a skipped opt-in stays skipped.',
 				'<strong>Fix:</strong> Sites updating from 2.6.0 keep their opt-in answer.',
 				'<strong>Fix:</strong> <strong>Excerpt From: Content</strong> leaves out shortcodes and dynamic blocks.',
-				'<strong>Fix:</strong> <strong>Delete data on uninstall</strong> now also runs after a WP-CLI deactivation.',
+				'<strong>Fix:</strong> <strong>Delete data on uninstall</strong> now also runs after a WP-CLI deactivation and removes the view counter\'s temporary data.',
 				'<strong>Fix:</strong> The block works in the Widgets editor, the Our Plugins tab works on WordPress 6.5, and a page number picked in Pagination no longer carries over to other pages.',
-				'<strong>Security:</strong> Sanitized the Load More, pagination and filter queries, colour values, and inline styles in post content. The Template Library leaves out templates with blocks it does not know.',
+				'<strong>Security:</strong> Sanitized the Load More, pagination and filter queries, colour values, and inline styles in post content. The Template Library leaves out templates with blocks it does not know. Post data leaves out private taxonomies, the editor\'s post preview ignores malformed filters, and password-protected posts are counted only after the password is entered.',
 				'<strong>Improvement:</strong> Front-end class names start with apb (the old names are still printed for now), and the block no longer changes the editor or other blocks.',
 				'<strong>Improvement:</strong> The front end no longer loads wp-components or wp-api.',
 				'<strong>Removed:</strong> The "Pro is active" notice and unused CSS.',
@@ -452,10 +452,6 @@ export const demoInfo = {
 					url: 'https://apb.bplugins.com/demo/retro-print-teal/'
 				},
 				{
-					title: __('Strata Daily', 'advanced-post-block'),
-					url: 'https://apb.bplugins.com/demo/strata-daily/'
-				},
-				{
 					title: __('Willow Journal', 'advanced-post-block'),
 					url: 'https://apb.bplugins.com/demo/willow-journal/'
 				},
@@ -478,10 +474,6 @@ export const demoInfo = {
 				{
 					title: __('Vellum Folio', 'advanced-post-block'),
 					url: 'https://apb.bplugins.com/demo/vellum-folio/'
-				},
-				{
-					title: __('Meridian Ledger', 'advanced-post-block'),
-					url: 'https://apb.bplugins.com/demo/meridian-ledger/'
 				},
 				{
 					title: __('Meridian Journal Gallery', 'advanced-post-block'),
@@ -566,6 +558,20 @@ export const demoInfo = {
 				{
 					title: __('Overlay', 'advanced-post-block'),
 					url: 'https://apb.bplugins.com/demo/grid-overlay-layout/'
+				}
+			]
+		},
+		{
+			// Grid demos built with the List - Right Even Odd sub-layout, which is in the Pro plugin only.
+			title: __('Grid - Even Odd List (Pro)', 'advanced-post-block'),
+			children: [
+				{
+					title: __('Strata Daily', 'advanced-post-block'),
+					url: 'https://apb.bplugins.com/demo/strata-daily/'
+				},
+				{
+					title: __('Meridian Ledger', 'advanced-post-block'),
+					url: 'https://apb.bplugins.com/demo/meridian-ledger/'
 				}
 			]
 		},

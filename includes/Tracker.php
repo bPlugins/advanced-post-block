@@ -195,6 +195,12 @@ class Tracker {
 			wp_send_json_error( __( 'Post type is not viewable', 'advanced-post-block' ) );
 		}
 
+		// A password-protected post counts only after the visitor has entered the password: the
+		// cookie WordPress then sets comes with this request.
+		if ( post_password_required( $post_id ) ) {
+			wp_send_json_error( __( 'Views are not counted', 'advanced-post-block' ) );
+		}
+
 		// Switched off, or the visitor did not allow statistics: the WP Consent API keeps the choice
 		// in a cookie the browser sends with this request.
 		if ( ! self::isEnabled( $post_id ) || ! self::hasConsent() ) {

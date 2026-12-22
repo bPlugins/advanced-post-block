@@ -1350,6 +1350,10 @@ msgid "Overlay"
 msgstr ""
 
 #: build/admin/dashboard.js:2
+msgid "Grid - Even Odd List (Pro)"
+msgstr ""
+
+#: build/admin/dashboard.js:2
 msgid "Grid 1 (Pro)"
 msgstr ""
 

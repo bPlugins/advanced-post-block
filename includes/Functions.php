@@ -83,10 +83,14 @@ class Functions {
 	/**
 	 * Filters an array to include only numeric values (IDs).
 	 *
-	 * @param array $array The array to filter.
+	 * @param array $array The array to filter. Anything else (a request can send a single value) gives an empty array.
 	 * @return array The filtered array containing only numeric IDs.
 	 */
 	public static function filterNaN( $array ) {
+		if ( ! is_array( $array ) ) {
+			return [];
+		}
+
 		return array_filter(
 			$array,
 			function ( $id ) {
@@ -149,7 +153,8 @@ class Functions {
 
 		$excerptLength = (int) $excerptLength;
 
-		$taxOfPostType = array_diff( get_object_taxonomies( $postType ), array( 'post_format', 'category' ) );
+		// Only taxonomies visitors can browse: a private taxonomy's terms stay out of the post data.
+		$taxOfPostType = array_filter( array_diff( get_object_taxonomies( $postType ), array( 'post_format', 'category' ) ), 'is_taxonomy_viewable' );
 
 		foreach ( $posts as $post ) {
 			$id = $post->ID;

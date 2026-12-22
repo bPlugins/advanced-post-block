@@ -254,6 +254,46 @@ class ViewCountTest extends WP_Ajax_UnitTestCase {
 	}
 
 	/**
+	 * A password-protected post counts only once the visitor has entered the password.
+	 */
+	public function test_password_protected_post_waits_for_the_password() {
+		$locked = self::factory()->post->create(
+			[
+				'post_status'   => 'publish',
+				'post_password' => 'secret',
+			]
+		);
+
+		$this->assertFalse( $this->view( $locked )['success'] );
+		$this->assertSame( 0, $this->views( $locked ) );
+
+		require_once ABSPATH . WPINC . '/class-phpass.php';
+		$_COOKIE[ 'wp-postpass_' . COOKIEHASH ] = ( new PasswordHash( 8, true ) )->HashPassword( 'secret' );
+		$result                                 = $this->view( $locked );
+		unset( $_COOKIE[ 'wp-postpass_' . COOKIEHASH ] );
+
+		$this->assertTrue( $result['success'] );
+		$this->assertSame( 1, $this->views( $locked ) );
+	}
+
+	/**
+	 * Delete data on uninstall also removes the counter's transients, and only those.
+	 */
+	public function test_uninstall_removes_view_transients() {
+		global $wpdb;
+		set_transient( 'apb_pv_visitor', [ 'start' => time() ], HOUR_IN_SECONDS );
+		set_transient( 'apb_pv_rate', 3, MINUTE_IN_SECONDS );
+		set_transient( 'apbx_other', 1, HOUR_IN_SECONDS );
+		update_option( APB_OPTIONS_KEY, [ 'delete_data_on_uninstall' => true ] );
+
+		apb_uninstall_cleanup();
+
+		$names = $wpdb->get_col( "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE '%transient%apb%'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		sort( $names );
+		$this->assertSame( [ '_transient_apbx_other', '_transient_timeout_apbx_other' ], $names );
+	}
+
+	/**
 	 * Without consent to statistics, nothing is counted and nothing about the visitor is kept.
 	 */
 	public function test_waits_for_statistics_consent() {

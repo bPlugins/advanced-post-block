@@ -64,6 +64,18 @@ function apb_uninstall_cleanup() {
 	delete_option( 'apb_options' ); // Includes the color palette and the Template Library setting.
 	delete_option( 'apbFavoritesTemplates' ); // Template Library favorites.
 	delete_metadata( 'user', 0, 'apb_favorite_templates', '', true ); // Each user's Template Library favorites.
+
+	// 4. Delete the view counter's short-lived transients (per-visitor counts and the rate limit). With a
+	// persistent object cache they are not in the options table and simply expire.
+	global $wpdb;
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one-off cleanup on uninstall; no API deletes transients by prefix.
+	$wpdb->query(
+		$wpdb->prepare(
+			"DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s",
+			$wpdb->esc_like( '_transient_apb_pv_' ) . '%',
+			$wpdb->esc_like( '_transient_timeout_apb_pv_' ) . '%'
+		)
+	);
 }
 
 /**
