@@ -5,6 +5,10 @@
 
 const STORAGE_PREFIX = 'apb_pagination_';
 
+// The block's id counts blocks within one page load (apbAdvancedPosts-1, -2, ...), so the first
+// block on every page shares it. The page's address makes the key belong to one page.
+const storageKey = blockId => `${STORAGE_PREFIX}${window.location.pathname}${window.location.search}|${blockId}`;
+
 /**
  * Get current page from sessionStorage for a specific block
  * @param {string} blockId - Unique block identifier
@@ -15,7 +19,7 @@ export const getPaginationPage = (blockId, defaultPage = 1) => {
 	if (!blockId) return defaultPage;
 
 	try {
-		const stored = sessionStorage.getItem(`${STORAGE_PREFIX}${blockId}`);
+		const stored = sessionStorage.getItem(storageKey(blockId));
 		const page = stored ? parseInt(stored, 10) : defaultPage;
 		return !isNaN(page) && page > 0 ? page : defaultPage;
 	} catch (error) {
@@ -36,9 +40,9 @@ export const savePaginationPage = (blockId, pageNumber) => {
 	try {
 		// Delete storage if on default page (1 or less) to keep storage clean
 		if (pageNumber <= 1) {
-			sessionStorage.removeItem(`${STORAGE_PREFIX}${blockId}`);
+			sessionStorage.removeItem(storageKey(blockId));
 		} else {
-			sessionStorage.setItem(`${STORAGE_PREFIX}${blockId}`, String(pageNumber));
+			sessionStorage.setItem(storageKey(blockId), String(pageNumber));
 		}
 	} catch (error) {
 		console.warn('Error saving pagination to sessionStorage:', error);
@@ -53,7 +57,7 @@ export const clearPaginationPage = (blockId) => {
 	if (!blockId) return;
 
 	try {
-		sessionStorage.removeItem(`${STORAGE_PREFIX}${blockId}`);
+		sessionStorage.removeItem(storageKey(blockId));
 	} catch (error) {
 		console.warn('Error clearing pagination from sessionStorage:', error);
 	}

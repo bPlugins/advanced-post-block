@@ -152,15 +152,71 @@ class Templates {
 
 		// A template tagged "pro" is built with options that only exist in the separate Pro plugin,
 		// so this plugin lists it (title, thumbnail, demo link) and never passes its markup on.
+		// Any other template's markup goes to the editor's preview and insert only when it passes
+		// is_safe_template(); one that doesn't is left out of the list.
 		if ( $body && isset( $body->patterns ) && is_array( $body->patterns ) ) {
-			foreach ( $body->patterns as $template ) {
+			foreach ( $body->patterns as $key => $template ) {
 				if ( isset( $template->category ) && is_array( $template->category ) && in_array( 'pro', $template->category, true ) ) {
 					unset( $template->original_content );
+				} elseif ( isset( $template->original_content ) && ! self::is_safe_template( $template->original_content ) ) {
+					unset( $body->patterns[ $key ] );
 				}
 			}
+			$body->patterns = array_values( $body->patterns );
 		}
 
 		wp_send_json_success( $body );
+	}
+
+	/**
+	 * Whether a template's markup is safe to hand to the editor's preview and insert.
+	 *
+	 * The library's templates are this plugin's block (settings only, no saved HTML) inside simple
+	 * layout and text blocks. Markup with any other block (Custom HTML, classic content, embeds),
+	 * with HTML saved in the plugin's own block, or with HTML that wp_kses_post() would change is
+	 * refused. wp_kses_post() is not run on the whole template because it rewrites the block
+	 * settings (a Google Fonts URL's "&", the bundled SVG icons) and would break every template.
+	 *
+	 * @param mixed $content Template markup from the library.
+	 * @return bool
+	 */
+	private static function is_safe_template( $content ) {
+		if ( ! is_string( $content ) || '' === trim( $content ) ) {
+			return false;
+		}
+
+		$allowed = [ 'ap-block/posts', 'core/group', 'core/columns', 'core/column', 'core/heading', 'core/paragraph', 'core/spacer', 'core/separator' ];
+
+		$check = function ( $blocks ) use ( &$check, $allowed ) {
+			foreach ( $blocks as $block ) {
+				$name = $block['blockName'] ?? null;
+				$html = implode( '', array_filter( (array) ( $block['innerContent'] ?? [] ), 'is_string' ) );
+
+				if ( null === $name ) {
+					// Text between blocks is classic content: only whitespace is allowed.
+					if ( '' !== trim( $html ) ) {
+						return false;
+					}
+					continue;
+				}
+
+				if ( ! in_array( $name, $allowed, true ) ) {
+					return false;
+				}
+
+				// The plugin's block is dynamic: it saves settings only, never HTML.
+				if ( 'ap-block/posts' === $name ? '' !== trim( $html ) : wp_kses_post( $html ) !== $html ) {
+					return false;
+				}
+
+				if ( ! empty( $block['innerBlocks'] ) && ! $check( $block['innerBlocks'] ) ) {
+					return false;
+				}
+			}
+			return true;
+		};
+
+		return $check( parse_blocks( $content ) );
 	}
 
 	/**
@@ -322,8 +378,8 @@ class Templates {
 		if ( isset( $_POST['favorites'] ) ) {
 			$before = self::get_favorites();
 
-			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- a JSON string, and every decoded value is hard-cast through absint() below.
-			$raw = json_decode( wp_unslash( $_POST['favorites'] ), true );
+			// A JSON list of numeric IDs, so sanitize_text_field() leaves it intact; absint() below casts each ID.
+			$raw = json_decode( sanitize_text_field( wp_unslash( $_POST['favorites'] ) ), true );
 
 			$favorites = [
 				'patterns'	=> array_values( array_unique( array_map( 'absint', (array) ( $raw['patterns'] ?? [] ) ) ) ),

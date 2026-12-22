@@ -101,7 +101,7 @@ class CPT {
 				'has_archive'			=> false,
 				'hierarchical'			=> false,
 				'capability_type'		=> 'page',
-				'rewrite'				=> [ 'slug' => 'apb' ],
+				'rewrite'				=> false, // Not public: no URL to rewrite.
 				'supports'				=> [ 'title', 'editor' ],
 				'template'				=> [ [ 'ap-block/posts' ] ],
 				'template_lock'			=> 'all',

@@ -122,6 +122,34 @@ class CleanCSSPlugin {
 	}
 }
 
+// Immer's production error message links to a bit.ly short URL; WordPress.org asks plugins not to
+// use URL shorteners, so the bundles point at the same error list on GitHub instead.
+const SHORT_URLS = {
+	'https://bit.ly/3cXEKWf': 'https://github.com/immerjs/immer/blob/main/src/utils/errors.ts'
+};
+
+class ExpandShortUrlsPlugin {
+	apply(compiler) {
+		compiler.hooks.thisCompilation.tap('ExpandShortUrls', compilation => {
+			compilation.hooks.processAssets.tap({ name: 'ExpandShortUrls', stage: Compilation.PROCESS_ASSETS_STAGE_OPTIMIZE }, assets => {
+				for (const file of Object.keys(assets).filter(f => f.endsWith('.js'))) {
+					const original = compilation.getAsset(file).source;
+					const code = original.source().toString();
+					const replaced = new sources.ReplaceSource(original);
+					for (const [short, full] of Object.entries(SHORT_URLS)) {
+						for (let i = code.indexOf(short); -1 !== i; i = code.indexOf(short, i + short.length)) {
+							replaced.replace(i, i + short.length - 1, full);
+						}
+					}
+					if (replaced.getReplacements().length) {
+						compilation.updateAsset(file, replaced);
+					}
+				}
+			});
+		});
+	}
+}
+
 const plugins = defaultConfig.plugins.filter(p => {
 	if (Object.values(p).length === 2 && Object.values(p)?.[1]['filename'] && Object.values(p)?.[1]['filename'] === '[name]-rtl.css') {
 		return false;
@@ -199,6 +227,7 @@ module.exports = {
 				dropUnusedKeyframes: true
 			}
 		}),
+		new ExpandShortUrlsPlugin(),
 		...(hasESLintConfig ? [new ESLintPlugin()] : [])
 	],
 	optimization: {}
