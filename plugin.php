@@ -37,6 +37,7 @@ if ( function_exists( 'apb_fs' ) || $apb_pro_is_active() ) {
 	define( 'APB_OPTIONS_KEY', 'apb_options' );
 
 	require_once APB_DIR_PATH . 'includes/fs.php';
+	require_once APB_DIR_PATH . 'includes/admin/ShortcodeRestController.php';
 	require_once APB_DIR_PATH . 'includes/admin/CPT.php';
 	require_once APB_DIR_PATH . 'includes/Posts.php';
 	require_once APB_DIR_PATH . 'includes/Tracker.php';

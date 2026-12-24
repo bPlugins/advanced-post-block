@@ -22,7 +22,7 @@ const TickerOptions = ({ attributes, setAttributes }) => {
 
 		<ToggleControl className='bPlMT20' label={__('Pause on Hover', 'advanced-post-block')} checked={mousePause} onChange={val => setAttributes({ tickerIsMousePause: val })} />
 
-		<Notice status='premium' isIcon={true}>{__('Exact speed in milliseconds, the interval between moves, and a fixed height are available in the Premium version.', 'advanced-post-block')}</Notice>
+		<Notice status='premium' isIcon={true}>{__('Exact speed in milliseconds, the interval between moves, and a fixed height are available in the Pro version.', 'advanced-post-block')}</Notice>
 	</PanelBody>
 }
 export default TickerOptions;

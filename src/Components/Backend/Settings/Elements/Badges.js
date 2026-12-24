@@ -69,7 +69,7 @@ const Badges = ({ attributes, updateObj }) => {
 
 			<hr />
 
-			<Notice status='premium' isIcon={true}>{__('Updated, Popular, Hot and custom badges, badge icons, and ribbon and sticker shapes are available in the Premium version.', 'advanced-post-block')}</Notice>
+			<Notice status='premium' isIcon={true}>{__('Updated, Popular, Hot and custom badges, badge icons, and ribbon and sticker shapes are available in the Pro version.', 'advanced-post-block')}</Notice>
 		</>}
 	</PanelBody>;
 };

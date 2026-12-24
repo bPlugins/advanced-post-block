@@ -62,7 +62,7 @@ const Edit = props => {
 					<div className='proLayoutsNotice'>
 						{trendUpIcon}
 						<p>
-							{__('Grid 1 and Timeline layouts are available in the', 'advanced-post-block')} <a href={pricingUrl} target='_blank' rel='noopener noreferrer'>{__('PREMIUM VERSION', 'advanced-post-block')}</a>
+							{__('Grid 1 and Timeline layouts are available in the', 'advanced-post-block')} <a href={pricingUrl} target='_blank' rel='noopener noreferrer'>{__('PRO VERSION', 'advanced-post-block')}</a>
 						</p>
 					</div>
 				</div> :

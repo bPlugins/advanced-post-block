@@ -27,7 +27,7 @@ const NewsTickerOptions = ({ attributes, setAttributes }) => {
 
 		<ToggleControl className='bPlMT20' label={__('Pause on Hover', 'advanced-post-block')} checked={pauseOnHover} onChange={val => update('pauseOnHover', val)} />
 
-		<Notice status='premium' isIcon={true}>{__('Theme 2, Horizontal, Marquee and Typewriter types, and fade animations are available in the Premium version.', 'advanced-post-block')}</Notice>
+		<Notice status='premium' isIcon={true}>{__('Theme 2, Horizontal, Marquee and Typewriter types, and fade animations are available in the Pro version.', 'advanced-post-block')}</Notice>
 	</PanelBody>
 }
 export default NewsTickerOptions;

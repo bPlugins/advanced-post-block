@@ -72,6 +72,39 @@ class LegacyAjaxTest extends WP_Ajax_UnitTestCase {
 	}
 
 	/**
+	 * The total leaves out the posts the offset skips, as the REST route counts it, and "All posts"
+	 * ignores the offset.
+	 */
+	public function test_total_leaves_out_the_offset() {
+		foreach ( [ [ false, 2 ], [ true, 3 ] ] as list( $all, $expected ) ) {
+			$q = wp_json_encode(
+				[
+					'query'  => array_merge(
+						Posts_Query_Fixture::attrs(),
+						[
+							'postsOffset'       => 1,
+							'isPostsPerPageAll' => $all,
+						]
+					),
+					'filter' => [],
+				]
+			);
+
+			$answer = $this->call(
+				[
+					'q'   => $q,
+					'sig' => Filter::sign( $q ),
+				]
+			);
+
+			$label = $all ? 'All posts' : 'Offset 1';
+			$this->assertTrue( $answer['success'], $label );
+			$this->assertSame( $expected, $answer['data']['totalPosts'], $label );
+			$this->assertCount( $expected, $answer['data']['posts'], $label );
+		}
+	}
+
+	/**
 	 * Raw query attributes, a missing signature and a changed query are all refused.
 	 */
 	public function test_unsigned_or_changed_query_is_refused() {

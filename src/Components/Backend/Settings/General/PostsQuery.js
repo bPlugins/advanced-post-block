@@ -43,7 +43,7 @@ const PostsQuery = ({ attributes, setAttributes, postTypes }) => {
 			label={__('Select Authors:', 'advanced-post-block')}
 			value={postsAuthors || []}
 			onChange={ids => setAttributes({ postsAuthors: ids })}
-			apiPath="/wp/v2/users?who=authors"
+			apiPath="/wp/v2/users?has_published_posts=true"
 		/>
 
 		<Label>{__('Post Per Page:', 'advanced-post-block')}</Label>
@@ -78,7 +78,7 @@ const PostsQuery = ({ attributes, setAttributes, postTypes }) => {
 
 		<ToggleControl className='bPlMT20' label={<>{__('Exclude Sticky Posts', 'advanced-post-block')} <Badge size='regular' label={__('NEW', 'advanced-post-block')} /> <HelpTooltip text={__('Completely remove sticky posts from the results.', 'advanced-post-block')} /></>} checked={isExcludeSticky} onChange={val => setAttributes({ isExcludeSticky: val })} />
 
-		<Notice status='premium' isIcon={true}>{__('Query presets, custom taxonomy filtering, search queries, advanced sorting, excluding the current post, this day/week/month/year date ranges, and filtering by last modified date are available in the Premium version.', 'advanced-post-block')}</Notice>
+		<Notice status='premium' isIcon={true}>{__('Query presets, custom taxonomy filtering, search queries, advanced sorting, excluding the current post, this day/week/month/year date ranges, and filtering by last modified date are available in the Pro version.', 'advanced-post-block')}</Notice>
 	</PanelBody>
 };
 export default PostsQuery;

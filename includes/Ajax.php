@@ -51,6 +51,9 @@ class Ajax {
 
 		$pageNumber = isset( $_POST['pageNumber'] ) ? max( 1, (int) sanitize_text_field( wp_unslash( $_POST['pageNumber'] ) ) ) : 1;
 
+		// The total leaves out the skipped posts, as Posts::queryPosts() counts it for the REST route.
+		$postsOffset = rest_sanitize_boolean( $queryAttr['isPostsPerPageAll'] ?? false ) ? 0 : max( 0, (int) ( $queryAttr['postsOffset'] ?? 0 ) );
+
 		$allPosts = new \WP_Query(
 			array_merge(
 				Posts::arrangeQuery( $queryAttr ),
@@ -65,7 +68,7 @@ class Ajax {
 		wp_send_json_success(
 			[
 				'posts' 		=> Posts::getPosts( $queryAttr, $pageNumber ),
-				'totalPosts'	=> (int) $allPosts->found_posts,
+				'totalPosts'	=> max( 0, (int) $allPosts->found_posts - $postsOffset ),
 			]
 		);
 	}
