@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-24T02:08:00+00:00\n"
+"POT-Creation-Date: 2026-12-24T04:13:51+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: advanced-post-block\n"
@@ -944,6 +944,10 @@ msgid "First icon shows when open, second when closed."
 msgstr ""
 
 #: build/index.js:1
+msgid "Indicator Icon"
+msgstr ""
+
+#: build/index.js:1
 msgid "More themes (Thumbnail, Numbered FAQ, Split Panel, Minimal Lines), multiple open panels, animation speed, more indicator icons, and hover animations are available in the Premium version."
 msgstr ""
 
@@ -952,7 +956,7 @@ msgid "News Ticker Options"
 msgstr ""
 
 #: build/index.js:1
-#: includes/Posts.php:479
+#: includes/Posts.php:486
 #: build/view.js:1
 msgid "Trending Now"
 msgstr ""
@@ -1901,7 +1905,7 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:2
-msgid "Magazine 1"
+msgid "Magazine 1 (Pro)"
 msgstr ""
 
 #: build/index.js:1
@@ -1937,6 +1941,11 @@ msgstr ""
 #: build/index.js:1
 #: build/admin/dashboard.js:2
 msgid "Accordion"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin/dashboard.js:2
+msgid "Magazine 1"
 msgstr ""
 
 #: build/index.js:1
@@ -3237,27 +3246,6 @@ msgstr ""
 
 #. %s: Background control name, e.g. Background.
 #: build/index.js:1
-msgid "%s Video"
-msgstr ""
-
-#: build/index.js:1
-msgid "Upload Video"
-msgstr ""
-
-#: build/index.js:1
-msgid "Inline Upload"
-msgstr ""
-
-#: build/index.js:1
-msgid "Insert your video link.."
-msgstr ""
-
-#: build/index.js:1
-msgid "Loop"
-msgstr ""
-
-#. %s: Background control name, e.g. Background.
-#: build/index.js:1
 msgid "%s Color"
 msgstr ""
 
@@ -3354,10 +3342,6 @@ msgstr ""
 msgid "Image"
 msgstr ""
 
-#: build/index.js:1
-msgid "Video"
-msgstr ""
-
 #. %d: Button number.
 #: build/index.js:1
 #, js-format
@@ -3414,6 +3398,10 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Edit Content"
+msgstr ""
+
+#: build/index.js:1
+msgid "Options"
 msgstr ""
 
 #: build/index.js:1
@@ -3525,14 +3513,6 @@ msgid "Shadow Inset?"
 msgstr ""
 
 #: build/index.js:1
-msgid "Top Bottom:"
-msgstr ""
-
-#: build/index.js:1
-msgid "Left Right:"
-msgstr ""
-
-#: build/index.js:1
 msgid "Top:"
 msgstr ""
 
@@ -3553,11 +3533,23 @@ msgid "Space:"
 msgstr ""
 
 #: build/index.js:1
+msgid "Sides"
+msgstr ""
+
+#: build/index.js:1
 msgid "Vertical, Horizontal"
 msgstr ""
 
 #: build/index.js:1
 msgid "Top, Right, Bottom, Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Top Bottom:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Left Right:"
 msgstr ""
 
 #: build/index.js:1
@@ -4277,7 +4269,7 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: plugin.php
-#: plugin.php:143
+#: plugin.php:160
 msgid "Advanced Post Block"
 msgstr ""
 
@@ -4306,7 +4298,7 @@ msgid "Help & Demos - Advanced Posts"
 msgstr ""
 
 #: includes/admin/CPT.php:44
-#: plugin.php:85
+#: plugin.php:102
 msgid "Help & Demos"
 msgstr ""
 
@@ -4344,12 +4336,12 @@ msgstr ""
 #: includes/Rest.php:84
 #: includes/Rest.php:91
 #: includes/Rest.php:106
-#: includes/Templates/Templates.php:55
-#: includes/Templates/Templates.php:123
-#: includes/Templates/Templates.php:232
-#: includes/Templates/Templates.php:257
-#: includes/Templates/Templates.php:370
-#: includes/Templates/Templates.php:419
+#: includes/Templates/Templates.php:71
+#: includes/Templates/Templates.php:139
+#: includes/Templates/Templates.php:380
+#: includes/Templates/Templates.php:405
+#: includes/Templates/Templates.php:518
+#: includes/Templates/Templates.php:567
 msgid "Invalid Request"
 msgstr ""
 
@@ -4388,28 +4380,28 @@ msgstr ""
 msgid "Post views are not counted. Existing counts are kept."
 msgstr ""
 
-#: includes/Posts.php:418
+#: includes/Posts.php:425
 msgid "Loading posts…"
 msgstr ""
 
-#: includes/Templates/Templates.php:59
-#: includes/Templates/Templates.php:127
-#: includes/Templates/Templates.php:236
-#: includes/Templates/Templates.php:261
-#: includes/Templates/Templates.php:374
-#: includes/Templates/Templates.php:423
+#: includes/Templates/Templates.php:75
+#: includes/Templates/Templates.php:143
+#: includes/Templates/Templates.php:384
+#: includes/Templates/Templates.php:409
+#: includes/Templates/Templates.php:522
+#: includes/Templates/Templates.php:571
 msgid "Insufficient Permissions"
 msgstr ""
 
-#: includes/Templates/Templates.php:281
+#: includes/Templates/Templates.php:429
 msgid "Failed to fetch templates"
 msgstr ""
 
-#: includes/Templates/Templates.php:340
+#: includes/Templates/Templates.php:488
 msgid "Could not count the templates."
 msgstr ""
 
-#: includes/Templates/Templates.php:449
+#: includes/Templates/Templates.php:597
 msgid "The Template Library is not connected."
 msgstr ""
 

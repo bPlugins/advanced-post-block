@@ -1,4 +1,5 @@
 import MetaImage from './MetaImage';
+import { safeUrl } from '../../../utils/functions';
 
 const MetaAuthor = ({ post, attributes, separatorEl }) => {
 	const { author } = post;
@@ -13,7 +14,7 @@ const MetaAuthor = ({ post, attributes, separatorEl }) => {
 
 			{!isMetaAuthorLink ?
 				<span>{name}</span> :
-				<a href={link} target='_blank' rel='noreferrer' aria-label={name}>{name}</a>}
+				<a href={safeUrl(link) || undefined} target='_blank' rel='noreferrer' aria-label={name}>{name}</a>}
 		</span>
 	</> : null;
 };

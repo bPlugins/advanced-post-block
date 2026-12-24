@@ -31,6 +31,22 @@ class Templates {
 	const FAVORITES_META = 'apb_favorite_templates';
 
 	/**
+	 * Settings of the plugin's block that hold an icon (inline SVG or an image URL), with the
+	 * cleaner each one goes through. Any other setting is plain text, numbers or CSS.
+	 */
+	const ICON_ATTRIBUTES = [
+		'readMore.icon'					=> 'sanitizeIcon',
+		'accordion.indicatorIconUp'		=> 'sanitizeSvg',
+		'accordion.indicatorIconDown'	=> 'sanitizeSvg',
+		'metaAuthorIcon'				=> 'sanitizeIcon',
+		'metaDateIcon'					=> 'sanitizeIcon',
+		'metaCategoryIcon'				=> 'sanitizeIcon',
+		'metaReadTimeIcon'				=> 'sanitizeIcon',
+		'metaCommentIcon'				=> 'sanitizeIcon',
+		'meta.viewCount.icon'			=> 'sanitizeIcon',
+	];
+
+	/**
 	 * Registers the AJAX handlers.
 	 */
 	public function __construct() {
@@ -176,6 +192,8 @@ class Templates {
 	 * with HTML saved in the plugin's own block, or with HTML that wp_kses_post() would change is
 	 * refused. wp_kses_post() is not run on the whole template because it rewrites the block
 	 * settings (a Google Fonts URL's "&", the bundled SVG icons) and would break every template.
+	 * The plugin's block settings may hold no markup either, except icons the plugin's own SVG
+	 * cleaner leaves as they are (see has_safe_attributes()).
 	 *
 	 * @param mixed $content Template markup from the library.
 	 * @return bool
@@ -184,6 +202,8 @@ class Templates {
 		if ( ! is_string( $content ) || '' === trim( $content ) ) {
 			return false;
 		}
+
+		$content = self::as_inserted( $content );
 
 		$allowed = [ 'ap-block/posts', 'core/group', 'core/columns', 'core/column', 'core/heading', 'core/paragraph', 'core/spacer', 'core/separator' ];
 
@@ -209,6 +229,12 @@ class Templates {
 					return false;
 				}
 
+				// Settings WordPress can't decode (null) could still be read by the editor's own parser.
+				$attrs = array_key_exists( 'attrs', $block ) ? $block['attrs'] : [];
+				if ( 'ap-block/posts' === $name && ( ! is_array( $attrs ) || ! self::has_safe_attributes( $attrs ) ) ) {
+					return false;
+				}
+
 				if ( ! empty( $block['innerBlocks'] ) && ! $check( $block['innerBlocks'] ) ) {
 					return false;
 				}
@@ -217,6 +243,128 @@ class Templates {
 		};
 
 		return $check( parse_blocks( $content ) );
+	}
+
+	/**
+	 * A template's markup as the editor inserts it. The library modal (bpl-tools
+	 * TemplateLibrary/Components/Templates.js) makes these replacements before it parses the
+	 * markup, so the check runs on the same text: a \" that it turns into " could otherwise end a
+	 * JSON string early and bring in settings the check never saw.
+	 *
+	 * @param string $content Template markup from the library.
+	 * @return string
+	 */
+	private static function as_inserted( $content ) {
+		return str_replace(
+			[ '\\"', '\\\\u003cbr\\\\u003e', '\\\\u003cstrong\\\\u003e', '\\\\u003c/strong\\\\u003e', '\\\\u003cem\\\\u003e', '\\\\u003c/em\\\\u003e' ],
+			[ '"', '<br/>', '<strong>', '</strong>', '<em>', '</em>' ],
+			$content
+		);
+	}
+
+	/**
+	 * Whether the settings of the plugin's block are free of markup. A text setting with a tag in
+	 * it, or an entity that decodes to one, is refused. An icon setting may hold an SVG, but only
+	 * one the plugin's cleaner (APB\Functions) returns unchanged (see is_unchanged_icon()).
+	 *
+	 * @param mixed  $attrs Block settings, or one value of them.
+	 * @param string $path  Dot path of $attrs inside the settings.
+	 * @return bool
+	 */
+	private static function has_safe_attributes( $attrs, $path = '' ) {
+		if ( is_string( $attrs ) ) {
+			if ( isset( self::ICON_ATTRIBUTES[ $path ] ) ) {
+				return self::is_unchanged_icon( $attrs, call_user_func( [ \APB\Functions::class, self::ICON_ATTRIBUTES[ $path ] ], $attrs ) );
+			}
+
+			return ! self::has_markup( $attrs );
+		}
+
+		if ( ! is_array( $attrs ) ) {
+			return true; // Numbers, booleans, null.
+		}
+
+		foreach ( $attrs as $key => $value ) {
+			if ( is_string( $key ) && self::has_markup( $key ) ) {
+				return false;
+			}
+
+			if ( ! self::has_safe_attributes( $value, '' === $path ? (string) $key : "$path.$key" ) ) {
+				return false;
+			}
+		}
+
+		return true;
+	}
+
+	/**
+	 * Whether the cleaner left an icon as it was. wp_kses() writes the SVG it keeps in its own way
+	 * (attribute order, quotes, case), so an SVG counts as unchanged when both have the same tags,
+	 * attributes, values and text, in the same order. Anything else must come back exactly.
+	 *
+	 * @param string $icon    The icon as saved in the template.
+	 * @param string $cleaned The icon after the plugin's cleaner.
+	 * @return bool
+	 */
+	private static function is_unchanged_icon( $icon, $cleaned ) {
+		if ( $cleaned === $icon ) {
+			return true;
+		}
+
+		if ( 0 !== strpos( ltrim( $icon ), '<svg' ) || 0 !== strpos( ltrim( $cleaned ), '<svg' ) ) {
+			return false;
+		}
+
+		$tokens = self::markup_tokens( $icon );
+
+		return null !== $tokens && self::markup_tokens( $cleaned ) === $tokens;
+	}
+
+	/**
+	 * The tags (with their attributes and values) and texts of a piece of markup, in order.
+	 *
+	 * @param string $markup Markup.
+	 * @return array|null Null when the markup holds anything but tags and text, or can't be read to the end.
+	 */
+	private static function markup_tokens( $markup ) {
+		$tokens = [];
+		$processor = new \WP_HTML_Tag_Processor( $markup );
+
+		while ( $processor->next_token() ) {
+			$type = $processor->get_token_type();
+
+			if ( '#tag' === $type ) {
+				$token = ( $processor->is_tag_closer() ? '/' : '' ) . strtolower( (string) $processor->get_tag() );
+
+				$names = $processor->is_tag_closer() ? [] : (array) $processor->get_attribute_names_with_prefix( '' );
+				sort( $names );
+				foreach ( $names as $name ) {
+					$value = $processor->get_attribute( $name );
+					$token .= ' ' . $name . '=' . ( true === $value ? '' : trim( (string) $value ) );
+				}
+
+				$tokens[] = $token;
+			} elseif ( '#text' === $type ) {
+				$text = trim( $processor->get_modifiable_text() );
+				if ( '' !== $text ) {
+					$tokens[] = '#text ' . $text;
+				}
+			} else {
+				return null; // A comment, or anything else an icon has no use for.
+			}
+		}
+
+		return $processor->paused_at_incomplete_token() ? null : $tokens;
+	}
+
+	/**
+	 * Whether a text holds a "<", raw or as an entity (&lt; &#60; &#x3c;).
+	 *
+	 * @param string $text Text.
+	 * @return bool
+	 */
+	private static function has_markup( $text ) {
+		return (bool) preg_match( '/<|&lt;?|&#0*60;?|&#x0*3c;?/i', $text );
 	}
 
 	/**

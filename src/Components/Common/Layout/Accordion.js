@@ -1,6 +1,6 @@
 import { Fragment, useState, useEffect, useMemo } from 'react';
 
-import { sanitizeSVG } from '../../../../../bpl-tools/utils/common';
+import { sanitizeSVG } from '../../../utils/sanitizeSVG';
 
 import Title from '../Single/Title';
 import Meta from '../Single/Meta';

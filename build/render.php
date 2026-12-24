@@ -16,8 +16,13 @@ if ( isset( $attributes['accordion'] ) && is_array( $attributes['accordion'] ) )
 	$attributes['accordion']['indicatorIconDown'] = APB\Functions::sanitizeSvg( $attributes['accordion']['indicatorIconDown'] ?? '' );
 }
 
+// The fallback image goes into an <img src> in the browser: http(s) addresses only.
+if ( isset( $attributes['image'] ) && is_array( $attributes['image'] ) && isset( $attributes['image']['defaultImage'] ) ) {
+	$attributes['image']['defaultImage'] = is_string( $attributes['image']['defaultImage'] ) ? esc_url_raw( $attributes['image']['defaultImage'], [ 'http', 'https' ] ) : '';
+}
+
 $layout = $attributes['layout'] ?? '';
-$align = $attributes['align'] ?? 'wide';
+$align = is_string( $attributes['align'] ?? null ) ? $attributes['align'] : 'wide';
 
 // The frontend filter. Its settings are cleaned here, and the query is signed, so the browser
 // can send the query back without being able to change it.
@@ -25,6 +30,11 @@ $apbPostType = is_string( $attributes['postType'] ?? null ) ? $attributes['postT
 $apbFilterStyles = $attributes['frontendFilter']['styles'] ?? null;
 $apbFilter = APB\Filter::normalize( $attributes['frontendFilter'] ?? [], $apbPostType );
 $apbFilter['enabled'] = $apbFilter['enabled'] && APB\Filter::supportsLayout( $layout );
+
+// The server pages by at most this many posts; the browser does its page math with the same number.
+if ( is_numeric( $attributes['postsPerPage'] ?? null ) && (int) $attributes['postsPerPage'] > APB\Posts::MAX_POSTS_PER_PAGE ) {
+	$attributes['postsPerPage'] = APB\Posts::MAX_POSTS_PER_PAGE;
+}
 
 $apbQueryAttr = APB\Posts::queryAttr( $attributes ?? [] );
 $apbQuery = APB\Filter::pack(
@@ -39,6 +49,14 @@ $apbRequest = [
 	'sig'		=> APB\Filter::sign( $apbQuery ),
 	'facets'	=> $apbFilter['enabled'] ? APB\Filter::facets( $apbQueryAttr, $apbFilter, ! wp_is_serving_rest_request() ) : null, // The block renderer route takes request attributes: never cache those.
 ];
+
+// view.js sends requests only to this address, never to one taken from a block's own data: a
+// Contributor can type a look-alike block wrapper into a Custom HTML block. Printed once per page.
+$apbViewHandle = 'ap-block-posts-view-script';
+$apbViewBefore = wp_scripts()->get_data( $apbViewHandle, 'before' );
+if ( ! is_array( $apbViewBefore ) || ! preg_grep( '/^var apbViewConfig = /', array_filter( $apbViewBefore, 'is_string' ) ) ) {
+	wp_add_inline_script( $apbViewHandle, 'var apbViewConfig = ' . wp_json_encode( [ 'restUrl' => APB\Rest::url() ], JSON_HEX_TAG | JSON_HEX_AMP ) . ';', 'before' );
+}
 
 $attributes['frontendFilter'] = is_array( $apbFilterStyles ) ? array_merge( $apbFilter, [ 'styles' => $apbFilterStyles ] ) : $apbFilter;
 

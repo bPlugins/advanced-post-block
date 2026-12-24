@@ -158,7 +158,7 @@ class Rest {
 	 * @return int At least 1.
 	 */
 	public static function lastPage( $queryAttr, $totalPosts ) {
-		$postsPerPage = (int) ( $queryAttr['postsPerPage'] ?? 12 );
+		$postsPerPage = min( Posts::MAX_POSTS_PER_PAGE, (int) ( $queryAttr['postsPerPage'] ?? 12 ) );
 
 		if ( rest_sanitize_boolean( $queryAttr['isPostsPerPageAll'] ?? false ) || $postsPerPage < 1 ) {
 			return 1;

@@ -67,7 +67,7 @@ export const sliderConfig = (attributes) => {
  * the text is taller, as in the overlay sub layouts. Measured again as each image loads.
  */
 export const setSliderHeight = (id) => {
-	const articles = [...document.querySelectorAll(`#${id} .swiper .swiper-slide article`)];
+	const articles = [...document.querySelectorAll(`#${CSS.escape(String(id))} .swiper .swiper-slide article`)];
 	if (!articles.length) {
 		return;
 	}

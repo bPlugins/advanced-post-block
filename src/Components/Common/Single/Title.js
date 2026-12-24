@@ -1,6 +1,6 @@
 import { sanitizeHTML } from '../../../../../bpl-tools/utils/common';
 
-import { truncate } from '../../../utils/functions';
+import { truncate, safeUrl } from '../../../utils/functions';
 import { prefix } from '../../../utils/data';
 
 const Title = ({ post, attributes }) => {
@@ -17,7 +17,7 @@ const Title = ({ post, attributes }) => {
 	return isTitle ? <>
 		{isTitleLink ?
 			<Tag className={`${prefix}Title`}>
-				<a href={link} target={isLinkNewTab ? '_blank' : '_self'} rel='noreferrer' dangerouslySetInnerHTML={{ __html: sanitizeHTML(truncatedTitle, { style: false }) }} aria-label={postTitle} />
+				<a href={safeUrl(link) || undefined} target={isLinkNewTab ? '_blank' : '_self'} rel='noreferrer' dangerouslySetInnerHTML={{ __html: sanitizeHTML(truncatedTitle, { style: false }) }} aria-label={postTitle} />
 			</Tag> :
 			<Tag className={`${prefix}Title`} dangerouslySetInnerHTML={{ __html: sanitizeHTML(truncatedTitle, { style: false }) }} />}
 	</> : null;

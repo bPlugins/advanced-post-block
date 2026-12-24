@@ -1,6 +1,7 @@
 import { __ } from '@wordpress/i18n';
 
 import { prefix } from './data';
+import { safeUrl } from './functions';
 
 /**
  * Status badges on a post card: Featured and New.
@@ -57,7 +58,7 @@ const toTime = (gmt, local) => {
  * @param {Object} attributes Block attributes.
  * @returns {boolean}
  */
-export const showsImage = (post, attributes) => Boolean(attributes?.isFImg && (post?.thumbnail?.url || attributes?.image?.defaultImage));
+export const showsImage = (post, attributes) => Boolean(attributes?.isFImg && (safeUrl(post?.thumbnail?.url) || safeUrl(attributes?.image?.defaultImage)));
 
 /**
  * The badges a post earns, most important first, cut to the number allowed per post.

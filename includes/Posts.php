@@ -14,6 +14,12 @@ require_once APB_DIR_PATH . 'includes/Functions.php';
  */
 class Posts {
 	/**
+	 * The most posts a page can have: the top of the Posts Per Page control. A larger number saved
+	 * on a block (or sent from the editor) is read as this. "All posts" (isPostsPerPageAll) is separate.
+	 */
+	const MAX_POSTS_PER_PAGE = 36;
+
+	/**
 	 * Builds WP_Query arguments based on block attributes.
 	 *
 	 * @param array $queryAttr Block attributes.
@@ -25,7 +31,7 @@ class Posts {
 		$selectedTags = self::termIds( $queryAttr['selectedTags'] ?? [] );
 		$postType = is_string( $queryAttr['postType'] ?? null ) ? $queryAttr['postType'] : 'post';
 		$isPostsPerPageAll = rest_sanitize_boolean( $queryAttr['isPostsPerPageAll'] ?? false );
-		$postsPerPage = absint( $queryAttr['postsPerPage'] ?? 12 );
+		$postsPerPage = min( self::MAX_POSTS_PER_PAGE, absint( $queryAttr['postsPerPage'] ?? 12 ) );
 		// The orders the block offers. Anything else saved on a block (Premium orders included) sorts by date.
 		$postsOrderBy = in_array( $queryAttr['postsOrderBy'] ?? '', [ 'none', 'author', 'title', 'date', 'modified', 'rand' ], true ) ? $queryAttr['postsOrderBy'] : 'date';
 		$postsOrder = 'asc' === strtolower( (string) ( $queryAttr['postsOrder'] ?? '' ) ) ? 'asc' : 'desc';
@@ -113,7 +119,7 @@ class Posts {
 		$queryAttr['isPostsPerPageAll'] = true === $isPostsPerPageAll || 'true' === $isPostsPerPageAll;
 
 		// Ensure numeric values to avoid PHP type errors and handle "all" mode
-		$postsPerPage	= (int) $postsPerPage;
+		$postsPerPage	= min( self::MAX_POSTS_PER_PAGE, (int) $postsPerPage );
 		$pageNumber		= (int) $pageNumber;
 		$postsOffset	= (int) $postsOffset;
 
@@ -146,8 +152,9 @@ class Posts {
 		$dateQuery = is_array( $dateQuery ) ? $dateQuery : [];
 
 		$range = $dateQuery['range'] ?? '';
-		$after = trim( (string) ( $dateQuery['after'] ?? '' ) );
-		$before = trim( (string) ( $dateQuery['before'] ?? '' ) );
+		// A saved value that is not a string (an array) means no date there.
+		$after = is_string( $dateQuery['after'] ?? null ) ? trim( $dateQuery['after'] ) : '';
+		$before = is_string( $dateQuery['before'] ?? null ) ? trim( $dateQuery['before'] ) : '';
 
 		$clause = [];
 
@@ -251,7 +258,7 @@ class Posts {
 		$isPostsPerPageAll = $queryAttr['isPostsPerPageAll'] ?? false;
 		$queryAttr['isPostsPerPageAll'] = rest_sanitize_boolean( $isPostsPerPageAll );
 
-		$postsPerPage = (int) ( $queryAttr['postsPerPage'] ?? 12 );
+		$postsPerPage = min( self::MAX_POSTS_PER_PAGE, (int) ( $queryAttr['postsPerPage'] ?? 12 ) );
 		$postsOffset = $queryAttr['isPostsPerPageAll'] ? 0 : max( 0, (int) ( $queryAttr['postsOffset'] ?? 0 ) );
 		$pageNumber = max( 1, (int) $pageNumber );
 

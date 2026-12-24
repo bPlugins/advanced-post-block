@@ -168,17 +168,17 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == Changelog ==
 
-= 2.7.1 - 23 Dec 2026 =
+= 2.7.1 - 24 Dec 2026 =
 * **Fix:** The opt-in screen opens only after the first activation, and a skipped opt-in stays skipped.
 * **Fix:** Sites updating from 2.6.0 keep their opt-in answer.
 * **Fix:** **Excerpt From: Content** leaves out shortcodes and dynamic blocks.
 * **Fix:** **Delete data on uninstall** now also runs after a WP-CLI deactivation and removes the view counter's temporary data.
-* **Fix:** The block works in the Widgets editor, the Our Plugins tab works on WordPress 6.5, and a page number picked in Pagination no longer carries over to other pages.
+* **Fix:** The block works in the Widgets editor, the Our Plugins tab works on WordPress 6.5, a page number picked in Pagination no longer carries over to other pages, and the comments link no longer has a double slash.
 * **Security:** Sanitized the Load More, pagination and filter queries, colour values, and inline styles in post content. The Template Library leaves out templates with blocks it does not know. Post data leaves out private taxonomies, the editor's post preview ignores malformed filters, and password-protected posts are counted only after the password is entered.
-* **Improvement:** Front-end class names start with apb (the old names are still printed for now), and the block no longer changes the editor or other blocks.
-* **Improvement:** The front end no longer loads wp-components or wp-api.
+* **Security:** Blocks load posts only from the site's own REST address and ignore hand-made copies, post links and images accept only http(s) addresses, SVG icons and Template Library block settings are checked more strictly, and posts per page is capped at 36.
+* **Improvement:** Front-end class names start with apb (the old names are still printed for now), the block no longer changes the editor or other blocks, the front end no longer loads wp-components or wp-api, and button groups in the settings use the current WordPress toggle control.
 * **Removed:** The "Pro is active" notice and unused CSS.
-* **Update:** React Router 7.18.8, Immer 11.2.16 and react-responsive-masonry 2.9.1.
+* **Update:** React Router 7.18.8, Immer 11.2.26 and react-responsive-masonry 2.9.1.
 
 = 2.7.0 - 10 Dec 2026 =
 * **Privacy:** Nothing is loaded from other servers until you allow it. The Template Library connects only after you click **Connect**, Google Fonts are off by default, the dashboard's logo and images are bundled, demos and the tutorial video open in a new tab, and the Pricing and Feature Comparison pages use plan data bundled with the plugin.
@@ -247,7 +247,7 @@ The changes in 2.4.0 and earlier are in [changelog.txt](https://github.com/bPlug
 The JavaScript and CSS in the `build` folder are compiled. Their human-readable source (the `src` folder) and the build tools (`package.json`, `webpack.config.js` and `babel.config.js`) are public on GitHub:
 
 * **Plugin source code:** [https://github.com/bPlugins/advanced-post-block](https://github.com/bPlugins/advanced-post-block)
-* **Source of each release:** every release from 2.7.0 on has a [tag](https://github.com/bPlugins/advanced-post-block/tags) named after its version number. The tag that matches the Stable tag above holds the exact source of this version.
+* **Source of each release:** every release from 2.7.0 on has a [tag](https://github.com/bPlugins/advanced-post-block/tags) named after its version number. The tag that matches the Stable tag above holds the exact source of this version. Releases before 2.7.0 have no public tag. In the WordPress.org SVN, the released tags 2.0.5 (build files, 23 Feb 2026) and 2.4.0 (header and readme, 30 Aug 2026) were edited after release, and a leftover zip was deleted from tag 2.1.0; released tags are no longer changed.
 * **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [3.2.0](https://github.com/bPlugins/bpl-tools/tree/v3.2.0)
 * **Usage-tracking opt-in (`vendor/freemius`):** the Freemius WordPress SDK 2.13.5, [github.com/Freemius/wordpress-sdk](https://github.com/Freemius/wordpress-sdk)
 
@@ -255,7 +255,7 @@ To build it yourself, with Node.js 18 or later:
 
 1. Download or clone both repositories above, at the tag of this version for the plugin and the named version for `bpl-tools`, and put the `advanced-post-block` and `bpl-tools` folders side by side in the same parent folder.
 2. In `bpl-tools`, run `npm install --legacy-peer-deps`.
-3. In `advanced-post-block`, run `npm install`, then `npm run build`.
+3. In `advanced-post-block`, run `npm ci --legacy-peer-deps` (it installs the exact versions in `package-lock.json`), then `npm run build`.
 4. The compiled files are written to `build`.
 
 You can also report bugs and contribute on GitHub.
@@ -352,7 +352,7 @@ This plugin bundles the following third-party JavaScript/PHP libraries.
 These are compiled into the JavaScript in `build/`. Their readable source is in `node_modules` after the build steps under Source Code.
 
 * **React Router (react-router-dom) 7.18.8:** Page navigation inside the plugin's dashboard. MIT. https://github.com/remix-run/react-router
-* **Immer 11.2.16:** Updates nested block settings in the editor controls. MIT. https://github.com/immerjs/immer
+* **Immer 11.2.26:** Updates nested block settings in the editor controls. MIT. https://github.com/immerjs/immer
 * **dnd kit (core 6.3.1, sortable 10.0.0, utilities 3.2.2, accessibility 3.1.1):** Drag-and-drop sorting in the editor controls. MIT. https://github.com/clauderic/dnd-kit
 
 = Font Awesome Free (icons) =

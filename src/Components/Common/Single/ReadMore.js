@@ -1,8 +1,10 @@
 import { useMemo } from 'react';
 
-import { sanitizeHTML, sanitizeSVG, sanitizeURL } from '../../../../../bpl-tools/utils/common';
+import { sanitizeHTML, sanitizeURL } from '../../../../../bpl-tools/utils/common';
 
 import { prefix } from '../../../utils/data';
+import { safeUrl } from '../../../utils/functions';
+import { sanitizeSVG } from '../../../utils/sanitizeSVG';
 
 const ReadMore = ({ post, attributes }) => {
 	const { link } = post;
@@ -27,7 +29,7 @@ const ReadMore = ({ post, attributes }) => {
 	/> : null);
 
 	return isReadMore ? <div className={`${prefix}ReadMore`}>
-		<a href={link} target={isLinkNewTab ? '_blank' : '_self'} rel='noreferrer' aria-label={readMoreLabel}>
+		<a href={safeUrl(link) || undefined} target={isLinkNewTab ? '_blank' : '_self'} rel='noreferrer' aria-label={readMoreLabel}>
 			<span dangerouslySetInnerHTML={{ __html: sanitizeHTML(readMoreLabel, { style: false }) }} />
 			{iconEl}
 		</a>

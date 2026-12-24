@@ -236,4 +236,52 @@ class TemplatesTest extends WP_Ajax_UnitTestCase {
 		$this->assertArrayNotHasKey( 'data', $answer );
 		$this->assertStringNotContainsString( 'script', $this->_last_response );
 	}
+
+	/**
+	 * Calls the private template check.
+	 *
+	 * @param string $content Template markup.
+	 * @return bool
+	 */
+	private function isSafe( $content ) {
+		$method = new ReflectionMethod( APB\Templates\Templates::class, 'is_safe_template' );
+		$method->setAccessible( true );
+
+		return $method->invoke( null, $content );
+	}
+
+	/**
+	 * The settings of the plugin's block may hold no markup, except icons the plugin's SVG cleaner
+	 * keeps as they are. The check runs on the markup as the library modal inserts it.
+	 */
+	public function test_block_settings_with_markup_are_refused() {
+		// Serialized the way WordPress (and so the library) saves block settings: " < > & as \u00XX.
+		$block = function ( $attrs ) {
+			return '<!-- wp:ap-block/posts ' . serialize_block_attributes( $attrs ) . ' /-->';
+		};
+		$icon = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 640'><path d='M598.6 297.4L598.7 297.3z' /></svg>";
+
+		$this->assertTrue( $this->isSafe( $block( [ 'layout' => 'grid', 'readMoreLabel' => 'Read more', 'titleTypo' => [ 'googleFontLink' => 'https://fonts.googleapis.com/css2?family=Roboto&display=swap' ] ] ) ) );
+		$this->assertTrue( $this->isSafe( $block( [ 'readMore' => [ 'icon' => $icon ] ] ) ), 'A clean SVG icon, as the library ships them' );
+		$this->assertTrue( $this->isSafe( $block( [ 'accordion' => [ 'indicatorIconUp' => str_replace( "'", '"', $icon ) ] ] ) ) );
+		$this->assertTrue( $this->isSafe( $block( [ 'metaCategoryIcon' => ' ' ] ) ) );
+
+		$this->assertFalse( $this->isSafe( $block( [ 'readMoreLabel' => '<img src=x onerror=alert(1)>' ] ) ) );
+		$this->assertFalse( $this->isSafe( $block( [ 'readMoreLabel' => '&lt;img src=x onerror=alert(1)&gt;' ] ) ) );
+		$this->assertFalse( $this->isSafe( $block( [ 'readMoreLabel' => '&#60;img src=x onerror=alert(1)>' ] ) ) );
+		$this->assertFalse( $this->isSafe( $block( [ 'title' => [ 'tag' => '&#x3C;script' ] ] ) ) );
+		$this->assertFalse( $this->isSafe( $block( [ 'frontendFilter' => [ 'items' => [ [ 'label' => '<b>x</b>' ] ] ] ] ) ), 'Nested settings too' );
+		$this->assertFalse( $this->isSafe( $block( [ 'readMore' => [ 'icon' => str_replace( '<path', "<path onload='alert(1)'", $icon ) ] ] ) ), 'An icon the cleaner changes' );
+		$this->assertFalse( $this->isSafe( $block( [ 'readMore' => [ 'icon' => str_replace( '<path', '<path onload="alert(1)"', $icon ) ] ] ) ) );
+		$this->assertFalse( $this->isSafe( '<!-- wp:ap-block/posts ' . wp_json_encode( [ 'readMoreLabel' => 'Say "hi"' ] ) . ' /-->' ), 'Its \\" breaks the JSON once the modal rewrites it' );
+		$this->assertFalse( $this->isSafe( $block( [ 'readMore' => [ 'icon' => '<img src=x onerror=alert(1)>' ] ] ) ) );
+		$this->assertFalse( $this->isSafe( $block( [ 'readMore' => [ 'icon' => 'javascript:alert(1)' ] ] ) ) );
+		$this->assertFalse( $this->isSafe( $block( [ 'accordion' => [ 'indicatorIconDown' => $icon . '<!-- x -->' ] ] ) ) );
+		$this->assertFalse( $this->isSafe( $block( [ 'readMoreIcon' => $icon ] ) ), 'Only the icon settings may hold an SVG' );
+
+		// Invalid JSON for WordPress, but the library modal turns \" into " before it parses.
+		$this->assertFalse( $this->isSafe( '<!-- wp:ap-block/posts {"a":\"\u003cimg src=x onerror=alert(1)\u003e\"} /-->' ) );
+		$this->assertFalse( $this->isSafe( '<!-- wp:ap-block/posts {"layout":"grid",} /-->' ), 'Settings WordPress cannot decode' );
+		$this->assertTrue( $this->isSafe( '<!-- wp:ap-block/posts /-->' ), 'No settings at all is fine' );
+	}
 }

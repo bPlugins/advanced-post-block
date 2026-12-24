@@ -108,4 +108,54 @@ class BlocksTest extends WP_UnitTestCase {
 
 		$this->assertStringContainsString( 'LoadingPlaceholder-', $html );
 	}
+
+	/**
+	 * The REST address view.js trusts is printed once per page before the view script, whatever
+	 * the number of blocks.
+	 */
+	public function test_view_config_is_printed_once() {
+		$this->render();
+		$this->render();
+
+		$before = (array) wp_scripts()->get_data( 'ap-block-posts-view-script', 'before' );
+		$config = array_values( preg_grep( '/^var apbViewConfig = /', array_filter( $before, 'is_string' ) ) );
+
+		$this->assertCount( 1, $config );
+		$this->assertSame( 'var apbViewConfig = ' . wp_json_encode( [ 'restUrl' => APB\Rest::url() ], JSON_HEX_TAG | JSON_HEX_AMP ) . ';', $config[0] );
+	}
+
+	/**
+	 * An align saved as an array renders as the default, without a PHP warning.
+	 */
+	public function test_array_align_is_ignored() {
+		$html = do_blocks( '<!-- wp:ap-block/posts {"align":["full","x"]} /-->' );
+
+		$this->assertStringContainsString( 'alignwide', $html );
+		$this->assertStringNotContainsString( 'Array', $html );
+
+		$this->assertStringContainsString( 'alignfull', $this->render( [ 'align' => 'full' ] ) );
+	}
+
+	/**
+	 * The fallback image is printed only when it is an http(s) address.
+	 */
+	public function test_default_image_is_url_sanitized() {
+		$bad = $this->dataAttr( $this->render( [ 'image' => [ 'defaultImage' => 'javascript:alert(1)' ] ] ), 'data-attributes' );
+		$this->assertSame( '', $bad['image']['defaultImage'] );
+
+		$good = $this->dataAttr( $this->render( [ 'image' => [ 'defaultImage' => 'https://example.org/a.jpg?x=1&y=2' ] ] ), 'data-attributes' );
+		$this->assertSame( 'https://example.org/a.jpg?x=1&y=2', $good['image']['defaultImage'] );
+	}
+
+	/**
+	 * A Posts Per Page above the cap reaches the browser and the signed query as the cap.
+	 */
+	public function test_posts_per_page_is_capped_in_the_output() {
+		$html = $this->render( [ 'postsPerPage' => 100000 ] );
+
+		$this->assertSame( APB\Posts::MAX_POSTS_PER_PAGE, $this->dataAttr( $html, 'data-attributes' )['postsPerPage'] );
+
+		$request = $this->dataAttr( $html, 'data-request' );
+		$this->assertSame( APB\Posts::MAX_POSTS_PER_PAGE, json_decode( $request['query'], true )['query']['postsPerPage'] );
+	}
 }
