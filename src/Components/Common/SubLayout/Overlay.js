@@ -2,7 +2,7 @@ import TitleMeta from '../Single/TitleMeta';
 import MetaCategoryBadge from '../Single/MetaCategoryBadge';
 import Badges from '../Single/Badges';
 import ReadMore from '../Single/ReadMore';
-import { classNames } from '../../../utils/functions';
+import { classNames, safeUrl } from '../../../utils/functions';
 import { prefix } from '../../../utils/data';
 
 const Overlay = ({ post, attributes, postClass }) => {
@@ -13,7 +13,7 @@ const Overlay = ({ post, attributes, postClass }) => {
 
 	// The fallback image stands in for a missing thumbnail here too, otherwise an
 	// overlay post without a feature image renders as a bare block of text.
-	const finalImgUrl = thumbUrl || defaultImage;
+	const finalImgUrl = safeUrl(thumbUrl) || safeUrl(defaultImage);
 
 	const isHover = Boolean('overlay-content-hover' === subLayout && finalImgUrl);
 

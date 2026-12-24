@@ -22,7 +22,8 @@ const Style = ({ attributes, id }) => {
 	const { contentAlign } = attributes;
 	const contentFlexAlign = 'left' === contentAlign ? 'flex-start' : 'right' === contentAlign ? 'flex-end' : 'center' === contentAlign ? 'center' : 'flex-start';
 
-	const mainSl = `#${id}`;
+	// The id goes into a selector inside a <style>: escaped so it can only name the element.
+	const mainSl = `#${CSS.escape(String(id))}`;
 	const newsTickerSl = `${mainSl} .${prefix}NewsTicker`;
 	const postSl = `${mainSl} .${prefix}Post`;
 	const sliderPostsSl = `${mainSl} .${prefix}SliderPosts`;

@@ -438,4 +438,45 @@ class QueryTest extends WP_UnitTestCase {
 		);
 		$this->assertStringContainsString( '--apb-columns:3;--apb-columns-tablet:2;--apb-columns-mobile:1', $html );
 	}
+
+	/**
+	 * Posts Per Page stops at the top of its control (36), in the query and in the page math.
+	 * "All posts" is a separate switch and still returns every post.
+	 */
+	public function test_posts_per_page_is_capped() {
+		$this->assertSame( 36, Posts::MAX_POSTS_PER_PAGE );
+
+		$args = Posts::arrangeQuery( Posts::queryAttr( [ 'postsPerPage' => 100000 ] ) );
+		$this->assertSame( 36, $args['posts_per_page'] );
+
+		$this->assertSame( 12, Posts::arrangeQuery( Posts::queryAttr( [ 'postsPerPage' => 12 ] ) )['posts_per_page'], 'Values under the cap stay' );
+		$this->assertSame( -1, Posts::arrangeQuery( Posts::queryAttr( [ 'postsPerPage' => 100000, 'isPostsPerPageAll' => true ] ) )['posts_per_page'] );
+
+		$this->assertSame( 3, APB\Rest::lastPage( [ 'postsPerPage' => 100000 ], 100 ), '100 posts at 36 a page' );
+		$this->assertSame( 1, APB\Rest::lastPage( [ 'postsPerPage' => 100000, 'isPostsPerPageAll' => true ], 100 ) );
+
+		$this->assertCount( 8, Posts::queryPosts( Posts::queryAttr( [ 'postsPerPage' => 100000 ] ), 1 )['posts'] );
+		$this->assertCount( 8, Posts::getPosts( [ 'postsPerPage' => 100000 ], 1 ) );
+	}
+
+	/**
+	 * A date saved as something other than a string means no date, without a PHP warning.
+	 */
+	public function test_date_clause_ignores_non_string_dates() {
+		$this->assertSame(
+			[],
+			Posts::dateClause(
+				[
+					'range'  => 'custom',
+					'after'  => [ '2025-04-01' ],
+					'before' => [ 'x' => 1 ],
+				]
+			)
+		);
+		$this->assertSame( [], Posts::dateClause( [ 'range' => 'last', 'after' => [ '30 days ago' ] ] ) );
+
+		$clause = Posts::dateClause( [ 'range' => 'custom', 'after' => [ 1 ], 'before' => '2025-05-31' ] );
+		$this->assertSame( '2025-05-31', $clause['before'] );
+		$this->assertArrayNotHasKey( 'after', $clause );
+	}
 }

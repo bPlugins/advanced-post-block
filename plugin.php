@@ -67,8 +67,25 @@ if ( function_exists( 'apb_fs' ) || $apb_pro_is_active() ) {
 			add_action( 'admin_enqueue_scripts', [ $this, 'adminEnqueueScripts' ] );
 			add_action( 'enqueue_block_editor_assets', [ $this, 'enqueueBlockEditorAssets' ] );
 			add_action( 'enqueue_block_assets', [ $this, 'enqueueBlockAssets' ] );
+			add_filter( 'render_block_data', [ $this, 'renderBlockData' ] );
 
 			add_filter( 'plugin_action_links', [ $this, 'pluginActionLinks' ], 10, 2 );
+		}
+
+		/**
+		 * WordPress builds the wrapper's align class from the block's saved attributes as they are,
+		 * before they are checked against block.json. A saved align that is not a string would print
+		 * an "Array to string conversion" warning there, so the block renders without it (the default).
+		 *
+		 * @param array $parsedBlock The parsed block.
+		 * @return array
+		 */
+		public function renderBlockData( $parsedBlock ) {
+			if ( 'ap-block/posts' === ( $parsedBlock['blockName'] ?? '' ) && isset( $parsedBlock['attrs']['align'] ) && ! is_string( $parsedBlock['attrs']['align'] ) ) {
+				unset( $parsedBlock['attrs']['align'] );
+			}
+
+			return $parsedBlock;
 		}
 
 		/**

@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react';
-const $ = jQuery;
 
 import SubLayout from '../../Common/SubLayout/SubLayout';
 import { tickerConfig } from '../../../utils/configs';
@@ -13,7 +12,10 @@ const Ticker = ({ posts, attributes }) => {
 
 	useEffect(() => {
 		const tickerWrapEl = tickerWrapperRef.current;
-		if (tickerWrapEl && posts?.length) {
+		// jQuery and Easy Ticker are read when used, not when this file loads.
+		const $ = window.jQuery;
+
+		if (tickerWrapEl && posts?.length && $?.fn?.easyTicker) {
 			// Re init ticker
 			tickerWrapEl.innerHTML = '';
 			const cloned = tickerRef.current.cloneNode(true);

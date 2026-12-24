@@ -1,15 +1,17 @@
 import { useEffect } from 'react';
-const $ = jQuery;
 
 import SubLayout from '../../Common/SubLayout/SubLayout';
 import { tickerConfig } from '../../../utils/configs';
 import { prefix } from '../../../utils/data';
 
 const Ticker = ({ posts, attributes, id }) => {
-	const tickerSl = `#${id} .${prefix}TickerPosts`;
+	const tickerSl = `#${CSS.escape(String(id))} .${prefix}TickerPosts`;
 
 	useEffect(() => {
-		if (posts?.length) {
+		// jQuery and Easy Ticker come with the ticker layout (render.php): read when used, not when this file loads.
+		const $ = window.jQuery;
+
+		if (posts?.length && $?.fn?.easyTicker) {
 			$(tickerSl).easyTicker(tickerConfig(attributes));
 		}
 	}, [posts?.length]);

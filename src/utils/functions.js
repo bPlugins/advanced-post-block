@@ -32,6 +32,23 @@ export const isGoogleFontsOn = () => 'undefined' !== typeof apbgooglefonts && tr
 // way and shows when the theme or the visitor's device provides it.
 export const googleFontLink = typo => getTypoCSS('', typo)?.googleFontLink || '';
 
+// A link or image address from the posts answer or the block settings, only when it is http(s):
+// a relative address counts, as it resolves against the page. Anything else (javascript:, data:) gives ''.
+export const safeUrl = url => {
+	if ('string' !== typeof url) return '';
+
+	// Browsers ignore tabs and newlines inside URLs (java\nscript:).
+	// eslint-disable-next-line no-control-regex
+	const value = url.replace(/[\u0000-\u001F\u007F]/g, '').trim();
+	if (!value) return '';
+
+	try {
+		return ['http:', 'https:'].includes(new URL(value, window.location.href).protocol) ? value : '';
+	} catch (error) {
+		return '';
+	}
+};
+
 export const strToIntArr = str => str?.trim().split(',').map(id => id ? parseInt(id) : id);
 export const filterNaN = array => array?.filter(id => id && !isNaN(id));
 
