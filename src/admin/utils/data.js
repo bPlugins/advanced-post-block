@@ -629,7 +629,7 @@ export const demoInfo = {
 			]
 		},
 		{
-			title: __('Magazine 1 (Pro)', 'advanced-post-block'),
+			title: __('Magazine 1 with Pro styling', 'advanced-post-block'),
 			children: [
 				{
 					title: __('Mica Gazette', 'advanced-post-block'),

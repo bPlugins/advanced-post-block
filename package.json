@@ -13,7 +13,7 @@
 		"start": "wp-scripts start --webpack-copy-php",
 		"build": "wp-scripts build --webpack-copy-php",
 		"clean:cache": "rm -rf node_modules/.cache/babel-loader languages/advanced-post-block-js.pot",
-		"i18n-pot": "node ../bpl-tools/i18n/normalize-js-pot.js advanced-post-block && wp i18n make-pot . languages/advanced-post-block.pot --exclude=\"src\" --merge=languages/advanced-post-block-js.pot && rm languages/advanced-post-block-js.pot",
+		"i18n-pot": "node ../bpl-tools/i18n/normalize-js-pot.js advanced-post-block && node src/build-tools/prune-js-pot.js && wp i18n make-pot . languages/advanced-post-block.pot --exclude=\"src\" --merge=languages/advanced-post-block-js.pot && rm languages/advanced-post-block-js.pot",
 		"i18n": "npm run i18n-pot",
 		"plugin-zip": "wp-scripts plugin-zip",
 		"zip": "zip -r advanced-post-block.zip build includes languages public vendor index.php plugin.php readme.txt",
