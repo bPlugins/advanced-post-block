@@ -20,12 +20,12 @@ const NewsTickerOptions = ({ attributes, setAttributes }) => {
 	</>} initialOpen={false}>
 		<TextControl label={__('Label:', 'advanced-post-block')} value={newsTicker?.label ?? ''} onChange={val => update('label', val)} placeholder={__('Trending Now', 'advanced-post-block')} />
 
-		<BtnGroup className='mt20' label={__('Direction:', 'advanced-post-block')} value={direction} onChange={val => update('direction', val)} options={tickerDirections} />
+		<BtnGroup className='bPlMT20' label={__('Direction:', 'advanced-post-block')} value={direction} onChange={val => update('direction', val)} options={tickerDirections} />
 
-		<NumberControl className='mt20' label={__('Speed (ms):', 'advanced-post-block')} labelPosition='side' value={newsTicker?.speed ?? speed} min={500} max={20000} step={100} onChange={val => update('speed', parseInt(val, 10) || 3000)} />
+		<NumberControl className='bPlMT20' label={__('Speed (ms):', 'advanced-post-block')} labelPosition='side' value={newsTicker?.speed ?? speed} min={500} max={20000} step={100} onChange={val => update('speed', parseInt(val, 10) || 3000)} />
 		<Notice>{__('How long each post stays before the next one comes in.', 'advanced-post-block')}</Notice>
 
-		<ToggleControl className='mt20' label={__('Pause on Hover', 'advanced-post-block')} checked={pauseOnHover} onChange={val => update('pauseOnHover', val)} />
+		<ToggleControl className='bPlMT20' label={__('Pause on Hover', 'advanced-post-block')} checked={pauseOnHover} onChange={val => update('pauseOnHover', val)} />
 
 		<Notice status='premium' isIcon={true}>{__('Theme 2, Horizontal, Marquee and Typewriter types, and fade animations are available in the Premium version.', 'advanced-post-block')}</Notice>
 	</PanelBody>

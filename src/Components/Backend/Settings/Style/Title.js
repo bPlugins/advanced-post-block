@@ -27,7 +27,7 @@ const Title = ({ attributes, setAttributes, updateObj }) => {
 
 		<ColorControl label={__('Hover Color:', 'advanced-post-block')} value={hoverColor} onChange={val => updateObj('title', val, 'styles', 'hoverColor')} defaultColor='' />
 
-		{!isAccordion && <SpaceControl className='mt20' label={<>{__('Margin:', 'advanced-post-block')} <HelpTooltip text={__('Space around the post title.', 'advanced-post-block')} /></>} value={titleMargin} onChange={val => setAttributes({ titleMargin: val })} defaults={{ side: 4, bottom: '15px' }} />}
+		{!isAccordion && <SpaceControl className='bPlMT20' label={<>{__('Margin:', 'advanced-post-block')} <HelpTooltip text={__('Space around the post title.', 'advanced-post-block')} /></>} value={titleMargin} onChange={val => setAttributes({ titleMargin: val })} defaults={{ side: 4, bottom: '15px' }} />}
 	</PanelBody>
 }
 export default Title;

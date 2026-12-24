@@ -15,15 +15,15 @@ const BadgeOption = ({ type, title, help, note, numberLabel, numberKey, max, bad
 	return <>
 		<hr />
 
-		<ToggleControl className='mt20' label={<>{title} {help && <HelpTooltip text={help} />}</>} checked={settings.enabled} onChange={val => updateObj('badges', val, type, 'enabled')} />
+		<ToggleControl className='bPlMT20' label={<>{title} {help && <HelpTooltip text={help} />}</>} checked={settings.enabled} onChange={val => updateObj('badges', val, type, 'enabled')} />
 
 		{settings.enabled && <>
-			<PanelRow className='gap5 mt10'>
+			<PanelRow className='bPlGap5 bPlMT10'>
 				<Label className='' htmlFor={labelId}>{__('Label:', 'advanced-post-block')}</Label>
 				<TextControl __nextHasNoMarginBottom id={labelId} value={settings.label} onChange={val => updateObj('badges', val, type, 'label')} placeholder={badgeLabel(type)} />
 			</PanelRow>
 
-			{numberKey && <NumberControl className='mt10' label={numberLabel} labelPosition='left' value={settings[numberKey]} onChange={val => updateObj('badges', Math.max(1, parseInt(val) || 1), type, numberKey)} min={1} max={max} step={1} />}
+			{numberKey && <NumberControl className='bPlMT10' label={numberLabel} labelPosition='left' value={settings[numberKey]} onChange={val => updateObj('badges', Math.max(1, parseInt(val) || 1), type, numberKey)} min={1} max={max} step={1} />}
 
 			{note && <Notice>{note}</Notice>}
 		</>}
@@ -55,13 +55,13 @@ const Badges = ({ attributes, updateObj }) => {
 
 			{isAboveTitle && <Notice>{__('In this sub-layout the text fills the card, so the badges sit above the title.', 'advanced-post-block')}</Notice>}
 
-			{!isBesideTitle && !isAboveTitle && <SelectControl className='mt20' label={<>{__('Position:', 'advanced-post-block')} <HelpTooltip text={__('The corner of the image the badges sit in. A post without an image shows them above its title.', 'advanced-post-block')} /></>} labelPosition='left' value={position} onChange={val => updateObj('badges', val, 'position')} options={badgePositions} />}
+			{!isBesideTitle && !isAboveTitle && <SelectControl className='bPlMT20' label={<>{__('Position:', 'advanced-post-block')} <HelpTooltip text={__('The corner of the image the badges sit in. A post without an image shows them above its title.', 'advanced-post-block')} /></>} labelPosition='left' value={position} onChange={val => updateObj('badges', val, 'position')} options={badgePositions} />}
 
 			{!isBesideTitle && 'overlay-content-hover' === subLayout && <Notice>{__('The badges show in the corner until the card is pointed at, then above the title.', 'advanced-post-block')}</Notice>}
 
 			{!isBesideTitle && 'overlay-half-content' === subLayout && <Notice>{__('This sub-layout keeps its text at the bottom, so the badges always sit at the top.', 'advanced-post-block')}</Notice>}
 
-			<RangeControl className='mt20' label={<>{__('Badges per Post:', 'advanced-post-block')} <HelpTooltip text={__('When a post earns more badges than this, the ones higher in this list are shown.', 'advanced-post-block')} /></>} value={max} onChange={val => updateObj('badges', val, 'max')} min={1} max={MAX_BADGES} step={1} />
+			<RangeControl className='bPlMT20' label={<>{__('Badges per Post:', 'advanced-post-block')} <HelpTooltip text={__('When a post earns more badges than this, the ones higher in this list are shown.', 'advanced-post-block')} /></>} value={max} onChange={val => updateObj('badges', val, 'max')} min={1} max={MAX_BADGES} step={1} />
 
 			<BadgeOption type='sticky' title={__('Featured', 'advanced-post-block')} note={stickyNote} {...optionProps} />
 

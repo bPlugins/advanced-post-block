@@ -18,9 +18,9 @@ const MetaData = (props) => {
 	if (!isMeta) return null;
 
 	return <PanelBody className='bPlPanelBody' title={__('Meta Data', 'advanced-post-block')} initialOpen={false}>
-		<Typography className='mt15' value={metaTypo} onChange={val => setAttributes({ metaTypo: val })} defaults={{ fontSize: { desktop: 13, tablet: 13, mobile: 13 }, textTransform: 'uppercase' }} />
+		<Typography className='bPlMT15' value={metaTypo} onChange={val => setAttributes({ metaTypo: val })} defaults={{ fontSize: { desktop: 13, tablet: 13, mobile: 13 }, textTransform: 'uppercase' }} />
 
-		<TabPanel className='bPlTabPanel small mt10' activeClass='activeTab' tabs={normalHoverTabs}>{tab => <>
+		<TabPanel className='bPlTabPanel small bPlMT10' activeClass='activeTab' tabs={normalHoverTabs}>{tab => <>
 			{'normal' === tab.name && <>
 				<ColorControl label={__('Text Color:', 'advanced-post-block')} value={metaTextColor} onChange={val => setAttributes({ metaTextColor: val })} fallback={defaultColors.text.meta} />
 
@@ -41,7 +41,7 @@ const MetaData = (props) => {
 		</>}</TabPanel>
 
 		<hr />
-		<SpaceControl className='mt20' label={<>{__('Margin:', 'advanced-post-block')} <HelpTooltip text={__('Space around the meta data elements.', 'advanced-post-block')} /></>} value={metaMargin} onChange={val => setAttributes({ metaMargin: val })} defaults={{ side: 4, bottom: '15px' }} />
+		<SpaceControl className='bPlMT20' label={<>{__('Margin:', 'advanced-post-block')} <HelpTooltip text={__('Space around the meta data elements.', 'advanced-post-block')} /></>} value={metaMargin} onChange={val => setAttributes({ metaMargin: val })} defaults={{ side: 4, bottom: '15px' }} />
 
 		{['image', 'aboveContent'].includes(metaCategoryIn) && <>
 			<hr />
@@ -66,14 +66,14 @@ const CategoriesBadge = ({ attributes, setAttributes, updateObj }) => {
 		{/* No defaults: a reset clears the property, so it falls back to the Meta typography again. */}
 		<Typography label={<>{__('Typography:', 'advanced-post-block')} <HelpTooltip text={__('Settings left empty use the Meta typography.', 'advanced-post-block')} /></>} value={typoValue} onChange={val => updateObj('categoryOnImage', val, 'styles', 'typography')} />
 
-		{hasTypography && <Button className='mt10' variant='secondary' size='small' onClick={() => updateObj('categoryOnImage', {}, 'styles', 'typography')}>{__('Use Meta Typography', 'advanced-post-block')}</Button>}
+		{hasTypography && <Button className='bPlMT10' variant='secondary' size='small' onClick={() => updateObj('categoryOnImage', {}, 'styles', 'typography')}>{__('Use Meta Typography', 'advanced-post-block')}</Button>}
 
-		<SafeColorsControl className='mt20' label={__('Colors:', 'advanced-post-block')} value={metaColorsOnImage} onChange={val => setAttributes({ metaColorsOnImage: val })} fallbacks={defaultColors.metaOnImage} />
+		<SafeColorsControl className='bPlMT20' label={__('Colors:', 'advanced-post-block')} value={metaColorsOnImage} onChange={val => setAttributes({ metaColorsOnImage: val })} fallbacks={defaultColors.metaOnImage} />
 
-		<BoxControl className='mt20' label={<>{__('Padding:', 'advanced-post-block')} <Badge size='regular' label={__('NEW', 'advanced-post-block')} /></>} values={padding} onChange={val => updateObj('categoryOnImage', val, 'styles', 'padding')} />
+		<BoxControl className='bPlMT20' label={<>{__('Padding:', 'advanced-post-block')} <Badge size='regular' label={__('NEW', 'advanced-post-block')} /></>} values={padding} onChange={val => updateObj('categoryOnImage', val, 'styles', 'padding')} />
 
-		<BoxControl className='mt20' label={<>{__('Border Radius:', 'advanced-post-block')} <Badge size='regular' label={__('NEW', 'advanced-post-block')} /></>} values={radius} onChange={val => updateObj('categoryOnImage', val, 'styles', 'radius')} />
+		<BoxControl className='bPlMT20' label={<>{__('Border Radius:', 'advanced-post-block')} <Badge size='regular' label={__('NEW', 'advanced-post-block')} /></>} values={radius} onChange={val => updateObj('categoryOnImage', val, 'styles', 'radius')} />
 
-		<BoxControl className='mt20' label={__('Margin', 'advanced-post-block')} values={margin} onChange={val => updateObj('categoryOnImage', val, 'styles', 'margin')} />
+		<BoxControl className='bPlMT20' label={__('Margin', 'advanced-post-block')} values={margin} onChange={val => updateObj('categoryOnImage', val, 'styles', 'margin')} />
 	</PanelBody>
 }

@@ -21,7 +21,7 @@ const Layout = ({ attributes, setAttributes, device }) => {
 	const isAccordion = 'accordion' === layout;
 
 	return <PanelBody className='bPlPanelBody' title={__('Layout', 'advanced-post-block')} initialOpen={true}>
-		<Label className='mb5'>
+		<Label className='bPlMB5'>
 			{__('Layout:', 'advanced-post-block')}
 			<HelpTooltip text={__('Choose your preferred post layout. Magazine 1 and Magazine 2 are available in the free version.', 'advanced-post-block')} />
 		</Label>
@@ -55,13 +55,13 @@ const Layout = ({ attributes, setAttributes, device }) => {
 			isTextIcon={true}
 		/>
 
-		{isSlider && <div className='mt10 mb5'>{createInterpolateElement(__('Configure the <span>Slider Options</span>.', 'advanced-post-block'), { span: <span className='apbLink' onClick={() => scrollTo(document.querySelector('.bPlPanelBody.apbSliderOptions'))} /> })}</div>}
-		{isTicker && <div className='mt10 mb5'>{createInterpolateElement(__('Configure the <span>Ticker Options</span>.', 'advanced-post-block'), { span: <span className='apbLink' onClick={() => scrollTo(document.querySelector('.bPlPanelBody.apbTickerOptions'))} /> })}</div>}
-		{isNewsTicker && <div className='mt10 mb5'>{createInterpolateElement(__('Configure the <span>News Ticker Options</span>.', 'advanced-post-block'), { span: <span className='apbLink' onClick={() => scrollTo(document.querySelector('.bPlPanelBody.apbNewsTickerOptions'))} /> })}</div>}
+		{isSlider && <div className='bPlMT10 bPlMB5'>{createInterpolateElement(__('Configure the <span>Slider Options</span>.', 'advanced-post-block'), { span: <span className='apbLink' onClick={() => scrollTo(document.querySelector('.bPlPanelBody.apbSliderOptions'))} /> })}</div>}
+		{isTicker && <div className='bPlMT10 bPlMB5'>{createInterpolateElement(__('Configure the <span>Ticker Options</span>.', 'advanced-post-block'), { span: <span className='apbLink' onClick={() => scrollTo(document.querySelector('.bPlPanelBody.apbTickerOptions'))} /> })}</div>}
+		{isNewsTicker && <div className='bPlMT10 bPlMB5'>{createInterpolateElement(__('Configure the <span>News Ticker Options</span>.', 'advanced-post-block'), { span: <span className='apbLink' onClick={() => scrollTo(document.querySelector('.bPlPanelBody.apbNewsTickerOptions'))} /> })}</div>}
 
 		{!isNewsTicker && !isAccordion && <>
 			<SelectControl
-				className='mt20'
+				className='bPlMT20'
 				label={<>
 					{__('Sub Layout:', 'advanced-post-block')}
 					<HelpTooltip text={__('Select a sub-layout for your post grid. Some settings may change based on this selection.', 'advanced-post-block')} />
@@ -86,7 +86,7 @@ const Layout = ({ attributes, setAttributes, device }) => {
 		</>}
 
 		{(isMagazine1 || isMagazine2) && <>
-			<Label className='mt20'>
+			<Label className='bPlMT20'>
 				{isMagazine1
 					? __('Sidebar List Layout:', 'advanced-post-block')
 					: <>{__('Magazine Grid Layout:', 'advanced-post-block')} <Badge size='regular' label={__('NEW', 'advanced-post-block')} /></>
@@ -106,7 +106,7 @@ const Layout = ({ attributes, setAttributes, device }) => {
 				] : subLayouts}
 			/>
 
-			<PanelRow className='gap5 mt20'>
+			<PanelRow className='bPlGap5 bPlMT20'>
 				<Label>
 					{__('First Post Min Height:', 'advanced-post-block')}
 					<HelpTooltip text={__('Set the minimum height for the first (hero) post in the magazine layout.', 'advanced-post-block')} />
@@ -127,8 +127,8 @@ const Layout = ({ attributes, setAttributes, device }) => {
 		</>}
 
 		{!isTicker && !isNewsTicker && !isMagazine1 && !isAccordion && <>
-			<PanelRow className='gap5 mt20'>
-				<Label className='mb5'>
+			<PanelRow className='bPlGap5 bPlMT20'>
+				<Label className='bPlMB5'>
 					{__('Columns:', 'advanced-post-block')}
 					<HelpTooltip text={__('Number of columns to display on different devices.', 'advanced-post-block')} />
 				</Label>
@@ -172,7 +172,7 @@ const Layout = ({ attributes, setAttributes, device }) => {
 		</>}
 
 		{isGrid && <ToggleControl
-			className='mt20'
+			className='bPlMT20'
 			label={<>
 				{__('Post Equal Height', 'advanced-post-block')}
 				<HelpTooltip text={__('Ensures all items in the same row have matching heights.', 'advanced-post-block')} />
@@ -182,7 +182,7 @@ const Layout = ({ attributes, setAttributes, device }) => {
 		/>}
 
 		{isSlider && <UnitControl
-			className='mt20'
+			className='bPlMT20'
 			label={__('Slider Min Height:', 'advanced-post-block')}
 			labelPosition='left'
 			value={sliderHeight}
@@ -191,7 +191,7 @@ const Layout = ({ attributes, setAttributes, device }) => {
 		/>}
 
 		{!isTicker && !isNewsTicker && !isMagazine1 && !isMagazine2 && !isAccordion && <SelectControl
-			className='mt20'
+			className='bPlMT20'
 			label={__('Content Height:', 'advanced-post-block')}
 			labelPosition='left'
 			value={content?.height}

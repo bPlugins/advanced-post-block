@@ -2,11 +2,11 @@ import { __ } from '@wordpress/i18n';
 import { HashRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 
 // The free variant: no plan flag and no Pro ad panel in this bundle (WordPress.org guideline 5)
-import Welcome from '../../../../bpl-tools/Admin/Welcome/Free';
+import Welcome from '../../../../bpl-tools/Admin/Welcome';
 import Demos from '../../../../bpl-tools/Admin/Demos';
 // The plan data is bundled (productInfo), so these pages request nothing (WordPress.org guidelines 7 and 9)
-import Pricing from '../../../../bpl-tools/Admin/Pricing/Base';
-import FeatureCompare from '../../../../bpl-tools/Admin/FeatureCompare/Base';
+import Pricing from '../../../../bpl-tools/Admin/Pricing';
+import FeatureCompare from '../../../../bpl-tools/Admin/FeatureCompare';
 import OurPlugins from '../../../../bpl-tools/Admin/OurPlugins';
 import Settings from '../../../../bpl-tools/Admin/Settings';
 

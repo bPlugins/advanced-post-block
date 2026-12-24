@@ -248,7 +248,7 @@ The JavaScript and CSS in the `build` folder are compiled. Their human-readable 
 
 * **Plugin source code:** [https://github.com/bPlugins/advanced-post-block](https://github.com/bPlugins/advanced-post-block)
 * **Source of each release:** every release from 2.7.0 on has a [tag](https://github.com/bPlugins/advanced-post-block/tags) named after its version number. The tag that matches the Stable tag above holds the exact source of this version.
-* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [2.3.1](https://github.com/bPlugins/bpl-tools/tree/v2.3.1)
+* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [3.2.0](https://github.com/bPlugins/bpl-tools/tree/v3.2.0)
 * **Usage-tracking opt-in (`vendor/freemius`):** the Freemius WordPress SDK 2.13.5, [github.com/Freemius/wordpress-sdk](https://github.com/Freemius/wordpress-sdk)
 
 To build it yourself, with Node.js 18 or later:
@@ -277,9 +277,9 @@ Loads ready-made layouts into the Template Library in the block editor. It is of
 = Usage tracking (Freemius: wp.freemius.com and api.freemius.com) =
 Optional and off by default. The plugin uses the Freemius SDK, which bPlugins sells the Pro plugin through. After activation it shows an opt-in screen; nothing is sent if you click **Skip**. You can opt out later from the plugin's row on the Plugins screen or from its Account page.
 
-* **When:** Only after you click **Allow & Continue** on the opt-in screen. Your browser then sends the opt-in to wp.freemius.com, and from then on the plugin tells api.freemius.com when it is activated, deactivated, updated or uninstalled, and syncs the site data once a day. If you skipped the opt-in, deactivating the plugin sends nothing unless you fill in the deactivation feedback form and untick **Anonymous feedback**.
+* **When:** Only after you click **Allow & Continue** on the opt-in screen. Your browser then sends the opt-in to wp.freemius.com, and from then on the plugin tells api.freemius.com when it is activated, deactivated, updated or uninstalled, and syncs the site data once a day. If you skipped the opt-in, nothing is sent unless you submit a reason in the optional feedback form shown when the plugin is deactivated: that reason is sent when the plugin is deleted, with only the site's anonymous ID if you tick **Anonymous feedback**, and otherwise together with the opt-in data listed below.
 * **Data sent:** Your WordPress user's first and last name and email address; the site's homepage URL and title, language, and WordPress and PHP versions; the plugin and SDK versions and whether the plugin is active; and, unless you turn it off on the opt-in screen, the names, slugs and versions of your plugins and themes.
-* **Emails:** The opt-in screen also offers email from bPlugins: security and feature updates, educational content, and occasional offers. Clicking **Allow & Continue** agrees to these emails unless you switch off the optional **Newsletter** permission listed on that screen. You can unsubscribe from any email, or opt out of usage tracking from the plugin's Account page. Clicking **Skip** sends nothing and signs you up for nothing.
+* **Emails:** The opt-in screen says that opting in also means email from bPlugins: security and feature updates, educational content, and occasional offers. You can unsubscribe from any email, or opt out of usage tracking from the plugin's Account page. Clicking **Skip** sends nothing and signs you up for nothing.
 * **Terms of service:** https://freemius.com/terms/
 * **Privacy policy:** https://freemius.com/privacy/
 

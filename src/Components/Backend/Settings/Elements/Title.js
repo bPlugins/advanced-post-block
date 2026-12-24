@@ -15,9 +15,9 @@ const Title = ({ attributes, setAttributes, updateObj }) => {
 		<ToggleControl label={__('Show Title', 'advanced-post-block')} checked={isTitle} onChange={val => setAttributes({ isTitle: val })} />
 
 		{isTitle && <>
-			<ToggleControl className='mt10' label={__('Enable Title Link', 'advanced-post-block')} checked={isTitleLink} onChange={val => setAttributes({ isTitleLink: val })} />
+			<ToggleControl className='bPlMT10' label={__('Enable Title Link', 'advanced-post-block')} checked={isTitleLink} onChange={val => setAttributes({ isTitleLink: val })} />
 
-			<SelectControl className='mt20' label={<>{__('Title Tag:', 'advanced-post-block')} <HelpTooltip text={__('Select the HTML tag for the post title (H1-H6, div, p, etc.).', 'advanced-post-block')} /></>} labelPosition='left' value={tag} options={titleTags} onChange={val => updateObj('title', val, 'tag')} />
+			<SelectControl className='bPlMT20' label={<>{__('Title Tag:', 'advanced-post-block')} <HelpTooltip text={__('Select the HTML tag for the post title (H1-H6, div, p, etc.).', 'advanced-post-block')} /></>} labelPosition='left' value={tag} options={titleTags} onChange={val => updateObj('title', val, 'tag')} />
 
 			<Label>{__('Title Limit', 'advanced-post-block')}</Label>
 			<SelectControl label={__('Limit Type:', 'advanced-post-block')} labelPosition='left' value={type} onChange={val => updateObj('title', val, 'limit', 'type')} options={[

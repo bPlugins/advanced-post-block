@@ -26,14 +26,14 @@ const MetaData = ({ attributes, setAttributes, taxOfPostType, updateObj }) => {
 		<ToggleControl label={__('Show Meta Data', 'advanced-post-block')} checked={isMeta} onChange={val => setAttributes({ isMeta: val })} />
 
 		{isMeta && <>
-			<TextControl className='mt10' label={<>{__('Separator:', 'advanced-post-block')} <HelpTooltip text={__('Choose the separator character to display between meta data items.', 'advanced-post-block')} /></>} labelPosition='left' value={separator} onChange={val => updateObj('meta', val, 'separator')} />
+			<TextControl className='bPlMT10' label={<>{__('Separator:', 'advanced-post-block')} <HelpTooltip text={__('Choose the separator character to display between meta data items.', 'advanced-post-block')} /></>} labelPosition='left' value={separator} onChange={val => updateObj('meta', val, 'separator')} />
 
 			<br />
 
 			<PanelBody className='bPlPanelBody' title={__('Author', 'advanced-post-block')} initialOpen={false}>
 				<ToggleControl label={__('Show Author', 'advanced-post-block')} checked={isMetaAuthor} onChange={val => setAttributes({ isMetaAuthor: val })} />
 
-				{isMetaAuthor && <ToggleControl className='mt10' label={<>{__('Author Link', 'advanced-post-block')} <Badge size='regular' label={__('NEW', 'advanced-post-block')} /></>} checked={isMetaAuthorLink} onChange={val => setAttributes({ isMetaAuthorLink: val })} />}
+				{isMetaAuthor && <ToggleControl className='bPlMT10' label={<>{__('Author Link', 'advanced-post-block')} <Badge size='regular' label={__('NEW', 'advanced-post-block')} /></>} checked={isMetaAuthorLink} onChange={val => setAttributes({ isMetaAuthorLink: val })} />}
 
 				<Notice status='premium' isIcon={true}>{__('Custom author icons are available in the Premium version.', 'advanced-post-block')}</Notice>
 			</PanelBody>
@@ -41,7 +41,7 @@ const MetaData = ({ attributes, setAttributes, taxOfPostType, updateObj }) => {
 			<PanelBody className='bPlPanelBody' title={__('Date', 'advanced-post-block')} initialOpen={false}>
 				<ToggleControl label={__('Show Date', 'advanced-post-block')} checked={isMetaDate} onChange={val => setAttributes({ isMetaDate: val })} />
 
-				{isMetaDate && <ToggleControl className='mt10' label={<>{__('Date as Time Ago', 'advanced-post-block')} <Badge size='regular' label={__('NEW', 'advanced-post-block')} /></>} checked={date.timeAgo} onChange={val => updateObj('meta', val, 'date', 'timeAgo')} />}
+				{isMetaDate && <ToggleControl className='bPlMT10' label={<>{__('Date as Time Ago', 'advanced-post-block')} <Badge size='regular' label={__('NEW', 'advanced-post-block')} /></>} checked={date.timeAgo} onChange={val => updateObj('meta', val, 'date', 'timeAgo')} />}
 
 				<Notice status='premium' isIcon={true}>{__('Preset and custom date formats and a custom date icon are available in the Premium version.', 'advanced-post-block')}</Notice>
 			</PanelBody>
@@ -50,7 +50,7 @@ const MetaData = ({ attributes, setAttributes, taxOfPostType, updateObj }) => {
 				<ToggleControl label={__('Show Category', 'advanced-post-block')} checked={isMetaCategory} onChange={val => setAttributes({ isMetaCategory: val })} />
 
 				{isMetaCategory && <>
-					<SelectControl className='mt20' label={<>{__('Category Position:', 'advanced-post-block')} <HelpTooltip text={__('Choose where the category labels appear: overlaid on the image or inside the content area.', 'advanced-post-block')} /></>} value={metaCategoryIn} onChange={val => {
+					<SelectControl className='bPlMT20' label={<>{__('Category Position:', 'advanced-post-block')} <HelpTooltip text={__('Choose where the category labels appear: overlaid on the image or inside the content area.', 'advanced-post-block')} /></>} value={metaCategoryIn} onChange={val => {
 						setAttributes({ metaCategoryIn: val });
 
 						if ('image' === val) {
@@ -79,7 +79,7 @@ const MetaData = ({ attributes, setAttributes, taxOfPostType, updateObj }) => {
 				{isMetaReadTime && <>
 					<Notice>{__('Reading Time will be displayed if the post has content!', 'advanced-post-block')}</Notice>
 
-					<TextControl className='mt10' label={__('Reading Time Label:', 'advanced-post-block')} value={metaReadTimeLabel} onChange={val => setAttributes({ metaReadTimeLabel: val })} placeholder={__('Reading Time Label', 'advanced-post-block')} />
+					<TextControl className='bPlMT10' label={__('Reading Time Label:', 'advanced-post-block')} value={metaReadTimeLabel} onChange={val => setAttributes({ metaReadTimeLabel: val })} placeholder={__('Reading Time Label', 'advanced-post-block')} />
 				</>}
 
 				<Notice status='premium' isIcon={true}>{__('Reading time with seconds and a custom reading time icon are available in the Premium version.', 'advanced-post-block')}</Notice>

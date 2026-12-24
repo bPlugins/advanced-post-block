@@ -16,7 +16,7 @@ const Excerpt = ({ attributes, setAttributes, updateObj }) => {
 	if (!isExcerpt) return null;
 
 	return <PanelBody className='bPlPanelBody' title={__('Excerpt', 'advanced-post-block')} initialOpen={false}>
-		<PanelRow className='gap5'>
+		<PanelRow className='bPlGap5'>
 			<Label className=''>{__('Text Align:', 'advanced-post-block')}</Label>
 			<BtnGroup value={excerptAlign} onChange={val => setAttributes({ excerptAlign: val })} options={aligns} isIcon={true} size='small' />
 		</PanelRow>
@@ -27,7 +27,7 @@ const Excerpt = ({ attributes, setAttributes, updateObj }) => {
 
 		<ColorControl label={__('Hover Color:', 'advanced-post-block')} value={hoverColor} onChange={val => updateObj('excerpt', val, 'styles', 'hoverColor')} defaultColor='' />
 
-		<SpaceControl className='mt20' label={<>{__('Margin:', 'advanced-post-block')} <HelpTooltip text={__('Space around the excerpt text.', 'advanced-post-block')} /></>} value={excerptMargin} onChange={val => setAttributes({ excerptMargin: val })} defaults={{ side: 4, bottom: '10px' }} />
+		<SpaceControl className='bPlMT20' label={<>{__('Margin:', 'advanced-post-block')} <HelpTooltip text={__('Space around the excerpt text.', 'advanced-post-block')} /></>} value={excerptMargin} onChange={val => setAttributes({ excerptMargin: val })} defaults={{ side: 4, bottom: '10px' }} />
 	</PanelBody>
 }
 export default Excerpt;

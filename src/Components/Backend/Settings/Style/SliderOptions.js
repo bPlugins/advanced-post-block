@@ -17,9 +17,9 @@ const SliderOptions = ({ attributes, setAttributes }) => {
 		{sliderIsPage && <>
 			<ColorControl label={<>{__('Pagination Bullets Color:', 'advanced-post-block')} <HelpTooltip text={__('Color for the slider pagination bullets.', 'advanced-post-block')} /></>} value={sliderPageColor} onChange={val => setAttributes({ sliderPageColor: val })} fallback={defaultColors.sliderPage} />
 
-			<UnitControl className='mt20' label={__('Pagination Width:', 'advanced-post-block')} labelPosition='left' value={sliderPageWidth} onChange={val => setAttributes({ sliderPageWidth: val })} units={[pxUnit(), emUnit()]} />
+			<UnitControl className='bPlMT20' label={__('Pagination Width:', 'advanced-post-block')} labelPosition='left' value={sliderPageWidth} onChange={val => setAttributes({ sliderPageWidth: val })} units={[pxUnit(), emUnit()]} />
 
-			<UnitControl className='mt20' label={__('Pagination Height:', 'advanced-post-block')} labelPosition='left' value={sliderPageHeight} onChange={val => setAttributes({ sliderPageHeight: val })} units={[pxUnit(), emUnit()]} />
+			<UnitControl className='bPlMT20' label={__('Pagination Height:', 'advanced-post-block')} labelPosition='left' value={sliderPageHeight} onChange={val => setAttributes({ sliderPageHeight: val })} units={[pxUnit(), emUnit()]} />
 
 			<BorderControl label={__('Pagination Border:', 'advanced-post-block')} value={sliderPageBorder} onChange={val => setAttributes({ sliderPageBorder: val })} defaults={{ radius: '50%' }} />
 		</>}

@@ -21,16 +21,16 @@ const Badges = ({ attributes, updateObj }) => {
 	return <PanelBody className='bPlPanelBody' title={__('Badges', 'advanced-post-block')} initialOpen={false}>
 		<Typography value={typoValue} onChange={val => updateObj('badges', val, 'styles', 'typography')} defaults={{ fontSize: { desktop: 12, tablet: 12, mobile: 12 }, fontWeight: 600 }} />
 
-		<SafeColorsControl className='mt20' label={__('Colors:', 'advanced-post-block')} value={colors} onChange={val => updateObj('badges', val, 'styles', 'colors')} fallbacks={defaultColors.badge} />
+		<SafeColorsControl className='bPlMT20' label={__('Colors:', 'advanced-post-block')} value={colors} onChange={val => updateObj('badges', val, 'styles', 'colors')} fallbacks={defaultColors.badge} />
 
-		<BoxControl className='mt20' label={__('Padding:', 'advanced-post-block')} values={padding} onChange={val => updateObj('badges', val, 'styles', 'padding')} />
+		<BoxControl className='bPlMT20' label={__('Padding:', 'advanced-post-block')} values={padding} onChange={val => updateObj('badges', val, 'styles', 'padding')} />
 
-		<UnitControl className='mt20' label={__('Border Radius:', 'advanced-post-block')} labelPosition='left' value={radius} onChange={val => updateObj('badges', val, 'styles', 'radius')} units={[pxUnit(), perUnit(), emUnit()]} />
+		<UnitControl className='bPlMT20' label={__('Border Radius:', 'advanced-post-block')} labelPosition='left' value={radius} onChange={val => updateObj('badges', val, 'styles', 'radius')} units={[pxUnit(), perUnit(), emUnit()]} />
 
 		{!isAccordion && <>
-			<UnitControl className='mt20' label={<>{__('Side Offset:', 'advanced-post-block')} <HelpTooltip text={__('Space between the badges and the side of the image.', 'advanced-post-block')} /></>} labelPosition='left' value={offset?.x ?? '10px'} onChange={val => updateObj('badges', val, 'styles', 'offset', 'x')} units={[pxUnit(), emUnit(), remUnit()]} />
+			<UnitControl className='bPlMT20' label={<>{__('Side Offset:', 'advanced-post-block')} <HelpTooltip text={__('Space between the badges and the side of the image.', 'advanced-post-block')} /></>} labelPosition='left' value={offset?.x ?? '10px'} onChange={val => updateObj('badges', val, 'styles', 'offset', 'x')} units={[pxUnit(), emUnit(), remUnit()]} />
 
-			<UnitControl className='mt10' label={<>{__('Top/Bottom Offset:', 'advanced-post-block')} <HelpTooltip text={__('Space between the badges and the top or bottom of the image.', 'advanced-post-block')} /></>} labelPosition='left' value={offset?.y ?? '10px'} onChange={val => updateObj('badges', val, 'styles', 'offset', 'y')} units={[pxUnit(), emUnit(), remUnit()]} />
+			<UnitControl className='bPlMT10' label={<>{__('Top/Bottom Offset:', 'advanced-post-block')} <HelpTooltip text={__('Space between the badges and the top or bottom of the image.', 'advanced-post-block')} /></>} labelPosition='left' value={offset?.y ?? '10px'} onChange={val => updateObj('badges', val, 'styles', 'offset', 'y')} units={[pxUnit(), emUnit(), remUnit()]} />
 		</>}
 
 		<Notice status='premium' isIcon={true}>{__('Ribbon and sticker shapes and a color pair for each badge are available in the Premium version.', 'advanced-post-block')}</Notice>
