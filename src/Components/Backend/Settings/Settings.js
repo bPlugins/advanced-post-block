@@ -3,7 +3,7 @@ import { InspectorControls, BlockControls, AlignmentToolbar } from '@wordpress/b
 import { TabPanel } from '@wordpress/components';
 
 // From their own files, not the ProControls barrel, which would bundle every Pro control's styles.
-import FrontShortCode from '../../../../../bpl-tools/ProControls/FrontShortCode/FrontShortCode';
+import FrontShortCode from '../../../../../bpl-tools/Components/FrontShortCode/FrontShortCode';
 import { tabController, updateData } from '../../../../../bpl-tools/utils/functions';
 
 import General from './General';

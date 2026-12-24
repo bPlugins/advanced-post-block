@@ -25,13 +25,13 @@ const AccordionOptions = ({ attributes, setAttributes }) => {
 			{'hover' === tab.name && <ColorControl value={hovHeaderBG} onChange={val => setStyles({ hovHeaderBG: val })} defaultColor='' />}
 		</>}</TabPanel>
 
-		<SpaceControl className='mt20' label={__('Header Padding:', 'advanced-post-block')} value={headerPadding} onChange={val => setStyles({ headerPadding: val })} defaults={{ side: 2, vertical: '18px', horizontal: '20px' }} />
+		<SpaceControl className='bPlMT20' label={__('Header Padding:', 'advanced-post-block')} value={headerPadding} onChange={val => setStyles({ headerPadding: val })} defaults={{ side: 2, vertical: '18px', horizontal: '20px' }} />
 
-		<ColorControl className='mt20' label={__('Indicator Color:', 'advanced-post-block')} value={indicatorColor} onChange={val => setStyles({ indicatorColor: val })} fallback={defaultColors.accordion.indicator} />
+		<ColorControl className='bPlMT20' label={__('Indicator Color:', 'advanced-post-block')} value={indicatorColor} onChange={val => setStyles({ indicatorColor: val })} fallback={defaultColors.accordion.indicator} />
 
 		<ColorControl label={__('Indicator Active Color:', 'advanced-post-block')} value={indicatorActiveColor} onChange={val => setStyles({ indicatorActiveColor: val })} fallback={defaultColors.accordion.indicatorActive} />
 
-		<Notice className='mt20'>{__('Body background uses Content Background, item border/shadow use the Article panel (open state = Hover Border), body padding uses Content Padding.', 'advanced-post-block')}</Notice>
+		<Notice className='bPlMT20'>{__('Body background uses Content Background, item border/shadow use the Article panel (open state = Hover Border), body padding uses Content Padding.', 'advanced-post-block')}</Notice>
 
 		<Notice status='premium' isIcon={true}>{__('Lift Up and Zoom In hover animations are available in the Premium version.', 'advanced-post-block')}</Notice>
 	</PanelBody>

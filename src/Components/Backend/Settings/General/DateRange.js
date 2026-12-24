@@ -45,16 +45,16 @@ const DateRange = ({ attributes, setAttributes }) => {
 	const setLast = (nextAmount, nextUnit) => update({ after: lastAfter(Math.min(9999, Math.max(1, parseInt(nextAmount, 10) || 1)), nextUnit) });
 
 	return <>
-		<SelectControl className='mt20' label={<>{__('Date Range:', 'advanced-post-block')} <HelpTooltip text={__('Show only the posts published within a period.', 'advanced-post-block')} /></>} labelPosition='left' value={value} onChange={val => update({ range: val, ...startOf[val] })} options={rangeOptions} />
+		<SelectControl className='bPlMT20' label={<>{__('Date Range:', 'advanced-post-block')} <HelpTooltip text={__('Show only the posts published within a period.', 'advanced-post-block')} /></>} labelPosition='left' value={value} onChange={val => update({ range: val, ...startOf[val] })} options={rangeOptions} />
 
-		{'last' === value && <PanelRow className='apbDateLast mt10'>
+		{'last' === value && <PanelRow className='apbDateLast bPlMT10'>
 			<NumberControl value={amount} onChange={val => setLast(val, unit)} min={1} max={9999} step={1} aria-label={__('Number', 'advanced-post-block')} />
 			<SelectControl value={unit} onChange={val => setLast(amount, val)} options={unitOptions} aria-label={__('Unit', 'advanced-post-block')} />
 		</PanelRow>}
 
 		{'custom' === value && <>
-			<TextControl className='mt10' type='date' label={__('From:', 'advanced-post-block')} value={after} max={before || undefined} onChange={val => update({ after: val })} />
-			<TextControl className='mt10' type='date' label={<>{__('To:', 'advanced-post-block')} <HelpTooltip text={__('Both days are included. Leave one empty for a range with no start or no end.', 'advanced-post-block')} /></>} value={before} min={after || undefined} onChange={val => update({ before: val })} />
+			<TextControl className='bPlMT10' type='date' label={__('From:', 'advanced-post-block')} value={after} max={before || undefined} onChange={val => update({ after: val })} />
+			<TextControl className='bPlMT10' type='date' label={<>{__('To:', 'advanced-post-block')} <HelpTooltip text={__('Both days are included. Leave one empty for a range with no start or no end.', 'advanced-post-block')} /></>} value={before} min={after || undefined} onChange={val => update({ before: val })} />
 		</>}
 	</>;
 };

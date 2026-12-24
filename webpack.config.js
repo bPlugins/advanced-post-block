@@ -195,11 +195,11 @@ module.exports = {
 					/\.bPlNotice\.(success|danger)(?![\w-])/,
 					/DayPickerNavigation/,
 					// Spacing utility sizes APB doesn't use
-					/^\.(gap0|gap3|gap10|gap15|gap20|gap35|mt0|mt3|mt30|mt35|mb0|mb3|mb10|mb15|mb30|mb35|ml\d+|mr\d+)$/
+					/^\.(bPlGap0|bPlGap3|bPlGap10|bPlGap15|bPlGap20|bPlGap35|bPlMT0|bPlMT3|bPlMT30|bPlMT35|bPlMB0|bPlMB3|bPlMB10|bPlMB15|bPlMB30|bPlMB35|bPlML\d+|bPlMR\d+)$/
 				],
 				scope: [
 					// The spacing utilities apply only inside the block's settings panels and popovers.
-					{ match: /^\.(gap|mt|mb|ml|mr)\d+$/, prefix: ':where(.bPlPanelBody, .bPlDropdownPopover, .bPlInspectorInfo) ' },
+					{ match: /^\.bPl(Gap|MT|MB|ML|MR)\d+$/, prefix: ':where(.bPlPanelBody, .bPlDropdownPopover, .bPlInspectorInfo) ' },
 					// The sortable list lives in the block inspector only.
 					{ match: /^\.bplSortableListItem\b/, prefix: ':where(.block-editor-block-inspector) ' }
 				],

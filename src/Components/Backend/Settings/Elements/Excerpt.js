@@ -16,12 +16,12 @@ const Excerpt = ({ attributes, setAttributes }) => {
 		<ToggleControl label={__('Show Excerpt', 'advanced-post-block')} checked={isExcerpt} onChange={val => setAttributes({ isExcerpt: val })} />
 
 		{isExcerpt && <>
-			<SelectControl className='mt20' label={<>{__('Excerpt From:', 'advanced-post-block')} <HelpTooltip text={__('Choose where to pull the excerpt text from: the manual excerpt field or the post content.', 'advanced-post-block')} /></>} labelPosition='left' value={from} onChange={val => setAttributes({
+			<SelectControl className='bPlMT20' label={<>{__('Excerpt From:', 'advanced-post-block')} <HelpTooltip text={__('Choose where to pull the excerpt text from: the manual excerpt field or the post content.', 'advanced-post-block')} /></>} labelPosition='left' value={from} onChange={val => setAttributes({
 				excerpt: { ...excerpt, from: val },
 				isExcerptFromContent: false
 			})} options={excerptFromOptions} />
 
-			<Label className='mt20'>{__('Excerpt Length:', 'advanced-post-block')} <HelpTooltip text={__('Number of words to show in the excerpt. Set -1 to show all content.', 'advanced-post-block')} /></Label>
+			<Label className='bPlMT20'>{__('Excerpt Length:', 'advanced-post-block')} <HelpTooltip text={__('Number of words to show in the excerpt. Set -1 to show all content.', 'advanced-post-block')} /></Label>
 			<RangeControl value={excerptLength} onChange={val => setAttributes({ excerptLength: val })} min={-1} max={120} step={1} />
 			<Notice>{('content' === from || isExcerptFromContent) ? __('Set -1 to show all the content', 'advanced-post-block') : __('Set -1 to show all the excerpt', 'advanced-post-block')}</Notice>
 		</>}

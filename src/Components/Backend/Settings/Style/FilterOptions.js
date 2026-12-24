@@ -31,39 +31,39 @@ const FilterOptions = ({ attributes, setAttributes }) => {
 	return <PanelBody className='bPlPanelBody' title={__('Frontend Filter', 'advanced-post-block')} initialOpen={false}>
 		<Typography value={typo} onChange={val => update(val, 'typo')} defaults={{ fontSize: { desktop: 14, tablet: 14, mobile: 14 }, fontWeight: 500 }} />
 
-		<UnitControl className='mt20' label={__('Space Between Filters:', 'advanced-post-block')} labelPosition='left' value={gap} onChange={val => update(val, 'gap')} units={[pxUnit(), emUnit()]} />
+		<UnitControl className='bPlMT20' label={__('Space Between Filters:', 'advanced-post-block')} labelPosition='left' value={gap} onChange={val => update(val, 'gap')} units={[pxUnit(), emUnit()]} />
 
-		<UnitControl className='mt20' label={__('Space to the Posts:', 'advanced-post-block')} labelPosition='left' value={marginBottom} onChange={val => update(val, 'marginBottom')} units={[pxUnit(), emUnit()]} />
+		<UnitControl className='bPlMT20' label={__('Space to the Posts:', 'advanced-post-block')} labelPosition='left' value={marginBottom} onChange={val => update(val, 'marginBottom')} units={[pxUnit(), emUnit()]} />
 
-		<ColorControl className='mt20' label={__('Label Color:', 'advanced-post-block')} value={labelColor} onChange={val => update(val, 'labelColor')} defaultColor={defaults.labelColor} />
+		<ColorControl className='bPlMT20' label={__('Label Color:', 'advanced-post-block')} value={labelColor} onChange={val => update(val, 'labelColor')} defaultColor={defaults.labelColor} />
 
 
-		<h3 className='mt20'>{__('Pills', 'advanced-post-block')}</h3>
+		<h3 className='bPlMT20'>{__('Pills', 'advanced-post-block')}</h3>
 
 		<TabPanel className='bPlTabPanel small' activeClass='activeTab' tabs={stateTabs}>{tab => <>
 			{'normal' === tab.name && <>
-				<SafeColorsControl className='mt10' label={__('Colors:', 'advanced-post-block')} value={item.colors} onChange={val => update(val, 'item', 'colors')} defaults={defaults.item.colors} fallbacks={{ color: defaultColors.filter.item }} />
+				<SafeColorsControl className='bPlMT10' label={__('Colors:', 'advanced-post-block')} value={item.colors} onChange={val => update(val, 'item', 'colors')} defaults={defaults.item.colors} fallbacks={{ color: defaultColors.filter.item }} />
 
-				<BorderControl className='mt10' label={__('Border:', 'advanced-post-block')} value={item.border} onChange={val => update(val, 'item', 'border')} defaults={defaults.item.border} colorFallback={defaultColors.border} />
+				<BorderControl className='bPlMT10' label={__('Border:', 'advanced-post-block')} value={item.border} onChange={val => update(val, 'item', 'border')} defaults={defaults.item.border} colorFallback={defaultColors.border} />
 			</>}
 
-			{'hover' === tab.name && <SafeColorsControl className='mt10' label={__('Hover Colors:', 'advanced-post-block')} value={item.hoverColors} onChange={val => update(val, 'item', 'hoverColors')} defaults={defaults.item.hoverColors} fallbacks={{ color: defaultColors.filter.hover }} />}
+			{'hover' === tab.name && <SafeColorsControl className='bPlMT10' label={__('Hover Colors:', 'advanced-post-block')} value={item.hoverColors} onChange={val => update(val, 'item', 'hoverColors')} defaults={defaults.item.hoverColors} fallbacks={{ color: defaultColors.filter.hover }} />}
 
 			{'active' === tab.name && <>
-				<SafeColorsControl className='mt10' label={__('Active Colors:', 'advanced-post-block')} value={item.activeColors} onChange={val => update(val, 'item', 'activeColors')} fallbacks={defaultColors.filter.active} />
+				<SafeColorsControl className='bPlMT10' label={__('Active Colors:', 'advanced-post-block')} value={item.activeColors} onChange={val => update(val, 'item', 'activeColors')} fallbacks={defaultColors.filter.active} />
 
-				<ColorControl className='mt10' label={__('Active Border Color:', 'advanced-post-block')} value={item.activeBorderColor} onChange={val => update(val, 'item', 'activeBorderColor')} fallback={defaultColors.filter.activeBorder} />
+				<ColorControl className='bPlMT10' label={__('Active Border Color:', 'advanced-post-block')} value={item.activeBorderColor} onChange={val => update(val, 'item', 'activeBorderColor')} fallback={defaultColors.filter.activeBorder} />
 			</>}
 		</>}</TabPanel>
 
-		<SpaceControl className='mt20' label={__('Padding:', 'advanced-post-block')} value={item.padding} onChange={val => update(val, 'item', 'padding')} defaults={defaults.item.padding} />
+		<SpaceControl className='bPlMT20' label={__('Padding:', 'advanced-post-block')} value={item.padding} onChange={val => update(val, 'item', 'padding')} defaults={defaults.item.padding} />
 
 
-		<h3 className='mt20'>{__('Results Line', 'advanced-post-block')}</h3>
+		<h3 className='bPlMT20'>{__('Results Line', 'advanced-post-block')}</h3>
 
 		<ColorControl label={__('Result Count Color:', 'advanced-post-block')} value={resultCountColor} onChange={val => update(val, 'resultCountColor')} defaultColor={defaults.resultCountColor} />
 
-		<ColorControl className='mt20' label={__('Clear Button Color:', 'advanced-post-block')} value={resetColor} onChange={val => update(val, 'resetColor')} fallback={defaultColors.filter.reset} />
+		<ColorControl className='bPlMT20' label={__('Clear Button Color:', 'advanced-post-block')} value={resetColor} onChange={val => update(val, 'resetColor')} fallback={defaultColors.filter.reset} />
 	</PanelBody>;
 };
 export default FilterOptions;

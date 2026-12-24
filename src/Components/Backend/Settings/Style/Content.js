@@ -12,7 +12,7 @@ const Content = ({ attributes, setAttributes }) => {
 	const isNewsTicker = 'newsTicker' === layout;
 
 	return <PanelBody className='bPlPanelBody' title={__('Content', 'advanced-post-block')} initialOpen={false}>
-		{!isNewsTicker && <PanelRow className='gap5'>
+		{!isNewsTicker && <PanelRow className='bPlGap5'>
 			<Label className=''>{__('Text Align:', 'advanced-post-block')}</Label>
 			<BtnGroup value={contentAlign} onChange={val => setAttributes({ contentAlign: val })} options={aligns} isIcon={true} size='small' />
 		</PanelRow>}
@@ -21,7 +21,7 @@ const Content = ({ attributes, setAttributes }) => {
 
 		<Background label={<>{__('Hover Background', 'advanced-post-block')} <HelpTooltip text={__('Apply a color, image, or gradient to the post box.', 'advanced-post-block')} /></>} value={hoverContentBG} onChange={val => setAttributes({ hoverContentBG: val })} defaults={{ color: '' }} />
 
-		{!isNewsTicker && <SpaceControl className='mt20' label={<>{__('Padding:', 'advanced-post-block')} <HelpTooltip text={__('Space inside the post container.', 'advanced-post-block')} /></>} value={contentPadding} onChange={val => setAttributes({ contentPadding: val })} defaults={{ vertical: '20px', horizontal: '25px' }} />}
+		{!isNewsTicker && <SpaceControl className='bPlMT20' label={<>{__('Padding:', 'advanced-post-block')} <HelpTooltip text={__('Space inside the post container.', 'advanced-post-block')} /></>} value={contentPadding} onChange={val => setAttributes({ contentPadding: val })} defaults={{ vertical: '20px', horizontal: '25px' }} />}
 	</PanelBody>
 }
 export default Content;

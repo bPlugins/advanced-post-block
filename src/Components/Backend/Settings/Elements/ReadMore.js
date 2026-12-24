@@ -14,7 +14,7 @@ const ReadMore = ({ attributes, setAttributes, updateObj }) => {
 			<Label>{__('Read More Label:', 'advanced-post-block')} <HelpTooltip text={__('Custom text for the link button.', 'advanced-post-block')} /></Label>
 			<TextControl value={readMoreLabel} onChange={val => setAttributes({ readMoreLabel: '' === val ? 'Read More' : val })} />
 
-			<ToggleControl className='mt20' label={__('Open link in new tab', 'advanced-post-block')} checked={isLinkNewTab} onChange={val => setAttributes({ isLinkNewTab: val })} />
+			<ToggleControl className='bPlMT20' label={__('Open link in new tab', 'advanced-post-block')} checked={isLinkNewTab} onChange={val => setAttributes({ isLinkNewTab: val })} />
 
 			<hr />
 			<Label>{__('Select Icon', 'advanced-post-block')}</Label>
