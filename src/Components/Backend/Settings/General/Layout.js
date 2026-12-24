@@ -200,7 +200,7 @@ const Layout = ({ attributes, setAttributes, device }) => {
 		/>}
 
 		<Notice status='premium' isIcon={true}>
-			{__('Grid 1 and Timeline layouts, plus the even/odd list and overlay content box sub layouts, are available in the Premium version.', 'advanced-post-block')}
+			{__('Grid 1 and Timeline layouts, plus the even/odd list and overlay content box sub layouts, are available in the Pro version.', 'advanced-post-block')}
 		</Notice>
 	</PanelBody>
 };

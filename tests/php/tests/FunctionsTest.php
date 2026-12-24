@@ -79,6 +79,36 @@ class FunctionsTest extends WP_UnitTestCase {
 	}
 
 	/**
+	 * A term get_term_link() can't link (it returns a WP_Error) shows its name without a link.
+	 */
+	public function test_arranged_posts_survive_a_term_link_error() {
+		$post = self::factory()->post->create_and_get();
+		wp_set_object_terms( $post->ID, 'Real tag', 'post_tag' );
+
+		// A term whose slug no longer resolves, next to a real one.
+		$ghost = new WP_Term(
+			(object) [
+				'term_id'  => PHP_INT_MAX,
+				'name'     => 'Ghost tag',
+				'slug'     => 'apb-ghost-tag',
+				'taxonomy' => 'post_tag',
+			]
+		);
+		$this->assertWPError( get_term_link( 'apb-ghost-tag', 'post_tag' ) );
+
+		$addGhost = function ( $terms, $objectIds, $taxonomies ) use ( $ghost ) {
+			return in_array( 'post_tag', (array) $taxonomies, true ) && is_array( $terms ) ? array_merge( $terms, [ $ghost ] ) : $terms;
+		};
+		add_filter( 'get_object_terms', $addGhost, 10, 3 );
+		$taxonomies = Functions::arrangedPosts( [ $post ], 'post' )[0]['taxonomies'];
+		remove_filter( 'get_object_terms', $addGhost, 10 );
+
+		$this->assertStringContainsString( '>Real tag</a>', $taxonomies['post_tag'] );
+		$this->assertStringContainsString( 'Ghost tag', $taxonomies['post_tag'] );
+		$this->assertStringNotContainsString( '>Ghost tag</a>', $taxonomies['post_tag'] );
+	}
+
+	/**
 	 * Scripts and event handlers go; the drawing stays.
 	 */
 	public function test_sanitize_svg() {

@@ -92,7 +92,8 @@ class CPT {
 				],
 				'public'				=> false,
 				'show_ui'				=> true,
-				'show_in_rest'			=> true,
+				'show_in_rest'			=> true, // For the block editor; only users who can edit posts may read it.
+				'rest_controller_class'	=> ShortcodeRestController::class,
 				'publicly_queryable'	=> false,
 				'exclude_from_search'	=> true,
 				// Below the core content menus (Posts 5, Media 10, Pages 20, Comments 25), above Appearance (60).
@@ -167,13 +168,25 @@ class CPT {
 				continue;
 			}
 
-			global $allowedposttags;
-			$allowed_html = wp_parse_args( [ 'style' => [] ], $allowedposttags );
-
-			return wp_kses( render_block( $block ), $allowed_html );
+			return wp_kses( render_block( $block ), self::allowedHtml() );
 		}
 
 		return '';
+	}
+
+	/**
+	 * The tags a shortcode's output may keep: post content's tags, <style>, the plugin's SVG
+	 * subset for icons, and the attributes of the block wrapper and its loading placeholder.
+	 * data-* attributes are already allowed on every tag in post content.
+	 *
+	 * @return array
+	 */
+	public static function allowedHtml() {
+		$allowed = array_merge( \APB\Functions::svgAllowedHtml(), wp_kses_allowed_html( 'post' ), [ 'style' => [] ] );
+
+		$allowed['div'] = array_merge( $allowed['div'] ?? [], [ 'aria-busy' => true ] );
+
+		return $allowed;
 	}
 
 	/**

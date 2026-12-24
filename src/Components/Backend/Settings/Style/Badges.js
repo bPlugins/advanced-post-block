@@ -33,7 +33,7 @@ const Badges = ({ attributes, updateObj }) => {
 			<UnitControl className='bPlMT10' label={<>{__('Top/Bottom Offset:', 'advanced-post-block')} <HelpTooltip text={__('Space between the badges and the top or bottom of the image.', 'advanced-post-block')} /></>} labelPosition='left' value={offset?.y ?? '10px'} onChange={val => updateObj('badges', val, 'styles', 'offset', 'y')} units={[pxUnit(), emUnit(), remUnit()]} />
 		</>}
 
-		<Notice status='premium' isIcon={true}>{__('Ribbon and sticker shapes and a color pair for each badge are available in the Premium version.', 'advanced-post-block')}</Notice>
+		<Notice status='premium' isIcon={true}>{__('Ribbon and sticker shapes and a color pair for each badge are available in the Pro version.', 'advanced-post-block')}</Notice>
 	</PanelBody>;
 };
 export default Badges;

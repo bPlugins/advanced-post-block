@@ -45,7 +45,7 @@ const FeatureImage = ({ attributes, updateObj }) => {
 			</>}
 		</>}</TabPanel>
 
-		<Notice status='premium' isIcon={true}>{__('The Scale Up hover animation is available in the Premium version.', 'advanced-post-block')}</Notice>
+		<Notice status='premium' isIcon={true}>{__('The Scale Up hover animation is available in the Pro version.', 'advanced-post-block')}</Notice>
 	</PanelBody>
 }
 export default FeatureImage;

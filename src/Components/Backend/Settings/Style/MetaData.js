@@ -48,7 +48,7 @@ const MetaData = (props) => {
 			<CategoriesBadge {...props} />
 		</>}
 
-		<Notice status='premium' isIcon={true}>{__('Custom meta alignment is available in the Premium version.', 'advanced-post-block')}</Notice>
+		<Notice status='premium' isIcon={true}>{__('Custom meta alignment is available in the Pro version.', 'advanced-post-block')}</Notice>
 	</PanelBody>
 }
 export default MetaData;

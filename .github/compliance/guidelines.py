@@ -81,7 +81,7 @@ GENERIC_MARKERS = [
 ]
 
 # Free builds only: Pro flags and the bpl-tools components that lock controls or switch on a plan
-# flag (labels, modals, ad cards). Plain "available in the Premium version" notes and panels
+# flag (labels, modals, ad cards). Plain "available in the Pro version" notes and panels
 # (bPlNotice.premium, bPlPremiumPanel) are allowed upsells: guideline 5 forbids locked or trial
 # features, not mentioning Pro.
 FREE_MARKERS = [

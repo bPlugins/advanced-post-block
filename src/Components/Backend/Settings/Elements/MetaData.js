@@ -35,7 +35,7 @@ const MetaData = ({ attributes, setAttributes, taxOfPostType, updateObj }) => {
 
 				{isMetaAuthor && <ToggleControl className='bPlMT10' label={<>{__('Author Link', 'advanced-post-block')} <Badge size='regular' label={__('NEW', 'advanced-post-block')} /></>} checked={isMetaAuthorLink} onChange={val => setAttributes({ isMetaAuthorLink: val })} />}
 
-				<Notice status='premium' isIcon={true}>{__('Custom author icons are available in the Premium version.', 'advanced-post-block')}</Notice>
+				<Notice status='premium' isIcon={true}>{__('Custom author icons are available in the Pro version.', 'advanced-post-block')}</Notice>
 			</PanelBody>
 
 			<PanelBody className='bPlPanelBody' title={__('Date', 'advanced-post-block')} initialOpen={false}>
@@ -43,7 +43,7 @@ const MetaData = ({ attributes, setAttributes, taxOfPostType, updateObj }) => {
 
 				{isMetaDate && <ToggleControl className='bPlMT10' label={<>{__('Date as Time Ago', 'advanced-post-block')} <Badge size='regular' label={__('NEW', 'advanced-post-block')} /></>} checked={date.timeAgo} onChange={val => updateObj('meta', val, 'date', 'timeAgo')} />}
 
-				<Notice status='premium' isIcon={true}>{__('Preset and custom date formats and a custom date icon are available in the Premium version.', 'advanced-post-block')}</Notice>
+				<Notice status='premium' isIcon={true}>{__('Preset and custom date formats and a custom date icon are available in the Pro version.', 'advanced-post-block')}</Notice>
 			</PanelBody>
 
 			{'post' === postType && <PanelBody className='bPlPanelBody' title={__('Category', 'advanced-post-block')} initialOpen={false}>
@@ -60,7 +60,7 @@ const MetaData = ({ attributes, setAttributes, taxOfPostType, updateObj }) => {
 						}
 					}} options={categoryPositions} />
 				</>}
-				<Notice status='premium' isIcon={true}>{__('Custom positions, icons, and overlay settings are available in the Premium version.', 'advanced-post-block')}</Notice>
+				<Notice status='premium' isIcon={true}>{__('Custom positions, icons, and overlay settings are available in the Pro version.', 'advanced-post-block')}</Notice>
 			</PanelBody>}
 
 			{taxOfPostType?.length > 0 && <PanelBody className='bPlPanelBody' title={<>{__('Taxonomies', 'advanced-post-block')} <Badge size='regular' label={__('NEW', 'advanced-post-block')} /></>} initialOpen={false}>
@@ -70,7 +70,7 @@ const MetaData = ({ attributes, setAttributes, taxOfPostType, updateObj }) => {
 					setAttributes({ metaTaxonomies: { ...metaTaxonomies, selected: val ? [...others, 'post_tag'] : others } });
 				}} />}
 
-				<Notice status='premium' isIcon={true}>{__('Custom taxonomies, a custom icon for each, and meta sorting are available in the Premium version.', 'advanced-post-block')}</Notice>
+				<Notice status='premium' isIcon={true}>{__('Custom taxonomies, a custom icon for each, and meta sorting are available in the Pro version.', 'advanced-post-block')}</Notice>
 			</PanelBody>}
 
 			<PanelBody className='bPlPanelBody' title={<>{__('Reading Time', 'advanced-post-block')} <Badge size='regular' label={__('NEW', 'advanced-post-block')} /></>} initialOpen={false}>
@@ -82,7 +82,7 @@ const MetaData = ({ attributes, setAttributes, taxOfPostType, updateObj }) => {
 					<TextControl className='bPlMT10' label={__('Reading Time Label:', 'advanced-post-block')} value={metaReadTimeLabel} onChange={val => setAttributes({ metaReadTimeLabel: val })} placeholder={__('Reading Time Label', 'advanced-post-block')} />
 				</>}
 
-				<Notice status='premium' isIcon={true}>{__('Reading time with seconds and a custom reading time icon are available in the Premium version.', 'advanced-post-block')}</Notice>
+				<Notice status='premium' isIcon={true}>{__('Reading time with seconds and a custom reading time icon are available in the Pro version.', 'advanced-post-block')}</Notice>
 			</PanelBody>
 
 			<PanelBody className='bPlPanelBody' title={__('Comment', 'advanced-post-block')} initialOpen={false}>
@@ -92,17 +92,17 @@ const MetaData = ({ attributes, setAttributes, taxOfPostType, updateObj }) => {
 					<Notice>{__('Comment Count will be displayed if the comment status is open!', 'advanced-post-block')}</Notice>
 				</>}
 
-				<Notice status='premium' isIcon={true}>{__('Custom comment icon is available in the Premium version.', 'advanced-post-block')}</Notice>
+				<Notice status='premium' isIcon={true}>{__('Custom comment icon is available in the Pro version.', 'advanced-post-block')}</Notice>
 			</PanelBody>
 
 			<PanelBody className='bPlPanelBody' title={<>{__('View Count', 'advanced-post-block')} <Badge size='regular' label={__('NEW', 'advanced-post-block')} /></>} initialOpen={false}>
 				<ToggleControl label={__('Show View Count', 'advanced-post-block')} checked={viewCount.isVisible} onChange={val => updateObj('meta', val, 'viewCount', 'isVisible')} />
 
-				<Notice status='premium' isIcon={true}>{__('Custom view count icon is available in the Premium version.', 'advanced-post-block')}</Notice>
+				<Notice status='premium' isIcon={true}>{__('Custom view count icon is available in the Pro version.', 'advanced-post-block')}</Notice>
 			</PanelBody>
 		</>}
 
-		<Notice status='premium' isIcon={true}>{__('Meta item gaps and drag-and-drop meta sorting are available in the Premium version.', 'advanced-post-block')}</Notice>
+		<Notice status='premium' isIcon={true}>{__('Meta item gaps and drag-and-drop meta sorting are available in the Pro version.', 'advanced-post-block')}</Notice>
 	</PanelBody>
 }
 export default MetaData;

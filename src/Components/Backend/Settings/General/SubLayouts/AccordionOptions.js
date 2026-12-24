@@ -46,7 +46,7 @@ const AccordionOptions = ({ attributes, setAttributes }) => {
 			</ToggleGroupControl>
 		</>}
 
-		<Notice className='bPlMT20' status='premium' isIcon={true}>{__('More themes (Thumbnail, Numbered FAQ, Split Panel, Minimal Lines), multiple open panels, animation speed, more indicator icons, and hover animations are available in the Premium version.', 'advanced-post-block')}</Notice>
+		<Notice className='bPlMT20' status='premium' isIcon={true}>{__('More themes (Thumbnail, Numbered FAQ, Split Panel, Minimal Lines), multiple open panels, animation speed, more indicator icons, and hover animations are available in the Pro version.', 'advanced-post-block')}</Notice>
 	</PanelBody>
 }
 export default AccordionOptions;

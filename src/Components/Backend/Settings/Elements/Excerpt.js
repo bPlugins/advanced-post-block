@@ -26,7 +26,7 @@ const Excerpt = ({ attributes, setAttributes }) => {
 			<Notice>{('content' === from || isExcerptFromContent) ? __('Set -1 to show all the content', 'advanced-post-block') : __('Set -1 to show all the excerpt', 'advanced-post-block')}</Notice>
 		</>}
 
-		<Notice status='premium' isIcon={true}>{__('SEO meta content and precise ellipsis control are available in the Premium version.', 'advanced-post-block')}</Notice>
+		<Notice status='premium' isIcon={true}>{__('SEO meta content and precise ellipsis control are available in the Pro version.', 'advanced-post-block')}</Notice>
 	</PanelBody>
 };
 export default Excerpt;

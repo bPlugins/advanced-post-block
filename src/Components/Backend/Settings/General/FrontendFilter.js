@@ -94,7 +94,7 @@ const FrontendFilter = ({ attributes, setAttributes }) => {
 			<TextControl className='bPlMT20' label={__('No Results Text:', 'advanced-post-block')} value={noResults.text} onChange={val => update(val, 'noResults', 'text')} />
 		</>}
 
-		<Notice status='premium' isIcon={true}>{__('More filters on any taxonomy, dropdown, checkbox and searchable dropdown styles, multiple choices, post counts, sidebar positions, an Apply button, search, sort, author and month filters, active filter chips, and shareable filter URLs are available in the Premium version.', 'advanced-post-block')}</Notice>
+		<Notice status='premium' isIcon={true}>{__('More filters on any taxonomy, dropdown, checkbox and searchable dropdown styles, multiple choices, post counts, sidebar positions, an Apply button, search, sort, author and month filters, active filter chips, and shareable filter URLs are available in the Pro version.', 'advanced-post-block')}</Notice>
 	</PanelBody>;
 };
 export default FrontendFilter;

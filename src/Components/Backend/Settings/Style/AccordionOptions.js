@@ -33,7 +33,7 @@ const AccordionOptions = ({ attributes, setAttributes }) => {
 
 		<Notice className='bPlMT20'>{__('Body background uses Content Background, item border/shadow use the Article panel (open state = Hover Border), body padding uses Content Padding.', 'advanced-post-block')}</Notice>
 
-		<Notice status='premium' isIcon={true}>{__('Lift Up and Zoom In hover animations are available in the Premium version.', 'advanced-post-block')}</Notice>
+		<Notice status='premium' isIcon={true}>{__('Lift Up and Zoom In hover animations are available in the Pro version.', 'advanced-post-block')}</Notice>
 	</PanelBody>
 }
 export default AccordionOptions;

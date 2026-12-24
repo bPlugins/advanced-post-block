@@ -173,6 +173,14 @@ class Functions {
 				$links = '';
 				foreach ( $terms as $index => $t ) {
 					$link = get_term_link( $t->slug, $slug );
+
+					// A term WordPress can't link to (get_term_link() gave a WP_Error) shows its name without a link.
+					if ( is_wp_error( $link ) ) {
+						$terms[ $index ]->link = '';
+						$links .= esc_html( $t->name );
+						continue;
+					}
+
 					$terms[ $index ]->link = $link;
 
 					$links .= sprintf( "<a href='%s' rel='%s'>%s</a>", esc_url( $link ), esc_attr( $slug ), esc_html( $t->name ) );
@@ -242,6 +250,15 @@ class Functions {
 			return '';
 		}
 
+		return wp_kses( $svg, self::svgAllowedHtml() );
+	}
+
+	/**
+	 * The safe, static SVG subset sanitizeSvg() keeps, as a wp_kses() allowlist.
+	 *
+	 * @return array
+	 */
+	public static function svgAllowedHtml() {
 		$common = [
 			'id' => true,
 			'class' => true,
@@ -331,7 +348,7 @@ class Functions {
 			'desc'           => [],
 		];
 
-		return wp_kses( $svg, $allowed );
+		return $allowed;
 	}
 
 	/**

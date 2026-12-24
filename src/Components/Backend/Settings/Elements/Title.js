@@ -30,7 +30,7 @@ const Title = ({ attributes, setAttributes, updateObj }) => {
 			<RangeControl label={__('Limit Value:', 'advanced-post-block')} value={value} onChange={val => updateObj('title', val, 'limit', 'value')} min={1} max={500} />
 		</>}
 
-		<Notice status='premium' isIcon={true}>{__('Showing an ellipsis on truncated titles is available in the Premium version.', 'advanced-post-block')}</Notice>
+		<Notice status='premium' isIcon={true}>{__('Showing an ellipsis on truncated titles is available in the Pro version.', 'advanced-post-block')}</Notice>
 	</PanelBody>
 };
 export default Title;

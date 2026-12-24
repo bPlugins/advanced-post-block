@@ -68,7 +68,7 @@ const Pagination = ({ attributes, setAttributes, updateObj }) => {
 
 		{'button' !== loadMoreType && <UnitControl className='bPlMT20' label={__('Space Between:', 'advanced-post-block')} labelPosition='left' value={paginationSpacing} onChange={val => setAttributes({ paginationSpacing: val })} units={[pxUnit(), emUnit()]} />}
 
-		<Notice status='premium' isIcon={true}>{__('Infinity Scroll is available in the Premium version.', 'advanced-post-block')}</Notice>
+		<Notice status='premium' isIcon={true}>{__('Infinity Scroll is available in the Pro version.', 'advanced-post-block')}</Notice>
 	</PanelBody>
 }
 export default Pagination;
