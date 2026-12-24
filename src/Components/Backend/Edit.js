@@ -4,12 +4,12 @@ import { useBlockProps } from '@wordpress/block-editor';
 
 import { setGoogleFonts } from '../../../../bpl-tools/utils/googleFonts';
 import { tabController } from '../../../../bpl-tools/utils/functions';
-import { crownIcon } from '../../../../bpl-tools/utils/icons';
 import useIframeAssetSync from '../../../../bpl-tools/hooks/useIframeAssetSync';
 
 import Settings from './Settings/Settings';
 import APBPosts from './APBPosts';
 import { layouts } from '../../utils/options';
+import { trendUpIcon } from '../../utils/icons';
 import { accordionThemeSwitch } from '../../utils/switcher';
 import { pricingUrl } from '../../utils/data';
 
@@ -60,7 +60,7 @@ const Edit = props => {
 					<p>{__('If you already added the block before and don\'t know what was selected then select the Grid layout', 'advanced-post-block')}</p>
 
 					<div className='proLayoutsNotice'>
-						{crownIcon}
+						{trendUpIcon}
 						<p>
 							{__('Grid 1 and Timeline layouts are available in the', 'advanced-post-block')} <a href={pricingUrl} target='_blank' rel='noopener noreferrer'>{__('PREMIUM VERSION', 'advanced-post-block')}</a>
 						</p>

@@ -21,16 +21,19 @@ const hasESLintConfig = fs.existsSync(path.resolve(__dirname, '.eslintrc.js'));
  *              rule when none are left.
  * - scope:     [{ match: RegExp, prefix: String }]; a matching selector gets the prefix in front of it.
  * - keyframes: { oldName: 'newName' }; renames @keyframes and the animations that use them.
+ * - customProperties: { '--old-prefix-': '--new-prefix-' }; renames custom properties with that prefix,
+ *              where they are declared and in every var() that reads them.
  * - dropUnusedKeyframes: true removes the @keyframes no animation in the file uses (after the removals).
  */
 const CLEAN_CSS = 'APBCleanCSSPlugin';
 
 const escapeRegExp = str => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-const cleaner = ({ remove = [], scope = [], keyframes = {}, dropUnusedKeyframes = false }) => ({
+const cleaner = ({ remove = [], scope = [], keyframes = {}, customProperties = {}, dropUnusedKeyframes = false }) => ({
 	postcssPlugin: 'apb-clean-css',
 	Once(root) {
 		const renames = Object.entries(keyframes).map(([from, to]) => [new RegExp(`(^|[\\s,])${escapeRegExp(from)}(?=$|[\\s,])`, 'g'), to]);
+		const propRenames = Object.entries(customProperties).map(([from, to]) => [new RegExp(`(^|[^\\w-])${escapeRegExp(from)}`, 'g'), to]);
 
 		root.walkRules(rule => {
 			// Selectors inside @keyframes are percentages, not element selectors.
@@ -70,6 +73,15 @@ const cleaner = ({ remove = [], scope = [], keyframes = {}, dropUnusedKeyframes 
 
 			root.walkDecls(/^(-webkit-)?animation(-name)?$/i, decl => {
 				renames.forEach(([pattern, to]) => {
+					decl.value = decl.value.replace(pattern, `$1${to}`);
+				});
+			});
+		}
+
+		if (propRenames.length) {
+			root.walkDecls(decl => {
+				propRenames.forEach(([pattern, to]) => {
+					decl.prop = decl.prop.replace(pattern, `$1${to}`);
 					decl.value = decl.value.replace(pattern, `$1${to}`);
 				});
 			});
@@ -203,13 +215,17 @@ module.exports = {
 					// The sortable list lives in the block inspector only.
 					{ match: /^\.bplSortableListItem\b/, prefix: ':where(.block-editor-block-inspector) ' }
 				],
-				keyframes: { bPlDeviceControlReveal: 'apbDeviceControlReveal' }
+				keyframes: {
+					bPlDeviceControlReveal: 'apbDeviceControlReveal',
+					bPlIconLibraryOpen: 'apbIconLibraryOpen',
+					bPlLoadingSpin: 'apbLoadingSpin'
+				}
 			},
 			'template-library.css': {
 				remove: [/\.templateProBadge\b/],
 				// The library's spinner and centring helper apply only in the library (its button and its modal).
 				scope: [{ match: /^\.bPl(Spinner|PlaceCenter)\b/, prefix: ':where(#bpl-template-library-portal, .apbTemplateLibrary) ' }],
-				keyframes: { slideUp: 'apbSlideUp' }
+				keyframes: { bPlTemplatesSlideUp: 'apbTemplatesSlideUp' }
 			},
 			// Dashboard styles from the bpl-tools admin components
 			'admin/dashboard.css': {
@@ -224,11 +240,33 @@ module.exports = {
 					/\.bPlButton\.variant-\w+\.(white|outline)(?![\w-])/,
 					/\.changelog\.fixing(?![\w-])/
 				],
+				// Library-named globals get the plugin's own prefix: the brand colours that
+				// src/admin/dashboard.scss sets on :root (no script reads or sets them) and the animations.
+				customProperties: { '--bpl-dashboard-': '--apb-dashboard-' },
+				keyframes: {
+					bPlOverviewPulse: 'apbOverviewPulse',
+					bplSettingsPop: 'apbSettingsPop',
+					bplSettingsToastIn: 'apbSettingsToastIn',
+					bPlVideoBtnSlideInLeft: 'apbVideoBtnSlideInLeft',
+					bPlVideoBtnSlideInRight: 'apbVideoBtnSlideInRight'
+				},
 				dropUnusedKeyframes: true
 			}
 		}),
 		new ExpandShortUrlsPlugin(),
 		...(hasESLintConfig ? [new ESLintPlugin()] : [])
 	],
+	module: {
+		...defaultConfig.module,
+		rules: [
+			...defaultConfig.module.rules,
+			// The free plugin shows a trend-up icon, not the bpl-tools crown, on its Pro notices and buttons.
+			{
+				test: /bpl-tools[\\/](Admin[\\/])?utils[\\/]icons\.js$/,
+				enforce: 'pre',
+				use: [path.resolve(__dirname, 'src/build-tools/trend-up-icon-loader.js')]
+			}
+		]
+	},
 	optimization: {}
 };

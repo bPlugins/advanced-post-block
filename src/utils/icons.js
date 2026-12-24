@@ -105,3 +105,9 @@ export const magazine2Icon = <svg xmlns='http://www.w3.org/2000/svg' width={24} 
 	<rect height='10' width='9.34' y='22' x='11.33' rx='0.5' ry='0.5' opacity='0.6' />
 	<rect height='10' width='9.33' y='22' x='22.67' rx='0.5' ry='0.5' opacity='0.6' />
 </svg>;
+
+// Marks Pro features (in place of the bpl-tools crown). The inline style keeps it filled where the
+// dashboard draws its button icons as outlines (fill: none).
+export const trendUpIcon = <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 640' fill='currentColor' style={{ fill: 'currentColor', stroke: 'none' }}>
+	<path d='M416 224C398.3 224 384 209.7 384 192C384 174.3 398.3 160 416 160L576 160C593.7 160 608 174.3 608 192L608 352C608 369.7 593.7 384 576 384C558.3 384 544 369.7 544 352L544 269.3L374.6 438.7C362.1 451.2 341.8 451.2 329.3 438.7L224 333.3L86.6 470.6C74.1 483.1 53.8 483.1 41.3 470.6C28.8 458.1 28.8 437.8 41.3 425.3L201.3 265.3C213.8 252.8 234.1 252.8 246.6 265.3L352 370.7L498.7 224L416 224z' />
+</svg>;

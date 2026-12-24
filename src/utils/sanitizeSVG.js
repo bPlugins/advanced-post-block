@@ -5,9 +5,20 @@ import { sanitizeSVG as bplSanitizeSVG } from '../../../bpl-tools/utils/common';
 // differently from the SVG parser: `<?x a="><img onerror=...>"?>` becomes a live <img> there.
 const KEPT_NODE_TYPES = [1, 3]; // ELEMENT_NODE, TEXT_NODE
 
+// CSS is never kept: a <style> element (any namespace or case) is removed with its contents and a
+// style attribute is removed from every element. CSS can load remote files (url(), image-set(),
+// @import) and restyle the page around the icon. includes/Functions.php (sanitizeSvg) drops <style> too.
+const isStyleElement = node => 'style' === String(node.localName || node.nodeName || '').toLowerCase();
+
 const removeOtherNodes = node => {
+	Array.from(node.attributes || []).forEach(attr => {
+		if ('style' === String(attr.localName || attr.name).toLowerCase()) {
+			node.removeAttributeNode(attr);
+		}
+	});
+
 	Array.from(node.childNodes).forEach(child => {
-		if (!KEPT_NODE_TYPES.includes(child.nodeType)) {
+		if (!KEPT_NODE_TYPES.includes(child.nodeType) || (1 === child.nodeType && isStyleElement(child))) {
 			child.remove();
 		} else if (1 === child.nodeType) {
 			removeOtherNodes(child);
@@ -16,8 +27,9 @@ const removeOtherNodes = node => {
 };
 
 /**
- * The bpl-tools SVG sanitizer, then everything that is not an element or text removed from the
- * result. Use this one in the plugin, not the bpl-tools export directly.
+ * The bpl-tools SVG sanitizer, then everything that is not an element or text, every <style>
+ * element and every style attribute removed from the result. Use this one in the plugin, not the
+ * bpl-tools export directly.
  *
  * @param {string} svg SVG markup.
  * @returns {string} Safe SVG markup, or '' when it can't be parsed.

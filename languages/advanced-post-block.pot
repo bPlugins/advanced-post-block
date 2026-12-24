@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-24T05:59:32+00:00\n"
+"POT-Creation-Date: 2026-12-24T09:24:21+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: advanced-post-block\n"
@@ -1418,6 +1418,7 @@ msgid "The posts could not be loaded."
 msgstr ""
 
 #: build/index.js:1
+#: build/template-library.js:1
 #: build/view.js:1
 msgid "Try again"
 msgstr ""
@@ -1905,7 +1906,7 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin/dashboard.js:2
-msgid "Magazine 1 (Pro)"
+msgid "Magazine 1 with Pro styling"
 msgstr ""
 
 #: build/index.js:1
@@ -3244,46 +3245,12 @@ msgstr ""
 msgid "Upgrade to Pro"
 msgstr ""
 
-#. %s: Background control name, e.g. Background.
-#: build/index.js:1
-msgid "%s Color"
-msgstr ""
-
-#. %s: Background control name, e.g. Background.
-#: build/index.js:1
-msgid "%s Image"
-msgstr ""
-
-#: build/index.js:1
-msgid "Upload Image"
-msgstr ""
-
 #: build/index.js:1
 msgid "Position"
 msgstr ""
 
 #: build/index.js:1
-msgid "X Position"
-msgstr ""
-
-#: build/index.js:1
-msgid "Y Position"
-msgstr ""
-
-#: build/index.js:1
-msgid "Attachment"
-msgstr ""
-
-#: build/index.js:1
 msgid "Repeat"
-msgstr ""
-
-#: build/index.js:1
-msgid "Size"
-msgstr ""
-
-#: build/index.js:1
-msgid "Width"
 msgstr ""
 
 #: build/index.js:1
@@ -3295,43 +3262,7 @@ msgid "Scroll"
 msgstr ""
 
 #: build/index.js:1
-msgid "Center Center"
-msgstr ""
-
-#: build/index.js:1
-msgid "Center Left"
-msgstr ""
-
-#: build/index.js:1
-msgid "Center Right"
-msgstr ""
-
-#: build/index.js:1
-msgid "Top Center"
-msgstr ""
-
-#: build/index.js:1
-msgid "Bottom Center"
-msgstr ""
-
-#: build/index.js:1
-msgid "Repeat-X"
-msgstr ""
-
-#: build/index.js:1
-msgid "Repeat-Y"
-msgstr ""
-
-#: build/index.js:1
-msgid "No-Repeat"
-msgstr ""
-
-#: build/index.js:1
 msgid "Custom"
-msgstr ""
-
-#: build/index.js:1
-msgid "Color"
 msgstr ""
 
 #: build/index.js:1
@@ -3397,10 +3328,6 @@ msgid "Solid"
 msgstr ""
 
 #: build/index.js:1
-msgid "Edit Content"
-msgstr ""
-
-#: build/index.js:1
 msgid "Options"
 msgstr ""
 
@@ -3458,34 +3385,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Radius:"
-msgstr ""
-
-#: build/index.js:1
-msgid "Image:"
-msgstr ""
-
-#: build/index.js:1
-msgid "Upload"
-msgstr ""
-
-#: build/index.js:1
-msgid "Replace"
-msgstr ""
-
-#: build/index.js:1
-msgid "Alt Text (Alternative Text):"
-msgstr ""
-
-#: build/index.js:1
-msgid "Select Size:"
-msgstr ""
-
-#: build/index.js:1
-msgid "Edit Image:"
-msgstr ""
-
-#: build/index.js:1
-msgid " Image:"
 msgstr ""
 
 #: build/index.js:1
@@ -3557,46 +3456,6 @@ msgid "Copy the shortcode and use it anywhere."
 msgstr ""
 
 #: build/index.js:1
-msgid "Gradient Type"
-msgstr ""
-
-#: build/index.js:1
-msgid "Linear"
-msgstr ""
-
-#: build/index.js:1
-msgid "Radial"
-msgstr ""
-
-#: build/index.js:1
-msgid "Radial Type"
-msgstr ""
-
-#: build/index.js:1
-msgid "Ellipse"
-msgstr ""
-
-#: build/index.js:1
-msgid "Circle"
-msgstr ""
-
-#: build/index.js:1
-msgid "Add Color"
-msgstr ""
-
-#: build/index.js:1
-msgid "Center X Position"
-msgstr ""
-
-#: build/index.js:1
-msgid "Center Y Position"
-msgstr ""
-
-#: build/index.js:1
-msgid "Angle"
-msgstr ""
-
-#: build/index.js:1
 msgid "Help"
 msgstr ""
 
@@ -3609,65 +3468,7 @@ msgid "Other Plugins"
 msgstr ""
 
 #: build/index.js:1
-msgid "Select Icon:"
-msgstr ""
-
-#: build/index.js:1
-msgid "Search & Select Icon"
-msgstr ""
-
-#: build/index.js:1
-msgid "Icon Size:"
-msgstr ""
-
-#: build/index.js:1
-msgid "Color Type:"
-msgstr ""
-
-#: build/index.js:1
-msgid "All Icons"
-msgstr ""
-
-#: build/index.js:1
-msgid "Icon Library"
-msgstr ""
-
-#: build/index.js:1
-msgid "Filter by name..."
-msgstr ""
-
-#: build/index.js:1
-msgid "Could not load the icons. Please close and reopen the library to try again."
-msgstr ""
-
-#: build/index.js:1
-msgid "Loading icons..."
-msgstr ""
-
-#: build/index.js:1
-msgid "No icons found matching your search."
-msgstr ""
-
-#: build/index.js:1
-msgid "Insert"
-msgstr ""
-
-#: build/index.js:1
 msgid "Duplicate"
-msgstr ""
-
-#: build/index.js:1
-msgid "Item"
-msgstr ""
-
-#. 1: Item label, e.g. Card. 2: Item number.
-#: build/index.js:1
-msgid "%1$s %2$d:"
-msgstr ""
-
-#. %s: Item label, e.g. Slide.
-#: build/index.js:1
-msgid "Add New %s"
 msgstr ""
 
 #: build/index.js:1
@@ -3675,121 +3476,11 @@ msgid "Loading..."
 msgstr ""
 
 #: build/index.js:1
-msgid "Choose"
-msgstr ""
-
-#: build/index.js:1
-msgid "Paste or type a image URL"
-msgstr ""
-
-#. %s: Media type name, e.g. image.
-#: build/index.js:1
-msgid "Upload %s"
-msgstr ""
-
-#. 1: Media type name, e.g. image.
-#: build/index.js:1
-msgid "Upload a %1$s or paste/write %1$s url to get started."
-msgstr ""
-
-#: build/index.js:1
-msgid "Or"
-msgstr ""
-
-#: build/index.js:1
-msgid "URL"
-msgstr ""
-
-#: build/index.js:1
-msgid "Apply"
-msgstr ""
-
-#: build/index.js:1
 msgid "Enter URL"
 msgstr ""
 
 #: build/index.js:1
-msgid "Multiply"
-msgstr ""
-
-#: build/index.js:1
-msgid "Screen"
-msgstr ""
-
-#: build/index.js:1
-msgid "Darken"
-msgstr ""
-
-#: build/index.js:1
-msgid "Lighten"
-msgstr ""
-
-#: build/index.js:1
-msgid "Color Dodge"
-msgstr ""
-
-#: build/index.js:1
-msgid "Luminosity"
-msgstr ""
-
-#: build/index.js:1
-msgid "Enable"
-msgstr ""
-
-#: build/index.js:1
-msgid "Overlay Position"
-msgstr ""
-
-#: build/index.js:1
-msgid "Opacity"
-msgstr ""
-
-#: build/index.js:1
-msgid "Blend Mode"
-msgstr ""
-
-#: build/index.js:1
-msgid "CSS Filter"
-msgstr ""
-
-#: build/index.js:1
 msgid "Filter"
-msgstr ""
-
-#: build/index.js:1
-msgid "Backdrop Filter"
-msgstr ""
-
-#: build/index.js:1
-msgid "Blur"
-msgstr ""
-
-#: build/index.js:1
-msgid "Brightness"
-msgstr ""
-
-#: build/index.js:1
-msgid "Contrast"
-msgstr ""
-
-#: build/index.js:1
-msgid "Saturation"
-msgstr ""
-
-#: build/index.js:1
-msgid "Hue"
-msgstr ""
-
-#: build/index.js:1
-msgid "Z Index"
-msgstr ""
-
-#: build/index.js:1
-msgid "Select an option"
-msgstr ""
-
-#: build/index.js:1
-msgid "Separator"
 msgstr ""
 
 #: build/index.js:1
@@ -3890,10 +3581,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Oblique"
-msgstr ""
-
-#: build/index.js:1
-msgid "Need more block like this? Checkout the bundle ➡ <a>bBlocks</a>"
 msgstr ""
 
 #: build/index.js:1
@@ -4095,6 +3782,16 @@ msgstr ""
 #: build/index.js:1
 #: build/template-library.js:1
 msgid "No Templates Found!!"
+msgstr ""
+
+#: build/index.js:1
+#: build/template-library.js:1
+msgid "Your favorite templates could not be loaded. Please try again."
+msgstr ""
+
+#: build/index.js:1
+#: build/template-library.js:1
+msgid "Your favorites could not be loaded. Please try again."
 msgstr ""
 
 #: build/index.js:1
