@@ -49,7 +49,7 @@ $apbRequest = [
 	'url'		=> APB\Rest::url(),
 	'query'		=> $apbQuery,
 	'sig'		=> APB\Filter::sign( $apbQuery ),
-	'facets'	=> $apbFilter['enabled'] ? APB\Filter::facets( $apbQueryAttr, $apbFilter, ! wp_is_serving_rest_request() ) : null, // The block renderer route takes request attributes: never cache those.
+	'facets'	=> $apbFilter['enabled'] ? APB\Filter::facets( $apbQueryAttr, $apbFilter, ! wp_is_serving_rest_request() && ! is_user_logged_in() ) : null, // The block renderer route takes request attributes, and a logged-in visitor's choices are not shared: never cache those.
 ];
 
 // Page 1 with nothing picked goes out with the page, read from the signed query the way the REST

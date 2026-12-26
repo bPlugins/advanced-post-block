@@ -30,8 +30,6 @@ const FeatureImage = ({ attributes, setAttributes, updateObj, imageSizes }) => {
 
 			<InlineMediaUpload className='bPlMT20' label={__('Default Image:', 'advanced-post-block')} value={defaultImage} types={['image']} onChange={val => updateObj('image', val, 'defaultImage')} placeholder={__('Placeholder Image URL', 'advanced-post-block')} />
 		</>}
-
-		<Notice status='premium' isIcon={true}>{__('Image lazy loading is available in the Pro version.', 'advanced-post-block')}</Notice>
 	</PanelBody>
 };
 export default FeatureImage;

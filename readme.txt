@@ -64,7 +64,7 @@ Grid, Masonry, and Slider have the sub-layouts Default, Title Meta, Left or Righ
 - **Ticker and News Ticker:** An exact speed, the interval, and a fixed height for the ticker; Theme 2, Horizontal, Marquee, and Typewriter types, and fade animations for the news ticker.
 - **Query:** Presets (Popular, Related, and more), custom taxonomies, search, more order options, and excluding the current post.
 - **Frontend Filter:** Any taxonomy as pills, dropdowns, or checkboxes, search, sort, author, and month filters, a sidebar, and shareable filter URLs.
-- **More:** Infinite scroll, lazy loading, SEO plugin excerpts, custom meta icons and date formats, custom taxonomy terms in the meta row, ready-made and saved color palettes, more badges, and the `apb_query` filter.
+- **More:** Infinite scroll, SEO plugin excerpts, custom meta icons and date formats, custom taxonomy terms in the meta row, ready-made and saved color palettes, more badges, and the `apb_query` filter.
 
 ### How to Use
 

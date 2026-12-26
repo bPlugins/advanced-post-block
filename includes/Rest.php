@@ -207,7 +207,11 @@ class Rest {
 		// terms' IDs and a page that exists. Random order must stay random, unsaved editor
 		// attributes can be anything, and a pick that matches no allowed term has nothing to keep.
 		// Kept values outlive the request even without a persistent object cache (Filter::storedSet()).
-		$useCache = $isSigned && ! self::isRandom( $queryAttr );
+		// Only answers built for a logged-out visitor are shared between visitors: a logged-in visitor's
+		// posts can hold text that a membership plugin shows only to them. (The REST route runs logged
+		// out: the front end sends no nonce.)
+		$isShared = $isSigned && ! is_user_logged_in();
+		$useCache = $isShared && ! self::isRandom( $queryAttr );
 		$terms = $useCache ? Filter::resolve( $selection, $filter ) : null;
 		$useCache = $useCache && null !== $terms;
 		$cacheKey = $useCache ? Filter::cacheKey( 'posts', [ $queryAttr, $filter, $terms, $pageNumber, $withFacets, get_locale() ] ) : '';
@@ -250,7 +254,7 @@ class Rest {
 		}
 
 		if ( $withFacets ) {
-			$data['facets'] = Filter::facets( $queryAttr, $filter, $isSigned );
+			$data['facets'] = Filter::facets( $queryAttr, $filter, $isShared );
 		}
 
 		if ( $useCache && ! $isPastLastPage ) {
