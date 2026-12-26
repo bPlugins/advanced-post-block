@@ -3,10 +3,12 @@ import MetaCategoryBadge from '../Single/MetaCategoryBadge';
 import Badges from '../Single/Badges';
 import ReadMore from '../Single/ReadMore';
 import { classNames, safeUrl } from '../../../utils/functions';
+import { thumbnailProps } from '../../../utils/thumbnail';
 import { prefix } from '../../../utils/data';
 
-const Overlay = ({ post, attributes, postClass }) => {
-	const { title, thumbnail: { url: thumbUrl } } = post;
+const Overlay = ({ post, attributes, postClass, index }) => {
+	const { title, thumbnail } = post;
+	const { url: thumbUrl } = thumbnail;
 
 	const { subLayout, image = {}, badges } = attributes;
 	const { defaultImage = '' } = image || {};
@@ -14,6 +16,7 @@ const Overlay = ({ post, attributes, postClass }) => {
 	// The fallback image stands in for a missing thumbnail here too, otherwise an
 	// overlay post without a feature image renders as a bare block of text.
 	const finalImgUrl = safeUrl(thumbUrl) || safeUrl(defaultImage);
+	const imgProps = thumbnailProps(safeUrl(thumbUrl) ? thumbnail : null, attributes, index);
 
 	const isHover = Boolean('overlay-content-hover' === subLayout && finalImgUrl);
 
@@ -31,7 +34,7 @@ const Overlay = ({ post, attributes, postClass }) => {
 	});
 
 	return <article className={className}>
-		{finalImgUrl && <img src={finalImgUrl} alt={title} />}
+		{finalImgUrl && <img src={finalImgUrl} alt={title} {...imgProps} />}
 
 		{isBadgesOnCard && <Badges post={post} attributes={cardAttributes} location='card' isCopy={isBadgesInText} />}
 

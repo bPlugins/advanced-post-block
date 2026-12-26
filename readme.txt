@@ -173,10 +173,10 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * **Fix:** Sites updating from 2.6.0 keep their opt-in answer.
 * **Fix:** **Excerpt From: Content** leaves out shortcodes and dynamic blocks, and excerpts respect plugins that hide post text from visitors.
 * **Fix:** **Delete data on uninstall** now also works with WP-CLI and removes the view counter's temporary data.
-* **Fix:** The block works in the Widgets editor, the Our Plugins tab works on WordPress 6.5, a page number picked in Pagination no longer carries over to other pages, and the comments link no longer has a double slash.
+* **Fix:** The block works in the Widgets editor and Elementor's editor, the Our Plugins tab works on WordPress 6.5, a page number picked in Pagination no longer carries over to other pages, and the comments link no longer has a double slash.
 * **Security:** Sanitized the Load More, pagination and filter queries, colour values, and inline styles in post content. The Template Library leaves out templates with blocks it does not know. Post data leaves out private taxonomies, the editor's post preview ignores malformed filters, and password-protected posts are counted only after the password is entered.
 * **Security:** Blocks load posts only from the site's own REST address (a hand-made copy of the block can no longer change it or load outside styles), post links and images accept only http(s) addresses, SVG icons and Template Library block settings are checked more strictly, and posts per page is capped at 36 (All posts at 500).
-* **Improvement:** Front-end class names start with apb (the old names are still printed for now), the block no longer changes the editor or other blocks, the front end no longer loads wp-components or wp-api, and button groups in the settings use the current WordPress toggle control.
+* **Improvement:** The first page of posts loads with the page, post images load at the size they are shown and lazily below the first row, front-end class names start with apb (the old names are still printed for now), the block no longer changes the editor or other blocks, the front end no longer loads wp-components or wp-api, and button groups in the settings use the current WordPress toggle control.
 * **Removed:** The "Pro is active" notice and unused CSS.
 * **Update:** React Router 7.18.8, Immer 11.2.26 and react-responsive-masonry 2.9.1.
 
@@ -337,7 +337,7 @@ This plugin bundles the following third-party JavaScript/PHP libraries.
 * **Source:** https://github.com/cedricdelpoux/react-responsive-masonry
 * **GitHub:** https://github.com/cedricdelpoux/react-responsive-masonry
 * **License:** MIT – [https://github.com/cedricdelpoux/react-responsive-masonry/blob/master/LICENCE.md](https://github.com/cedricdelpoux/react-responsive-masonry/blob/master/LICENCE.md)
-* **Version and file:** 2.9.1, `public/js/react-responsive-masonry.min.js` (the official browser build from the package's `umd` folder, unchanged, which also ships the readable `react-responsive-masonry.js`; the 2.9.1 package left the file's banner comment at v2.9.0).
+* **Version and file:** 2.9.1, `public/js/react-responsive-masonry.min.js` (the official browser build from the package's `umd` folder, which also ships the readable `react-responsive-masonry.js`; the 2.9.1 package left its banner at v2.9.0, so a version line was added above it).
 * **Purpose:** Arranges the posts in the Masonry layout. Loaded only on pages with a Masonry layout.
 
 = Freemius SDK =

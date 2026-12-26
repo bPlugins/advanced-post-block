@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-26T04:40:55+00:00\n"
+"POT-Creation-Date: 2026-12-26T05:13:30+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: advanced-post-block\n"
@@ -2065,7 +2065,7 @@ msgid "Templates Library"
 msgstr ""
 
 #: build/index.js:1
-#: includes/Filter.php:82
+#: includes/Filter.php:95
 #: build/admin/dashboard.js:2
 #: build/template-library.js:1
 #: build/view.js:1
@@ -2073,13 +2073,13 @@ msgid "All"
 msgstr ""
 
 #: build/index.js:1
-#: includes/Filter.php:99
+#: includes/Filter.php:112
 #: build/view.js:1
 msgid "Clear all"
 msgstr ""
 
 #: build/index.js:1
-#: includes/Filter.php:102
+#: includes/Filter.php:115
 #: build/view.js:1
 msgid "No posts found"
 msgstr ""
@@ -3974,7 +3974,7 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: plugin.php
-#: plugin.php:166
+#: plugin.php:167
 msgid "Advanced Post Block"
 msgstr ""
 
@@ -4003,7 +4003,7 @@ msgid "Help & Demos - Advanced Posts"
 msgstr ""
 
 #: includes/admin/CPT.php:44
-#: plugin.php:106
+#: plugin.php:107
 msgid "Help & Demos"
 msgstr ""
 
@@ -4044,7 +4044,7 @@ msgstr ""
 #: includes/Ajax.php:47
 #: includes/Rest.php:84
 #: includes/Rest.php:91
-#: includes/Rest.php:106
+#: includes/Rest.php:138
 #: includes/Templates/Templates.php:71
 #: includes/Templates/Templates.php:139
 #: includes/Templates/Templates.php:380
@@ -4055,7 +4055,7 @@ msgid "Invalid Request"
 msgstr ""
 
 #: includes/Ajax.php:55
-#: includes/Rest.php:113
+#: includes/Rest.php:145
 msgid "Invalid post type"
 msgstr ""
 

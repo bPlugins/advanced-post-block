@@ -6,7 +6,7 @@ import ReadMore from '../Single/ReadMore';
 import { classNames } from '../../../utils/functions';
 import { prefix } from '../../../utils/data';
 
-const SideImage = ({ post, attributes, postClass }) => {
+const SideImage = ({ post, attributes, postClass, index }) => {
 	const { thumbnail } = post;
 
 	const { subLayout, isFImg } = attributes;
@@ -23,7 +23,7 @@ const SideImage = ({ post, attributes, postClass }) => {
 	});
 
 	return <article className={className}>
-		{isLeftImg && <FeatureImage post={post} attributes={attributes} />}
+		{isLeftImg && <FeatureImage post={post} attributes={attributes} index={index} />}
 
 		<div className={`${prefix}Text`}>
 			<Badges post={post} attributes={attributes} location='content' />
@@ -35,7 +35,7 @@ const SideImage = ({ post, attributes, postClass }) => {
 			<ReadMore post={post} attributes={attributes} />
 		</div>
 
-		{isRightImg && <FeatureImage post={post} attributes={attributes} />}
+		{isRightImg && <FeatureImage post={post} attributes={attributes} index={index} />}
 	</article>;
 };
 export default SideImage;
