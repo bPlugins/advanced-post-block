@@ -188,7 +188,7 @@ export const welcomeInfo = (adminUrl) => ({
 				'<strong>Fix:</strong> The block works in the Widgets editor and Elementor\'s editor, the Our Plugins tab works on WordPress 6.5, a page number picked in Pagination no longer carries over to other pages, and the comments link no longer has a double slash.',
 				'<strong>Security:</strong> Sanitized the Load More, pagination and filter queries, colour values, and inline styles in post content. The Template Library leaves out templates with blocks it does not know. Post data leaves out private taxonomies, the editor\'s post preview ignores malformed filters, and password-protected posts are counted only after the password is entered.',
 				'<strong>Security:</strong> Blocks load posts only from the site\'s own REST address (a hand-made copy of the block can no longer change it or load outside styles), post links and images accept only http(s) addresses, SVG icons and Template Library block settings are checked more strictly, and posts per page is capped at 36 (All posts at 500).',
-				'<strong>Improvement:</strong> The first page of posts loads with the page, post images load at the size they are shown and lazily below the first row, front-end class names start with apb (the old names are still printed for now), the block no longer changes the editor or other blocks, the front end no longer loads wp-components or wp-api, and button groups in the settings use the current WordPress toggle control.',
+				'<strong>Improvement:</strong> The first page of posts loads with the page, post images load at the size they are shown and lazily below the first row, front-end class names start with apb (the old unprefixed names were removed), the block no longer changes the editor or other blocks, the front end no longer loads wp-components or wp-api, and button groups in the settings use the current WordPress toggle control.',
 				'<strong>Removed:</strong> The "Pro is active" notice and unused CSS.',
 				'<strong>Update:</strong> React Router 7.18.8, Immer 11.2.26 and react-responsive-masonry 2.9.1.'
 			]
@@ -314,7 +314,7 @@ export const welcomeInfo = (adminUrl) => ({
 			version: '2.2.0 - 06 May 2026',
 			type: 'new',
 			list: [
-				'<strong>New:</strong> Advanced Image Controls: Added custom width, height, lazy loading (Pro), and default placeholders. Plus, new grayscale effects, precision border/radius controls, and smooth zoom/scale hover animations (Scale Up in Pro).',
+				'<strong>New:</strong> Advanced Image Controls: Added custom width, height, lazy loading (free since 2.7.1), and default placeholders. Plus, new grayscale effects, precision border/radius controls, and smooth zoom/scale hover animations (Scale Up in Pro).',
 				'<strong>New:</strong> Post Title Customization: Choose SEO title tags, set word or character limits (ellipsis in Pro), and customize text alignment and hover colors for a professional look.',
 				'<strong>New:</strong> Refined Metadata & Badges: Separators (including colors), plus gaps and alignment (Pro). Added "Time Ago" formats, View Count tracking (custom icon in Pro), hover colors for meta elements, and more category badge positions (Pro).',
 				'<strong>New:</strong> Interactive Container Design: Elevate your blocks with shadow effects, hover borders, and interactive hover shadows for containers, plus hover background support for content areas.',

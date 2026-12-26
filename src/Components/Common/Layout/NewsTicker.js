@@ -13,18 +13,18 @@ const NewsTicker = ({ posts, attributes, id }) => {
 
 	const { label, direction, speed, pauseOnHover } = freeNewsTicker(attributes.newsTicker);
 
-	const containerClass = `${prefix}NewsTicker ${prefix}Theme1 theme1 type-vertical`;
+	const containerClass = `${prefix}NewsTicker ${prefix}Theme1 ${prefix}TypeVertical`;
 
 	const prevClass = `${prefix}NewsTickerPrev-${id}`;
 	const nextClass = `${prefix}NewsTickerNext-${id}`;
 
 	// The block wrapper carries the id; it is never repeated here.
 	return <div className={containerClass} style={{ '--nt-speed': `${speed}ms` }}>
-		<div className={`${prefix}NewsTickerLabel newsTickerLabel`}>
+		<div className={`${prefix}NewsTickerLabel`}>
 			<span>{label}</span>
 		</div>
 
-		<div className={`${prefix}NewsTickerPostsWrapper newsTickerPostsWrapper ${pauseOnHover ? 'pause-on-hover' : ''}`}>
+		<div className={`${prefix}NewsTickerPostsWrapper${pauseOnHover ? ` ${prefix}PauseOnHover` : ''}`}>
 			<div style={{ position: 'relative', width: '100%' }}>
 				<div style={{ visibility: 'hidden', pointerEvents: 'none', opacity: 0 }} aria-hidden="true">
 					<article className='apbPost'>
@@ -32,7 +32,7 @@ const NewsTicker = ({ posts, attributes, id }) => {
 					</article>
 				</div>
 				<SwiperBox
-					className={`${prefix}NewsTickerPosts newsTickerPosts`}
+					className={`${prefix}NewsTickerPosts`}
 					style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}
 					options={{
 						direction: 'vertical',
@@ -50,7 +50,7 @@ const NewsTicker = ({ posts, attributes, id }) => {
 					}}
 					navigation={{ prevRef, nextRef }}
 				>
-					{posts.map((post) => <SwiperSlide className='article' key={post.id}>
+					{posts.map((post) => <SwiperSlide key={post.id}>
 						<article className='apbPost'>
 							<Title post={post} attributes={attributes} />
 						</article>
@@ -59,13 +59,13 @@ const NewsTicker = ({ posts, attributes, id }) => {
 			</div>
 		</div>
 
-		<div className={`${prefix}NewsTickerNav newsTickerNav`}>
-			<button ref={prevRef} className={`${prefix}NewsTickerNavBtn newsTickerNavBtn ${prevClass}`} aria-label={__('Previous', 'advanced-post-block')}>
+		<div className={`${prefix}NewsTickerNav`}>
+			<button ref={prevRef} className={`${prefix}NewsTickerNavBtn ${prevClass}`} aria-label={__('Previous', 'advanced-post-block')}>
 				<svg width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='3' strokeLinecap='round' strokeLinejoin='round'>
 					<polyline points='18 15 12 9 6 15' />
 				</svg>
 			</button>
-			<button ref={nextRef} className={`${prefix}NewsTickerNavBtn newsTickerNavBtn ${nextClass}`} aria-label={__('Next', 'advanced-post-block')}>
+			<button ref={nextRef} className={`${prefix}NewsTickerNavBtn ${nextClass}`} aria-label={__('Next', 'advanced-post-block')}>
 				<svg width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='3' strokeLinecap='round' strokeLinejoin='round'>
 					<polyline points='6 9 12 15 18 9' />
 				</svg>

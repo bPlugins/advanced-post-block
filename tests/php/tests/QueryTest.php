@@ -377,10 +377,10 @@ class QueryTest extends WP_UnitTestCase {
 			'apb'
 		);
 		$this->assertStringContainsString( 'Breaking &lt;b&gt;Now&lt;/b&gt;', $html );
-		$this->assertStringContainsString( 'apbNewsTicker apbTheme1 theme1', $html );
-		$this->assertStringContainsString( 'apbNewsTickerSkeleton newsTickerSkeleton', $html );
-		$this->assertStringContainsString( "class='apbNewsTickerLabel newsTickerLabel'", $html );
-		$this->assertStringContainsString( "class='apbNewsTickerPostsWrapper newsTickerPostsWrapper'", $html );
+		$this->assertStringContainsString( 'apbNewsTicker apbTheme1 apbNewsTickerSkeleton', $html );
+		$this->assertStringContainsString( 'apbNewsTickerSkeleton', $html );
+		$this->assertStringContainsString( "class='apbNewsTickerLabel'", $html );
+		$this->assertStringContainsString( "class='apbNewsTickerPostsWrapper'", $html );
 
 		$html = Posts::loadingPlaceholder(
 			[
@@ -404,7 +404,7 @@ class QueryTest extends WP_UnitTestCase {
 			],
 			'apb'
 		);
-		$this->assertStringContainsString( 'apbAccordionPosts apbThemeCardStack theme-card-stack', $html );
+		$this->assertStringContainsString( "apbAccordionPosts apbThemeCardStack'", $html );
 
 		$html = Posts::loadingPlaceholder(
 			[
@@ -413,7 +413,7 @@ class QueryTest extends WP_UnitTestCase {
 			],
 			'apb'
 		);
-		$this->assertStringContainsString( 'apbAccordionPosts apbThemeClassic theme-classic', $html );
+		$this->assertStringContainsString( "apbAccordionPosts apbThemeClassic'", $html );
 	}
 
 	/**

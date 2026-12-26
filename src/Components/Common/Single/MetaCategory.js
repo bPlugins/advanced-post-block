@@ -8,7 +8,7 @@ const MetaCategory = ({ post, attributes, separatorEl }) => {
 
 	return (isMetaCategory && 'content' === metaCategoryIn && categories.coma) ? <>
 		{separatorEl}
-		<span className='apbMetaItem metaItem'>
+		<span className='apbMetaItem'>
 			<MetaImage item='category' />
 
 			{renderHTML(categories.coma)}

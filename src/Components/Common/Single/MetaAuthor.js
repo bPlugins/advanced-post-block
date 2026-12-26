@@ -9,7 +9,7 @@ const MetaAuthor = ({ post, attributes, separatorEl }) => {
 
 	return (isMetaAuthor && name) ? <>
 		{separatorEl}
-		<span className='apbMetaItem metaItem'>
+		<span className='apbMetaItem'>
 			<MetaImage item='author' />
 
 			{!isMetaAuthorLink ?

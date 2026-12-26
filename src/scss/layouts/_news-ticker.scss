@@ -39,7 +39,7 @@
 			display: flex;
 			align-items: center;
 
-			&.pause-on-hover:hover .#{vars.$prefix}NewsTickerPosts .swiper * {
+			&.#{vars.$prefix}PauseOnHover:hover .#{vars.$prefix}NewsTickerPosts .swiper * {
 				animation-play-state: paused !important;
 			}
 		}
@@ -147,7 +147,7 @@
 			}
 		}
 
-		&.type-vertical {
+		&.#{vars.$prefix}TypeVertical {
 			position: relative;
 		}
 	}

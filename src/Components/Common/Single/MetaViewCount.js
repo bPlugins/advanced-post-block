@@ -9,7 +9,7 @@ const MetaViewCount = ({ post, attributes, separatorEl }) => {
 
 	return isVisible ? <>
 		{separatorEl}
-		<span className='apbMetaItem metaItem'>
+		<span className='apbMetaItem'>
 			<MetaImage item='viewCount' />
 
 			<span>{sprintf( /* translators: %s: Number of post views. */ _n('%s View', '%s Views', Number(views) || 0, 'advanced-post-block'), views)}</span>
