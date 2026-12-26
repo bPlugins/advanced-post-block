@@ -10,7 +10,7 @@ const MetaReadTime = ({ post, attributes, separatorEl }) => {
 
 	return isMetaReadTime ? <>
 		{separatorEl}
-		<span className='apbMetaItem metaItem'>
+		<span className='apbMetaItem'>
 			<MetaImage item='readTime' />
 
 			<span>{readTimeText} {metaReadTimeLabel}</span>

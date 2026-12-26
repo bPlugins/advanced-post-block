@@ -11,7 +11,7 @@ const MetaTags = ({ post, attributes, separatorEl }) => {
 
 	return <>
 		{separatorEl}
-		<span className='apbMetaItem metaItem'>
+		<span className='apbMetaItem'>
 			<MetaImage item='tag' />
 
 			{renderHTML(tags.split('a><a').join('a>, <a'))}

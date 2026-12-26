@@ -45,7 +45,7 @@ const Meta = ({ post, attributes }) => {
 
 	const isShowSeparator = separator && visibleMetaElements.length > 1;
 
-	const separatorEl = (index) => (index && separator) ? <span className={`${prefix}MetaSeparator metaSeparator`}>{separator}</span> : null;
+	const separatorEl = (index) => (index && separator) ? <span className={`${prefix}MetaSeparator`}>{separator}</span> : null;
 
 	return <div className={`${prefix}Meta`} style={{ columnGap: `${isShowSeparator ? `calc(${gap} / 2)` : gap}` }}>
 		{visibleMetaElements.map((key, index) => <Fragment key={key}>

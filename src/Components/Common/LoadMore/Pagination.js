@@ -32,23 +32,23 @@ const Pagination = ({ id, currentPage, totalCount, postsPerPage, prevLabel, next
 		}
 	};
 
-	return <ul className={`${prefix}LoadMore ${prefix}LoadMorePagination loadMorePagination`}>
-		<li className={`${prefix}LoadMoreBtn loadMoreBtn ${prefix}PageNumber ${currentPage === 1 ? `${prefix}Disabled disabled` : ''}`}
+	return <ul className={`${prefix}LoadMore ${prefix}LoadMorePagination`}>
+		<li className={`${prefix}LoadMoreBtn ${prefix}PageNumber ${currentPage === 1 ? `${prefix}Disabled` : ''}`}
 			onClick={() => handlePageChange(currentPage - 1)}
 		>{prevLabel}</li>
 
 		{paginationRange.map((pageNumber, index) => {
 			if (pageNumber === DOTS) {
-				return <li key={index} className={`${prefix}Dots dots`}>&#183;&#183;&#183;&#183;&#183;</li>;
+				return <li key={index} className={`${prefix}Dots`}>&#183;&#183;&#183;&#183;&#183;</li>;
 			}
 
 			return <li key={index}
-				className={`${prefix}LoadMoreBtn loadMoreBtn ${prefix}PageNumber ${prefix}PageNumber-${pageNumber} ${pageNumber === currentPage ? `${prefix}Active active ${prefix}ActivePage` : ''}`}
+				className={`${prefix}LoadMoreBtn ${prefix}PageNumber ${prefix}PageNumber-${pageNumber} ${pageNumber === currentPage ? `${prefix}Active ${prefix}ActivePage` : ''}`}
 				onClick={() => handlePageChange(pageNumber)}
 			> {pageNumber}</li>;
 		})}
 
-		<li className={`${prefix}LoadMoreBtn loadMoreBtn ${prefix}PageNumber ${currentPage === lastPage ? `${prefix}Disabled disabled` : ''}`}
+		<li className={`${prefix}LoadMoreBtn ${prefix}PageNumber ${currentPage === lastPage ? `${prefix}Disabled` : ''}`}
 			onClick={() => handlePageChange(currentPage + 1)}
 		>{nextLabel}</li>
 	</ul>

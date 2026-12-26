@@ -553,19 +553,19 @@ class Posts {
 						$label = ! empty( $newsTicker['label'] ) && is_string( $newsTicker['label'] ) ? $newsTicker['label'] : __( 'Trending Now', 'advanced-post-block' );
 						$theme = 'theme1'; // Theme 2 is a Premium setting.
 						?>
-						<div class='<?php echo esc_attr( $prefix ); ?>NewsTicker <?php echo esc_attr( $prefix . ucfirst( $theme ) ); ?> <?php echo esc_attr( $theme ); ?> <?php echo esc_attr( $prefix ); ?>NewsTickerSkeleton newsTickerSkeleton'>
-							<div class='<?php echo esc_attr( $prefix ); ?>NewsTickerLabel newsTickerLabel'>
+						<div class='<?php echo esc_attr( $prefix ); ?>NewsTicker <?php echo esc_attr( $prefix . ucfirst( $theme ) ); ?> <?php echo esc_attr( $prefix ); ?>NewsTickerSkeleton'>
+							<div class='<?php echo esc_attr( $prefix ); ?>NewsTickerLabel'>
 								<span><?php echo esc_html( $label ); ?></span>
 							</div>
-							<div class='<?php echo esc_attr( $prefix ); ?>NewsTickerPostsWrapper newsTickerPostsWrapper'>
-								<span class='<?php echo esc_attr( $prefix ); ?>LoadingItem <?php echo esc_attr( $prefix ); ?>NewsTickerSkeletonBar newsTickerSkeletonBar'></span>
+							<div class='<?php echo esc_attr( $prefix ); ?>NewsTickerPostsWrapper'>
+								<span class='<?php echo esc_attr( $prefix ); ?>LoadingItem <?php echo esc_attr( $prefix ); ?>NewsTickerSkeletonBar'></span>
 							</div>
 						</div>
 						<?php
 						break;
 					case 'accordion':
 						?>
-						<div class='<?php echo esc_attr( $prefix ); ?>AccordionPosts <?php echo esc_attr( $prefix ); ?>Theme<?php echo esc_attr( 'card-stack' === $accordionTheme ? 'CardStack' : 'Classic' ); ?> theme-<?php echo esc_attr( $accordionTheme ); ?>' style="<?php echo esc_attr( $accordionMaxWidth ? "max-width: $accordionMaxWidth;" : '' ); ?>">
+						<div class='<?php echo esc_attr( $prefix ); ?>AccordionPosts <?php echo esc_attr( $prefix ); ?>Theme<?php echo esc_attr( 'card-stack' === $accordionTheme ? 'CardStack' : 'Classic' ); ?>' style="<?php echo esc_attr( $accordionMaxWidth ? "max-width: $accordionMaxWidth;" : '' ); ?>">
 							<?php
 							foreach ( range( 1, max( 1, $postCount ) ) as $item ) {
 								self::skeletonAccordionItem( $prefix );
