@@ -340,4 +340,39 @@ class FirstPageTest extends WP_Test_REST_TestCase {
 		wp_set_current_user( self::factory()->user->create( [ 'role' => 'subscriber' ] ) );
 		$this->assertArrayNotHasKey( 'Cache-Control', $this->get( $args )->get_headers() );
 	}
+
+	/**
+	 * A logged-in visitor's page 1 is printed for them but never shared: a membership plugin can
+	 * show them text that logged-out visitors must not get, from the page or from the REST route.
+	 */
+	public function test_logged_in_answers_are_never_shared() {
+		$mark = function ( $text ) {
+			return is_user_logged_in() ? $text . ' MEMBERSONLY' : $text;
+		};
+		add_filter( 'the_content', $mark );
+		add_filter( 'get_the_excerpt', $mark );
+
+		wp_set_current_user( self::factory()->user->create( [ 'role' => 'subscriber' ] ) );
+		$member = $this->printedRequest( [ 'postsPerPage' => 2 ] );
+
+		$this->assertStringContainsString( 'MEMBERSONLY', wp_json_encode( $member['initial'] ), 'the member sees their own text' );
+		$this->assertSame( 0, $this->keptAnswers(), 'a logged-in answer is not kept' );
+
+		wp_set_current_user( 0 );
+		$this->newRequest();
+		$visitor  = $this->printedRequest( [ 'postsPerPage' => 2 ] );
+		$response = $this->get(
+			[
+				'q'   => $visitor['query'],
+				'sig' => $visitor['sig'],
+			]
+		);
+
+		remove_filter( 'the_content', $mark );
+		remove_filter( 'get_the_excerpt', $mark );
+
+		$this->assertStringNotContainsString( 'MEMBERSONLY', wp_json_encode( $visitor['initial'] ) );
+		$this->assertStringNotContainsString( 'MEMBERSONLY', wp_json_encode( $this->asJson( $response ) ) );
+		$this->assertSame( 1, $this->keptAnswers(), 'the logged-out answer is kept' );
+	}
 }

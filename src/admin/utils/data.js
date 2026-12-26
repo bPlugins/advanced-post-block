@@ -784,7 +784,7 @@ export const productInfo = {
 				{ title: 'Infinite Scroll with offset & spinner' },
 				{ title: 'Drag & drop title, meta, excerpt order' },
 				{ title: 'Image size, fallback, fitting & grayscale' },
-				{ title: 'Lazy loading & Scale Up hover animation' },
+				{ title: 'Scale Up hover animation' },
 				{ title: 'Author link, time ago, reading time & views' },
 				{ title: 'Tags in the post meta row' },
 				{ title: 'Ticker & News Ticker direction, speed & pause' },
