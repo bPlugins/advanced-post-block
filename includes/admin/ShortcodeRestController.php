@@ -8,19 +8,23 @@ if ( ! defined( 'ABSPATH' ) ) {
  * REST controller for the ShortCode (apb) post type.
  *
  * The block editor needs the post type in the REST API, but the posts are block settings, not
- * content: only users who can edit posts may list or read them. Visitors still see a shortcode's
+ * content: only users who can edit them may list or read them. Visitors still see a shortcode's
  * posts, because [apb id=…] renders on the server and its posts come from the apb/v1 route.
  *
  * @package APB\Admin
  */
 class ShortcodeRestController extends \WP_REST_Posts_Controller {
 	/**
-	 * Refuses anyone who can't edit posts.
+	 * Refuses anyone who can't edit shortcodes. The post type's own capability decides: it is built
+	 * like pages, so Contributors and Authors (edit_posts only) can't read them.
 	 *
 	 * @return true|\WP_Error
 	 */
 	private function canEdit() {
-		if ( current_user_can( 'edit_posts' ) ) {
+		$postType = get_post_type_object( $this->post_type );
+		$capability = $postType && isset( $postType->cap->edit_posts ) ? $postType->cap->edit_posts : 'edit_pages';
+
+		if ( current_user_can( $capability ) ) {
 			return true;
 		}
 

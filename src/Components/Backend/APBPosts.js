@@ -7,8 +7,12 @@ import Ticker from './Layout/Ticker';
 import NoPosts from './NoPosts';
 import useFilteredPosts from '../../hooks/useFilteredPosts';
 import { getFilter, getQueryAttr, filterForRequest } from '../../utils/filter';
+import { withPerPage } from '../../utils/perPage';
 
-const APBPosts = ({ attributes, id }) => {
+const APBPosts = ({ attributes: savedAttributes, id }) => {
+	// A negative Posts Per Page (blocks saved before "All" had its own setting) shows all posts, as on the server.
+	const attributes = useMemo(() => withPerPage(savedAttributes), [savedAttributes]);
+
 	// wpApiSettings is globally available in the WP admin context
 	// The REST root and nonce from wp-api, which the editor script depends on.
 	const { root: restRoot = '', nonce: restNonce = '' } = window.wpApiSettings || {};

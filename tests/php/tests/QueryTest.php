@@ -479,4 +479,93 @@ class QueryTest extends WP_UnitTestCase {
 		$this->assertSame( '2025-05-31', $clause['before'] );
 		$this->assertArrayNotHasKey( 'after', $clause );
 	}
+
+	/**
+	 * A negative Posts Per Page means "All", as isPostsPerPageAll does: blocks saved before 2.2.0
+	 * (or by hand) store only -1. The offset is ignored for "All"; 0 counts as 1.
+	 */
+	public function test_negative_posts_per_page_means_all() {
+		foreach ( [ -1, '-1', -5 ] as $value ) {
+			$attr = Posts::queryAttr(
+				[
+					'postType'     => 'post',
+					'postsPerPage' => $value,
+					'postsOffset'  => 2,
+				]
+			);
+
+			$this->assertSame( -1, Posts::perPage( $attr ), var_export( $value, true ) );
+
+			$args = Posts::arrangeQuery( $attr );
+			$this->assertSame( -1, $args['posts_per_page'] );
+			$this->assertSame( 0, $args['offset'] );
+
+			$result = Posts::queryPosts( $attr, 1 );
+			$this->assertCount( 8, $result['posts'] );
+			$this->assertSame( 8, $result['totalPosts'] );
+
+			$this->assertCount( 8, Posts::getPosts( $attr, 1 ) );
+			$this->assertSame( 1, APB\Rest::lastPage( $attr, 100 ) );
+		}
+
+		$this->assertSame( 1, Posts::perPage( [ 'postsPerPage' => 0 ] ) );
+		$this->assertSame( 1, Posts::arrangeQuery( [ 'postsPerPage' => 0 ] )['posts_per_page'] );
+		$this->assertSame( 12, Posts::perPage( [] ) );
+		$this->assertSame( 12, Posts::perPage( [ 'postsPerPage' => [ 3 ] ] ) );
+		$this->assertSame( 36, Posts::perPage( [ 'postsPerPage' => 37 ] ) );
+		$this->assertSame( 5, Posts::perPage( [ 'postsPerPage' => 5, 'isPostsPerPageAll' => 'false' ] ) );
+		$this->assertSame( 5, Posts::perPage( [ 'postsPerPage' => 5, 'isPostsPerPageAll' => [ 'x' ] ] ) );
+	}
+
+	/**
+	 * Values saved as lists (or other non-strings) never reach a string cast: no "Array to string
+	 * conversion" warning, and the defaults apply.
+	 */
+	public function test_array_values_do_not_warn() {
+		$attr = [
+			'postType'          => [ 'post' ],
+			'postsOrder'        => [ 'asc' ],
+			'postsOrderBy'      => [ 'title' ],
+			'postsOffset'       => [ 2 ],
+			'postsPerPage'      => [ 3 ],
+			'isPostsPerPageAll' => [ true ],
+			'isExcludeSticky'   => [ true ],
+			'taxonomyRelation'  => [ 'OR' ],
+			'excerptLength'     => [ 5 ],
+			'excerptFrom'       => [ 'content' ],
+		];
+
+		$args = Posts::arrangeQuery( $attr );
+		$this->assertSame( 'desc', $args['order'] );
+		$this->assertSame( 'date', $args['orderby'] );
+		$this->assertSame( 'post', $args['post_type'] );
+		$this->assertSame( 12, $args['posts_per_page'] );
+		$this->assertSame( 0, $args['offset'] );
+
+		$this->assertCount( 8, Posts::getPosts( $attr, 1 ) );
+		$this->assertCount( 8, Posts::queryPosts( $attr, 1 )['posts'] );
+		$this->assertCount( 8, Posts::getPosts( $attr, [ 'not a number' ] ) );
+	}
+
+	/**
+	 * Column counts on the loading placeholder stay inside the Columns control (1 to 6).
+	 */
+	public function test_placeholder_columns_are_clamped() {
+		$html = Posts::loadingPlaceholder(
+			[
+				'layout'  => 'masonry',
+				'columns' => [
+					'desktop' => 500,
+					'tablet'  => '9',
+					'mobile'  => [ 2 ],
+				],
+			],
+			'apb'
+		);
+
+		$this->assertStringContainsString( '--apb-columns:6;--apb-columns-tablet:6;--apb-columns-mobile:1', $html );
+		$this->assertSame( 4, Posts::columnCount( 4, 3 ) );
+		$this->assertSame( 3, Posts::columnCount( 0, 3 ) );
+		$this->assertSame( 2, Posts::columnCount( 'x', 2 ) );
+	}
 }

@@ -22,7 +22,8 @@ if ( isset( $attributes['image'] ) && is_array( $attributes['image'] ) && isset(
 }
 
 $layout = $attributes['layout'] ?? '';
-$align = is_string( $attributes['align'] ?? null ) ? $attributes['align'] : 'wide';
+// Only the alignments the block offers: anything else saved on it would print as classes.
+$align = in_array( $attributes['align'] ?? null, [ 'wide', 'full' ], true ) ? $attributes['align'] : 'wide';
 
 // The frontend filter. Its settings are cleaned here, and the query is signed, so the browser
 // can send the query back without being able to change it.
@@ -32,9 +33,10 @@ $apbFilter = APB\Filter::normalize( $attributes['frontendFilter'] ?? [], $apbPos
 $apbFilter['enabled'] = $apbFilter['enabled'] && APB\Filter::supportsLayout( $layout );
 
 // The server pages by at most this many posts; the browser does its page math with the same number.
-if ( is_numeric( $attributes['postsPerPage'] ?? null ) && (int) $attributes['postsPerPage'] > APB\Posts::MAX_POSTS_PER_PAGE ) {
-	$attributes['postsPerPage'] = APB\Posts::MAX_POSTS_PER_PAGE;
-}
+// A negative count (blocks saved before "All" had its own setting) is "All", in both.
+$apbPerPage = APB\Posts::perPage( $attributes ?? [] );
+$attributes['postsPerPage'] = $apbPerPage;
+$attributes['isPostsPerPageAll'] = -1 === $apbPerPage;
 
 $apbQueryAttr = APB\Posts::queryAttr( $attributes ?? [] );
 $apbQuery = APB\Filter::pack(
@@ -100,7 +102,7 @@ $skeletonAllowedTags = [
 	<?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() is properly escaped ?>
 	<?php echo get_block_wrapper_attributes( [ 'class' => "align$align" ] ); ?>
 	id='<?php echo esc_attr( $apbId ); ?>'
-	data-nonce='<?php echo esc_attr( wp_json_encode( wp_create_nonce( 'wp_rest' ) ) ); ?>'
+	data-nonce='<?php echo esc_attr( wp_json_encode( wp_create_nonce( APB\Ajax::NONCE_ACTION ) ) ); ?>'
 	data-attributes='<?php echo esc_attr( wp_json_encode( APB\Functions::withoutFontLinks( $attributes ?? [] ), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) ); ?>'
 	data-request='<?php echo esc_attr( wp_json_encode( $apbRequest, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) ); ?>'
 >

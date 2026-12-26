@@ -17,9 +17,11 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; }
 
-// The data cleanup, and the uninstall callback includes/fs.php registers after a WP-CLI deactivation.
-// Loaded before anything else so the callback exists whenever WordPress loads this file to uninstall.
+// The data cleanup, the uninstall callback includes/fs.php registers after a WP-CLI deactivation, and
+// the cleanup for a delete without an administrator (WP-CLI). Loaded before anything else so they
+// exist whenever WordPress loads this file to uninstall.
 require_once __DIR__ . '/includes/Uninstall.php';
+add_action( 'uninstall_' . plugin_basename( __FILE__ ), 'apb_uninstall_without_admin' );
 
 /*
  * Advanced Post Block Pro contains everything this plugin does. While Pro is active this plugin
@@ -75,14 +77,15 @@ if ( function_exists( 'apb_fs' ) || $apb_pro_is_active() ) {
 
 		/**
 		 * WordPress builds the wrapper's align class from the block's saved attributes as they are,
-		 * before they are checked against block.json. A saved align that is not a string would print
-		 * an "Array to string conversion" warning there, so the block renders without it (the default).
+		 * before they are checked against block.json. A saved align other than the block's own wide
+		 * or full would print as classes there (or warn, when it is not a string), so the block
+		 * renders without it (the default).
 		 *
 		 * @param array $parsedBlock The parsed block.
 		 * @return array
 		 */
 		public function renderBlockData( $parsedBlock ) {
-			if ( 'ap-block/posts' === ( $parsedBlock['blockName'] ?? '' ) && isset( $parsedBlock['attrs']['align'] ) && ! is_string( $parsedBlock['attrs']['align'] ) ) {
+			if ( 'ap-block/posts' === ( $parsedBlock['blockName'] ?? '' ) && is_array( $parsedBlock['attrs'] ?? null ) && array_key_exists( 'align', $parsedBlock['attrs'] ) && ! in_array( $parsedBlock['attrs']['align'], [ 'wide', 'full' ], true ) ) {
 				unset( $parsedBlock['attrs']['align'] );
 			}
 
@@ -154,14 +157,15 @@ if ( function_exists( 'apb_fs' ) || $apb_pro_is_active() ) {
 		 * @return array Modified block categories.
 		 */
 		public function blockCategories( $categories ) {
+			// After the core categories, so the inserter keeps them on top.
 			return array_merge(
+				$categories,
 				[
 					[
 						'slug'	=> 'APBlock',
 						'title'	=> __( 'Advanced Post Block', 'advanced-post-block' ),
 					],
-				],
-				$categories
+				]
 			);
 		}
 

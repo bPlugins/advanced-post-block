@@ -355,23 +355,102 @@ class ViewCountTest extends WP_Ajax_UnitTestCase {
 	}
 
 	/**
-	 * Off on a new site; on after an update when posts already have counts. Decided once.
+	 * The migration runs on admin page loads, never on admin-ajax.php. This test case pretends to be
+	 * an AJAX request (wp_doing_ajax), so a plain request is simulated here.
+	 */
+	private function notAjax() {
+		remove_filter( 'wp_doing_ajax', '__return_true' );
+		add_filter( 'wp_doing_ajax', '__return_false' );
+	}
+
+	/**
+	 * Off on a new site; on after an update when posts already have counts. Decided once, by the
+	 * admin_init migration.
 	 */
 	public function test_default_depends_on_existing_counts() {
+		$this->notAjax();
 		$options = get_option( APB_OPTIONS_KEY, [] );
 		unset( $options['view_counter'] );
 		update_option( APB_OPTIONS_KEY, $options );
 
+		APB\Options::migrate();
 		$this->assertFalse( APB\Options::viewCounter(), 'A new site starts with it off.' );
 
 		unset( $options['view_counter'] );
 		update_option( APB_OPTIONS_KEY, $options );
 		update_post_meta( $this->post, 'apb_post_views_count', 7 );
 
+		APB\Options::migrate();
 		$this->assertTrue( APB\Options::viewCounter(), 'A site with counts keeps counting.' );
 
 		delete_post_meta( $this->post, 'apb_post_views_count' );
+		APB\Options::migrate();
 		$this->assertTrue( APB\Options::viewCounter(), 'Decided once, then stored.' );
+
+		$this->assertSame( 1, has_action( 'admin_init', [ APB\Options::class, 'migrate' ] ) );
+		$this->assertFalse( has_action( 'init', [ APB\Options::class, 'viewCounter' ] ), 'Not on every request' );
+	}
+
+	/**
+	 * Until the migration ran, a front-end request reads the counter as off and runs no query
+	 * and no write. In the admin it is decided on the spot.
+	 */
+	public function test_front_end_never_runs_the_migration() {
+		$this->notAjax();
+		set_current_screen( 'front' ); // This test case starts on the 'ajax' screen, which is in the admin.
+		$options = get_option( APB_OPTIONS_KEY, [] );
+		unset( $options['view_counter'] );
+		update_option( APB_OPTIONS_KEY, $options );
+		update_post_meta( $this->post, 'apb_post_views_count', 7 );
+
+		$queries = [];
+		$watch   = function ( $query ) use ( &$queries ) {
+			if ( false !== strpos( $query, 'apb_post_views_count' ) ) {
+				$queries[] = $query;
+			}
+			return $query;
+		};
+		add_filter( 'query', $watch );
+
+		$this->assertFalse( APB\Options::viewCounter(), 'Off on the front end until decided' );
+		$this->assertSame( [], $queries, 'No query on the front end' );
+		$this->assertArrayNotHasKey( 'view_counter', get_option( APB_OPTIONS_KEY, [] ), 'Nothing written on the front end' );
+
+		remove_filter( 'query', $watch );
+
+		set_current_screen( 'dashboard' );
+		$this->assertTrue( APB\Options::viewCounter(), 'Decided in the admin' );
+		$this->assertTrue( get_option( APB_OPTIONS_KEY )['view_counter'] );
+		set_current_screen( 'front' );
+	}
+
+	/**
+	 * The 2.6.0 sale notice's dismissal is dropped from the options once; other options stay.
+	 */
+	public function test_migration_drops_the_old_sale_notice_key() {
+		$this->notAjax();
+		update_option(
+			APB_OPTIONS_KEY,
+			[
+				'bfcm_2026_dismissed' => true,
+				'google_fonts'        => true,
+				'view_counter'        => true,
+			]
+		);
+
+		APB\Options::migrate();
+
+		$options = get_option( APB_OPTIONS_KEY );
+		$this->assertArrayNotHasKey( 'bfcm_2026_dismissed', $options );
+		$this->assertTrue( $options['google_fonts'] );
+		$this->assertTrue( $options['view_counter'] );
+
+		// admin-ajax.php (visitors too) leaves it to the next admin page.
+		update_option( APB_OPTIONS_KEY, [ 'bfcm_2026_dismissed' => true ] );
+		remove_filter( 'wp_doing_ajax', '__return_false' );
+		add_filter( 'wp_doing_ajax', '__return_true' );
+		APB\Options::migrate();
+		$this->assertSame( [ 'bfcm_2026_dismissed' => true ], get_option( APB_OPTIONS_KEY ), 'Not on AJAX requests' );
 	}
 
 	/**

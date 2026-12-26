@@ -8,16 +8,17 @@ import { pxUnit, emUnit } from '../../../../../../bpl-tools/utils/options';
 
 import { loadMoreTypes, flexAligns } from '../../../../utils/options';
 import { defaultColors } from '../../../../utils/colors';
+import { isAllPosts } from '../../../../utils/perPage';
 
 const Pagination = ({ attributes, setAttributes, updateObj }) => {
-	const { isPostsPerPageAll, isPagination, paginationPrevLabel, paginationNextLabel, paginationColors, paginationHovColors, paginationPadding, paginationSpacing, loadMore = {} } = attributes;
+	const { isPagination, paginationPrevLabel, paginationNextLabel, paginationColors, paginationHovColors, paginationPadding, paginationSpacing, loadMore = {} } = attributes;
 	const { type = '', alignment = 'center', maxPages = 0, scrollTop = {}, button = {} } = loadMore || {};
 	const { enabled = false, offset: scrollTopOffset = 50 } = scrollTop || {};
 	const { label: btnLabel = 'Load More' } = button || {};
 
 	const loadMoreType = isPagination ? 'pagination' : type;
 
-	if (isPostsPerPageAll) return null;
+	if (isAllPosts(attributes)) return null;
 
 	return <PanelBody className='bPlPanelBody' title={__('Load More / Pagination', 'advanced-post-block')} initialOpen={false}>
 		<SelectControl

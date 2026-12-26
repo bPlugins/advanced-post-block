@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-24T10:59:55+00:00\n"
+"POT-Creation-Date: 2026-12-26T02:12:50+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: advanced-post-block\n"
@@ -852,10 +852,6 @@ msgid "Post Order By:"
 msgstr ""
 
 #: build/index.js:1
-msgid "Order posts by the IDs specified in the 'Include Posts' field when 'Post In' is selected."
-msgstr ""
-
-#: build/index.js:1
 msgid "Post Order:"
 msgstr ""
 
@@ -956,7 +952,7 @@ msgid "News Ticker Options"
 msgstr ""
 
 #: build/index.js:1
-#: includes/Posts.php:486
+#: includes/Posts.php:538
 #: build/view.js:1
 msgid "Trending Now"
 msgstr ""
@@ -3388,30 +3384,6 @@ msgid "Radius:"
 msgstr ""
 
 #: build/index.js:1
-msgid "Horizontal Offset:"
-msgstr ""
-
-#: build/index.js:1
-msgid "Vertical Offset:"
-msgstr ""
-
-#: build/index.js:1
-msgid "Blur:"
-msgstr ""
-
-#: build/index.js:1
-msgid "Blur cannot be negative value!"
-msgstr ""
-
-#: build/index.js:1
-msgid "Spreed:"
-msgstr ""
-
-#: build/index.js:1
-msgid "Shadow Inset?"
-msgstr ""
-
-#: build/index.js:1
 msgid "Top Bottom:"
 msgstr ""
 
@@ -3472,19 +3444,35 @@ msgid "Duplicate"
 msgstr ""
 
 #: build/index.js:1
-msgid "Loading..."
-msgstr ""
-
-#: build/index.js:1
 msgid "Enter URL"
 msgstr ""
 
 #: build/index.js:1
-msgid "Filter"
+msgid "Add New Shadow"
 msgstr ""
 
 #: build/index.js:1
-msgid "Add New Shadow"
+msgid "Horizontal Offset:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Vertical Offset:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Blur:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Blur cannot be negative value!"
+msgstr ""
+
+#: build/index.js:1
+msgid "Spreed:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Shadow Inset?"
 msgstr ""
 
 #: build/index.js:1
@@ -3596,7 +3584,7 @@ msgid "No palette is saved yet, so blocks keep their own default colors. Once yo
 msgstr ""
 
 #: build/index.js:1
-msgid "Ready-made palettes, saved palettes and custom colors are part of the Pro plugin."
+msgid "Ready-made and saved palettes are part of the Pro plugin."
 msgstr ""
 
 #: build/index.js:1
@@ -3986,7 +3974,7 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: plugin.php
-#: plugin.php:161
+#: plugin.php:166
 msgid "Advanced Post Block"
 msgstr ""
 
@@ -4015,7 +4003,7 @@ msgid "Help & Demos - Advanced Posts"
 msgstr ""
 
 #: includes/admin/CPT.php:44
-#: plugin.php:103
+#: plugin.php:106
 msgid "Help & Demos"
 msgstr ""
 
@@ -4048,12 +4036,12 @@ msgstr ""
 msgid "Sorry, we couldn't find the ShortCode you are looking for."
 msgstr ""
 
-#: includes/admin/ShortcodeRestController.php:29
+#: includes/admin/ShortcodeRestController.php:33
 msgid "Sorry, you are not allowed to view shortcodes."
 msgstr ""
 
-#: includes/Ajax.php:34
-#: includes/Ajax.php:41
+#: includes/Ajax.php:40
+#: includes/Ajax.php:47
 #: includes/Rest.php:84
 #: includes/Rest.php:91
 #: includes/Rest.php:106
@@ -4066,14 +4054,14 @@ msgstr ""
 msgid "Invalid Request"
 msgstr ""
 
-#: includes/Ajax.php:49
+#: includes/Ajax.php:55
 #: includes/Rest.php:113
 msgid "Invalid post type"
 msgstr ""
 
 #: includes/Options.php:67
 #: includes/Options.php:102
-#: includes/Options.php:161
+#: includes/Options.php:208
 msgid "Permission denied."
 msgstr ""
 
@@ -4093,15 +4081,15 @@ msgstr ""
 msgid "Google Fonts are off. Nothing is loaded from Google."
 msgstr ""
 
-#: includes/Options.php:172
+#: includes/Options.php:219
 msgid "Post views are counted."
 msgstr ""
 
-#: includes/Options.php:173
+#: includes/Options.php:220
 msgid "Post views are not counted. Existing counts are kept."
 msgstr ""
 
-#: includes/Posts.php:425
+#: includes/Posts.php:477
 msgid "Loading posts…"
 msgstr ""
 

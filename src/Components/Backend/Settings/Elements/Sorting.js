@@ -14,7 +14,7 @@ const Sorting = ({ attributes, setAttributes }) => {
 		{ id: 'excerpt', label: __('Excerpt', 'advanced-post-block'), className: (isExcerpt && !['title-meta', 'overlay-box', 'overlay-half-content'].includes(subLayout)) ? '' : 'hide' }
 	];
 
-	const sortingValue = [...new Set([...(elementsSort || []), ...allPossible.map(i => i.id)])]
+	const sortingValue = [...new Set([...(Array.isArray(elementsSort) ? elementsSort : []), ...allPossible.map(i => i.id)])]
 		.map(id => allPossible.find(i => i.id === id))
 		.filter(Boolean);
 

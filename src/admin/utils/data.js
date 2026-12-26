@@ -183,8 +183,8 @@ export const welcomeInfo = (adminUrl) => ({
 			list: [
 				'<strong>Fix:</strong> The opt-in screen opens only after the first activation, and a skipped opt-in stays skipped.',
 				'<strong>Fix:</strong> Sites updating from 2.6.0 keep their opt-in answer.',
-				'<strong>Fix:</strong> <strong>Excerpt From: Content</strong> leaves out shortcodes and dynamic blocks.',
-				'<strong>Fix:</strong> <strong>Delete data on uninstall</strong> now also runs after a WP-CLI deactivation and removes the view counter\'s temporary data.',
+				'<strong>Fix:</strong> <strong>Excerpt From: Content</strong> leaves out shortcodes and dynamic blocks, and excerpts respect plugins that hide post text from visitors.',
+				'<strong>Fix:</strong> <strong>Delete data on uninstall</strong> now also works with WP-CLI and removes the view counter\'s temporary data.',
 				'<strong>Fix:</strong> The block works in the Widgets editor, the Our Plugins tab works on WordPress 6.5, a page number picked in Pagination no longer carries over to other pages, and the comments link no longer has a double slash.',
 				'<strong>Security:</strong> Sanitized the Load More, pagination and filter queries, colour values, and inline styles in post content. The Template Library leaves out templates with blocks it does not know. Post data leaves out private taxonomies, the editor\'s post preview ignores malformed filters, and password-protected posts are counted only after the password is entered.',
 				'<strong>Security:</strong> Blocks load posts only from the site\'s own REST address (a hand-made copy of the block can no longer change it or load outside styles), post links and images accept only http(s) addresses, SVG icons and Template Library block settings are checked more strictly, and posts per page is capped at 36 unless All posts is chosen.',

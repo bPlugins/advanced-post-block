@@ -199,7 +199,7 @@ class RestTest extends WP_Test_REST_TestCase {
 	}
 
 	/**
-	 * How many entries the route has stored in its cache group so far.
+	 * How many answers (posts entries) the route has stored in its cache group so far.
 	 *
 	 * @return int
 	 */
@@ -208,7 +208,73 @@ class RestTest extends WP_Test_REST_TestCase {
 
 		$cache = isset( $wp_object_cache->cache[ Filter::CACHE_GROUP ] ) ? $wp_object_cache->cache[ Filter::CACHE_GROUP ] : [];
 
-		return count( $cache );
+		return count(
+			array_filter(
+				array_keys( $cache ),
+				function ( $key ) {
+					return 0 === strpos( $key, 'posts:' );
+				}
+			)
+		);
+	}
+
+	/**
+	 * A page past the last one has no posts, in the same shape as any page. Once the query's total
+	 * is known it is answered without a query, and it is never stored. With "All" (a negative Posts
+	 * Per Page too) every page after the first is past the last.
+	 */
+	public function test_pages_past_the_last_are_empty() {
+		global $wpdb;
+
+		$q    = $this->payload();
+		$args = [
+			'q'   => $q,
+			'sig' => Filter::sign( $q ),
+		];
+
+		$first = $this->get( $args )->get_data();
+		$this->assertCount( 2, $first['posts'] );
+
+		$before = $wpdb->num_queries;
+		$past   = $this->get( array_merge( $args, [ 'page' => 999999 ] ) );
+		$this->assertSame( 0, $wpdb->num_queries - $before, 'answered from the known total' );
+		$this->assertSame( 200, $past->get_status() );
+		$this->assertSame( array_keys( $first ), array_keys( $past->get_data() ) );
+		$this->assertSame( [], $past->get_data()['posts'] );
+		$this->assertSame( $first['totalPosts'], $past->get_data()['totalPosts'] );
+		$this->assertSame( 1, $this->cachedEntries() );
+
+		// Without a known total (another query) the page is still empty.
+		$q2   = $this->payload( [ 'postsOrder' => 'asc' ] );
+		$past = $this->get(
+			[
+				'q'    => $q2,
+				'sig'  => Filter::sign( $q2 ),
+				'page' => PHP_INT_MAX,
+			]
+		)->get_data();
+		$this->assertSame( [], $past['posts'] );
+		$this->assertSame( $first['totalPosts'], $past['totalPosts'] );
+
+		foreach ( [ [ 'isPostsPerPageAll' => true ], [ 'postsPerPage' => -1 ] ] as $all ) {
+			$qa   = $this->payload( $all );
+			$data = $this->get(
+				[
+					'q'    => $qa,
+					'sig'  => Filter::sign( $qa ),
+					'page' => 2,
+				]
+			)->get_data();
+			$this->assertSame( [], $data['posts'], wp_json_encode( $all ) );
+
+			$data = $this->get(
+				[
+					'q'   => $qa,
+					'sig' => Filter::sign( $qa ),
+				]
+			)->get_data();
+			$this->assertCount( $first['totalPosts'], $data['posts'], 'page 1 has every post: ' . wp_json_encode( $all ) );
+		}
 	}
 
 	/**

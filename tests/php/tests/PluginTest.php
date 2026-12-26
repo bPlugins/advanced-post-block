@@ -35,13 +35,23 @@ class PluginTest extends WP_UnitTestCase {
 	}
 
 	/**
-	 * The block's own inserter category comes first.
+	 * The block's own inserter category comes after the core categories.
 	 */
 	public function test_block_category() {
-		$categories = apply_filters( 'block_categories_all', [ [ 'slug' => 'text', 'title' => 'Text' ] ], null );
+		$categories = apply_filters( 'block_categories_all', [ [ 'slug' => 'text', 'title' => 'Text' ], [ 'slug' => 'media', 'title' => 'Media' ] ], null );
 
-		$this->assertSame( 'APBlock', $categories[0]['slug'] );
-		$this->assertContains( 'text', array_column( $categories, 'slug' ), 'Core categories are kept' );
+		$this->assertSame( [ 'text', 'media' ], array_slice( array_column( $categories, 'slug' ), 0, 2 ), 'Core categories stay on top' );
+		$this->assertSame( 'APBlock', end( $categories )['slug'] );
+	}
+
+	/**
+	 * The Freemius SDK path has no double slash.
+	 */
+	public function test_sdk_path_has_no_double_slash() {
+		$source = file_get_contents( APB_DIR_PATH . 'includes/fs.php' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Reads the plugin's own file.
+
+		$this->assertStringNotContainsString( "'/vendor/", $source );
+		$this->assertStringContainsString( "APB_DIR_PATH . 'vendor/freemius/start.php'", $source );
 	}
 
 	/**

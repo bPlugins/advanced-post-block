@@ -18,7 +18,8 @@ const NewsTicker = ({ posts, attributes, id }) => {
 	const prevClass = `${prefix}NewsTickerPrev-${id}`;
 	const nextClass = `${prefix}NewsTickerNext-${id}`;
 
-	return <div className={containerClass} id={id} style={{ '--nt-speed': `${speed}ms` }}>
+	// The block wrapper carries the id; it is never repeated here.
+	return <div className={containerClass} style={{ '--nt-speed': `${speed}ms` }}>
 		<div className={`${prefix}NewsTickerLabel newsTickerLabel`}>
 			<span>{label}</span>
 		</div>

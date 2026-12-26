@@ -3,7 +3,8 @@ description: >
   Turns a source checkout (development, a feature branch, a pull request) into what the zip ships:
   only the top-level entries package.json "zip" lists, plus the CI files (.github, tests,
   phpcs.xml.dist) the checks need. On the `testing` branch it only takes away the public source
-  (src/, bin/, package.json, webpack.config.js, babel.config.js, changelog.txt), which rides along there.
+  (src/, bin/, package.json, package-lock.json, webpack.config.js, babel.config.js, .bpl-tools-ref,
+  changelog.txt), which rides along there.
 
 inputs:
   slug:

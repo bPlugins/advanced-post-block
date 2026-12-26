@@ -20,7 +20,7 @@ if ( ! function_exists( 'apb_fs' ) ) {
 				define( 'FS_SDK__SSLVERIFY', true );
 			}
 
-			require_once APB_DIR_PATH . '/vendor/freemius/start.php';
+			require_once APB_DIR_PATH . 'vendor/freemius/start.php';
 
 			$apb_fs = fs_dynamic_init(
 				[

@@ -2,12 +2,13 @@ import { useLayoutEffect, useRef, useState } from 'react';
 
 import SubLayout from '../SubLayout/SubLayout';
 import { prefix } from '../../../utils/data';
+import { count } from '../../../utils/columns';
 
 /**
  * The column count for the window the block is shown in: the page, or the editor's preview frame.
  * Same breakpoints as the rest of the plugin (tablet from 641px, desktop from 1025px).
  */
-const useColumnsCount = (ref, { desktop = 3, tablet = 2, mobile = 1 }) => {
+const useColumnsCount = (ref, { desktop, tablet, mobile }) => {
 	const [width, setWidth] = useState(() => window.innerWidth);
 
 	useLayoutEffect(() => {
@@ -19,7 +20,8 @@ const useColumnsCount = (ref, { desktop = 3, tablet = 2, mobile = 1 }) => {
 		return () => win.removeEventListener('resize', update);
 	}, []);
 
-	return width >= 1025 ? desktop : width >= 641 ? tablet : mobile;
+	// 1 to 6 columns, the Columns control's range, whatever the block saved.
+	return width >= 1025 ? count(desktop, 3) : width >= 641 ? count(tablet, 2) : count(mobile, 1);
 }
 
 /**

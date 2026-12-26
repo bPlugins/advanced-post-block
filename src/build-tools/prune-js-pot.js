@@ -1,21 +1,24 @@
 /**
- * Drops strings from the babel-makepot JS POT that no shipped bundle contains.
+ * Drops strings from the babel-makepot JS POT that no shipped bundle translates.
  *
  * Usage, from the plugin root, after `npm run build` and before `wp i18n make-pot --merge`:
  *   node src/build-tools/prune-js-pot.js [--verbose]
  *
  * babel-plugin-makepot extracts the strings of every file babel transpiles, including bpl-tools
  * components that APB imports but tree shaking later removes from the bundle. Their strings would
- * reach the POT although no shipped file can show them. This script drops an entry when neither its
- * msgid nor its msgid_plural (if it has one) is a string literal in any build/**\/*.js file.
+ * reach the POT although no shipped file can show them. This script keeps an entry only when a
+ * build/**\/*.js file still calls a gettext function for it with this plugin's text domain:
+ *   __( text, domain )   _x( text, context, domain )
+ *   _n( single, plural, number, domain )   _nx( single, plural, number, context, domain )
+ * with the same msgid, msgctxt and msgid_plural as the entry. The callee may be a plain identifier
+ * or a member property, as the minifier writes it: `(0,r.__)("text","advanced-post-block")`.
+ * A string that is only a literal somewhere else in the bundle (a block.json default, an option
+ * value) is not translated by that file, so it is dropped.
  *
- * A string counts as present when either check finds it:
- * 1. The literals of each bundle, read with @babel/parser: string literals and the cooked text of
- *    template literal parts, so every escape the minifier chose (\', \", \n, \uXXXX, literal
- *    unicode) is already decoded.
- * 2. The raw bundle text, for the string between quotes in its literal form and in its
- *    JSON-escaped forms (with non-ASCII characters literal or as \uXXXX).
- * Either check alone keeps the string, so an entry is dropped only when both miss it.
+ * The bundles are read with @babel/parser, so every escape the minifier chose (\', \", \n, \uXXXX,
+ * literal unicode) is already decoded. Arguments count when they are string literals or template
+ * literals without expressions. A bundle the parser cannot read keeps every entry whose msgid it
+ * contains as text (the old check), with a warning.
  *
  * Runs in place on languages/advanced-post-block-js.pot.
  */
@@ -28,6 +31,14 @@ const ROOT = process.cwd();
 const POT = path.join(ROOT, 'languages', `${DOMAIN}-js.pot`);
 const BUILD = path.join(ROOT, 'build');
 const verbose = process.argv.includes('--verbose');
+
+// Argument positions of each gettext function.
+const FUNCTIONS = {
+	__: { msgid: 0, domain: 1 },
+	_x: { msgid: 0, context: 1, domain: 2 },
+	_n: { msgid: 0, plural: 1, domain: 3 },
+	_nx: { msgid: 0, plural: 1, context: 3, domain: 4 }
+};
 
 if (!fs.existsSync(POT)) {
 	// eslint-disable-next-line no-console
@@ -52,10 +63,34 @@ if (!bundleFiles.length) {
 	process.exit(1);
 }
 
-// 1. Literal values from the syntax tree of each bundle.
-const literals = new Set();
+// Key of one translatable string: msgctxt, msgid and msgid_plural ('' when absent).
+const keyOf = (msgid, context, plural) => JSON.stringify([context || '', msgid, plural || '']);
+
+// The name of a callee: __, r.__, r["__"], (0, r.__)
+const calleeName = callee => {
+	if (!callee) return null;
+	if ('SequenceExpression' === callee.type) return calleeName(callee.expressions[callee.expressions.length - 1]);
+	if ('Identifier' === callee.type) return callee.name;
+	if ('MemberExpression' === callee.type || 'OptionalMemberExpression' === callee.type) {
+		if (!callee.computed && 'Identifier' === callee.property.type) return callee.property.name;
+		if (callee.computed && 'StringLiteral' === callee.property.type) return callee.property.value;
+	}
+	return null;
+};
+
+const stringValue = node => {
+	if (!node) return null;
+	if ('StringLiteral' === node.type) return node.value;
+	if ('TemplateLiteral' === node.type && !node.expressions.length) return node.quasis[0].value.cooked;
+	return null;
+};
+
+// 1. Every gettext call with this plugin's text domain in the bundles.
+const translated = new Set();
 const texts = [];
 const parseFailed = [];
+
+const SKIP = new Set(['loc', 'start', 'end', 'extra', 'comments', 'leadingComments', 'trailingComments', 'innerComments']);
 
 const collect = node => {
 	if (!node || 'object' !== typeof node) return;
@@ -63,10 +98,18 @@ const collect = node => {
 		node.forEach(collect);
 		return;
 	}
-	if ('StringLiteral' === node.type) literals.add(node.value);
-	if ('TemplateElement' === node.type && null != node.value?.cooked) literals.add(node.value.cooked);
+	if ('CallExpression' === node.type || 'OptionalCallExpression' === node.type) {
+		const spec = FUNCTIONS[calleeName(node.callee)];
+		if (spec) {
+			const arg = i => (undefined === i ? null : stringValue(node.arguments[i]));
+			const msgid = arg(spec.msgid);
+			if (msgid && DOMAIN === arg(spec.domain)) {
+				translated.add(keyOf(msgid, arg(spec.context), arg(spec.plural)));
+			}
+		}
+	}
 	for (const key of Object.keys(node)) {
-		if ('loc' === key || 'start' === key || 'end' === key || 'extra' === key || 'comments' === key || 'leadingComments' === key || 'trailingComments' === key) continue;
+		if (SKIP.has(key)) continue;
 		const child = node[key];
 		if (child && 'object' === typeof child) collect(child);
 	}
@@ -74,31 +117,34 @@ const collect = node => {
 
 bundleFiles.forEach(file => {
 	const code = fs.readFileSync(file, 'utf8');
-	texts.push(code);
 	try {
-		collect(parse(code, { sourceType: 'unambiguous', errorRecovery: true, allowReturnOutsideFunction: true }).program);
+		const ast = parse(code, { sourceType: 'unambiguous', errorRecovery: true, allowReturnOutsideFunction: true });
+		collect(ast.program);
+		// Recovered syntax errors: the tree may miss some calls, so the text check backs it up.
+		if (ast.errors?.length) {
+			texts.push(code);
+			parseFailed.push(path.relative(ROOT, file));
+		}
 	} catch (error) {
+		texts.push(code);
 		parseFailed.push(path.relative(ROOT, file));
 	}
 });
 
-// 2. The same strings searched for in the raw text, in the forms a minifier writes.
+// 2. Fallback for a bundle the parser could not read: the msgid between quotes in its raw text.
 const toUnicodeEscapes = s => s.replace(/[\u007f-\uffff]/g, c => `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`);
 const rawForms = s => {
 	const json = JSON.stringify(s).slice(1, -1); // escapes " \ and control characters
 	const single = json.replace(/\\"/g, '"').replace(/'/g, "\\'");
-	const forms = new Set([
+	return [...new Set([
 		`"${json}"`, `"${toUnicodeEscapes(json)}"`,
 		`'${single}'`, `'${toUnicodeEscapes(single)}'`,
 		`\`${s.replace(/[`\\]/g, '\\$&').replace(/\$\{/g, '\\${')}\``
-	]);
-	return [...forms];
+	])];
 };
-const inText = s => rawForms(s).some(form => texts.some(code => code.includes(form)));
+const inUnparsedText = s => texts.length && rawForms(s).some(form => texts.some(code => code.includes(form)));
 
-const isShipped = s => literals.has(s) || inText(s);
-
-// PO string handling: an entry's msgid / msgid_plural may span several quoted lines.
+// PO string handling: an entry's msgid / msgid_plural / msgctxt may span several quoted lines.
 const unescapePo = s => s.replace(/\\(["\\ntr]|u[0-9a-fA-F]{4})/g, (m, c) => {
 	if ('n' === c) return '\n';
 	if ('t' === c) return '\t';
@@ -128,16 +174,20 @@ entries.forEach(entry => {
 	const lines = entry.split('\n');
 	const msgid = readField(lines, 'msgid');
 	const plural = readField(lines, 'msgid_plural');
-	const strings = [msgid, plural].filter(s => null !== s && '' !== s);
+	const context = readField(lines, 'msgctxt');
 
-	if (!strings.length || strings.some(isShipped)) kept.push(entry);
-	else dropped.push(plural ? `${msgid} | ${plural}` : msgid);
+	if (!msgid || translated.has(keyOf(msgid, context, plural)) || inUnparsedText(msgid)) kept.push(entry);
+	else dropped.push((context ? `${context} | ` : '') + (plural ? `${msgid} | ${plural}` : msgid));
 });
 
 fs.writeFileSync(POT, [header, ...kept].join('\n\n') + '\n');
 
 // eslint-disable-next-line no-console
-console.log(`Pruned JS POT: kept ${kept.length} of ${entries.length} strings, dropped ${dropped.length} found in no build/**/*.js file.${parseFailed.length ? ` (text search only for ${parseFailed.join(', ')})` : ''}`);
+console.log(`Pruned JS POT: kept ${kept.length} of ${entries.length} strings, dropped ${dropped.length} no build/**/*.js file translates.`);
+if (parseFailed.length) {
+	// eslint-disable-next-line no-console
+	console.warn(`prune-js-pot: could not fully parse ${parseFailed.join(', ')}; their strings were matched as text only.`);
+}
 if (verbose) {
 	// eslint-disable-next-line no-console
 	dropped.forEach(s => console.log(`  - ${JSON.stringify(s)}`));

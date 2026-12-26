@@ -7,9 +7,10 @@ import { postsOrdersBy, postsOrders } from '../../../../utils/options';
 import AsyncTokenField from './AsyncTokenField';
 import PostTokenField from './PostTokenField';
 import DateRange from './DateRange';
+import { isAllPosts } from '../../../../utils/perPage';
 
 const PostsQuery = ({ attributes, setAttributes, postTypes }) => {
-	const { postType, taxonomyRelation = 'AND', selectedCategories = [], selectedTags, postsAuthors = [], isPostsPerPageAll, postsPerPage, postsOrderBy, postsOrder, postsOffset, postsInclude, postsExclude, isExcludeSticky } = attributes;
+	const { postType, taxonomyRelation = 'AND', selectedCategories = [], selectedTags, postsAuthors = [], postsPerPage, postsOrderBy, postsOrder, postsOffset, postsInclude, postsExclude, isExcludeSticky } = attributes;
 
 	return <PanelBody className='bPlPanelBody' title={__('Posts Query', 'advanced-post-block')} initialOpen={false}>
 		<SelectControl label={<>{__('Post Type:', 'advanced-post-block')} <HelpTooltip text={__('Select the source for your posts (e.g., Posts, Pages).', 'advanced-post-block')} /></>} labelPosition='left' value={postType} onChange={val => setAttributes({ postType: val })} options={postTypes} />
@@ -51,10 +52,7 @@ const PostsQuery = ({ attributes, setAttributes, postTypes }) => {
 		<Notice status='warning'>{__('To show all posts set -1, and do not set 0', 'advanced-post-block')}</Notice>
 
 		<PanelRow className='bPlGap5 bPlMT20'>
-			<Label className=''>
-				{__('Post Order By:', 'advanced-post-block')}
-				<HelpTooltip text={__("Order posts by the IDs specified in the 'Include Posts' field when 'Post In' is selected.", 'advanced-post-block')} />
-			</Label>
+			<Label className=''>{__('Post Order By:', 'advanced-post-block')}</Label>
 			<SelectControl value={postsOrderBy} onChange={val => setAttributes({ postsOrderBy: val })} options={postsOrdersBy} />
 		</PanelRow>
 
@@ -65,7 +63,7 @@ const PostsQuery = ({ attributes, setAttributes, postTypes }) => {
 
 		<DateRange {...{ attributes, setAttributes }} />
 
-		{!isPostsPerPageAll && <>
+		{!isAllPosts(attributes) && <>
 			<NumberControl className='bPlMT20' label={<>{__('Post Offset:', 'advanced-post-block')} <HelpTooltip text={__('Number of posts to skip. This works when Posts Per Page is not set to -1.', 'advanced-post-block')} /></>} value={postsOffset} onChange={val => setAttributes({ postsOffset: parseInt(val) })} min={0} />
 			<Notice>{__('`Post Offset` will not work if `Post Per Page` is -1', 'advanced-post-block')}</Notice>
 		</>}

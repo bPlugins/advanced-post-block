@@ -10,7 +10,7 @@
 set -euo pipefail
 
 SHIP=(build includes languages public vendor index.php plugin.php readme.txt)   # keep in sync with package.json "zip"
-SOURCE=(src bin babel.config.js package.json webpack.config.js changelog.txt)   # source, build tools and scripts, old changelog: on testing and in the release tag (public), never in the zip
+SOURCE=(src bin babel.config.js package.json package-lock.json webpack.config.js .bpl-tools-ref changelog.txt)   # source, build tools and scripts, the lock file, the bpl-tools commit build/ came from, old changelog: on testing and in the release tag (public), never in the zip
 CI=(.github tests phpcs.xml.dist)                             # workflows + tests ride along; release.yml strips them from the zip
 SRC_BRANCH=development
 DST_BRANCH=testing
