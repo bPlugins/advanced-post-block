@@ -12,6 +12,11 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class Ajax {
 	/**
+	 * The nonce action of the apbPosts request. Its own action, not core's wp_rest.
+	 */
+	const NONCE_ACTION = 'apb_load_posts';
+
+	/**
 	 * Constructor.
 	 * Registers AJAX actions.
 	 */
@@ -30,7 +35,8 @@ class Ajax {
 	public function postsAjax() {
 		$nonce = isset( $_POST['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ) ) : '';
 
-		if ( ! wp_verify_nonce( $nonce, 'wp_rest' ) ) {
+		// The block prints this nonce (render.php, data-nonce) for every visitor, logged out too.
+		if ( ! wp_verify_nonce( $nonce, self::NONCE_ACTION ) ) {
 			wp_send_json_error( __( 'Invalid Request', 'advanced-post-block' ) );
 		}
 
@@ -52,7 +58,7 @@ class Ajax {
 		$pageNumber = isset( $_POST['pageNumber'] ) ? max( 1, (int) sanitize_text_field( wp_unslash( $_POST['pageNumber'] ) ) ) : 1;
 
 		// The total leaves out the skipped posts, as Posts::queryPosts() counts it for the REST route.
-		$postsOffset = rest_sanitize_boolean( $queryAttr['isPostsPerPageAll'] ?? false ) ? 0 : max( 0, (int) ( $queryAttr['postsOffset'] ?? 0 ) );
+		$postsOffset = -1 === Posts::perPage( $queryAttr ) || ! is_numeric( $queryAttr['postsOffset'] ?? 0 ) ? 0 : max( 0, (int) ( $queryAttr['postsOffset'] ?? 0 ) );
 
 		$allPosts = new \WP_Query(
 			array_merge(
@@ -65,10 +71,13 @@ class Ajax {
 			)
 		);
 
+		$totalPosts = max( 0, (int) $allPosts->found_posts - $postsOffset );
+
 		wp_send_json_success(
 			[
-				'posts' 		=> Posts::getPosts( $queryAttr, $pageNumber ),
-				'totalPosts'	=> max( 0, (int) $allPosts->found_posts - $postsOffset ),
+				// A page past the last one has no posts, as on the REST route.
+				'posts' 		=> $pageNumber > Rest::lastPage( $queryAttr, $totalPosts ) ? [] : Posts::getPosts( $queryAttr, $pageNumber ),
+				'totalPosts'	=> $totalPosts,
 			]
 		);
 	}

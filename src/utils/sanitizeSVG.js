@@ -10,9 +10,31 @@ const KEPT_NODE_TYPES = [1, 3]; // ELEMENT_NODE, TEXT_NODE
 // @import) and restyle the page around the icon. includes/Functions.php (sanitizeSvg) drops <style> too.
 const isStyleElement = node => 'style' === String(node.localName || node.nodeName || '').toLowerCase();
 
+// Attributes that hold no CSS: path data, points, viewBox and transform keep their parentheses.
+const NO_CSS_ATTRIBUTES = ['d', 'points', 'viewbox', 'transform'];
+
+/**
+ * Whether an attribute value could still load a file: it holds a CSS escape (a backslash, as in
+ * `\75 rl(`) or a CSS function (image-set(), -webkit-image-set(), url() to another file). Only a
+ * reference to an element of the same SVG, exactly url(#id), is kept. The bpl-tools sanitizer looks
+ * for a literal url( only. includes/Functions.php (withoutCssFunctions) applies the same rule.
+ *
+ * @param {string} value Attribute value.
+ * @returns {boolean}
+ */
+export const isUnsafeValue = value => {
+	const text = String(value);
+
+	if (text.includes('\\')) return true;
+
+	return text.includes('(') && !/^url\(#[A-Za-z_][\w.:-]*\)$/.test(text);
+};
+
 const removeOtherNodes = node => {
 	Array.from(node.attributes || []).forEach(attr => {
-		if ('style' === String(attr.localName || attr.name).toLowerCase()) {
+		const name = String(attr.localName || attr.name).toLowerCase();
+
+		if ('style' === name || (!NO_CSS_ATTRIBUTES.includes(name) && isUnsafeValue(attr.value))) {
 			node.removeAttributeNode(attr);
 		}
 	});
@@ -28,7 +50,8 @@ const removeOtherNodes = node => {
 
 /**
  * The bpl-tools SVG sanitizer, then everything that is not an element or text, every <style>
- * element and every style attribute removed from the result. Use this one in the plugin, not the
+ * element, every style attribute and every attribute with a CSS escape or function (see
+ * isUnsafeValue) removed from the result. Use this one in the plugin, not the
  * bpl-tools export directly.
  *
  * @param {string} svg SVG markup.

@@ -10,10 +10,11 @@ import AccordionOptions from './General/SubLayouts/AccordionOptions';
 import Pagination from './General/Pagination';
 import Layout from './General/Layout';
 import PostsQuery from './General/PostsQuery';
+import { isAllPosts } from '../../../utils/perPage';
 import FrontendFilter from './General/FrontendFilter';
 
 const General = ({ attributes, setAttributes, updateObj, device, postTypes, allTaxonomies }) => {
-	const { layout, isPostsPerPageAll } = attributes;
+	const { layout } = attributes;
 
 	const isSlider = 'slider' === layout;
 	const isTicker = 'ticker' === layout;
@@ -29,7 +30,7 @@ const General = ({ attributes, setAttributes, updateObj, device, postTypes, allT
 
 		<PostsQuery {...props} postTypes={postTypes} allTaxonomies={allTaxonomies} />
 
-		{!isSlider && !isTicker && !isNewsTicker && !isPostsPerPageAll ? <Pagination {...props} /> : ''}
+		{!isSlider && !isTicker && !isNewsTicker && !isAllPosts(attributes) ? <Pagination {...props} /> : ''}
 
 		<FrontendFilter {...props} />
 

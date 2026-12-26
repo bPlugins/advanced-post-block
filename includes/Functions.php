@@ -13,6 +13,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Functions {
 
 	/**
+	 * True while arrangedPosts() runs the the_content or get_the_excerpt filters. A filter that
+	 * builds this block's posts again meanwhile gets empty excerpts instead of looping.
+	 *
+	 * @var bool
+	 */
+	private static $isFilteringExcerpt = false;
+
+	/**
 	 * Recursively sanitizes an array of data.
 	 *
 	 * @param array $array The array to sanitize.
@@ -121,18 +129,20 @@ class Functions {
 	 * @return string The filtered content.
 	 */
 	public static function applyContentFilter( $rawContent ) {
-		$textAllowedHTML = [
-			'a' => [
-				'href' => [],
-				'title' => [],
-			],
-			'br' => [],
-			'em' => [],
-			'strong' => [],
-		];
-		$innerAllowedHTML = array_merge( [ 'span' => [ $textAllowedHTML ] ], $textAllowedHTML );
-		$allowedHTML = array_merge( [ 'p' => [ $innerAllowedHTML ] ], $innerAllowedHTML );
-		$content = wp_kses( $rawContent, $allowedHTML );
+		$content = wp_kses(
+			$rawContent,
+			[
+				'a' => [
+					'href' => [],
+					'title' => [],
+				],
+				'br' => [],
+				'em' => [],
+				'strong' => [],
+				'span' => [],
+				'p' => [],
+			]
+		);
 		$plainText = trim( wp_strip_all_tags( $content ?? '' ) );
 
 		return $plainText; // Custom filter is available in the premium version.
@@ -156,8 +166,15 @@ class Functions {
 		// Only taxonomies visitors can browse: a private taxonomy's terms stay out of the post data.
 		$taxOfPostType = array_filter( array_diff( get_object_taxonomies( $postType ), array( 'post_format', 'category' ) ), 'is_taxonomy_viewable' );
 
+		// Each post is set up as the current post while its data is built, as in the loop, so filters
+		// (the_content, get_the_excerpt) see the post they run for. The current post comes back after.
+		$previousPost = $GLOBALS['post'] ?? null;
+
 		foreach ( $posts as $post ) {
 			$id = $post->ID;
+
+			$GLOBALS['post'] = $post; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Set up like the loop does, restored below.
+			setup_postdata( $post );
 			$content = preg_replace( '/(<([^>]+)>)/i', '', $post->post_content );
 			$contentWords = self::wordCount( $content );
 
@@ -188,15 +205,7 @@ class Functions {
 				$taxonomies[ $slug ] = $links;
 			}
 
-			// Build excerpt based on source
-			if ( 'content' === $excerptFrom ) {
-				// Like core's excerpts: shortcodes and dynamic blocks are dropped first, so text a shortcode
-				// keeps for members (or any block's server-side output) never shows in the list.
-				$content = excerpt_remove_blocks( strip_shortcodes( $post->post_content ) );
-				$contentOrExcerptArr = [ 'content' => $excerptLength > -1 ? wp_trim_words( self::applyContentFilter( $content ), $excerptLength + 5, '' ) : self::applyContentFilter( $content ) ];
-			} else {
-				$contentOrExcerptArr = [ 'excerpt' => self::applyContentFilter( strip_shortcodes( $post->post_excerpt ) ) ];
-			}
+			$contentOrExcerptArr = self::excerpt( $post, $excerptFrom, $excerptLength );
 
 			$arranged[] = array_merge(
 				[
@@ -234,7 +243,69 @@ class Functions {
 			);
 		}
 
+		$GLOBALS['post'] = $previousPost; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Restores the current post.
+		if ( $previousPost instanceof \WP_Post ) {
+			setup_postdata( $previousPost );
+		}
+
 		return $arranged;
+	}
+
+	/**
+	 * A post's excerpt for the list, as plain text: [ 'content' => … ] or [ 'excerpt' => … ].
+	 *
+	 * Built the way core builds excerpts, so plugins that filter a post's text (membership and
+	 * paywall plugins) decide what shows here too. From the content: shortcodes and dynamic blocks
+	 * are dropped first, then the_content runs. A manual excerpt goes through get_the_excerpt; a post
+	 * without one has an empty excerpt.
+	 *
+	 * @param \WP_Post $post          The post, set up as the current post.
+	 * @param string   $excerptFrom   'content', or anything else for the manual excerpt.
+	 * @param int      $excerptLength Words to keep from the content (plus five), or -1 for all.
+	 * @return array
+	 */
+	private static function excerpt( $post, $excerptFrom, $excerptLength ) {
+		$key = 'content' === $excerptFrom ? 'content' : 'excerpt';
+
+		// A filter below that builds this block's posts again gets no text, instead of a loop.
+		if ( self::$isFilteringExcerpt ) {
+			return [ $key => '' ];
+		}
+
+		self::$isFilteringExcerpt = true;
+
+		try {
+			if ( 'content' === $key ) {
+				$content = excerpt_remove_blocks( strip_shortcodes( $post->post_content ) );
+
+				// As in wp_trim_excerpt(): blocks are already gone and images are never shown.
+				$blocksRemoved = remove_filter( 'the_content', 'do_blocks', 9 );
+				$imagesRemoved = remove_filter( 'the_content', 'wp_filter_content_tags', 12 );
+
+				$content = apply_filters( 'the_content', $content ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core hook.
+				$content = str_replace( ']]>', ']]&gt;', $content );
+
+				if ( $blocksRemoved ) {
+					add_filter( 'the_content', 'do_blocks', 9 );
+				}
+				if ( $imagesRemoved ) {
+					add_filter( 'the_content', 'wp_filter_content_tags', 12 );
+				}
+
+				$text = self::applyContentFilter( $content );
+
+				return [ 'content' => $excerptLength > -1 ? wp_trim_words( $text, $excerptLength + 5, '' ) : $text ];
+			}
+
+			$excerpt = (string) $post->post_excerpt;
+			if ( '' !== trim( $excerpt ) ) {
+				$excerpt = (string) apply_filters( 'get_the_excerpt', $excerpt, $post ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core hook.
+			}
+
+			return [ 'excerpt' => self::applyContentFilter( strip_shortcodes( $excerpt ) ) ];
+		} finally {
+			self::$isFilteringExcerpt = false;
+		}
 	}
 
 	/**
@@ -250,7 +321,55 @@ class Functions {
 			return '';
 		}
 
-		return wp_kses( $svg, self::svgAllowedHtml() );
+		return self::withoutCssFunctions( wp_kses( $svg, self::svgAllowedHtml() ) );
+	}
+
+	/**
+	 * Removes every attribute that could still load a file after wp_kses(): a value with a CSS escape
+	 * (a backslash) or a CSS function (image-set(), url() to anything but a fragment, a function
+	 * name spelled with escapes). Only a reference to an element of the same SVG, url(#id), is kept.
+	 * Path data, points, viewBox and transform hold no CSS and stay as they are.
+	 * src/utils/sanitizeSVG.js applies the same rule in the browser.
+	 *
+	 * @param string $svg SVG markup that went through wp_kses().
+	 * @return string
+	 */
+	public static function withoutCssFunctions( $svg ) {
+		if ( ! is_string( $svg ) || '' === $svg ) {
+			return '';
+		}
+
+		$processor = new \WP_HTML_Tag_Processor( $svg );
+
+		while ( $processor->next_tag() ) {
+			foreach ( (array) $processor->get_attribute_names_with_prefix( '' ) as $name ) {
+				if ( in_array( strtolower( $name ), [ 'd', 'points', 'viewbox', 'transform' ], true ) ) {
+					continue;
+				}
+
+				$value = $processor->get_attribute( $name );
+
+				if ( is_string( $value ) && self::isUnsafeSvgValue( $value ) ) {
+					$processor->remove_attribute( $name );
+				}
+			}
+		}
+
+		return $processor->get_updated_html();
+	}
+
+	/**
+	 * Whether an SVG attribute value holds a backslash, or a "(" other than in url(#id).
+	 *
+	 * @param string $value The decoded attribute value.
+	 * @return bool
+	 */
+	private static function isUnsafeSvgValue( $value ) {
+		if ( false !== strpos( $value, '\\' ) ) {
+			return true;
+		}
+
+		return false !== strpos( $value, '(' ) && ! preg_match( '/^url\(#[A-Za-z_][\w.:-]*\)$/D', $value );
 	}
 
 	/**

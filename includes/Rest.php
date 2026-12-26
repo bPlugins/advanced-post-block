@@ -129,20 +129,42 @@ class Rest {
 		$data = $useCache ? wp_cache_get( $cacheKey, Filter::CACHE_GROUP ) : false;
 
 		if ( ! is_array( $data ) ) {
-			$data = Posts::queryPosts(
-				$queryAttr,
-				$pageNumber,
-				function ( $args ) use ( $filter, $selection ) {
-					return Filter::apply( $args, $filter, $selection );
+			// The query's total, kept from an earlier page: a page past the last one is then answered
+			// without a query.
+			$totalKey = $useCache ? Filter::cacheKey( 'total', [ $queryAttr, $filter, $terms, get_locale() ] ) : '';
+			$knownTotal = $useCache && $pageNumber > 1 ? wp_cache_get( $totalKey, Filter::CACHE_GROUP ) : false;
+
+			if ( is_int( $knownTotal ) && $pageNumber > self::lastPage( $queryAttr, $knownTotal ) ) {
+				$data = [
+					'posts'			=> [],
+					'totalPosts'	=> $knownTotal,
+				];
+			} else {
+				$data = Posts::queryPosts(
+					$queryAttr,
+					$pageNumber,
+					function ( $args ) use ( $filter, $selection ) {
+						return Filter::apply( $args, $filter, $selection );
+					}
+				);
+
+				if ( $useCache ) {
+					wp_cache_set( $totalKey, (int) $data['totalPosts'], Filter::CACHE_GROUP, 5 * MINUTE_IN_SECONDS );
 				}
-			);
+			}
+
+			// A page past the query's last page has no posts (with "All" that is every page after the
+			// first), and it is never stored.
+			$isPastLastPage = $pageNumber > self::lastPage( $queryAttr, $data['totalPosts'] );
+			if ( $isPastLastPage ) {
+				$data['posts'] = [];
+			}
 
 			if ( $withFacets ) {
 				$data['facets'] = Filter::facets( $queryAttr, $filter, ! $isEditor );
 			}
 
-			// Pages past the query's last page are answered but never stored.
-			if ( $useCache && $pageNumber <= self::lastPage( $queryAttr, $data['totalPosts'] ) ) {
+			if ( $useCache && ! $isPastLastPage ) {
 				wp_cache_set( $cacheKey, $data, Filter::CACHE_GROUP, 5 * MINUTE_IN_SECONDS );
 			}
 		}
@@ -158,10 +180,10 @@ class Rest {
 	 * @return int At least 1.
 	 */
 	public static function lastPage( $queryAttr, $totalPosts ) {
-		$postsPerPage = min( Posts::MAX_POSTS_PER_PAGE, (int) ( $queryAttr['postsPerPage'] ?? 12 ) );
+		$postsPerPage = Posts::perPage( $queryAttr );
 
-		if ( rest_sanitize_boolean( $queryAttr['isPostsPerPageAll'] ?? false ) || $postsPerPage < 1 ) {
-			return 1;
+		if ( $postsPerPage < 1 ) {
+			return 1; // "All" has one page.
 		}
 
 		return max( 1, (int) ceil( max( 0, (int) $totalPosts ) / $postsPerPage ) );

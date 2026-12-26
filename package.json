@@ -24,6 +24,9 @@
 		"ship": "bash ../bpl-tools/bin/source-ref.sh check && npm run bundle && bash ../bpl-tools/bin/source-ref.sh stamp && git add -A build languages readme.txt .bpl-tools-ref && (git diff --cached --quiet || git commit -m \"Build $(grep -m1 \"Version:\" plugin.php | sed -E \"s/.*Version: *//\" | tr -d \"\\r \")\") && git push origin development && npm run push:testing"
 	},
 	"dependencies": {
+		"@dnd-kit/core": "^6.3.1",
+		"@dnd-kit/sortable": "^10.0.0",
+		"@dnd-kit/utilities": "^3.2.2",
 		"immer": "^11.2.26",
 		"react-router-dom": "^7.18.8"
 	},

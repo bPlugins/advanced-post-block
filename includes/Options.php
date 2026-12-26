@@ -19,8 +19,8 @@ class Options {
 		add_action( 'wp_ajax_apbSaveUninstallOption', [ $this, 'saveUninstallOption' ] );
 		add_action( 'wp_ajax_apbSaveViewCounter', [ $this, 'saveViewCounter' ] );
 
-		// Settles the view counter's default before anything saves the options (see viewCounter()).
-		add_action( 'init', [ self::class, 'viewCounter' ], 1 );
+		// One-time option updates (see migrate()). Admin requests only: the front end never runs them.
+		add_action( 'admin_init', [ self::class, 'migrate' ], 1 );
 		add_action( 'wp_ajax_apbSaveGoogleFonts', [ $this, 'saveGoogleFonts' ] );
 	}
 
@@ -117,21 +117,72 @@ class Options {
 	}
 
 	/**
+	 * One-time updates of the saved options.
+	 *
+	 * Run on admin_init, and by viewCounter() in the admin. The view counter's setting is decided
+	 * once (see viewCounter()), and the 2.6.0 sale notice's dismissal (bfcm_2026_dismissed) is
+	 * dropped: the notice is gone.
+	 *
+	 * admin-ajax.php fires admin_init for visitors too, so AJAX requests leave this to the next
+	 * admin page.
+	 *
+	 * @return void
+	 */
+	public static function migrate() {
+		if ( wp_doing_ajax() ) {
+			return;
+		}
+
+		$options = get_option( APB_OPTIONS_KEY, [] );
+		$options = is_array( $options ) ? $options : [];
+		$changed = false;
+
+		if ( array_key_exists( 'bfcm_2026_dismissed', $options ) ) {
+			unset( $options['bfcm_2026_dismissed'] );
+			$changed = true;
+		}
+
+		if ( ! array_key_exists( 'view_counter', $options ) ) {
+			$options['view_counter'] = self::hasViewCounts();
+			$changed = true;
+		}
+
+		if ( $changed ) {
+			update_option( APB_OPTIONS_KEY, $options );
+		}
+	}
+
+	/**
 	 * Whether the plugin counts post views ("Count post views" on the Settings page).
 	 *
-	 * Off on new sites. The first time this runs after an update, it is switched on if posts already
-	 * have view counts, so a site that used the counter keeps it.
+	 * Off on new sites. After an update it is switched on once (migrate(), in the admin) if posts
+	 * already have view counts, so a site that used the counter keeps it. Until then front-end
+	 * requests read it as off: they never run that query.
 	 *
 	 * @return bool
 	 */
 	public static function viewCounter() {
 		$options = get_option( APB_OPTIONS_KEY, [] );
 
-		if ( is_array( $options ) && array_key_exists( 'view_counter', $options ) ) {
-			return (bool) $options['view_counter'];
+		if ( ! is_array( $options ) || ! array_key_exists( 'view_counter', $options ) ) {
+			if ( ! is_admin() || wp_doing_ajax() ) {
+				return false;
+			}
+
+			self::migrate();
+			$options = get_option( APB_OPTIONS_KEY, [] );
 		}
 
-		$counted = (bool) get_posts(
+		return is_array( $options ) && ! empty( $options['view_counter'] );
+	}
+
+	/**
+	 * Whether any post has a view count.
+	 *
+	 * @return bool
+	 */
+	private static function hasViewCounts() {
+		return (bool) get_posts(
 			[
 				'post_type'              => 'any',
 				'post_status'            => 'any',
@@ -143,10 +194,6 @@ class Options {
 				'update_post_term_cache' => false,
 			]
 		);
-
-		self::updateOptions( [ 'view_counter' => $counted ] );
-
-		return $counted;
 	}
 
 	/**

@@ -4,11 +4,12 @@ import Title from './Title';
 import Excerpt from './Excerpt';
 
 const TitleMeta = ({ post, attributes }) => {
-	const { elementsSort = ['title', 'meta', 'excerpt'], subLayout } = attributes;
+	const { elementsSort, subLayout } = attributes;
 
 	const allPossible = ['title', 'meta', 'excerpt'];
 	const finalSortingIds = [];
-	elementsSort.forEach(id => {
+	// A saved value that is not a list (a string) keeps the default order.
+	(Array.isArray(elementsSort) ? elementsSort : allPossible).forEach(id => {
 		if (allPossible.includes(id) && !finalSortingIds.includes(id)) {
 			finalSortingIds.push(id);
 		}

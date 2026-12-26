@@ -4,6 +4,7 @@ const defaultConfig = require('@wordpress/scripts/config/webpack.config');
 const ESLintPlugin = require('eslint-webpack-plugin');
 const postcss = require('postcss');
 const { Compilation, sources } = require('webpack');
+const AssetPhpGuardPlugin = require('./src/build-tools/asset-php-guard-plugin');
 
 // Lint while building from the GitHub repository. The WordPress.org zip leaves out the hidden
 // .eslintrc.js, so a build from the zip skips linting instead of failing.
@@ -254,6 +255,8 @@ module.exports = {
 			}
 		}),
 		new ExpandShortUrlsPlugin(),
+		// The generated build/**/*.asset.php files stop when WordPress is not loaded.
+		new AssetPhpGuardPlugin(),
 		...(hasESLintConfig ? [new ESLintPlugin()] : [])
 	],
 	module: {
@@ -265,6 +268,23 @@ module.exports = {
 				test: /bpl-tools[\\/](Admin[\\/])?utils[\\/]icons\.js$/,
 				enforce: 'pre',
 				use: [path.resolve(__dirname, 'src/build-tools/trend-up-icon-loader.js')]
+			},
+			// The colour panel's upgrade note names only what Pro adds: the free plugin sets any colour.
+			{
+				test: /bpl-tools[\\/]GlobalColors[\\/]Panel\.js$/,
+				enforce: 'pre',
+				use: [path.resolve(__dirname, 'src/build-tools/global-colors-note-loader.js')]
+			},
+			// A package the bpl-tools files (../bpl-tools) import comes from this plugin's node_modules
+			// first, so the bundles get the versions this plugin's package-lock.json pins rather than
+			// bpl-tools/node_modules' copy; packages this plugin doesn't list still come from bpl-tools.
+			// Scoped to bpl-tools' own files: a global resolve.modules with an absolute path first would
+			// also make every package take the top-level copy of its own dependencies over the nested
+			// version it needs (react-router's cookie 1.x).
+			{
+				test: /[\\/]bpl-tools[\\/]/,
+				exclude: /[\\/]node_modules[\\/]/,
+				resolve: { modules: [path.resolve(__dirname, 'node_modules'), 'node_modules'] }
 			}
 		]
 	},

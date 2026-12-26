@@ -137,6 +137,61 @@ class BlocksTest extends WP_UnitTestCase {
 	}
 
 	/**
+	 * Only wide and full print an align class. Any other saved value (classes smuggled into the
+	 * align attribute, an empty string) renders as the default, wide.
+	 */
+	public function test_only_wide_and_full_align() {
+		$html = $this->render( [ 'align' => 'full wp-block-navigation__responsive-container is-menu-open' ] );
+
+		$this->assertSame( 1, preg_match( '/<div\s+class="([^"]*)"/', $html, $m ) );
+		$classes = preg_split( '/\s+/', trim( $m[1] ) );
+		$this->assertContains( 'alignwide', $classes );
+		$this->assertNotContains( 'alignfull', $classes );
+		$this->assertStringNotContainsString( 'is-menu-open', $html );
+		$this->assertStringNotContainsString( 'wp-block-navigation__responsive-container', $html );
+
+		$this->assertSame( 1, preg_match( '/<div\s+class="([^"]*)"/', $this->render( [ 'align' => '' ] ), $m ) );
+		$classes = preg_split( '/\s+/', trim( $m[1] ) );
+		$this->assertNotContains( 'align', $classes, 'No bare align class' );
+		$this->assertContains( 'alignwide', $classes );
+
+		$this->assertSame( 1, preg_match( '/<div\s+class="([^"]*)"/', $this->render( [ 'align' => 'full' ] ), $m ) );
+		$this->assertContains( 'alignfull', preg_split( '/\s+/', trim( $m[1] ) ) );
+		$this->assertNotContains( 'alignwide', preg_split( '/\s+/', trim( $m[1] ) ) );
+	}
+
+	/**
+	 * A block saved with a negative Posts Per Page and no isPostsPerPageAll (blocks from before
+	 * 2.2.0) shows all posts: the browser and the signed query both get "All".
+	 */
+	public function test_negative_posts_per_page_is_all() {
+		$html = $this->render( [ 'postsPerPage' => -1 ] );
+
+		$attributes = $this->dataAttr( $html, 'data-attributes' );
+		$this->assertTrue( $attributes['isPostsPerPageAll'] );
+		$this->assertSame( -1, $attributes['postsPerPage'] );
+
+		$query = json_decode( $this->dataAttr( $html, 'data-request' )['query'], true )['query'];
+		$this->assertTrue( $query['isPostsPerPageAll'] );
+		$this->assertSame( -1, APB\Posts::perPage( $query ) );
+
+		$this->assertSame( 1, $this->dataAttr( $this->render( [ 'postsPerPage' => 0 ] ), 'data-attributes' )['postsPerPage'], '0 is read as 1' );
+	}
+
+	/**
+	 * The admin-ajax fallback's nonce is the plugin's own action, printed for every visitor.
+	 */
+	public function test_nonce_is_the_plugins_own() {
+		wp_set_current_user( 0 );
+		$nonce = $this->dataAttr( $this->render(), 'data-nonce' );
+
+		$this->assertIsString( $nonce );
+		$this->assertNotEmpty( $nonce );
+		$this->assertSame( 1, wp_verify_nonce( $nonce, 'apb_load_posts' ) );
+		$this->assertFalse( wp_verify_nonce( $nonce, 'wp_rest' ) );
+	}
+
+	/**
 	 * The fallback image is printed only when it is an http(s) address.
 	 */
 	public function test_default_image_is_url_sanitized() {

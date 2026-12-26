@@ -171,8 +171,8 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 = 2.7.1 - 24 Dec 2026 =
 * **Fix:** The opt-in screen opens only after the first activation, and a skipped opt-in stays skipped.
 * **Fix:** Sites updating from 2.6.0 keep their opt-in answer.
-* **Fix:** **Excerpt From: Content** leaves out shortcodes and dynamic blocks.
-* **Fix:** **Delete data on uninstall** now also runs after a WP-CLI deactivation and removes the view counter's temporary data.
+* **Fix:** **Excerpt From: Content** leaves out shortcodes and dynamic blocks, and excerpts respect plugins that hide post text from visitors.
+* **Fix:** **Delete data on uninstall** now also works with WP-CLI and removes the view counter's temporary data.
 * **Fix:** The block works in the Widgets editor, the Our Plugins tab works on WordPress 6.5, a page number picked in Pagination no longer carries over to other pages, and the comments link no longer has a double slash.
 * **Security:** Sanitized the Load More, pagination and filter queries, colour values, and inline styles in post content. The Template Library leaves out templates with blocks it does not know. Post data leaves out private taxonomies, the editor's post preview ignores malformed filters, and password-protected posts are counted only after the password is entered.
 * **Security:** Blocks load posts only from the site's own REST address (a hand-made copy of the block can no longer change it or load outside styles), post links and images accept only http(s) addresses, SVG icons and Template Library block settings are checked more strictly, and posts per page is capped at 36 unless All posts is chosen.
@@ -244,18 +244,18 @@ The changes in 2.4.0 and earlier are in [changelog.txt](https://github.com/bPlug
 
 == Source Code ==
 
-The JavaScript and CSS in the `build` folder are compiled. Their human-readable source (the `src` folder) and the build tools (`package.json`, `webpack.config.js` and `babel.config.js`) are public on GitHub:
+The JavaScript and CSS in the `build` folder are compiled. Their human-readable source (the `src` folder) and the build tools (`package.json`, `package-lock.json`, `webpack.config.js` and `babel.config.js`) are public on GitHub:
 
 * **Plugin source code:** [https://github.com/bPlugins/advanced-post-block](https://github.com/bPlugins/advanced-post-block)
 * **Source of each release:** every release from 2.7.0 on has a [tag](https://github.com/bPlugins/advanced-post-block/tags) named after its version number. The tag that matches the Stable tag above holds the exact source of this version. Releases before 2.7.0 have no public tag. In the WordPress.org SVN, the released tags 1.16.0, 1.16.1, 2.0.0 and 2.0.1 (the Freemius `is_premium` setting in `plugin.php` corrected from true to false, 19 Nov 2025, r3398787), 2.0.5 (build files, 23 Feb 2026) and 2.4.0 (header and readme, 30 Aug 2026) were edited after release, and a leftover zip was deleted from tag 2.1.0; released tags are no longer changed.
-* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [3.2.0](https://github.com/bPlugins/bpl-tools/tree/v3.2.0)
+* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [3.2.0](https://github.com/bPlugins/bpl-tools/tree/v3.2.0) (commit [d320866](https://github.com/bPlugins/bpl-tools/commit/d320866fec6d52983933463c72a548bf72c96757))
 * **Usage-tracking opt-in (`vendor/freemius`):** the Freemius WordPress SDK 2.13.5, [github.com/Freemius/wordpress-sdk](https://github.com/Freemius/wordpress-sdk)
 
 To build it yourself, with Node.js 18 or later:
 
-1. Download or clone both repositories above, at the tag of this version for the plugin and the named version for `bpl-tools`, and put the `advanced-post-block` and `bpl-tools` folders side by side in the same parent folder.
-2. In `bpl-tools`, run `npm install --legacy-peer-deps`.
-3. In `advanced-post-block`, run `npm install --legacy-peer-deps`, then `npm run build`.
+1. Download or clone both repositories above, the plugin at the tag of this version and `bpl-tools` at the version and commit named above (the tag's `.bpl-tools-ref` file holds that commit too), and put the `advanced-post-block` and `bpl-tools` folders side by side in the same parent folder.
+2. In `bpl-tools`, run `npm ci --legacy-peer-deps`.
+3. In `advanced-post-block`, run `npm ci --legacy-peer-deps`, then `npm run build`.
 4. The compiled files are written to `build`.
 
 You can also report bugs and contribute on GitHub.

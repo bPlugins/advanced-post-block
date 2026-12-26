@@ -99,10 +99,10 @@ jobs:
         working-directory: ${{ env.SLUG }}
         run: npx wp-scripts build --webpack-copy-php
 
-      # Not blocking. There is no lock file, so CI installs newer dependencies than the local build
-      # used and every bundle differs byte for byte; only a file that appears or disappears is
-      # worth a warning (a new block, entry or render.php not built and committed). The content
-      # differences go to the run summary.
+      # Not blocking. npm ci installs what package-lock.json pins, but the committed build/ may come from
+      # a local node_modules that differs, so bundles can differ byte for byte; only a file that appears
+      # or disappears is worth a warning (a new block, entry or render.php not built and committed). The
+      # content differences go to the run summary.
       - name: Compare with the committed build/
         working-directory: ${{ env.SLUG }}
         run: |
@@ -114,7 +114,7 @@ jobs:
           for f in $GONE; do echo "::warning file=$f::A fresh build no longer makes $f: remove it from build/ or check src/"; done
           { echo "### Fresh build on Node ${{ matrix.node }}"
             echo "- new files: $(echo "$ADDED" | grep -c . || true), missing files: $(echo "$GONE" | grep -c . || true)"
-            echo "- $EDITED committed files differ in content (expected: CI installs newer dependencies than the committed build used)"
+            echo "- $EDITED committed files differ in content (the committed build may come from a different node_modules)"
           } >> "$GITHUB_STEP_SUMMARY"
 
   # ---------------------------------------------------------------------------

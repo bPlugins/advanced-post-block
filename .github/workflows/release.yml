@@ -9,7 +9,8 @@ name: Release → WordPress.org
 #      the 1.0.9 entry under == Changelog == in readme.txt
 #   5. commits the tree to WordPress.org SVN (trunk + tags/1.0.9)
 #
-# Secrets: SVN_USERNAME, SVN_PASSWORD (a committer on the wordpress.org plugin)
+# Secrets: SVN_USERNAME, SVN_PASSWORD (a committer on the wordpress.org plugin). Without them the run
+# still publishes the GitHub Release and its zip, then skips step 5 with a notice and stays green.
 
 on:
   push:
@@ -62,20 +63,42 @@ jobs:
           [ "$STABLE" = "$VERSION" ] || { echo "::error::readme.txt Stable tag is $STABLE, tag is $VERSION"; exit 1; }
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
+      # Secrets can't be read in `if:`, so this step tells the SVN steps whether they can run.
+      - name: WordPress.org SVN credentials
+        id: svn
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+        run: |
+          if [ -n "$SVN_USERNAME" ] && [ -n "$SVN_PASSWORD" ]; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+            echo "SVN credentials found: this run commits to WordPress.org SVN."
+          else
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=WordPress.org SVN skipped::SVN_USERNAME and SVN_PASSWORD are not both set, so this run publishes the GitHub Release and its zip only. Add both secrets to commit to WordPress.org SVN."
+          fi
+
       - name: Install Subversion
         run: sudo apt-get update -q && sudo apt-get install -y -q subversion
 
+      # Without credentials nothing is committed to SVN, so a published tag only warns.
       - name: Refuse to overwrite a published version
         env:
           VERSION: ${{ steps.ver.outputs.version }}
+          DEPLOY: ${{ steps.svn.outputs.deploy }}
         run: |
           if svn ls "https://plugins.svn.wordpress.org/$SLUG/tags/$VERSION/" >/dev/null 2>&1; then
-            echo "::error::tags/$VERSION already exists on WordPress.org — bump the version instead"; exit 1
+            if [ "$DEPLOY" = "true" ]; then
+              echo "::error::tags/$VERSION already exists on WordPress.org — bump the version instead"; exit 1
+            fi
+            echo "::warning::tags/$VERSION already exists on WordPress.org; SVN is skipped in this run, so nothing is overwritten"
+          else
+            echo "tags/$VERSION is free on WordPress.org"
           fi
-          echo "tags/$VERSION is free on WordPress.org"
 
       # The tag's tree is the shipping set plus the CI files and the public source (src/, bin/, package.json,
-      # webpack.config.js, babel.config.js, changelog.txt: guideline 4); those are stripped here.
+      # package-lock.json, webpack.config.js, babel.config.js, .bpl-tools-ref, changelog.txt: guideline 4);
+      # those are stripped here.
       - name: Stage distribution tree + zip
         id: dist
         env:
@@ -84,7 +107,8 @@ jobs:
           rm -rf dist && mkdir -p "dist/$SLUG"
           rsync -a --exclude='.git' --exclude='.github' --exclude='.gitignore' --exclude='.gitattributes' --exclude='.DS_Store' \
             --exclude='tests' --exclude='phpcs.xml.dist' \
-            --exclude='/src' --exclude='/bin' --exclude='/package.json' --exclude='/webpack.config.js' --exclude='/babel.config.js' --exclude='/changelog.txt' \
+            --exclude='/src' --exclude='/bin' --exclude='/package.json' --exclude='/package-lock.json' --exclude='/webpack.config.js' --exclude='/babel.config.js' \
+            --exclude='/.bpl-tools-ref' --exclude='/changelog.txt' \
             "$SLUG/" "dist/$SLUG/"
           ZIP="$SLUG-$VERSION.zip"
           (cd dist && zip -rq "../$ZIP" "$SLUG")
@@ -125,6 +149,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Commit to WordPress.org SVN
+        if: steps.svn.outputs.deploy == 'true'
         uses: 10up/action-wordpress-plugin-deploy@stable
         env:
           SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
@@ -137,4 +162,10 @@ jobs:
       - name: Summary
         env:
           VERSION: ${{ steps.ver.outputs.version }}
-        run: echo "✅ $SLUG $VERSION is on https://plugins.trac.wordpress.org/browser/$SLUG/tags/$VERSION" >> "$GITHUB_STEP_SUMMARY"
+          DEPLOY: ${{ steps.svn.outputs.deploy }}
+        run: |
+          if [ "$DEPLOY" = "true" ]; then
+            echo "✅ $SLUG $VERSION is on https://plugins.trac.wordpress.org/browser/$SLUG/tags/$VERSION" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "✅ $SLUG $VERSION: GitHub Release and zip published. WordPress.org SVN skipped (no SVN_USERNAME / SVN_PASSWORD secrets)." >> "$GITHUB_STEP_SUMMARY"
+          fi

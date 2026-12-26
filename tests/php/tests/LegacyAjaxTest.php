@@ -31,11 +31,11 @@ class LegacyAjaxTest extends WP_Ajax_UnitTestCase {
 	/**
 	 * Sends one apbPosts request.
 	 *
-	 * @param array $post Posted values; a valid nonce is added.
+	 * @param array $post Posted values; a valid nonce is added unless one is given.
 	 * @return array|null
 	 */
 	private function call( $post ) {
-		$_POST                = array_merge( [ '_wpnonce' => wp_create_nonce( 'wp_rest' ) ], $post );
+		$_POST                = array_merge( [ '_wpnonce' => wp_create_nonce( 'apb_load_posts' ) ], $post );
 		$_REQUEST             = $_POST;
 		$this->_last_response = '';
 
@@ -69,6 +69,55 @@ class LegacyAjaxTest extends WP_Ajax_UnitTestCase {
 		$this->assertTrue( $answer['success'] );
 		$this->assertCount( 3, $answer['data']['posts'] );
 		$this->assertSame( 3, $answer['data']['totalPosts'] );
+	}
+
+	/**
+	 * The nonce is the plugin's own action: core's wp_rest nonce is refused.
+	 */
+	public function test_nonce_action() {
+		$q   = wp_json_encode(
+			[
+				'query'  => Posts_Query_Fixture::attrs(),
+				'filter' => [],
+			]
+		);
+		$sig = Filter::sign( $q );
+
+		$this->assertFalse( $this->call( [ 'q' => $q, 'sig' => $sig, '_wpnonce' => wp_create_nonce( 'wp_rest' ) ] )['success'] );
+		$this->assertFalse( $this->call( [ 'q' => $q, 'sig' => $sig, '_wpnonce' => '' ] )['success'] );
+		$this->assertTrue( $this->call( [ 'q' => $q, 'sig' => $sig ] )['success'] );
+	}
+
+	/**
+	 * A page past the last one has no posts; a negative Posts Per Page shows every post on page 1.
+	 */
+	public function test_pages_and_negative_posts_per_page() {
+		$answer = function ( $attrs, $page ) {
+			$q = wp_json_encode(
+				[
+					'query'  => array_merge( Posts_Query_Fixture::attrs(), $attrs ),
+					'filter' => [],
+				]
+			);
+
+			return $this->call(
+				[
+					'q'          => $q,
+					'sig'        => Filter::sign( $q ),
+					'pageNumber' => $page,
+				]
+			)['data'];
+		};
+
+		$this->assertCount( 1, $answer( [ 'postsPerPage' => 2 ], 2 )['posts'] );
+		$this->assertSame( [], $answer( [ 'postsPerPage' => 2 ], 3 )['posts'] );
+		$this->assertSame( [], $answer( [ 'postsPerPage' => 2 ], '99999999999999999999' )['posts'] );
+		$this->assertSame( 3, $answer( [ 'postsPerPage' => 2 ], 999 )['totalPosts'] );
+
+		$all = $answer( [ 'postsPerPage' => -1, 'postsOffset' => 1 ], 1 );
+		$this->assertCount( 3, $all['posts'], 'All posts, offset ignored' );
+		$this->assertSame( 3, $all['totalPosts'] );
+		$this->assertSame( [], $answer( [ 'postsPerPage' => -1 ], 2 )['posts'] );
 	}
 
 	/**

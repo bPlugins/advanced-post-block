@@ -12,7 +12,9 @@ import { classNames } from '../../../utils/functions';
 import { prefix } from '../../../utils/data';
 
 const AccordionItem = ({ post, attributes, index, id, isOpen, onToggle }) => {
-	const { accordion = {}, elementsSort = ['title', 'meta', 'excerpt'] } = attributes;
+	const { accordion = {}, elementsSort: savedSort } = attributes;
+	// A saved value that is not a list (a string) keeps the default order.
+	const elementsSort = Array.isArray(savedSort) ? savedSort : ['title', 'meta', 'excerpt'];
 	const { showIcon = true, iconPosition = 'right', indicatorIconUp = '', indicatorIconDown = '' } = accordion || {};
 
 	// Body respects the Elements → Sort order for meta/excerpt (title is in the header).

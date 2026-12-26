@@ -20,6 +20,30 @@ class Posts {
 	const MAX_POSTS_PER_PAGE = 36;
 
 	/**
+	 * Posts per page for a block: -1 for "All", otherwise 1 to MAX_POSTS_PER_PAGE.
+	 *
+	 * "All" is isPostsPerPageAll, or a negative postsPerPage: blocks saved before isPostsPerPageAll
+	 * existed (and the control's own -1) store only that. Other values are read as integers and kept
+	 * inside 1 to MAX_POSTS_PER_PAGE (0 counts as 1); a list or object counts as the default, 12.
+	 *
+	 * @param array $queryAttr Block or query attributes.
+	 * @return int
+	 */
+	public static function perPage( $queryAttr ) {
+		$queryAttr = is_array( $queryAttr ) ? $queryAttr : [];
+		$isAll = $queryAttr['isPostsPerPageAll'] ?? false;
+
+		if ( is_scalar( $isAll ) && rest_sanitize_boolean( $isAll ) ) {
+			return -1;
+		}
+
+		$postsPerPage = $queryAttr['postsPerPage'] ?? 12;
+		$postsPerPage = is_scalar( $postsPerPage ) ? (int) $postsPerPage : 12;
+
+		return $postsPerPage < 0 ? -1 : min( self::MAX_POSTS_PER_PAGE, max( 1, $postsPerPage ) );
+	}
+
+	/**
 	 * Builds WP_Query arguments based on block attributes.
 	 *
 	 * @param array $queryAttr Block attributes.
@@ -30,13 +54,14 @@ class Posts {
 		$selectedCategories = self::termIds( $queryAttr['selectedCategories'] ?? [] );
 		$selectedTags = self::termIds( $queryAttr['selectedTags'] ?? [] );
 		$postType = is_string( $queryAttr['postType'] ?? null ) ? $queryAttr['postType'] : 'post';
-		$isPostsPerPageAll = rest_sanitize_boolean( $queryAttr['isPostsPerPageAll'] ?? false );
-		$postsPerPage = min( self::MAX_POSTS_PER_PAGE, absint( $queryAttr['postsPerPage'] ?? 12 ) );
+		$postsPerPage = self::perPage( $queryAttr );
+		$isPostsPerPageAll = -1 === $postsPerPage;
 		// The orders the block offers. Anything else saved on a block (Premium orders included) sorts by date.
 		$postsOrderBy = in_array( $queryAttr['postsOrderBy'] ?? '', [ 'none', 'author', 'title', 'date', 'modified', 'rand' ], true ) ? $queryAttr['postsOrderBy'] : 'date';
-		$postsOrder = 'asc' === strtolower( (string) ( $queryAttr['postsOrder'] ?? '' ) ) ? 'asc' : 'desc';
-		$postsOffset = absint( $queryAttr['postsOffset'] ?? 0 );
-		$isExcludeSticky = rest_sanitize_boolean( $queryAttr['isExcludeSticky'] ?? false );
+		// A value that is not a string (an array) sorts the default way: casting it would warn.
+		$postsOrder = is_string( $queryAttr['postsOrder'] ?? null ) && 'asc' === strtolower( $queryAttr['postsOrder'] ) ? 'asc' : 'desc';
+		$postsOffset = is_numeric( $queryAttr['postsOffset'] ?? 0 ) ? absint( $queryAttr['postsOffset'] ?? 0 ) : 0;
+		$isExcludeSticky = is_scalar( $queryAttr['isExcludeSticky'] ?? false ) && rest_sanitize_boolean( $queryAttr['isExcludeSticky'] ?? false );
 
 		if ( ! post_type_exists( $postType ) || ! is_post_type_viewable( $postType ) ) {
 			$postType = 'post';
@@ -76,7 +101,7 @@ class Posts {
 		$query = array_merge(
 			[
 				'post_type'			=> $postType,
-				'posts_per_page'	=> $isPostsPerPageAll ? -1 : $postsPerPage,
+				'posts_per_page'	=> $postsPerPage,
 				'orderby'			=> $postsOrderBy,
 				'order'				=> $postsOrder,
 				'tax_query'			=> count( $termsQuery ) > 1 ? $termsQuery : [], // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- The categories and tags chosen in the block; filtering by them is what the block does.
@@ -108,26 +133,23 @@ class Posts {
 	 * @return array Arranged posts data.
 	 */
 	public static function getPosts( $queryAttr, $pageNumber = 1 ) {
-		$isPostsPerPageAll = $queryAttr['isPostsPerPageAll'] ?? false;
-		$postsPerPage = $queryAttr['postsPerPage'] ?? 12;
-		$postsOffset = $queryAttr['postsOffset'] ?? 0;
-		$postType = $queryAttr['postType'] ?? 'post';
+		$postsPerPage = self::perPage( $queryAttr );
+		$postType = is_string( $queryAttr['postType'] ?? null ) ? $queryAttr['postType'] : 'post';
 		$fImgSize = $queryAttr['fImgSize'] ?? 'full';
-		$excerptLength = $queryAttr['excerptLength'] ?? 25;
+		$excerptLength = is_numeric( $queryAttr['excerptLength'] ?? null ) ? $queryAttr['excerptLength'] : 25;
 		$isExcerptFromContent = $queryAttr['isExcerptFromContent'] ?? false;
 
-		$queryAttr['isPostsPerPageAll'] = true === $isPostsPerPageAll || 'true' === $isPostsPerPageAll;
+		$queryAttr['isPostsPerPageAll'] = -1 === $postsPerPage;
 
-		// Ensure numeric values to avoid PHP type errors and handle "all" mode
-		$postsPerPage	= min( self::MAX_POSTS_PER_PAGE, (int) $postsPerPage );
-		$pageNumber		= (int) $pageNumber;
-		$postsOffset	= (int) $postsOffset;
+		// Numbers only, to avoid PHP type errors. "All" has no pages and no offset.
+		$pageNumber		= is_numeric( $pageNumber ) ? (int) $pageNumber : 1;
+		$postsOffset	= is_numeric( $queryAttr['postsOffset'] ?? 0 ) ? max( 0, (int) ( $queryAttr['postsOffset'] ?? 0 ) ) : 0;
 
 		// Extract excerptFrom with fallback to legacy isExcerptFromContent
 		$excerptFrom = $queryAttr['excerptFrom'] ?? ( isset( $queryAttr['excerpt']['from'] ) ? $queryAttr['excerpt']['from'] : 'excerpt' );
-		$excerptFrom = ( 'content' === $excerptFrom || $isExcerptFromContent ) ? 'content' : 'excerpt';
+		$excerptFrom = ( 'content' === $excerptFrom || ! empty( $isExcerptFromContent ) ) ? 'content' : 'excerpt';
 
-		$offset = ( $postsPerPage * max( 0, $pageNumber - 1 ) ) + $postsOffset;
+		$offset = -1 === $postsPerPage ? 0 : ( $postsPerPage * max( 0, $pageNumber - 1 ) ) + $postsOffset;
 
 		$newArgs = wp_parse_args( [ 'offset' => $offset ], self::arrangeQuery( $queryAttr ) );
 		$posts = Functions::arrangedPosts(
@@ -227,6 +249,20 @@ class Posts {
 	}
 
 	/**
+	 * One device's column count: 1 to 6, the Columns control's range. Anything that is not a
+	 * positive number gives the fallback. src/utils/columns.js reads the counts the same way.
+	 *
+	 * @param mixed $value    The saved count.
+	 * @param int   $fallback The device's default.
+	 * @return int
+	 */
+	public static function columnCount( $value, $fallback ) {
+		$count = is_numeric( $value ) ? (int) $value : 0;
+
+		return $count > 0 ? min( 6, $count ) : $fallback;
+	}
+
+	/**
 	 * Picks the attributes that shape the query and the post data out of a block's attributes.
 	 * This is what a block signs and sends back with every request.
 	 *
@@ -255,11 +291,10 @@ class Posts {
 	 * @return array [ 'posts' => arranged posts, 'totalPosts' => int ]
 	 */
 	public static function queryPosts( $queryAttr, $pageNumber = 1, $modifier = null ) {
-		$isPostsPerPageAll = $queryAttr['isPostsPerPageAll'] ?? false;
-		$queryAttr['isPostsPerPageAll'] = rest_sanitize_boolean( $isPostsPerPageAll );
+		$postsPerPage = self::perPage( $queryAttr );
+		$queryAttr['isPostsPerPageAll'] = -1 === $postsPerPage;
 
-		$postsPerPage = min( self::MAX_POSTS_PER_PAGE, (int) ( $queryAttr['postsPerPage'] ?? 12 ) );
-		$postsOffset = $queryAttr['isPostsPerPageAll'] ? 0 : max( 0, (int) ( $queryAttr['postsOffset'] ?? 0 ) );
+		$postsOffset = $queryAttr['isPostsPerPageAll'] || ! is_numeric( $queryAttr['postsOffset'] ?? 0 ) ? 0 : max( 0, (int) ( $queryAttr['postsOffset'] ?? 0 ) );
 		$pageNumber = max( 1, (int) $pageNumber );
 
 		$args = self::arrangeQuery( $queryAttr );
@@ -279,16 +314,33 @@ class Posts {
 		);
 
 		$query = new \WP_Query( $args );
+		$foundPosts = (int) $query->found_posts;
+
+		// WP_Query leaves found_posts at 0 when the page has no posts (a page past the last one):
+		// the total is then counted on its own.
+		if ( empty( $query->posts ) && $pageNumber > 1 && ! $queryAttr['isPostsPerPageAll'] ) {
+			$count = new \WP_Query(
+				array_merge(
+					$args,
+					[
+						'offset'			=> 0,
+						'posts_per_page'	=> 1,
+						'fields'			=> 'ids',
+					]
+				)
+			);
+			$foundPosts = (int) $count->found_posts;
+		}
 
 		return [
 			'posts'			=> Functions::arrangedPosts(
 				$query->posts,
-				$queryAttr['postType'] ?? 'post',
+				is_string( $queryAttr['postType'] ?? null ) ? $queryAttr['postType'] : 'post',
 				$queryAttr['fImgSize'] ?? 'full',
 				$queryAttr['excerptFrom'] ?? 'excerpt', // arrangedPosts() reads anything but 'content' as the excerpt.
-				$queryAttr['excerptLength'] ?? 25
+				is_numeric( $queryAttr['excerptLength'] ?? null ) ? $queryAttr['excerptLength'] : 25
 			),
-			'totalPosts'	=> max( 0, (int) $query->found_posts - $postsOffset ),
+			'totalPosts'	=> max( 0, $foundPosts - $postsOffset ),
 		];
 	}
 
@@ -415,9 +467,9 @@ class Posts {
 		// The grid reads its column counts from these custom properties, as in src/utils/columns.js.
 		$gridStyle = sprintf(
 			'--apb-columns:%d;--apb-columns-tablet:%d;--apb-columns-mobile:%d',
-			absint( $columns['desktop'] ) ? absint( $columns['desktop'] ) : 3,
-			absint( $columns['tablet'] ) ? absint( $columns['tablet'] ) : 2,
-			absint( $columns['mobile'] ) ? absint( $columns['mobile'] ) : 1
+			self::columnCount( $columns['desktop'], 3 ),
+			self::columnCount( $columns['tablet'], 2 ),
+			self::columnCount( $columns['mobile'], 1 )
 		);
 
 		$placeholderId = wp_unique_id( $prefix . 'LoadingPlaceholder-' );

@@ -7,7 +7,7 @@
 
 /**
  * The block editor reads shortcode posts through /wp/v2/apb, but they are block settings, not
- * content: only users who can edit posts may list or read them.
+ * content: only users who can edit them (the post type's edit_pages) may list or read them.
  */
 class ShortcodeRestTest extends WP_Test_REST_TestCase {
 
@@ -85,6 +85,17 @@ class ShortcodeRestTest extends WP_Test_REST_TestCase {
 		wp_set_current_user( self::factory()->user->create( [ 'role' => 'subscriber' ] ) );
 
 		$this->assertSame( [ 403, 403 ], $this->statuses() );
+	}
+
+	/**
+	 * Contributors and Authors can edit posts but not shortcodes (built like pages): 403.
+	 */
+	public function test_contributor_and_author_are_refused() {
+		foreach ( [ 'contributor', 'author' ] as $role ) {
+			wp_set_current_user( self::factory()->user->create( [ 'role' => $role ] ) );
+
+			$this->assertSame( [ 403, 403 ], $this->statuses(), $role );
+		}
 	}
 
 	/**

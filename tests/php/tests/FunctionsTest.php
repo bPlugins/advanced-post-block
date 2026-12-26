@@ -175,4 +175,199 @@ class FunctionsTest extends WP_UnitTestCase {
 
 		remove_shortcode( 'apb_test_members' );
 	}
+
+	/**
+	 * Attribute values that load a file without a literal "url(": CSS escapes and other CSS functions.
+	 *
+	 * @return string[]
+	 */
+	public static function remotePayloads() {
+		return [
+			"mask=\"image-set('http://b.invalid/a' 1x)\"",
+			"mask=\"-webkit-image-set('http://w.invalid/a' 1x)\"",
+			'fill="\\75 rl(http://x.invalid/a)"',
+			'clip-path="u\\72 l(http://y.invalid/a)"',
+			'stroke="\\000075rl(http://z.invalid/a)"',
+		];
+	}
+
+	/**
+	 * The SVG cleaner removes every attribute with a CSS escape or a CSS function, except a
+	 * url(#id) reference and the attributes that hold no CSS (d, points, viewBox, transform).
+	 */
+	public function test_sanitize_svg_removes_remote_css_values() {
+		foreach ( self::remotePayloads() as $attribute ) {
+			$name = strtok( $attribute, '=' );
+			$out  = Functions::sanitizeSvg( "<svg viewBox=\"0 0 10 10\"><rect width=\"10\" height=\"10\" $attribute /></svg>" );
+
+			// wp_kses() writes the attributes it keeps in its own order.
+			$this->assertStringContainsString( '<rect ', $out, $attribute );
+			$this->assertStringContainsString( 'width="10"', $out, $attribute );
+			$this->assertStringContainsString( 'height="10"', $out, $attribute );
+			$this->assertStringNotContainsString( "$name=", $out, $attribute );
+			$this->assertStringNotContainsString( '.invalid', $out, $attribute );
+			$this->assertStringNotContainsString( '\\', $out, $attribute );
+		}
+
+		// An entity-encoded parenthesis is read as one.
+		$this->assertStringNotContainsString( 'fill=', Functions::sanitizeSvg( '<svg><rect fill="image-set&#40;\'http://e.invalid/a\' 1x)" /></svg>' ) );
+		$this->assertStringNotContainsString( 'fill=', Functions::sanitizeIcon( '<svg><rect fill="url(http://e.invalid/a)" /></svg>' ) );
+
+		$kept = Functions::sanitizeSvg( '<svg viewBox="0 0 10 10"><defs><clipPath id="c"><rect width="5" height="5"/></clipPath></defs><g clip-path="url(#c)" transform="rotate(45 5 5)"><path d="M0 0h10v10H0z" fill="url(#c)"/><polygon points="0,0 5,5 0,5"/></g></svg>' );
+		$this->assertStringContainsString( 'clip-path="url(#c)"', $kept );
+		$this->assertStringContainsString( 'fill="url(#c)"', $kept );
+		$this->assertStringContainsString( 'transform="rotate(45 5 5)"', $kept );
+
+		$this->assertStringNotContainsString( 'fill=', Functions::sanitizeSvg( '<svg><rect fill="url(#c) red"/></svg>' ), 'Exactly url(#id) only' );
+	}
+
+	/**
+	 * Every SVG the plugin ships for the icon settings comes back from the cleaners unchanged: the
+	 * block.json accordion defaults and the Read More icons in src/utils/readMoreIcons.js. The new
+	 * attribute check changes nothing in them (byte for byte after wp_kses(), which writes the
+	 * attributes in its own order), and the same attributes and values come back.
+	 */
+	public function test_bundled_icons_are_unchanged() {
+		$blockJson = json_decode( file_get_contents( APB_DIR_PATH . 'src/block.json' ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Reads the plugin's own file.
+		$icons     = [
+			$blockJson['attributes']['accordion']['default']['indicatorIconUp'],
+			$blockJson['attributes']['accordion']['default']['indicatorIconDown'],
+		];
+
+		preg_match_all( '/svg: `(<svg[^`]+)`/', file_get_contents( APB_DIR_PATH . 'src/utils/readMoreIcons.js' ), $m ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Reads the plugin's own file.
+		$this->assertNotEmpty( $m[1] );
+		$icons = array_merge( $icons, $m[1] );
+
+		foreach ( $icons as $icon ) {
+			$shape = function ( $svg ) {
+				preg_match_all( '/\s([a-zA-Z-]+)=[\'"]([^\'"]*)[\'"]/', $svg, $attrs, PREG_SET_ORDER );
+				$list = array_map(
+					function ( $a ) {
+						return strtolower( $a[1] ) . '=' . $a[2];
+					},
+					$attrs
+				);
+				sort( $list );
+				return $list;
+			};
+
+			$kses = wp_kses( $icon, Functions::svgAllowedHtml() );
+			$this->assertSame( $kses, Functions::withoutCssFunctions( $kses ), $icon );
+			$this->assertSame( $kses, Functions::sanitizeSvg( $icon ), $icon );
+			$this->assertSame( $shape( $icon ), $shape( Functions::sanitizeSvg( $icon ) ), $icon );
+			$this->assertSame( $shape( $icon ), $shape( Functions::sanitizeIcon( $icon ) ), $icon );
+		}
+	}
+
+	/**
+	 * Excerpts run through the_content (from the content) and get_the_excerpt (a manual excerpt),
+	 * with the post set up, so a membership plugin that hides a post's text hides it here too.
+	 */
+	public function test_excerpts_respect_content_filters() {
+		$members = self::factory()->post->create_and_get(
+			[
+				'post_title'   => 'Members post',
+				'post_content' => '<!-- wp:paragraph --><p>The secret recipe is here.</p><!-- /wp:paragraph -->',
+				'post_excerpt' => 'Secret manual excerpt',
+			]
+		);
+		$public  = self::factory()->post->create_and_get(
+			[
+				'post_content' => '<p>Open text &amp; more.</p>',
+				'post_excerpt' => '',
+			]
+		);
+
+		$seen          = [];
+		$membersOnly   = function ( $content ) use ( $members, &$seen ) {
+			$seen[] = get_the_ID();
+			return get_the_ID() === $members->ID ? '<p>MEMBERS ONLY teaser</p>' : $content;
+		};
+		$excerptFilter = function ( $excerpt, $post ) use ( $members ) {
+			return $post->ID === $members->ID ? 'MEMBERS ONLY excerpt' : $excerpt;
+		};
+		add_filter( 'the_content', $membersOnly );
+		add_filter( 'get_the_excerpt', $excerptFilter, 10, 2 );
+
+		$GLOBALS['post'] = $public; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+
+		$content = Functions::arrangedPosts( [ $members, $public ], 'post', 'full', 'content', -1 );
+		$this->assertSame( 'MEMBERS ONLY teaser', $content[0]['content'] );
+		$this->assertStringNotContainsString( 'secret', strtolower( wp_json_encode( $content[0] ) ) );
+		$this->assertStringContainsString( 'Open text', $content[1]['content'] );
+		$this->assertSame( [ $members->ID, $public->ID ], $seen, 'Each post is the current post while its filter runs' );
+
+		$excerpt = Functions::arrangedPosts( [ $members, $public ], 'post', 'full', 'excerpt', -1 );
+		$this->assertSame( 'MEMBERS ONLY excerpt', $excerpt[0]['excerpt'] );
+		$this->assertSame( '', $excerpt[1]['excerpt'], 'No manual excerpt, no excerpt' );
+
+		$this->assertSame( $public, $GLOBALS['post'], 'The current post comes back' );
+
+		remove_filter( 'the_content', $membersOnly );
+		remove_filter( 'get_the_excerpt', $excerptFilter, 10 );
+		$GLOBALS['post'] = null; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+	}
+
+	/**
+	 * A the_content filter that builds this block's posts again gets empty excerpts there, instead
+	 * of looping.
+	 */
+	public function test_excerpt_filters_cannot_recurse() {
+		$post  = self::factory()->post->create_and_get( [ 'post_content' => '<p>Outer text.</p>' ] );
+		$depth = 0;
+		$inner = null;
+		$again = function ( $content ) use ( $post, &$depth, &$inner ) {
+			++$depth;
+			if ( $depth < 5 ) {
+				$inner = Functions::arrangedPosts( [ $post ], 'post', 'full', 'content', -1 );
+			}
+			return $content;
+		};
+		add_filter( 'the_content', $again );
+
+		$outer = Functions::arrangedPosts( [ $post ], 'post', 'full', 'content', -1 );
+
+		remove_filter( 'the_content', $again );
+
+		$this->assertSame( 1, $depth, 'the_content ran once' );
+		$this->assertSame( 'Outer text.', $outer[0]['content'] );
+		$this->assertSame( '', $inner[0]['content'] );
+	}
+
+	/**
+	 * The excerpt text filter gives the same output as the 2.7.1 version, whose kses allow-list
+	 * was malformed (and redundant before wp_strip_all_tags()).
+	 */
+	public function test_apply_content_filter_output_is_unchanged() {
+		$before = function ( $rawContent ) {
+			$textAllowedHTML  = [
+				'a'      => [
+					'href'  => [],
+					'title' => [],
+				],
+				'br'     => [],
+				'em'     => [],
+				'strong' => [],
+			];
+			$innerAllowedHTML = array_merge( [ 'span' => [ $textAllowedHTML ] ], $textAllowedHTML );
+			$allowedHTML      = array_merge( [ 'p' => [ $innerAllowedHTML ] ], $innerAllowedHTML );
+
+			return trim( wp_strip_all_tags( wp_kses( $rawContent, $allowedHTML ) ?? '' ) );
+		};
+
+		$samples = [
+			'<p class="x">Hello <span style="color:red">world</span> &amp; <a href="https://e.org" onclick="x()" title="t">more</a></p>',
+			'<p>AT&T &copy; &#169; &nbsp; &bogus;</p>',
+			'<script>alert(1)</script> a < b > c',
+			'<style>p{color:red}</style><div><strong>Bold</strong><em>em</em><br/>line</div>',
+			'<p title="x>y">quoted</p><!-- comment --><img src=x onerror=alert(1)>',
+			"Plain text\nwith lines\t and tabs",
+			'<a href="javascript:alert(1)">js</a><span data-x="1"><p>nested</p></span>',
+			'',
+		];
+
+		foreach ( $samples as $sample ) {
+			$this->assertSame( $before( $sample ), Functions::applyContentFilter( $sample ), $sample );
+		}
+	}
 }

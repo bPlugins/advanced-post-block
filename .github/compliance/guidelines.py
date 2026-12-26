@@ -860,8 +860,9 @@ def code(args):
 					failed += 1
 					error(f'{why}: "{snippet(raw, m.start(), m.end())}"', rel, line_of(raw, m.start()))
 			# Direct file access: every PHP file with code stops when WordPress is not loaded
+			# (build/**/*.asset.php too: src/build-tools/asset-php-guard-plugin.js adds their guard)
 			body = re.sub(r'<\?php|\?>|\s', '', text)
-			if body and not rel.endswith('.asset.php'):
+			if body:
 				problem = guard_problem(text)
 				if problem:
 					unguarded.append((rel, problem))

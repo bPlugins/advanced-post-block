@@ -284,4 +284,24 @@ class TemplatesTest extends WP_Ajax_UnitTestCase {
 		$this->assertFalse( $this->isSafe( '<!-- wp:ap-block/posts {"layout":"grid",} /-->' ), 'Settings WordPress cannot decode' );
 		$this->assertTrue( $this->isSafe( '<!-- wp:ap-block/posts /-->' ), 'No settings at all is fine' );
 	}
+
+	/**
+	 * An icon with an attribute that loads a file without a literal url( (CSS escapes,
+	 * image-set()) is changed by the cleaner, so a template with it is refused.
+	 */
+	public function test_icons_that_load_files_are_refused() {
+		$block = function ( $attrs ) {
+			return '<!-- wp:ap-block/posts ' . serialize_block_attributes( $attrs ) . ' /-->';
+		};
+
+		foreach ( FunctionsTest::remotePayloads() as $attribute ) {
+			$icon = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><rect width='10' height='10' $attribute /></svg>";
+
+			$this->assertFalse( $this->isSafe( $block( [ 'readMore' => [ 'icon' => $icon ] ] ) ), $attribute );
+			$this->assertFalse( $this->isSafe( $block( [ 'accordion' => [ 'indicatorIconUp' => $icon ] ] ) ), $attribute );
+		}
+
+		$fragment = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><defs><clipPath id='c'><rect width='5' height='5' /></clipPath></defs><path d='M0 0h10v10H0z' clip-path='url(#c)' transform='rotate(45 5 5)' /></svg>";
+		$this->assertTrue( $this->isSafe( $block( [ 'readMore' => [ 'icon' => $fragment ] ] ) ), 'A url(#id) reference stays' );
+	}
 }

@@ -313,4 +313,115 @@ class ActivationTest extends WP_UnitTestCase {
 		do_action( 'deactivate_' . $basename, false );
 		$this->assertSame( $sdk, get_option( 'uninstall_plugins' )[ $basename ] );
 	}
+
+	/**
+	 * `wp plugin uninstall` after a deactivation in wp-admin: the SDK's uninstall hook returns before
+	 * after_uninstall because no user is logged in, so the plugin runs the cleanup itself. With an
+	 * administrator it leaves the cleanup to the SDK.
+	 */
+	public function test_uninstall_without_an_admin_after_sdk_hook() {
+		if ( ! function_exists( 'get_plugins' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/plugin.php';
+		}
+		$basename = plugin_basename( APB_DIR_PATH . 'plugin.php' );
+		wp_cache_set( 'plugins', [ '' => [ $basename => [ 'Name' => 'Advanced Post Block', 'TextDomain' => 'advanced-post-block' ] ] ], 'plugins' );
+
+		$this->assertSame( 10, has_action( 'uninstall_' . $basename, 'apb_uninstall_without_admin' ) );
+
+		// An administrator: the plugin's own callback leaves everything to the SDK.
+		$admin = self::factory()->user->create( [ 'role' => 'administrator' ] );
+		wp_set_current_user( $admin );
+		$shortcode = self::factory()->post->create( [ 'post_type' => 'apb' ] );
+		update_option( APB_OPTIONS_KEY, [ 'delete_data_on_uninstall' => true ] );
+		apb_uninstall_without_admin();
+		$this->assertNotNull( get_post( $shortcode ) );
+		$this->assertNotFalse( get_option( APB_OPTIONS_KEY ) );
+
+		// No user (WP-CLI): what uninstall_plugin() does with the SDK's registered callback.
+		wp_set_current_user( 0 );
+		add_action( 'uninstall_' . $basename, [ 'Freemius', '_uninstall_plugin_hook' ] );
+		do_action( 'uninstall_' . $basename );
+
+		wp_cache_delete( 'plugins', 'plugins' );
+
+		$this->assertNull( get_post( $shortcode ) );
+		$this->assertFalse( get_option( APB_OPTIONS_KEY ) );
+		$this->assertFalse( defined( 'WP_FS__UNINSTALL_MODE' ), 'The SDK hook returned early, as with WP-CLI.' );
+	}
+
+	/**
+	 * With "Delete data on uninstall" off, a delete without an administrator keeps everything.
+	 */
+	public function test_uninstall_without_an_admin_keeps_data_when_off() {
+		$basename  = plugin_basename( APB_DIR_PATH . 'plugin.php' );
+		$shortcode = self::factory()->post->create( [ 'post_type' => 'apb' ] );
+		update_option( APB_OPTIONS_KEY, [ 'delete_data_on_uninstall' => false ] );
+		wp_set_current_user( 0 );
+
+		do_action( 'uninstall_' . $basename );
+
+		$this->assertNotNull( get_post( $shortcode ) );
+		$this->assertNotFalse( get_option( APB_OPTIONS_KEY ) );
+	}
+
+	/**
+	 * The cleanup functions are declared as they are, not inside function_exists() checks.
+	 */
+	public function test_uninstall_functions_are_not_wrapped() {
+		$source = file_get_contents( APB_DIR_PATH . 'includes/Uninstall.php' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Reads the plugin's own file.
+
+		$this->assertStringNotContainsString( 'function_exists( \'apb_uninstall', $source );
+		$this->assertTrue( function_exists( 'apb_uninstall_cleanup' ) );
+		$this->assertTrue( function_exists( 'apb_uninstall_fallback' ) );
+	}
+
+	/**
+	 * Delete data on uninstall keeps everything while Pro is installed: found by its text domain or
+	 * by its folder. Without Pro the data goes.
+	 *
+	 * @dataProvider pro_installs
+	 *
+	 * @param array $plugins   Installed plugins besides this one, as get_plugins() lists them.
+	 * @param bool  $keepsData Whether the data stays.
+	 */
+	public function test_uninstall_keeps_data_while_pro_is_installed( $plugins, $keepsData ) {
+		if ( ! function_exists( 'get_plugins' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/plugin.php';
+		}
+
+		$basename = plugin_basename( APB_DIR_PATH . 'plugin.php' );
+		$listed   = array_merge(
+			[
+				$basename => [
+					'Name'       => 'Advanced Post Block',
+					'TextDomain' => 'advanced-post-block',
+				],
+			],
+			$plugins
+		);
+		wp_cache_set( 'plugins', [ '' => $listed ], 'plugins' );
+
+		$shortcode = self::factory()->post->create( [ 'post_type' => 'apb' ] );
+		update_option( APB_OPTIONS_KEY, [ 'delete_data_on_uninstall' => true ] );
+
+		apb_uninstall_cleanup();
+
+		wp_cache_delete( 'plugins', 'plugins' );
+
+		$this->assertSame( $keepsData, null !== get_post( $shortcode ) );
+		$this->assertSame( $keepsData, false !== get_option( APB_OPTIONS_KEY ) );
+	}
+
+	/**
+	 * Plugin lists for test_uninstall_keeps_data_while_pro_is_installed().
+	 *
+	 * @return array
+	 */
+	public static function pro_installs() {
+		return [
+			'no Pro'                  => [ [ 'hello.php' => [ 'Name' => 'Hello', 'TextDomain' => 'hello-dolly' ] ], false ],
+			'Pro by its text domain'  => [ [ 'apb-pro-renamed/plugin.php' => [ 'Name' => 'Advanced Post Block Pro', 'TextDomain' => 'advanced-post-block' ] ], true ],
+			'Pro by its folder'       => [ [ 'advanced-post-block-pro/plugin.php' => [ 'Name' => 'Advanced Post Block Pro', 'TextDomain' => 'advanced-post-block-pro' ] ], true ],
+		];
+	}
 }
