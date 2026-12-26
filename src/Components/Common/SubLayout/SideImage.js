@@ -15,11 +15,8 @@ const SideImage = ({ post, attributes, postClass, index }) => {
 	const isRightImg = 'right-image' === subLayout;
 	const className = classNames(postClass, `${prefix}SideImage`, {
 		[`${prefix}Grid`]: isFImg && thumbnail.url,
-		'grid': isFImg && thumbnail.url,
 		[`${prefix}LeftImage`]: isLeftImg,
-		'leftImage': isLeftImg,
-		[`${prefix}RightImage`]: isRightImg,
-		'rightImage': isRightImg
+		[`${prefix}RightImage`]: isRightImg
 	});
 
 	return <article className={className}>
