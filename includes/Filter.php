@@ -19,6 +19,19 @@ class Filter {
 	const CACHE_GROUP = 'apb_filter';
 
 	/**
+	 * The transient that holds when posts or terms last changed, on sites without a persistent
+	 * object cache. Its name starts like the kept values, so uninstalling removes it with them.
+	 */
+	const STAMP = 'apb_f_stamp';
+
+	/**
+	 * Whether a cache key was built with the stamp since it last moved.
+	 *
+	 * @var bool
+	 */
+	private static $isStampUsed = true;
+
+	/**
 	 * Taxonomies the filter can be built on.
 	 *
 	 * @return array
@@ -512,6 +525,78 @@ class Filter {
 	 * @return string
 	 */
 	public static function cacheKey( $name, $parts ) {
-		return $name . ':' . md5( wp_json_encode( $parts ) ) . ':' . wp_cache_get_last_changed( 'posts' ) . ':' . wp_cache_get_last_changed( 'terms' );
+		return $name . ':' . md5( wp_json_encode( $parts ) ) . ':' . self::lastChanged();
+	}
+
+	/**
+	 * When posts or terms last changed. With a persistent object cache that is core's own
+	 * "last changed" pair. Without one, core starts a new pair on every request, which would give
+	 * every request new keys and nothing kept would ever be read again; the time is then kept in
+	 * a transient that moves whenever core's pair moves (see trackChanges()).
+	 *
+	 * @return string
+	 */
+	public static function lastChanged() {
+		if ( wp_using_ext_object_cache() ) {
+			return wp_cache_get_last_changed( 'posts' ) . ':' . wp_cache_get_last_changed( 'terms' );
+		}
+
+		$stamp = get_transient( self::STAMP );
+		if ( ! is_string( $stamp ) || '' === $stamp ) {
+			$stamp = self::moveStamp();
+		}
+
+		self::$isStampUsed = true;
+
+		return $stamp;
+	}
+
+	/**
+	 * Moves the stamp whenever core marks posts or terms as changed. Only needed without a
+	 * persistent object cache; called once, when the plugin loads.
+	 *
+	 * @return void
+	 */
+	public static function trackChanges() {
+		if ( wp_using_ext_object_cache() ) {
+			return;
+		}
+
+		// Core sets its pair the first time a request reads it. Read it now, before listening,
+		// so every later set is a real change.
+		wp_cache_get_last_changed( 'posts' );
+		wp_cache_get_last_changed( 'terms' );
+
+		add_action( 'wp_cache_set_last_changed', [ __CLASS__, 'onLastChanged' ] );
+	}
+
+	/**
+	 * Moves the stamp when posts or terms change.
+	 *
+	 * @param string $group The cache group core marked as changed.
+	 * @return void
+	 */
+	public static function onLastChanged( $group ) {
+		// Saving one post marks the groups many times; one write is enough unless a key was built
+		// with the stamp in between.
+		if ( ( 'posts' === $group || 'terms' === $group ) && self::$isStampUsed ) {
+			self::moveStamp();
+		}
+	}
+
+	/**
+	 * Stores a new stamp.
+	 *
+	 * @return string
+	 */
+	private static function moveStamp() {
+		$stamp = microtime();
+
+		// No expiry: the stamp has to outlive the values keyed by it.
+		set_transient( self::STAMP, $stamp );
+		self::$isStampUsed = false;
+
+		return $stamp;
 	}
 }
+Filter::trackChanges();

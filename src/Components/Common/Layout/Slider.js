@@ -39,8 +39,8 @@ const Slider = ({ posts, attributes, id }) => {
 		navigation={!!sliderIsPrevNext}
 		onInit={() => setSliderHeight(id)}
 	>
-		{posts.map(post => <SwiperSlide key={post.id}>
-			<SubLayout {...{ post, attributes }} />
+		{posts.map((post, index) => <SwiperSlide key={post.id}>
+			<SubLayout {...{ post, attributes, index }} />
 		</SwiperSlide>)}
 	</SwiperBox>
 }

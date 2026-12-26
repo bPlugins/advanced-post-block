@@ -70,6 +70,7 @@ if ( function_exists( 'apb_fs' ) || $apb_pro_is_active() ) {
 			add_action( 'admin_enqueue_scripts', [ $this, 'adminEnqueueScripts' ] );
 			add_action( 'enqueue_block_editor_assets', [ $this, 'enqueueBlockEditorAssets' ] );
 			add_action( 'enqueue_block_assets', [ $this, 'enqueueBlockAssets' ] );
+			add_action( 'elementor/preview/enqueue_scripts', [ $this, 'elementorPreviewAssets' ] );
 			add_filter( 'render_block_data', [ $this, 'renderBlockData' ] );
 
 			add_filter( 'plugin_action_links', [ $this, 'pluginActionLinks' ], 10, 2 );
@@ -228,6 +229,43 @@ if ( function_exists( 'apb_fs' ) || $apb_pro_is_active() ) {
 				),
 				'before'
 			);
+		}
+
+		/**
+		 * Loads the block's frontend script and style in Elementor's editor preview. Elementor renders a
+		 * widget there by AJAX, so when the first [apb] shortcode is added to a page that had none,
+		 * render_block() enqueues them in that request and they never reach the preview: the grid
+		 * would stay on "Loading posts…". Runs only when Elementor fires its preview hook.
+		 *
+		 * @return void
+		 */
+		public function elementorPreviewAssets() {
+			$blockType = \WP_Block_Type_Registry::get_instance()->get_registered( 'ap-block/posts' );
+			if ( ! $blockType ) {
+				return;
+			}
+
+			// The handles WordPress registered from block.json (viewScript and style).
+			foreach ( $blockType->view_script_handles as $handle ) {
+				wp_enqueue_script( $handle );
+			}
+			foreach ( $blockType->style_handles as $handle ) {
+				wp_enqueue_style( $handle );
+			}
+
+			// The REST address view.js trusts, printed once per page: render.php skips it once it is there.
+			$before = wp_scripts()->get_data( 'ap-block-posts-view-script', 'before' );
+			if ( ! is_array( $before ) || ! preg_grep( '/^var apbViewConfig = /', array_filter( $before, 'is_string' ) ) ) {
+				wp_add_inline_script( 'ap-block-posts-view-script', 'var apbViewConfig = ' . wp_json_encode( [ 'restUrl' => \APB\Rest::url() ], JSON_HEX_TAG | JSON_HEX_AMP ) . ';', 'before' );
+			}
+
+			// Every layout library, as in the block editor: the preview can't tell which layout a grid
+			// added later will use.
+			self::registerLibraries();
+			wp_enqueue_script( 'apb-easy-ticker' );
+			wp_enqueue_script( 'apb-swiper' );
+			wp_enqueue_style( 'apb-swiper' );
+			wp_enqueue_script( 'apb-masonry' );
 		}
 
 		/**

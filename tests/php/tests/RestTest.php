@@ -199,20 +199,22 @@ class RestTest extends WP_Test_REST_TestCase {
 	}
 
 	/**
-	 * How many answers (posts entries) the route has stored in its cache group so far.
+	 * How many answers (posts entries) the route has kept so far. The test site has no persistent
+	 * object cache, so they are transients (Filter::storedSet()).
 	 *
 	 * @return int
 	 */
 	private function cachedEntries() {
-		global $wp_object_cache;
+		global $wpdb;
 
-		$cache = isset( $wp_object_cache->cache[ Filter::CACHE_GROUP ] ) ? $wp_object_cache->cache[ Filter::CACHE_GROUP ] : [];
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- test inspection.
+		$values = $wpdb->get_col( $wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name LIKE %s", $wpdb->esc_like( '_transient_apb_f_' ) . '%' ) );
 
 		return count(
 			array_filter(
-				array_keys( $cache ),
-				function ( $key ) {
-					return 0 === strpos( $key, 'posts:' );
+				array_map( 'maybe_unserialize', $values ),
+				function ( $value ) {
+					return is_array( $value ) && array_key_exists( 'posts', $value );
 				}
 			)
 		);
@@ -224,8 +226,6 @@ class RestTest extends WP_Test_REST_TestCase {
 	 * Per Page too) every page after the first is past the last.
 	 */
 	public function test_pages_past_the_last_are_empty() {
-		global $wpdb;
-
 		$q    = $this->payload();
 		$args = [
 			'q'   => $q,
@@ -235,9 +235,9 @@ class RestTest extends WP_Test_REST_TestCase {
 		$first = $this->get( $args )->get_data();
 		$this->assertCount( 2, $first['posts'] );
 
-		$before = $wpdb->num_queries;
+		$before = did_action( 'pre_get_posts' );
 		$past   = $this->get( array_merge( $args, [ 'page' => 999999 ] ) );
-		$this->assertSame( 0, $wpdb->num_queries - $before, 'answered from the known total' );
+		$this->assertSame( 0, did_action( 'pre_get_posts' ) - $before, 'answered from the known total' );
 		$this->assertSame( 200, $past->get_status() );
 		$this->assertSame( array_keys( $first ), array_keys( $past->get_data() ) );
 		$this->assertSame( [], $past->get_data()['posts'] );

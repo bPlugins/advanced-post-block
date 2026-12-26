@@ -52,6 +52,13 @@ $apbRequest = [
 	'facets'	=> $apbFilter['enabled'] ? APB\Filter::facets( $apbQueryAttr, $apbFilter, ! wp_is_serving_rest_request() ) : null, // The block renderer route takes request attributes: never cache those.
 ];
 
+// Page 1 with nothing picked goes out with the page, read from the signed query the way the REST
+// route reads it, so view.js can show the posts without asking for them again.
+$apbInitial = APB\Rest::firstPage( $apbQuery, ! wp_is_serving_rest_request() );
+if ( null !== $apbInitial ) {
+	$apbRequest['initial'] = $apbInitial;
+}
+
 // view.js sends requests only to this address, never to one taken from a block's own data: a
 // Contributor can type a look-alike block wrapper into a Custom HTML block. Printed once per page.
 $apbViewHandle = 'ap-block-posts-view-script';

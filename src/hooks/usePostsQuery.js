@@ -41,10 +41,21 @@ const legacyRequest = (legacy, pageNumber) => new Promise((resolve, reject) => {
 		.fail(reject);
 });
 
+// Page 1 as render.php printed it, when it answers this request: the frontend's signed query
+// (never the editor's attributes), page 1 and nothing picked. null otherwise.
+export const getInitial = (request, selection, pageNumber) => {
+	const initial = request?.initial;
+
+	if (!initial || 'object' !== typeof initial || !Array.isArray(initial.posts) || request.attrs || !request.query) return null;
+
+	return 1 === Number(pageNumber) && isSelectionEmpty(selection) ? initial : null;
+};
+
 /**
  * Loads one page of posts for a block.
  *
  * @param {Object}	request			Where and what to ask: { url, query, sig } on the frontend, { url, attrs, nonce } in the editor.
+ *									On the frontend `initial` may hold page 1 as the REST route would answer it.
  * @param {Object}	selection		The visitor's filter pick.
  * @param {number}	pageNumber		Page to load.
  * @param {string}	loadMoreType	'button' adds to the posts already shown.
@@ -52,24 +63,37 @@ const legacyRequest = (legacy, pageNumber) => new Promise((resolve, reject) => {
  * @param {Object}	legacy			{ nonce, query, sig } for the admin-ajax stand-in.
  */
 const usePostsQuery = ({ request, selection, pageNumber, loadMoreType = '', withFacets = false, legacy = null }) => {
-	const [posts, setPosts] = useState([]);
-	const [totalPosts, setTotalPosts] = useState(0);
-	const [facets, setFacets] = useState(null);
-	const [settledKey, setSettledKey] = useState(null);
-	const [hasLoaded, setHasLoaded] = useState(false);
-	const [isError, setIsError] = useState(false);
 	const [retryCount, setRetryCount] = useState(0);
-
-	const lastKeyRef = useRef(null);
 
 	const queryKey = JSON.stringify([request?.attrs || request?.query || '', selection]);
 
 	// Loading is worked out from what was asked for against what has arrived, so it is already
 	// true in the same render that changes a filter - there is no frame of stale "done".
 	const requestKey = `${queryKey}|${pageNumber}|${withFacets}|${retryCount}`;
+
+	// The server printed page 1 of the view with nothing picked: start settled on it, with no
+	// request. Read once, on the first render; any other page, pick or retry asks the server.
+	const initialRef = useRef(undefined);
+	if (undefined === initialRef.current) {
+		initialRef.current = getInitial(request, selection, pageNumber);
+	}
+	const initial = initialRef.current;
+
+	const [posts, setPosts] = useState(initial?.posts || []);
+	const [totalPosts, setTotalPosts] = useState(initial?.totalPosts || 0);
+	const [facets, setFacets] = useState(initial?.facets || null);
+	const [settledKey, setSettledKey] = useState(initial ? requestKey : null);
+	const [hasLoaded, setHasLoaded] = useState(!!initial);
+	const [isError, setIsError] = useState(false);
+
+	const lastKeyRef = useRef(initial ? queryKey : null);
+
 	const isLoading = settledKey !== requestKey;
 
 	useEffect(() => {
+		// Page 1 came with the HTML.
+		if (initial && settledKey === requestKey) return undefined;
+
 		const controller = 'undefined' !== typeof AbortController ? new AbortController() : null;
 		let isCurrent = true;
 		let retryTimer = null;

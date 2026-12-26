@@ -66,8 +66,8 @@ function apb_uninstall_cleanup() {
 	delete_metadata( 'user', 0, 'apb_favorite_templates', '', true ); // Each user's Template Library favorites.
 
 	// 4. Delete the short-lived transients: the view counter's (per-visitor counts and the rate limit)
-	// and the filter's kept term counts. With a persistent object cache they are not in the options
-	// table and simply expire.
+	// and the kept filter choices and posts answers (apb_f_, with the stamp that keys them). With a
+	// persistent object cache they are not in the options table and simply expire.
 	global $wpdb;
 	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one-off cleanup on uninstall; no API deletes transients by prefix.
 	$wpdb->query(

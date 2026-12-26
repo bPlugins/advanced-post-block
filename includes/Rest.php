@@ -99,8 +99,40 @@ class Rest {
 	 */
 	public function getPosts( $request ) {
 		$isEditor = null !== $request->get_param( 'attrs' );
+		$read = self::readQuery( (string) $request->get_param( $isEditor ? 'attrs' : 'q' ) );
+
+		if ( is_wp_error( $read ) ) {
+			return $read;
+		}
+
+		list( $queryAttr, $filter ) = $read;
+
+		$selection = Filter::selection( [ 'tax' => $request->get_param( 'tax' ) ], $filter );
+		$pageNumber = max( 1, (int) $request->get_param( 'page' ) );
+		$withFacets = rest_sanitize_boolean( $request->get_param( 'facets' ) );
+
+		$response = rest_ensure_response( self::loadPosts( $queryAttr, $filter, $selection, $pageNumber, $withFacets, ! $isEditor ) );
+
+		// A signed query has no per-visitor data, so a browser or CDN may keep the answer for a
+		// minute. Not for logged-in visitors (the REST API treats a request without a nonce as
+		// logged out, so their login cookie is checked too), unsaved editor attributes or random order.
+		if ( ! $isEditor && ! self::isRandom( $queryAttr ) && ! is_user_logged_in() && empty( $_COOKIE[ LOGGED_IN_COOKIE ] ) ) {
+			$response->header( 'Cache-Control', 'public, max-age=60' );
+		}
+
+		return $response;
+	}
+
+	/**
+	 * Reads a query the block printed (or the editor's attributes) the way every caller must, so
+	 * the same query always gives the same cache key.
+	 *
+	 * @param string $packed A query made by Filter::pack(), already checked with Filter::verify(), or the editor's JSON.
+	 * @return array|\WP_Error [ query attributes, clean filter settings ].
+	 */
+	public static function readQuery( $packed ) {
 		// Both paths clean the query attributes: Filter::unpack() runs sanitize_array() on them.
-		$payload = Filter::unpack( (string) $request->get_param( $isEditor ? 'attrs' : 'q' ) );
+		$payload = Filter::unpack( $packed );
 
 		if ( null === $payload ) {
 			return new \WP_Error( 'apb_invalid_query', __( 'Invalid Request', 'advanced-post-block' ), [ 'status' => 400 ] );
@@ -113,63 +145,129 @@ class Rest {
 			return new \WP_Error( 'apb_invalid_post_type', __( 'Invalid post type', 'advanced-post-block' ), [ 'status' => 400 ] );
 		}
 
-		$filter = Filter::normalize( $payload['filter'] ?? [], $postType );
-		$selection = Filter::selection( [ 'tax' => $request->get_param( 'tax' ) ], $filter );
+		return [ $queryAttr, Filter::normalize( $payload['filter'] ?? [], $postType ) ];
+	}
 
-		$pageNumber = max( 1, (int) $request->get_param( 'page' ) );
-		$withFacets = $filter['enabled'] && rest_sanitize_boolean( $request->get_param( 'facets' ) );
+	/**
+	 * Page 1 of a signed query with nothing picked in the filter, for render.php to print with
+	 * the block. It is the same answer the REST route gives for that request, from the same cache.
+	 *
+	 * @param string $packed	The signed query render.php prints.
+	 * @param bool   $isSigned	Whether the query comes from the site (false for a block rendered
+	 *							from request attributes, which is never cached).
+	 * @return array|null [ 'posts' => [], 'totalPosts' => int ], or null when it is not printed.
+	 */
+	public static function firstPage( $packed, $isSigned = true ) {
+		static $isRunning = false;
+
+		// A block rendered while its posts are being built (a filter on their content that renders
+		// blocks) leaves its posts to the browser, instead of starting the query again.
+		if ( $isRunning ) {
+			return null;
+		}
+
+		$read = self::readQuery( $packed );
+
+		if ( is_wp_error( $read ) ) {
+			return null;
+		}
+
+		list( $queryAttr, $filter ) = $read;
+
+		$isRunning = true;
+
+		try {
+			$data = self::loadPosts( $queryAttr, $filter, Filter::selection( [], $filter ), 1, false, $isSigned );
+		} finally {
+			$isRunning = false;
+		}
+
+		// "All" can be hundreds of posts: past a normal page the browser asks for them, as before.
+		return count( $data['posts'] ) <= Posts::MAX_POSTS_PER_PAGE ? $data : null;
+	}
+
+	/**
+	 * One page of posts with its total, and the filter choices when asked for. Used by the REST
+	 * route and by render.php, so a printed page and a later request give the same answer.
+	 *
+	 * @param array $queryAttr	Query attributes from readQuery().
+	 * @param array $filter		Clean filter settings from readQuery().
+	 * @param array $selection	Clean picks from Filter::selection().
+	 * @param int   $pageNumber	Page to load.
+	 * @param bool  $withFacets	Add the filter choices (only when the filter is on).
+	 * @param bool  $isSigned	Whether the query comes from the site (a saved block or a signed
+	 *							query). Only those are cached; unsaved editor attributes never are.
+	 * @return array [ 'posts' => [], 'totalPosts' => int, 'facets' => [] when asked for ]
+	 */
+	public static function loadPosts( $queryAttr, $filter, $selection, $pageNumber = 1, $withFacets = false, $isSigned = true ) {
+		$pageNumber = max( 1, (int) $pageNumber );
+		$withFacets = $filter['enabled'] && $withFacets;
 
 		// The cache key holds only values the site resolved itself: the signed query, the picked
 		// terms' IDs and a page that exists. Random order must stay random, unsaved editor
 		// attributes can be anything, and a pick that matches no allowed term has nothing to keep.
-		$useCache = ! $isEditor && 'rand' !== ( $queryAttr['postsOrderBy'] ?? '' );
+		// Kept values outlive the request even without a persistent object cache (Filter::storedSet()).
+		$useCache = $isSigned && ! self::isRandom( $queryAttr );
 		$terms = $useCache ? Filter::resolve( $selection, $filter ) : null;
 		$useCache = $useCache && null !== $terms;
 		$cacheKey = $useCache ? Filter::cacheKey( 'posts', [ $queryAttr, $filter, $terms, $pageNumber, $withFacets, get_locale() ] ) : '';
-		$data = $useCache ? wp_cache_get( $cacheKey, Filter::CACHE_GROUP ) : false;
+		$data = $useCache ? Filter::storedGet( $cacheKey ) : false;
 
-		if ( ! is_array( $data ) ) {
-			// The query's total, kept from an earlier page: a page past the last one is then answered
-			// without a query.
-			$totalKey = $useCache ? Filter::cacheKey( 'total', [ $queryAttr, $filter, $terms, get_locale() ] ) : '';
-			$knownTotal = $useCache && $pageNumber > 1 ? wp_cache_get( $totalKey, Filter::CACHE_GROUP ) : false;
+		if ( is_array( $data ) ) {
+			return $data;
+		}
 
-			if ( is_int( $knownTotal ) && $pageNumber > self::lastPage( $queryAttr, $knownTotal ) ) {
-				$data = [
-					'posts'			=> [],
-					'totalPosts'	=> $knownTotal,
-				];
-			} else {
-				$data = Posts::queryPosts(
-					$queryAttr,
-					$pageNumber,
-					function ( $args ) use ( $filter, $selection ) {
-						return Filter::apply( $args, $filter, $selection );
-					}
-				);
+		// The query's total, kept from an earlier page: a page past the last one is then answered
+		// without a query.
+		$totalKey = $useCache ? Filter::cacheKey( 'total', [ $queryAttr, $filter, $terms, get_locale() ] ) : '';
+		$knownTotal = $useCache && $pageNumber > 1 ? Filter::storedGet( $totalKey ) : false;
 
-				if ( $useCache ) {
-					wp_cache_set( $totalKey, (int) $data['totalPosts'], Filter::CACHE_GROUP, 5 * MINUTE_IN_SECONDS );
+		// A transient gives numbers back as strings.
+		if ( is_numeric( $knownTotal ) && $pageNumber > self::lastPage( $queryAttr, (int) $knownTotal ) ) {
+			$data = [
+				'posts'			=> [],
+				'totalPosts'	=> (int) $knownTotal,
+			];
+		} else {
+			$data = Posts::queryPosts(
+				$queryAttr,
+				$pageNumber,
+				function ( $args ) use ( $filter, $selection ) {
+					return Filter::apply( $args, $filter, $selection );
 				}
-			}
+			);
 
-			// A page past the query's last page has no posts (with "All" that is every page after the
-			// first), and it is never stored.
-			$isPastLastPage = $pageNumber > self::lastPage( $queryAttr, $data['totalPosts'] );
-			if ( $isPastLastPage ) {
-				$data['posts'] = [];
-			}
-
-			if ( $withFacets ) {
-				$data['facets'] = Filter::facets( $queryAttr, $filter, ! $isEditor );
-			}
-
-			if ( $useCache && ! $isPastLastPage ) {
-				wp_cache_set( $cacheKey, $data, Filter::CACHE_GROUP, 5 * MINUTE_IN_SECONDS );
+			if ( $useCache ) {
+				Filter::storedSet( $totalKey, (int) $data['totalPosts'], 5 * MINUTE_IN_SECONDS );
 			}
 		}
 
-		return rest_ensure_response( $data );
+		// A page past the query's last page has no posts (with "All" that is every page after the
+		// first), and it is never stored.
+		$isPastLastPage = $pageNumber > self::lastPage( $queryAttr, $data['totalPosts'] );
+		if ( $isPastLastPage ) {
+			$data['posts'] = [];
+		}
+
+		if ( $withFacets ) {
+			$data['facets'] = Filter::facets( $queryAttr, $filter, $isSigned );
+		}
+
+		if ( $useCache && ! $isPastLastPage ) {
+			Filter::storedSet( $cacheKey, $data, 5 * MINUTE_IN_SECONDS );
+		}
+
+		return $data;
+	}
+
+	/**
+	 * Whether a query is in random order, which is never cached.
+	 *
+	 * @param array $queryAttr Query attributes.
+	 * @return bool
+	 */
+	public static function isRandom( $queryAttr ) {
+		return 'rand' === ( $queryAttr['postsOrderBy'] ?? '' );
 	}
 
 	/**

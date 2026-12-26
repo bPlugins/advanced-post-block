@@ -149,6 +149,43 @@ class Functions {
 	}
 
 	/**
+	 * A post's featured image for the browser: the url and alt as before, plus the width and height
+	 * of the chosen size (the img gets them so the card keeps its space while the file loads) and a
+	 * srcset, so the browser can pick a smaller file for a narrow card. The srcset stops at the chosen
+	 * size: picking "medium" never makes the browser download a larger file than it does today.
+	 * A post without a featured image keeps url false, and gets 0, 0 and an empty srcset.
+	 *
+	 * @param \WP_Post $post     Post.
+	 * @param string   $fImgSize Featured image size.
+	 * @return array
+	 */
+	public static function thumbnail( $post, $fImgSize = 'full' ) {
+		$thumbId = (int) get_post_thumbnail_id( $post );
+		$src = $thumbId ? wp_get_attachment_image_src( $thumbId, $fImgSize ) : false;
+		$width = $src ? (int) $src[1] : 0;
+		$height = $src ? (int) $src[2] : 0;
+
+		$srcset = '';
+		if ( $src && $width > 0 ) {
+			// Sizes wider than the chosen one are left out of the srcset (core's own limit still applies).
+			$capWidth = function ( $max ) use ( $width ) {
+				return $max ? min( (int) $max, $width ) : $width;
+			};
+			add_filter( 'max_srcset_image_width', $capWidth, PHP_INT_MAX );
+			$srcset = (string) wp_get_attachment_image_srcset( $thumbId, $fImgSize );
+			remove_filter( 'max_srcset_image_width', $capWidth, PHP_INT_MAX );
+		}
+
+		return [
+			'url' => get_the_post_thumbnail_url( $post, $fImgSize ),
+			'alt' => get_post_meta( $thumbId, '_wp_attachment_image_alt', true ),
+			'width' => $width,
+			'height' => $height,
+			'srcset' => $srcset,
+		];
+	}
+
+	/**
 	 * Arranges raw WP_Post objects into a structured array for frontend/editor use.
 	 *
 	 * @param array  $posts          Array of WP_Post objects.
@@ -178,10 +215,7 @@ class Functions {
 			$content = preg_replace( '/(<([^>]+)>)/i', '', $post->post_content );
 			$contentWords = self::wordCount( $content );
 
-			$thumbnail = [
-				'url' => get_the_post_thumbnail_url( $post, $fImgSize ),
-				'alt' => get_post_meta( get_post_thumbnail_id( $id ), '_wp_attachment_image_alt', true ),
-			];
+			$thumbnail = self::thumbnail( $post, $fImgSize );
 
 			$taxonomies = [];
 			foreach ( $taxOfPostType as $key => $slug ) {
