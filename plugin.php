@@ -143,8 +143,8 @@ if ( function_exists( 'apb_fs' ) || $apb_pro_is_active() ) {
 					'ap-block-posts-style',
 					'.wp-block-ap-block-posts .apbTitle,.wp-block-ap-block-posts .apbTitle a{color:var(--apb-color-heading)}'
 					. '.wp-block-ap-block-posts .apbExcerpt{color:var(--apb-color-text)}'
-					. '.wp-block-ap-block-posts .apbMeta .metaItem{color:var(--apb-color-muted)}'
-					. '.wp-block-ap-block-posts .apbMeta .metaItem svg{fill:var(--apb-color-muted);color:var(--apb-color-muted)}'
+					. '.wp-block-ap-block-posts .apbMeta .apbMetaItem{color:var(--apb-color-muted)}'
+					. '.wp-block-ap-block-posts .apbMeta .apbMetaItem svg{fill:var(--apb-color-muted);color:var(--apb-color-muted)}'
 					. '.wp-block-ap-block-posts .apbFilterLabel{color:var(--apb-color-heading)}'
 					. '.wp-block-ap-block-posts .apbFilterResultCount{color:var(--apb-color-muted)}'
 				);

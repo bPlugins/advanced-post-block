@@ -11,7 +11,7 @@ const MetaCategoryBadge = ({ post, attributes, location, className = '' }) => {
 
 	if (!isShow) return null;
 
-	const finalClass = 'image' === metaCategoryIn ? `${prefix}BottomLeft bottomLeft` : `${prefix}AboveContent aboveContent`;
+	const finalClass = 'image' === metaCategoryIn ? `${prefix}BottomLeft` : `${prefix}AboveContent`;
 
 	return <div className={`${prefix}CatsBadge ${finalClass} ${className}`} dangerouslySetInnerHTML={{ __html: sanitizeHTML(categories.space, { style: false }) }} />;
 };

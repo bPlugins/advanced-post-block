@@ -41,7 +41,7 @@ const AccordionItem = ({ post, attributes, index, id, isOpen, onToggle }) => {
 		}
 	};
 
-	return <div className={classNames(`${prefix}AccordionItem`, 'apbPost', `${prefix}Post-${post.id}`, { [`${prefix}IsOpen`]: isOpen, 'is-open': isOpen })}>
+	return <div className={classNames(`${prefix}AccordionItem`, 'apbPost', `${prefix}Post-${post.id}`, { [`${prefix}IsOpen`]: isOpen })}>
 		<h3 className={`${prefix}AccordionHeader`}>
 			<div
 				role='button'

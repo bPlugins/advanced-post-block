@@ -168,7 +168,7 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == Changelog ==
 
-= 2.7.1 - 24 Dec 2026 =
+= 2.7.1 - 26 Dec 2026 =
 * **Fix:** The opt-in screen opens only after the first activation, and a skipped opt-in stays skipped.
 * **Fix:** Sites updating from 2.6.0 keep their opt-in answer.
 * **Fix:** **Excerpt From: Content** leaves out shortcodes and dynamic blocks, and excerpts respect plugins that hide post text from visitors.

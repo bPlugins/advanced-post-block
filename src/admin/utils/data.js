@@ -178,7 +178,7 @@ export const welcomeInfo = (adminUrl) => ({
 	},
 	changelogs: [
 		{
-			version: '2.7.1 - 24 Dec 2026',
+			version: '2.7.1 - 26 Dec 2026',
 			type: 'fix',
 			list: [
 				'<strong>Fix:</strong> The opt-in screen opens only after the first activation, and a skipped opt-in stays skipped.',

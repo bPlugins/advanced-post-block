@@ -292,4 +292,24 @@ class GlobalColorsTest extends WP_UnitTestCase {
 		$this->assertCount( 1, $inline, 'A second plugin calling in does not print it again' );
 		$this->assertStringContainsString( '--apb-color-primary:', $inline[0] );
 	}
+
+	/**
+	 * The palette rules printed for titles, excerpts and meta name classes the block really prints.
+	 * A rule left on a renamed class matches nothing and the palette silently stops applying.
+	 */
+	public function test_palette_selectors_match_the_markup() {
+		$plugin = file_get_contents( APB_DIR_PATH . 'plugin.php' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+		$view   = file_get_contents( APB_DIR_PATH . 'build/view.js' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+
+		preg_match_all( "/'\\.wp-block-ap-block-posts ([^{']+)\\{/", $plugin, $rules );
+		$this->assertGreaterThanOrEqual( 6, count( $rules[1] ), 'The palette rules are found in plugin.php' );
+
+		foreach ( $rules[1] as $selector ) {
+			preg_match_all( '/\\.([A-Za-z][\\w-]*)/', $selector, $classes );
+			foreach ( array_diff( $classes[1], [ 'wp-block-ap-block-posts' ] ) as $class ) {
+				$this->assertStringStartsWith( 'apb', $class, "$selector uses the plugin's own class names" );
+				$this->assertMatchesRegularExpression( '/[^A-Za-z]' . $class . '[^A-Za-z]/', $view, "$class in \"$selector\" is printed by the block" );
+			}
+		}
+	}
 }

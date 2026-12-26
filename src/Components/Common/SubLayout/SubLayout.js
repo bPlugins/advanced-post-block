@@ -8,10 +8,9 @@ const SubLayout = ({ post, attributes, index }) => {
 	const { subLayout, content = { height: 'auto' } } = attributes;
 
 	const { id, thumbnail } = post;
-	const postClass = classNames(`${prefix}Post`, `${prefix}Post-${id}`, `${content?.height}ContentHeight`, {
+	const postClass = classNames(`${prefix}Post`, `${prefix}Post-${id}`, {
 		[`${prefix}FillContentHeight`]: 'fill' === content?.height,
-		[`${prefix}HasThumbnail`]: thumbnail.url,
-		'hasThumbnail': thumbnail.url
+		[`${prefix}HasThumbnail`]: thumbnail.url
 	});
 
 	switch (subLayout) {
