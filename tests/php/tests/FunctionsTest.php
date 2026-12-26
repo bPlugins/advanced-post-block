@@ -228,15 +228,20 @@ class FunctionsTest extends WP_UnitTestCase {
 	 * attributes in its own order), and the same attributes and values come back.
 	 */
 	public function test_bundled_icons_are_unchanged() {
-		$blockJson = json_decode( file_get_contents( APB_DIR_PATH . 'src/block.json' ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Reads the plugin's own file.
+		// build/ ships; src/ is not in the tree CI checks.
+		$blockJson = json_decode( file_get_contents( APB_DIR_PATH . 'build/block.json' ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Reads the plugin's own file.
 		$icons     = [
 			$blockJson['attributes']['accordion']['default']['indicatorIconUp'],
 			$blockJson['attributes']['accordion']['default']['indicatorIconDown'],
 		];
 
-		preg_match_all( '/svg: `(<svg[^`]+)`/', file_get_contents( APB_DIR_PATH . 'src/utils/readMoreIcons.js' ), $m ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Reads the plugin's own file.
-		$this->assertNotEmpty( $m[1] );
-		$icons = array_merge( $icons, $m[1] );
+		// The Read More icons are only in src/, which a shipping tree leaves out.
+		$readMoreIcons = APB_DIR_PATH . 'src/utils/readMoreIcons.js';
+		if ( file_exists( $readMoreIcons ) ) {
+			preg_match_all( '/svg: `(<svg[^`]+)`/', file_get_contents( $readMoreIcons ), $m ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Reads the plugin's own file.
+			$this->assertNotEmpty( $m[1] );
+			$icons = array_merge( $icons, $m[1] );
+		}
 
 		foreach ( $icons as $icon ) {
 			$shape = function ( $svg ) {
