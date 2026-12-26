@@ -161,7 +161,8 @@ class Filter {
 	 * @return string
 	 */
 	public static function sign( $data ) {
-		return hash_hmac( 'sha256', (string) $data, wp_salt( 'nonce' ) );
+		// Labelled with its purpose, so a signature made here is never valid for another use of the key.
+		return hash_hmac( 'sha256', 'apb-query|' . $data, wp_salt( 'nonce' ) );
 	}
 
 	/**
@@ -172,7 +173,18 @@ class Filter {
 	 * @return bool
 	 */
 	public static function verify( $data, $signature ) {
-		return is_string( $data ) && is_string( $signature ) && '' !== $signature && hash_equals( self::sign( $data ), $signature );
+		if ( ! is_string( $data ) || ! is_string( $signature ) || '' === $signature ) {
+			return false;
+		}
+
+		if ( hash_equals( self::sign( $data ), $signature ) ) {
+			return true;
+		}
+
+		// Pages cached before the label was added (2.7.0) carry the unlabelled signature of the
+		// query's JSON. The other signers (Tracker) sign strings that start with a word and "|",
+		// never with "{", so accepting it for JSON only overlaps with nothing.
+		return 0 === strpos( $data, '{' ) && hash_equals( hash_hmac( 'sha256', $data, wp_salt( 'nonce' ) ), $signature );
 	}
 
 	/**
@@ -325,7 +337,7 @@ class Filter {
 	 */
 	public static function facets( $queryAttr, $filter, $useCache = true ) {
 		$cacheKey = self::cacheKey( 'facets', [ $queryAttr, $filter, get_locale() ] );
-		$cached = $useCache ? wp_cache_get( $cacheKey, self::CACHE_GROUP ) : false;
+		$cached = $useCache ? self::storedGet( $cacheKey ) : false;
 
 		if ( is_array( $cached ) ) {
 			return $cached;
@@ -374,10 +386,38 @@ class Filter {
 		}
 
 		if ( $useCache ) {
-			wp_cache_set( $cacheKey, $facets, self::CACHE_GROUP, 5 * MINUTE_IN_SECONDS );
+			self::storedSet( $cacheKey, $facets, 5 * MINUTE_IN_SECONDS );
 		}
 
 		return $facets;
+	}
+
+	/**
+	 * Reads a value kept by storedSet().
+	 *
+	 * @param string $key A key from cacheKey().
+	 * @return mixed The value, or false.
+	 */
+	public static function storedGet( $key ) {
+		return wp_using_ext_object_cache() ? wp_cache_get( $key, self::CACHE_GROUP ) : get_transient( 'apb_f_' . md5( $key ) );
+	}
+
+	/**
+	 * Keeps a costly result between requests: in the object cache when the site has a persistent
+	 * one, otherwise in a transient (the default object cache forgets everything after the request).
+	 * The key changes whenever posts or terms change, so an outdated value is never read.
+	 *
+	 * @param string $key		A key from cacheKey().
+	 * @param mixed  $value		The value to keep.
+	 * @param int    $expire	Seconds to keep it.
+	 * @return void
+	 */
+	public static function storedSet( $key, $value, $expire ) {
+		if ( wp_using_ext_object_cache() ) {
+			wp_cache_set( $key, $value, self::CACHE_GROUP, $expire );
+		} else {
+			set_transient( 'apb_f_' . md5( $key ), $value, $expire );
+		}
 	}
 
 	/**

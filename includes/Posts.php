@@ -20,6 +20,21 @@ class Posts {
 	const MAX_POSTS_PER_PAGE = 36;
 
 	/**
+	 * The most posts "All" lists in one request. It keeps one block from loading a whole large site
+	 * on every page view (with random order, that is a full sort on each request).
+	 *
+	 * @return int
+	 */
+	public static function allPostsLimit() {
+		/**
+		 * Filters the most posts a block set to "All" lists.
+		 *
+		 * @param int $limit Default 500.
+		 */
+		return max( 1, (int) apply_filters( 'apb_all_posts_limit', 500 ) );
+	}
+
+	/**
 	 * Posts per page for a block: -1 for "All", otherwise 1 to MAX_POSTS_PER_PAGE.
 	 *
 	 * "All" is isPostsPerPageAll, or a negative postsPerPage: blocks saved before isPostsPerPageAll
@@ -101,7 +116,7 @@ class Posts {
 		$query = array_merge(
 			[
 				'post_type'			=> $postType,
-				'posts_per_page'	=> $postsPerPage,
+				'posts_per_page'	=> $isPostsPerPageAll ? self::allPostsLimit() : $postsPerPage,
 				'orderby'			=> $postsOrderBy,
 				'order'				=> $postsOrder,
 				'tax_query'			=> count( $termsQuery ) > 1 ? $termsQuery : [], // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- The categories and tags chosen in the block; filtering by them is what the block does.
