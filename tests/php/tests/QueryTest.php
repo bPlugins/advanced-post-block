@@ -450,7 +450,7 @@ class QueryTest extends WP_UnitTestCase {
 		$this->assertSame( 36, $args['posts_per_page'] );
 
 		$this->assertSame( 12, Posts::arrangeQuery( Posts::queryAttr( [ 'postsPerPage' => 12 ] ) )['posts_per_page'], 'Values under the cap stay' );
-		$this->assertSame( -1, Posts::arrangeQuery( Posts::queryAttr( [ 'postsPerPage' => 100000, 'isPostsPerPageAll' => true ] ) )['posts_per_page'] );
+		$this->assertSame( Posts::allPostsLimit(), Posts::arrangeQuery( Posts::queryAttr( [ 'postsPerPage' => 100000, 'isPostsPerPageAll' => true ] ) )['posts_per_page'] );
 
 		$this->assertSame( 3, APB\Rest::lastPage( [ 'postsPerPage' => 100000 ], 100 ), '100 posts at 36 a page' );
 		$this->assertSame( 1, APB\Rest::lastPage( [ 'postsPerPage' => 100000, 'isPostsPerPageAll' => true ], 100 ) );
@@ -497,7 +497,7 @@ class QueryTest extends WP_UnitTestCase {
 			$this->assertSame( -1, Posts::perPage( $attr ), var_export( $value, true ) );
 
 			$args = Posts::arrangeQuery( $attr );
-			$this->assertSame( -1, $args['posts_per_page'] );
+			$this->assertSame( Posts::allPostsLimit(), $args['posts_per_page'] ); // "All", up to its ceiling.
 			$this->assertSame( 0, $args['offset'] );
 
 			$result = Posts::queryPosts( $attr, 1 );

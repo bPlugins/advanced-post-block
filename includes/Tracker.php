@@ -308,11 +308,45 @@ class Tracker {
 		$seen['posts'][] = $post_id;
 		set_transient( $key, $seen, max( MINUTE_IN_SECONDS, self::VISITOR_WINDOW - ( time() - $seen['start'] ) ) );
 
-		$views = get_post_meta( $post_id, 'apb_post_views_count', true );
-		$views = $views ? (int) $views : 0;
-		update_post_meta( $post_id, 'apb_post_views_count', $views + 1 );
+		self::addView( $post_id );
 
 		wp_send_json_success( __( 'View incremented', 'advanced-post-block' ) );
+	}
+
+	/**
+	 * Adds one view to a post's count in a single database statement, so two views counted at the
+	 * same moment both count (reading the count and writing it back would lose one).
+	 *
+	 * @param int $post_id The post.
+	 * @return void
+	 */
+	public static function addView( $post_id ) {
+		global $wpdb;
+
+		$increment = function () use ( $wpdb, $post_id ) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- an atomic increment has no API; the meta cache is cleared below.
+			return (int) $wpdb->query(
+				$wpdb->prepare(
+					"UPDATE {$wpdb->postmeta} SET meta_value = meta_value + 1 WHERE post_id = %d AND meta_key = %s AND meta_value REGEXP '^[0-9]+$'",
+					$post_id,
+					'apb_post_views_count'
+				)
+			);
+		};
+
+		if ( ! $increment() ) {
+			wp_cache_delete( $post_id, 'post_meta' );
+
+			if ( metadata_exists( 'post', $post_id, 'apb_post_views_count' ) ) {
+				// A count that is not a number (edited by hand) starts again.
+				update_post_meta( $post_id, 'apb_post_views_count', 1 );
+			} elseif ( ! add_post_meta( $post_id, 'apb_post_views_count', 1, true ) ) {
+				// Another request added the first view in between.
+				$increment();
+			}
+		}
+
+		wp_cache_delete( $post_id, 'post_meta' );
 	}
 }
 new Tracker();
